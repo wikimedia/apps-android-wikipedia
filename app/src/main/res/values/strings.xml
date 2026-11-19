@@ -2860,7 +2860,6 @@
     <string name="reading_lists_tab_collections">Reading lists</string>
     <string name="reading_lists_search_saved_articles">Search saved articles</string>
     <string name="reading_lists_search_collections">Search reading lists</string>
-    <string name="reading_lists_create_new_collection">Create a new reading list</string>
     <string name="reading_lists_remove_articles_confirm_dialog_title">Unsave article?</string>
     <string name="reading_lists_remove_articles_confirm_button">Unsave</string>
     <plurals name="reading_lists_remove_articles_confirm_dialog_message">
@@ -2871,9 +2870,6 @@
         <item quantity="one">Article removed from all associated reading lists.</item>
         <item quantity="other">%d articles removed from all associated reading lists.</item>
     </plurals>
-    <string name="reading_lists_save_sheet_empty_title">Collect the articles you love</string>
-    <string name="reading_lists_save_sheet_empty_message">Save articles in reading lists.</string>
-    <string name="reading_lists_save_sheet_create">Create</string>
     <plurals name="reading_lists_unsave_articles_confirm_dialog_message">
         <item quantity="one">Unsaving this article will remove it from all associated reading lists.</item>
         <item quantity="other">Unsaving these articles will remove it from all associated reading lists.</item>
