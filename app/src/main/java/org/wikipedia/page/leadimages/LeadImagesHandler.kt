@@ -40,6 +40,7 @@ import org.wikipedia.util.StringUtil
 import org.wikipedia.util.log.L
 import org.wikipedia.views.ObservableWebView
 import org.wikipedia.views.SurveyDialog
+import org.wikipedia.views.imageservice.ImageLoadListener
 
 class LeadImagesHandler(private val parentFragment: PageFragment,
                         webView: ObservableWebView,
@@ -307,12 +308,28 @@ class LeadImagesHandler(private val parentFragment: PageFragment,
         initDisplayDimensions()
         if (page != null && !isMainPage && !url.isNullOrEmpty() && isLeadImageEnabled) {
             pageHeaderView.show()
-            pageHeaderView.loadImage(url)
+            pageHeaderView.loadImage(url, object : ImageLoadListener {
+                override fun onSuccess(image: Any, width: Int, height: Int) {
+                    notifyLeadImageLoadFinished(url)
+                }
+
+                override fun onError(error: Throwable) {
+                    notifyLeadImageLoadFinished(url)
+                }
+            })
             updateCallToAction()
         } else {
             pageHeaderView.loadImage(null)
+            parentFragment.onLeadImageLoadFinished()
         }
         parentFragment.updateMessageCardHeight()
+    }
+
+    private fun notifyLeadImageLoadFinished(requestedUrl: String) {
+        // Ignore a late result for an image that belongs to a previously loaded page.
+        if (parentFragment.isAdded && requestedUrl == leadImageUrl) {
+            parentFragment.onLeadImageLoadFinished()
+        }
     }
 
     fun openImageInGallery(language: String?) {

@@ -254,7 +254,7 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
         editHandler = EditHandler(this, bridge)
         sidePanelHandler = SidePanelHandler(this, bridge)
         leadImagesHandler = LeadImagesHandler(this, webView, binding.pageHeaderView, callback())
-        pageLoadMaskHandler = PageLoadMaskHandler(binding.pageLoadMask) { updateProgressBar(false) }
+        pageLoadMaskHandler = PageLoadMaskHandler(binding.pageLoadMask, listOf(webView, binding.pageHeaderView)) { updateProgressBar(false) }
         shareHandler = ShareHandler(this, bridge)
         pageFragmentLoadState = PageFragmentLoadState(model, this, webView, bridge, leadImagesHandler, currentTab)
 
@@ -421,6 +421,7 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
                             bridge.execute(JavaScriptActionHandler.mobileWebSetDarkMode())
                         }
                         onPageSetupEvent()
+                        pageLoadMaskHandler.onWebContentReady()
                         bridge.onMetadataReady()
                         bridge.onPcsReady()
                         bridge.execute(JavaScriptActionHandler.mobileWebChromeShim(DimenUtil.roundedPxToDp(((requireActivity() as AppCompatActivity).supportActionBar?.height ?: 0).toFloat()),
@@ -462,7 +463,6 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
         }
         updateProgressBar(false)
         webView.visibility = View.VISIBLE
-        pageLoadMaskHandler.onWebContentReady()
         bridge.evaluate(JavaScriptActionHandler.getRevision()) { value ->
             if (!isAdded || value == null || value == "null") {
                 return@evaluate
@@ -780,6 +780,7 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
             if (!isAdded) {
                 return@addListener
             }
+            notifyWebContentReadyAfterMarginsRender()
             bridge.onPcsReady()
             articleInteractionEvent?.logLoaded()
             callback()?.onPageLoadComplete()
@@ -976,11 +977,34 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
 
         maybeShowAnnouncement()
 
-        bridge.onMetadataReady()
         // Explicitly set the top margin (even though it might have already been set in the setup
         // handler), since the page metadata might have altered the lead image display state.
+        // These are queued before marking the metadata as ready, so that they are flushed ahead of
+        // the pending evaluation that reveals the page.
         bridge.execute(JavaScriptActionHandler.setTopMargin(leadImagesHandler.topMargin))
         bridge.execute(JavaScriptActionHandler.setFooter(model))
+        bridge.onMetadataReady()
+    }
+
+    fun onLeadImageLoadFinished() {
+        pageLoadMaskHandler.onLeadImageReady()
+    }
+
+    private fun notifyWebContentReadyAfterMarginsRender() {
+        // The bridge runs this only once both PCS and the page metadata are ready, after any queued
+        // margin updates, and the visual state callback then waits until those updates are drawn.
+        bridge.evaluate(WEB_CONTENT_RENDERED_PROBE) {
+            if (!isAdded) {
+                return@evaluate
+            }
+            webView.postVisualStateCallback(0, object : WebView.VisualStateCallback() {
+                override fun onComplete(requestId: Long) {
+                    if (isAdded) {
+                        pageLoadMaskHandler.onWebContentReady()
+                    }
+                }
+            })
+        }
     }
 
     fun openInNewBackgroundTab(title: PageTitle, entry: HistoryEntry) {
@@ -1531,6 +1555,7 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
 
     companion object {
         private const val ARG_THEME_CHANGE_SCROLLED = "themeChangeScrolled"
+        private const val WEB_CONTENT_RENDERED_PROBE = "true"
         private val REFRESH_SPINNER_ADDITIONAL_OFFSET = (16 * DimenUtil.densityScalar).toInt()
     }
 }
