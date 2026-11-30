@@ -41,6 +41,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.wikipedia.R
+import org.wikipedia.analytics.eventplatform.BreadCrumbLogEvent
 import org.wikipedia.compose.components.MessageCard
 import org.wikipedia.compose.theme.BaseTheme
 import org.wikipedia.compose.theme.WikipediaTheme
@@ -156,6 +157,7 @@ private fun SavedTabBar(
     showCollectionsBadge: Boolean = false,
     onSelectTab: (SavedTab) -> Unit = {}
 ) {
+    val context = LocalContext.current
     Column(modifier = modifier.fillMaxWidth()) {
         Row(modifier = Modifier.fillMaxWidth()) {
             SavedTab.entries.forEach { tab ->
@@ -164,10 +166,17 @@ private fun SavedTabBar(
                     SavedTab.ALL_ARTICLES -> stringResource(R.string.reading_lists_tab_all_articles)
                     SavedTab.COLLECTIONS -> stringResource(R.string.reading_lists_tab_collections)
                 }
+                val breadcrumbName = when (tab) {
+                    SavedTab.ALL_ARTICLES -> "allArticlesTab"
+                    SavedTab.COLLECTIONS -> "readingListsTab"
+                }
                 Box(
                     modifier = Modifier
                         .weight(1f)
-                        .clickable { onSelectTab(tab) }
+                        .clickable {
+                            BreadCrumbLogEvent.logClick(context, breadcrumbName)
+                            onSelectTab(tab)
+                        }
                         .padding(top = 12.dp),
                     contentAlignment = Alignment.TopCenter
                 ) {
@@ -409,6 +418,7 @@ private fun ReadingListsList(
     onDiscoverCardClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val context = LocalContext.current
     val listState = rememberLazyListState()
 
     LaunchedEffect(onboarding, discoverCard) {
@@ -446,13 +456,21 @@ private fun ReadingListsList(
                 }
             }
         ) { index, row ->
+            val rowBreadcrumbName = "recycler_view.$index"
             when (row) {
                 is ReadingListRow.ListRow -> ReadingListRow(
                     list = row.list,
                     isSelectionMode = isSelectionMode,
                     isSelected = row.list.id in selectedListIds,
-                    onSelectionChange = { onListSelectionChange(row.list.id) },
-                    onClick = { onListClick(row.list.id) },
+                    onSelectionChange = {
+                        BreadCrumbLogEvent.logCheckedChange(context, "item_select_checkbox", row.list.id !in selectedListIds)
+                        onListSelectionChange(row.list.id)
+                    },
+                    onClick = {
+                        BreadCrumbLogEvent.logClick(context, rowBreadcrumbName)
+                        onListClick(row.list.id)
+                    },
+                    onLongClick = { BreadCrumbLogEvent.logLongClick(context, rowBreadcrumbName) },
                     onMenuAction = { action -> onListMenuAction(row.list.id, action) }
                 )
                 is ReadingListRow.PageRow -> ReadingListPageRow(
@@ -461,11 +479,29 @@ private fun ReadingListsList(
                     isSelected = row.page.id in selectedPageIds,
                     downloadProgress = pageDownloadProgress[row.page.id] ?: 0,
                     containingLists = row.containingLists,
-                    onSelectionChange = { onPageSelectionChange(row.page.id) },
-                    onClick = { onPageClick(row.page.id) },
-                    onLongClick = { onPageLongClick(row.page.id) },
-                    onToggleOfflineClick = { onPageToggleOfflineClick(row.page.id) },
-                    onChipClick = { listId -> onPageChipClick(listId) }
+                    onSelectionChange = {
+                        BreadCrumbLogEvent.logClick(context, rowBreadcrumbName)
+                        onPageSelectionChange(row.page.id)
+                    },
+                    onClick = {
+                        BreadCrumbLogEvent.logClick(context, rowBreadcrumbName)
+                        onPageClick(row.page.id)
+                    },
+                    onLongClick = {
+                        BreadCrumbLogEvent.logLongClick(context, rowBreadcrumbName)
+                        onPageLongClick(row.page.id)
+                    },
+                    onToggleOfflineClick = {
+                        BreadCrumbLogEvent.logClick(context, "page_list_item_action")
+                        onPageToggleOfflineClick(row.page.id)
+                    },
+                    onChipClick = { listId ->
+                        // The XML chips had no id, so they logged their text, with the CompoundButton "on" suffix.
+                        row.containingLists.firstOrNull { it.id == listId }?.let {
+                            BreadCrumbLogEvent.logCheckedChange(context, it.title, true)
+                        }
+                        onPageChipClick(listId)
+                    }
                 )
             }
             if (index < rows.lastIndex) {
