@@ -921,7 +921,7 @@
   <string name="feed_lang_selection_dialog_ok_button_text">OK</string>
   <string name="feed_lang_selection_dialog_cancel_button_text">Peruuta</string>
   <string name="feed_accessibility_card_text">Olet päässyt syötteen loppuun.</string>
-  <string name="feed_accessibility_card_load_more_button">Lataa enemmän</string>
+  <string name="feed_accessibility_card_load_more_button">Lataa lisää</string>
   <string name="feed_language_variants_removal_dialog_title">Valitse alueellinen kieliversio parantaaksesi lukukokemusta</string>
   <string name="feed_language_variants_removal_dialog_message">Wikipedian ensisijaisena kielenäsi on geneerinen kiinan kielen versio, jota ei tueta</string>
   <string name="feed_language_variants_removal_dialog_save">Tallenna</string>
