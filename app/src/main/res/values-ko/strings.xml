@@ -244,7 +244,22 @@
   <string name="create_account_button">계정 만들기</string>
   <string name="create_account_encourage_title">위키백과는 계정을 만드는 것이 더 좋습니다</string>
   <string name="create_account_encourage_year_in_review_title_zero">한 해 돌아보기에서 독서한 날들을 확인해 보세요</string>
+  <plurals name="create_account_encourage_year_in_review_title">
+    <item quantity="other">%1$d일간의 읽기 기록을 한 해 돌아보기에서 모아보세요</item>
+  </plurals>
+  <string name="create_account_encourage_year_in_review_description">일 년에 한 번, 독서 일수가 한 해의 발자취를 돌아보는 이야기로 다시 찾아옵니다. 바로 공유할 수 있어요.</string>
   <string name="create_account_encourage_saved_articles_title_zero">저장된 문서 동기화</string>
+  <plurals name="create_account_encourage_saved_articles_title">
+    <item quantity="other">저장한 문서 %1$d개 동기화</item>
+  </plurals>
+  <string name="create_account_encourage_saved_articles_description">위키백과 계정에 로그인하면 저장된 문서를 여러 기기에서 동기화할 수 있습니다.</string>
+  <string name="create_account_encourage_activity_title_zero">활동에서 최근 읽은 글 다시 보기</string>
+  <plurals name="create_account_encourage_activity_title">
+    <item quantity="other">활동에서 최근 읽은 문서 %1$d개 다시 보기</item>
+  </plurals>
+  <string name="create_account_encourage_activity_description">활동 탭에서 읽은 시간, 탐색한 주제, 내 기여의 도달 범위를 확인할 수 있습니다.</string>
+  <string name="create_account_encourage_edits_title">편집에 대한 기여 인정받기</string>
+  <string name="create_account_encourage_edits_description">다양한 위키미디어 프로젝트에 기여한 내역이 계정에 기록되어 자부심을 가질 만한 활동 이력을 쌓을 수 있습니다.</string>
   <string name="create_account_name_unavailable">\"%s\" 사용자 이름을 사용할 수 없습니다. 다른 이름을 선택해 주십시오.</string>
   <string name="create_account_ip_block_message">죄송하지만, 당신의 IP 주소가 현재 새로운 계정을 생성하지 못하도록 차단되어 있습니다.</string>
   <string name="create_account_ip_block_help_url">https://en.wikipedia.org/wiki/Help:I_have_been_blocked</string>
@@ -332,7 +347,9 @@
   <string name="edit_notices_tooltip">이 문서의 편집 알림을 보려면 이 버튼을 탭하십시오.</string>
   <string name="editor_select_dialog_title">편집 방법 선택</string>
   <string name="editor_select_dialog_ve_title">시각 편집</string>
+  <string name="editor_select_dialog_ve_subtitle">보고 있는 페이지를 직접 수정하세요. 브라우저에서 열립니다.</string>
   <string name="editor_select_dialog_source_title">원본 편집</string>
+  <string name="editor_select_dialog_source_subtitle">마크업을 사용하여 변경합니다. 앱을 벗어나지 않습니다.</string>
   <string name="editor_select_dialog_continue">계속</string>
   <string name="editor_select_icon_ve_title">외부 브라우저에서 열기 아이콘</string>
   <string name="editor_select_title_settings_screen">환경 설정 편집</string>
@@ -2410,4 +2427,10 @@
   <string name="semantic_search_results_feedback_thumb_up_content_description">좋아요</string>
   <string name="semantic_search_results_feedback_thumb_down_content_description">어려워요</string>
   <string name="semantic_search_results_feedback_input_hint">더 자세히 알려주세요 (선택 사항)</string>
+  <string name="semantic_search_feedback_dialog_title">피드백</string>
+  <string name="preference_heading_semantic_search">검색</string>
+  <string name="semantic_search_snackbar_action_label">수정</string>
+  <string name="notifications_experiment_weekly_most_read_channel_title">이번 주 가장 많이 읽은 문서</string>
+  <string name="notifications_experiment_weekly_most_read_channel_description">이번 주 가장 많이 읽은 문서에 대한 알림</string>
+  <string name="notifications_experiment_weekly_most_read_notification_title">이번 주 인기 항목 📈</string>
 </resources>

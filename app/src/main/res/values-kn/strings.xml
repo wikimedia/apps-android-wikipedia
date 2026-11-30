@@ -12,6 +12,7 @@
 * Nayvik
 * Omshivaprakash
 * SHaran (WMF)
+* Srf123
 * VASANTH S.N.
 * Vikashegde
 * ~aanzx
@@ -43,7 +44,7 @@
   <string name="page_error_back_to_main">ಹಿಂದೆ ಹೋಗಿ</string>
   <string name="error_back">ಹಿಂದೆ ಹೋಗಿ</string>
   <string name="error_next">ಮುಂದೆ</string>
-  <string name="menu_clear_all_history" fuzzy="true">ಇತಿಹಾಸವನ್ನು ಅಳಿಸಿ</string>
+  <string name="menu_clear_all_history">ಓದುವ ಇತಿಹಾಸವನ್ನು ಅಳಿಸಿ</string>
   <string name="history_item_deleted">%s ಅನ್ನು ಇತಿಹಾಸದಿಂದ ತೆಗೆಯಲಾಯಿತು</string>
   <string name="history_items_deleted">%d ಲೇಖನಗಳನ್ನು ಇತಿಹಾಸದಿಂದ ತೆಗೆಯಲಾಯಿತು</string>
   <string name="history_item_delete_undo">ರದ್ದುಗೊಳಿಸಿ</string>
@@ -56,7 +57,7 @@
   <string name="wikimedia_commons">ವಿಕಿಮೀಡಿಯಾ ಕಾಮನ್ಸ್</string>
   <string name="wikidata">ವಿಕಿಡೇಟಾ</string>
   <string name="dialog_title_clear_history">ಬ್ರೌಸಿಂಗ್ ಇತಿಹಾಸವನ್ನು ಅಳಿಸಿ</string>
-  <string name="dialog_message_clear_history" fuzzy="true">ಇದು ನಿಮ್ಮ ಎಲ್ಲಾ ಬ್ರೌಸಿಂಗ್ ಇತಿಹಾಸವನ್ನು ಅಳಿಸುತ್ತದೆ ಮತ್ತು ಪ್ರಸ್ತುತ ತೆರೆದಿರುವ ಯಾವುದೇ ಟ್ಯಾಬ್‌ಗಳನ್ನು ಮುಚ್ಚುತ್ತದೆ. ನೀವು ಖಚಿತವಾಗಿರುವಿರಾ?</string>
+  <string name="dialog_message_clear_history">ಇದು ನಿಮ್ಮ ಎಲ್ಲಾ ಬ್ರೌಸಿಂಗ್ ಇತಿಹಾಸವನ್ನು ಅಳಿಸುತ್ತದೆ. ನೀವು ಖಚಿತವಾಗಿರುವಿರಾ?</string>
   <string name="dialog_message_clear_history_yes">ಹೌದು</string>
   <string name="dialog_message_clear_history_no">ಇಲ್ಲ</string>
   <string name="share_via">ಮೂಲಕ ಹಂಚು</string>
@@ -149,8 +150,8 @@
   <string name="login_username_hint">ಬಳಕೆದಾರರ ಹೆಸರು</string>
   <string name="login_password_hint">ಪ್ರವೇಶಪದ</string>
   <string name="account_creation_password_hint">ಪ್ರವೇಶಪದ</string>
-  <string name="login_2fa_hint" fuzzy="true">ಎರಡು ಅಂಶಗಳ ದೃಢೀಕರಣ ಸಂಕೇತ</string>
-  <string name="login_2fa_other_workflow_error_msg" fuzzy="true">ಎರಡು ಅಂಶಗಳ ದೃಢೀಕರಣದ ಅಗತ್ಯವಿದೆ! ದಯವಿಟ್ಟು ಮುಖ್ಯ ಚಟುವಟಿಕೆಗೆ ಹಿಂತಿರುಗಿ ಮತ್ತು ನಿಮ್ಮ 2ಎಫ್ಎ ಟೋಕನ್‌ನೊಂದಿಗೆ ಲಾಗಿನ್ ಆಗಿ, ನಂತರ ಪುನಃ ಪ್ರಯತ್ನಿಸಿ.</string>
+  <string name="login_2fa_hint">ಎರಡು ಅಂಶಗಳ ದೃಢೀಕರಣ ಸಂಕೇತ</string>
+  <string name="login_2fa_other_workflow_error_msg">ಎರಡು ಅಂಶಗಳ ದೃಢೀಕರಣದ ಅಗತ್ಯವಿದೆ! ದಯವಿಟ್ಟು ಮುಖ್ಯ ಪರದೆಯಿಂದ ಲಾಗಿನ್ ಆಗಿ, ಹಾಗೂ ನಿಮ್ಮ ೨ಎಫ್ಎ ಟೋಕನ್‍ನಲ್ಲಿನ ಸಂಕೇತವನ್ನು ನಮೂದಿಸಿ.</string>
   <string name="onboarding_card_login">ಲಾಗ್ ಇನ್</string>
   <string name="page_editing_login">ಲಾಗ್ ಇನ್</string>
   <string name="reading_lists_sync_login">ಲಾಗ್ ಇನ್</string>
@@ -336,7 +337,7 @@
   <string name="reading_lists_item_deleted">%s ಅನ್ನು ಪಟ್ಟಿಗಳಿಂದ ತೆಗೆಯಲಾಯಿತು</string>
   <string name="reading_list_item_delete_undo">ಕಳಚು</string>
   <string name="reading_list_deleted">%s ಅಳಿಸಲಾಯಿತು</string>
-  <string name="saved_list_empty_title" fuzzy="true">ಇನ್ನೂ ಯಾವುದೇ ಉಳಿಸಲಾದ ಪುಟಗಳಿಲ್ಲ</string>
+  <string name="saved_list_empty_title">ಇನ್ನೂ ಯಾವುದೇ ಲೇಖನಗಳನ್ನು ಉಳಿಸಲಾಗಿಲ್ಲ</string>
   <string name="reading_list_article_offline">ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ಲಭ್ಯವಿದೆ</string>
   <string name="reading_list_add_to_other_list">ಬೇರೆ ಓದುವ ಪಟ್ಟಿಗೆ ಸೇರಿಸಿ</string>
   <string name="reading_list_move_to_other_list">ಬೇರೆ ಓದುವ ಪಟ್ಟಿಗೆ ಸ್ಥಳಾಂತರಿಸಿ</string>
@@ -439,7 +440,7 @@
     <item quantity="other">%d ದಿನಗಳು</item>
   </plurals>
   <string name="suggested_edits_learn_more">ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ</string>
-  <string name="suggested_edits_task_new" fuzzy="true">ಹೊಸ</string>
+  <string name="suggested_edits_task_new">ಹೊಸ</string>
   <string name="suggested_edits_reactivation_notification_title">ಸೂಚಿಸಲ್ಪಟ್ಟ ಸಂಪಾದನೆಗಳು</string>
   <string name="suggested_edits_contributions_screen_title">%s ರ ಕಾಣಿಕೆಗಳು</string>
   <string name="suggested_edits_contribution_language_label">ಭಾಷೆ</string>
