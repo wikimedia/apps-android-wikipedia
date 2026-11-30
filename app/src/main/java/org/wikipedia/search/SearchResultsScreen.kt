@@ -108,7 +108,7 @@ fun SearchResultsScreen(
 
     val listState = rememberLazyListState()
     LaunchedEffect(listState) {
-        snapshotFlow { searchTerm.value to languageCode.value }
+        viewModel.scrollToTopRequests
             .drop(1)
             .collect { listState.scrollToItem(0) }
     }

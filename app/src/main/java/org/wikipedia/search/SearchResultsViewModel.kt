@@ -67,6 +67,9 @@ class SearchResultsViewModel : ViewModel() {
 
     private var _refreshSearchResults = MutableStateFlow(0)
 
+    private val _scrollToTopRequests = MutableStateFlow(0)
+    val scrollToTopRequests = _scrollToTopRequests.asStateFlow()
+
     private var lastXSearchIdPrefix = ""
     private var lastXSearchIdFullText = ""
     var lastXSearchIdSemantic = ""
@@ -127,6 +130,7 @@ class SearchResultsViewModel : ViewModel() {
     fun updateSearchTerm(term: String?) {
         if (_searchTerm.value != term) {
             lastXSearchIdSemantic = ""
+            requestScrollToTop()
         }
         _searchTerm.value = term
     }
@@ -134,12 +138,18 @@ class SearchResultsViewModel : ViewModel() {
     fun updateLanguageCode(code: String) {
         if (_languageCode.value != code) {
             lastXSearchIdSemantic = ""
+            requestScrollToTop()
         }
         _languageCode.value = code
     }
 
     fun refreshSearchResults() {
         _refreshSearchResults.value += 1
+        requestScrollToTop()
+    }
+
+    fun requestScrollToTop() {
+        _scrollToTopRequests.value += 1
     }
 
     fun getStandardEventActionContext(result: SearchResult? = null): Map<String, Any> {
