@@ -71,6 +71,18 @@ class YearInReviewDonationEligibilityTest {
     }
 
     @Test
+    fun `ISO string timestamp does not drop the donor value`() = runBlocking {
+        val response = donationStatusFromWeb(donorPref = """{"value":2,"timestamp":"2026-05-05T20:29:02.894Z"}""")
+        assertTrue(response.query?.userInfo?.options?.wikimediaDonorCode?.isRecentDonor == true)
+    }
+
+    @Test
+    fun `value alone is enough to detect a donor`() = runBlocking {
+        val response = donationStatusFromWeb(donorPref = """{"value":1}""")
+        assertTrue(response.query?.userInfo?.options?.wikimediaDonorCode?.isRecentDonor == true)
+    }
+
+    @Test
     fun `web values map to YiR donor status`() = runBlocking {
         mapOf(0 to false, 1 to true, 2 to true, 3 to false, 4 to true, 5 to false).forEach { (value, expected) ->
             val response = donationStatusFromWeb(donorPref = donorPref(value))
