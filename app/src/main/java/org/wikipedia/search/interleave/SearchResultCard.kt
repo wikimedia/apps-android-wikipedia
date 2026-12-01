@@ -146,27 +146,30 @@ fun SearchResultCard(
                         )
                     }
                 }
-                Row(
-                    modifier = Modifier.padding(top = 4.dp),
-                    verticalAlignment = Alignment.Top
-                ) {
-                    Icon(
-                        modifier = Modifier
-                            .padding(top = 1.dp)
-                            .size(14.dp),
-                        painter = painterResource(R.drawable.ic_subdirectory_arrow_right_black_24dp),
-                        tint = WikipediaTheme.colors.primaryColor,
-                        contentDescription = null
-                    )
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text(
-                        text = remember(searchResult) { searchResult.cardTrail() }
-                            ?: context.getString(languageCode, trailLeadLabelRes(languageCode)),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = WikipediaTheme.colors.primaryColor,
-                        maxLines = HEADER_MAX_LINES,
-                        overflow = TextOverflow.Ellipsis
-                    )
+                // An article with no lead has no excerpt, so it shows no trail either, like the lexical list.
+                if (excerpt.isNotEmpty()) {
+                    Row(
+                        modifier = Modifier.padding(top = 4.dp),
+                        verticalAlignment = Alignment.Top
+                    ) {
+                        Icon(
+                            modifier = Modifier
+                                .padding(top = 1.dp)
+                                .size(14.dp),
+                            painter = painterResource(R.drawable.ic_subdirectory_arrow_right_black_24dp),
+                            tint = WikipediaTheme.colors.primaryColor,
+                            contentDescription = null
+                        )
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text(
+                            text = remember(searchResult) { searchResult.cardTrail() }
+                                ?: context.getString(languageCode, trailLeadLabelRes(languageCode)),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = WikipediaTheme.colors.primaryColor,
+                            maxLines = HEADER_MAX_LINES,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
                 }
             }
             searchResult.cardThumbUrl()?.let { url ->

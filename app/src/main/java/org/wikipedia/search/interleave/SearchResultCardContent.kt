@@ -23,8 +23,7 @@ internal fun SearchResult.cardRedirectFrom(): String? {
     return redirectFrom?.trim()?.takeIf { it.isNotEmpty() }
 }
 
-// The section name for section matches, including articles with no lead, where EmptyLeadResolver
-// fills in the first section. Null when the excerpt is the lead, where the card shows "Lead".
+// The section name for section matches, or null for lead matches, where the card shows "Lead".
 internal fun SearchResult.cardTrail(): String? {
     return sectionTitle?.let { StringUtil.removeHTMLTags(it).trim() }?.takeIf { it.isNotEmpty() }
 }
