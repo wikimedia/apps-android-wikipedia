@@ -63,6 +63,7 @@ import org.wikipedia.compose.theme.WikipediaTheme
 import org.wikipedia.dataclient.restbase.Attribution
 import org.wikipedia.search.interleave.AttributionKey
 import org.wikipedia.search.interleave.InterleaveSearchEntryCard
+import org.wikipedia.search.interleave.InterleaveSearchNoResults
 import org.wikipedia.search.interleave.SearchResultCard
 import org.wikipedia.search.interleave.SearchResultCardSkeleton
 import org.wikipedia.search.interleave.attributionKey
@@ -199,7 +200,13 @@ fun SearchResultsScreen(
                     }
                 }
 
-                loadState.append is LoadState.NotLoading && loadState.append.endOfPaginationReached && searchResults.itemCount == 0 -> {
+                shouldShowNoResults && isInterleaveSearchEnabled -> {
+                    item {
+                        InterleaveSearchNoResults(languageCode = languageCode.value)
+                    }
+                }
+
+                shouldShowNoResults -> {
                     noSearchResults(
                         countsPerLanguageCode = countsPerLanguageCode,
                         onLanguageClick = onLanguageClick

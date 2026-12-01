@@ -5,6 +5,16 @@ enum class SearchType(val logCode: Char) {
     SEMANTIC('S')
 }
 
+// Which searches made it into the list. Only FULL lists, which have the desired number of results, count toward preference credit.
+enum class InterleaveState {
+    FULL,
+    PARTIAL,
+    LEXICAL_ONLY_TIMEOUT,
+    LEXICAL_ONLY_ERROR,
+    SEMANTIC_ONLY,
+    NONE
+}
+
 data class InterleaveSlot<T>(
     val item: T,
     val searchType: SearchType,
