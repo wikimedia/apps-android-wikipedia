@@ -45,7 +45,7 @@ class SearchResultsViewModel : ViewModel() {
         R.string.preference_key_interleave_search_override_supported_language
     )
     private val standardSearchRepository = StandardSearchRepository()
-    private val interleaveSearchRepository = InterleaveSearchRepository(lexicalRepository = StandardSearchRepository(includesLeads = true))
+    private val interleaveSearchRepository = InterleaveSearchRepository(lexicalRepository = StandardSearchRepository(includesLeads = true, includesLocalResults = false))
     private val batchSize = 10
     private val delayMillis = 200L
     var countsPerLanguageCode = mutableListOf<Pair<String, Int>>()
@@ -66,6 +66,9 @@ class SearchResultsViewModel : ViewModel() {
     var languageCode = _languageCode.asStateFlow()
 
     private var _refreshSearchResults = MutableStateFlow(0)
+
+    private val _scrollToTopRequests = MutableStateFlow(0)
+    val scrollToTopRequests = _scrollToTopRequests.asStateFlow()
 
     private var lastXSearchIdPrefix = ""
     private var lastXSearchIdFullText = ""
@@ -130,6 +133,7 @@ class SearchResultsViewModel : ViewModel() {
     fun updateSearchTerm(term: String?) {
         if (_searchTerm.value != term) {
             lastXSearchIdSemantic = ""
+            requestScrollToTop()
         }
         _searchTerm.value = term
     }
@@ -137,12 +141,18 @@ class SearchResultsViewModel : ViewModel() {
     fun updateLanguageCode(code: String) {
         if (_languageCode.value != code) {
             lastXSearchIdSemantic = ""
+            requestScrollToTop()
         }
         _languageCode.value = code
     }
 
     fun refreshSearchResults() {
         _refreshSearchResults.value += 1
+        requestScrollToTop()
+    }
+
+    fun requestScrollToTop() {
+        _scrollToTopRequests.value += 1
     }
 
     fun getStandardEventActionContext(result: SearchResult? = null): Map<String, Any> {

@@ -153,6 +153,7 @@ class SearchResultsFragment : Fragment() {
 
     fun hide() {
         composeView?.visibility = View.GONE
+        viewModel.requestScrollToTop()
     }
 
     fun startSearch(term: String?, force: Boolean, isFromRecentSearch: Boolean) {
