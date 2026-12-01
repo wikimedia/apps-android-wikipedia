@@ -69,11 +69,13 @@ class UserInfo : BlockInfo() {
 
         private fun isExplicitOne(element: JsonElement?) = element?.toString().orEmpty().replace("\"", "") == "1"
 
+        // timestamp and source are unused. The format isn't stable, and a type mismatch drops `value` too.
+        // If needed, add them back as JsonElement? and parse at runtime.
         @Serializable
         class WikimediaDonorStatus(
             val value: DonorCode? = null,
-            val timestamp: Long? = null,
-            val source: String? = null
+            // val timestamp: Long? = null,
+            // val source: String? = null
         )
     }
 }
