@@ -191,7 +191,7 @@
   <string name="preference_title_logout">Αποσύνδεση</string>
   <string name="toast_logout_complete">Αποσύνδεση</string>
   <string name="logout_prompt">Θα αποσυνδεθείτε από όλες τις συσκευές στις οποίες είστε συνδεδεμένοι αυτήν τη στιγμή. Θέλετε να συνεχίσετε;</string>
-  <string name="logout_dialog_cancel_button_text">Άκυρο</string>
+  <string name="logout_dialog_cancel_button_text">Ακύρωση</string>
   <string name="logged_out_in_background_title">Αποσύνδεση</string>
   <string name="logged_out_in_background_dialog">Αποσυνδεθήκατε από τη Βικιπαίδεια. Θέλετε να συνδεθείτε ξανά;</string>
   <string name="logged_out_in_background_login">Σύνδεση</string>
