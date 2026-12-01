@@ -142,6 +142,11 @@ class ReadingListRobot(
         onView(withText(label)).inRoot(isPlatformPopup()).perform(click())
     }
 
+    // function used only for testing
+    fun delay() = apply {
+        Thread.sleep(2000)
+    }
+
     private fun listScreenArticle(articleTitle: String) =
         allOf(withId(R.id.page_list_item_title), withText(articleTitle))
 
