@@ -72,7 +72,8 @@ class UserInfo : BlockInfo() {
         @Serializable
         class WikimediaDonorStatus(
             val value: DonorCode? = null,
-            val timestamp: Long? = null,
+            // Web writes this as an ISO 8601 string, while other sources may write epoch millis.
+            val timestamp: JsonElement? = null,
             val source: String? = null
         )
     }

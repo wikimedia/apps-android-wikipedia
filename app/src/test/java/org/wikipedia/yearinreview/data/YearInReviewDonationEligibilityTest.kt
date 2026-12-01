@@ -65,6 +65,12 @@ class YearInReviewDonationEligibilityTest {
     }
 
     @Test
+    fun `web pref with ISO 8601 timestamp is still recognized`() = runBlocking {
+        val response = donationStatusFromWeb(donorPref = """{"value":2,"timestamp":"2026-05-05T20:29:02.894Z"}""")
+        assertTrue(response.query?.userInfo?.options?.wikimediaDonorCode?.isRecentDonor == true)
+    }
+
+    @Test
     fun `malformed web pref is not a donor`() = runBlocking {
         val response = donationStatusFromWeb(donorPref = "{not json")
         assertFalse(response.query?.userInfo?.options?.wikimediaDonorCode?.isRecentDonor == true)
