@@ -84,8 +84,7 @@ class LexicalListVectorsTest {
                 invokeSource = Constants.InvokeSource.SEARCH,
                 continuation = null,
                 batchSize = vector.fullTextThreshold,
-                isPrefixSearch = true,
-                countsPerLanguageCode = mutableListOf()
+                isPrefixSearch = true
             )
         }.results.map { it.pageId }
     }
