@@ -131,7 +131,6 @@
     <string name="semantic_search_info_dialog_article_thumbnail_url_ar" translatable="false">https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/FullMoon2010.jpg/60px-FullMoon2010.jpg</string>
     <string name="semantic_search_info_dialog_search_string_ar" translatable="false">كيف تشكّل القمر؟</string>
     <string name="semantic_search_info_dialog_message_ar" translatable="false">تتضمن بعض النتائج مقاطع مستمدة من مقالات بحث فيها أشخاص وكتبوها وحرروها، ويستند كل مقطع منها إلى مصادر موثّقة يمكنك الاطلاع عليها والتحقق منها. \n\nهذه تجربة لمساعدتنا على تحسين تجربة البحث.</string>
-    <string name="semantic_search_info_dialog_turn_off_btn_ar" translatable="false">إيقاف الميزة</string>
 
     <string name="semantic_search_info_dialog_article_title_fr" translatable="false">Lune</string>
     <string name="semantic_search_info_dialog_article_section_title_fr" translatable="false">Formation</string>
@@ -139,7 +138,6 @@
     <string name="semantic_search_info_dialog_article_thumbnail_url_fr" translatable="false">https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/FullMoon2010.jpg/60px-FullMoon2010.jpg</string>
     <string name="semantic_search_info_dialog_search_string_fr" translatable="false">Comment la Lune a-t-elle formée ?</string>
     <string name="semantic_search_info_dialog_message_fr" translatable="false">Certains résultats contiennent des passages tirés d’articles que des personnes ont rédigés et révisés après avoir fait des recherches. Chaque passage s’appuie sur des sources citées que vous pouvez consulter. \n\nNous testons cette fonctionnalité pour améliorer la recherche.</string>
-    <string name="semantic_search_info_dialog_turn_off_btn_fr" translatable="false">Désactiver la fonctionnalité</string>
 
     <string name="semantic_search_info_dialog_article_title_ja" translatable="false">月</string>
     <string name="semantic_search_info_dialog_article_section_title_ja" translatable="false">古典的学説</string>
@@ -147,7 +145,6 @@
     <string name="semantic_search_info_dialog_article_thumbnail_url_ja" translatable="false">https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/FullMoon2010.jpg/60px-FullMoon2010.jpg</string>
     <string name="semantic_search_info_dialog_search_string_ja" translatable="false">月はどのように形成されたのか？</string>
     <string name="semantic_search_info_dialog_message_ja" translatable="false">一部の検索結果には、人々が調査、執筆、編集した記事から抜粋した文章が含まれており、いずれも確認可能な出典に基づいています。\n\nこれは検索機能を改善するための試験的な取り組みです。</string>
-    <string name="semantic_search_info_dialog_turn_off_btn_ja" translatable="false">機能をオフにする</string>
 
     <!-- Year in Review   -->
     <string name="yir_top_read_headline" translatable="false">2026\'s most-read articles</string>

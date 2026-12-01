@@ -171,13 +171,13 @@ private fun SemanticSearchInfoDialogContent(
                         )
                         Spacer(modifier = Modifier.height(32.dp))
                         InfoDialogButton(
-                            text = context.getString(languageCode, R.string.on_this_day_game_menu_info),
+                            text = context.getString(languageCode, R.string.semantic_search_learn_more_button_text),
                             iconRes = R.drawable.ic_open_in_new_black_24px,
                             onClick = onLearnMoreClick
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         InfoDialogButton(
-                            text = context.getString(languageCode, dialogContent.turnOffButton),
+                            text = context.getString(languageCode, R.string.semantic_search_turn_feature_off_button_text),
                             onClick = onTurnOffFeatureClick
                         )
                     }
@@ -228,8 +228,7 @@ private data class InfoDialogContent(
     @StringRes val snippet: Int,
     @StringRes val thumbnailUrl: Int,
     @StringRes val searchString: Int,
-    @StringRes val message: Int,
-    @StringRes val turnOffButton: Int
+    @StringRes val message: Int
 )
 
 private fun getLocalizedDialogContent(languageCode: String): InfoDialogContent {
@@ -241,31 +240,27 @@ private fun getLocalizedDialogContent(languageCode: String): InfoDialogContent {
                     snippet = R.string.semantic_search_info_dialog_sample_snippet_ja,
                     thumbnailUrl = R.string.semantic_search_info_dialog_article_thumbnail_url_ja,
                     searchString = R.string.semantic_search_info_dialog_search_string_ja,
-                    message = R.string.semantic_search_info_dialog_message_ja,
-                    turnOffButton = R.string.semantic_search_info_dialog_turn_off_btn_ja)
+                    message = R.string.semantic_search_info_dialog_message_ja)
         "fr" -> InfoDialogContent(
                     articleTitle = R.string.semantic_search_info_dialog_article_title_fr,
                     sectionTitle = R.string.semantic_search_info_dialog_article_section_title_fr,
                     snippet = R.string.semantic_search_info_dialog_sample_snippet_fr,
                     thumbnailUrl = R.string.semantic_search_info_dialog_article_thumbnail_url_fr,
                     searchString = R.string.semantic_search_info_dialog_search_string_fr,
-                    message = R.string.semantic_search_info_dialog_message_fr,
-                    turnOffButton = R.string.semantic_search_info_dialog_turn_off_btn_fr)
+                    message = R.string.semantic_search_info_dialog_message_fr)
         "ar" -> InfoDialogContent(
                     articleTitle = R.string.semantic_search_info_dialog_article_title_ar,
                     sectionTitle = R.string.semantic_search_info_dialog_article_section_title_ar,
                     snippet = R.string.semantic_search_info_dialog_sample_snippet_ar,
                     thumbnailUrl = R.string.semantic_search_info_dialog_article_thumbnail_url_ar,
                     searchString = R.string.semantic_search_info_dialog_search_string_ar,
-                    message = R.string.semantic_search_info_dialog_message_ar,
-                    turnOffButton = R.string.semantic_search_info_dialog_turn_off_btn_ar)
+                    message = R.string.semantic_search_info_dialog_message_ar)
         else -> InfoDialogContent(
                     articleTitle = R.string.semantic_search_info_dialog_article_title_en,
                     sectionTitle = R.string.semantic_search_info_dialog_article_section_title_en,
                     snippet = R.string.semantic_search_info_dialog_sample_snippet_en,
                     thumbnailUrl = R.string.semantic_search_info_dialog_article_thumbnail_url_en,
                     searchString = R.string.semantic_search_info_dialog_search_string_en,
-                    message = R.string.semantic_search_info_dialog_message,
-                    turnOffButton = R.string.semantic_search_turn_feature_off_btn_text)
+                    message = R.string.semantic_search_info_dialog_message)
     }
 }
