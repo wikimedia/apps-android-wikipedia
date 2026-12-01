@@ -155,17 +155,39 @@ fun SearchResultsScreen(
 
     val skeletonTransition = rememberInfiniteTransition(label = "searchResultSkeletonShimmer")
 
+    val interleaveSearchEntryCard = @Composable {
+        InterleaveSearchEntryCard(
+            languageCode = languageCode.value,
+            onInfoButtonClick = { onSemanticSearchInfoClick() }
+        )
+    }
+
     CompositionLocalProvider(LocalLayoutDirection provides layoutDirection) {
+        // Laid out outside the list, so the no results card is centered in the space below the entry card.
+        if (isInterleaveSearchEnabled && loadState.refresh is LoadState.NotLoading && shouldShowNoResults) {
+            Column(modifier = modifier) {
+                if (shouldShowInterleaveSearchEntry) {
+                    interleaveSearchEntryCard()
+                }
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    InterleaveSearchNoResults(languageCode = languageCode.value)
+                }
+            }
+            return@CompositionLocalProvider
+        }
+
         LazyColumn(
             modifier = modifier,
             state = listState
         ) {
             if (shouldShowInterleaveSearchEntry) {
                 item {
-                    InterleaveSearchEntryCard(
-                        languageCode = languageCode.value,
-                        onInfoButtonClick = { onSemanticSearchInfoClick() }
-                    )
+                    interleaveSearchEntryCard()
                 }
             }
 
@@ -197,12 +219,6 @@ fun SearchResultsScreen(
                                 )
                             )
                         }
-                    }
-                }
-
-                shouldShowNoResults && isInterleaveSearchEnabled -> {
-                    item {
-                        InterleaveSearchNoResults(languageCode = languageCode.value)
                     }
                 }
 
