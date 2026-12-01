@@ -15,7 +15,8 @@ import org.wikipedia.search.interleave.EmptyLeadResolver
 import org.wikipedia.util.StringUtil
 
 class StandardSearchRepository(
-    private val includesLeads: Boolean = false
+    private val includesLeads: Boolean = false,
+    private val includesLocalResults: Boolean = true
 ) : SearchRepository<StandardSearchResults> {
     override suspend fun search(
         searchTerm: String,
@@ -41,7 +42,7 @@ class StandardSearchRepository(
         val prefixLeadProp = if (includesLeads) "$leadProp|pageprops" else ""
 
         if (isPrefixSearch) {
-            if (searchTerm.length >= 2 && invokeSource != Constants.InvokeSource.PLACES) {
+            if (includesLocalResults && searchTerm.length >= 2 && invokeSource != Constants.InvokeSource.PLACES) {
                 withContext(Dispatchers.IO) {
                     listOf(async {
                         getSearchResultsFromTabs(wikiSite, searchTerm)

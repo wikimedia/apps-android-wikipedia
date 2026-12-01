@@ -45,7 +45,7 @@ class SearchResultsViewModel : ViewModel() {
         R.string.preference_key_interleave_search_override_supported_language
     )
     private val standardSearchRepository = StandardSearchRepository()
-    private val interleaveSearchRepository = InterleaveSearchRepository(lexicalRepository = StandardSearchRepository(includesLeads = true))
+    private val interleaveSearchRepository = InterleaveSearchRepository(lexicalRepository = StandardSearchRepository(includesLeads = true, includesLocalResults = false))
     private val batchSize = 10
     private val delayMillis = 200L
     var countsPerLanguageCode = mutableListOf<Pair<String, Int>>()
@@ -67,6 +67,9 @@ class SearchResultsViewModel : ViewModel() {
 
     private var _refreshSearchResults = MutableStateFlow(0)
 
+    private val _scrollToTopRequests = MutableStateFlow(0)
+    val scrollToTopRequests = _scrollToTopRequests.asStateFlow()
+
     private var lastXSearchIdPrefix = ""
     private var lastXSearchIdFullText = ""
     var lastXSearchIdSemantic = ""
@@ -75,6 +78,8 @@ class SearchResultsViewModel : ViewModel() {
     private val _attributions = MutableStateFlow<Map<AttributionKey, Attribution>>(emptyMap())
     val attributions = _attributions.asStateFlow()
     private val requestedAttributions = mutableSetOf<AttributionKey>()
+    private val _relevanceRatings = MutableStateFlow<Map<Int, Boolean>>(emptyMap())
+    val relevanceRatings = _relevanceRatings.asStateFlow()
 
     private val languageCodeWithInterleaveSearchEnabled = combine(
         _languageCode,
@@ -99,6 +104,7 @@ class SearchResultsViewModel : ViewModel() {
         combine(_searchTerm.debounce(delayMillis.milliseconds), languageCodeWithInterleaveSearchEnabled, _refreshSearchResults) { term, (lang, isInterleaveEnabled), _ ->
             Triple(term, lang, isInterleaveEnabled)
         }.flatMapLatest { (term, lang, isInterleaveEnabled) ->
+            _relevanceRatings.value = emptyMap()
             // A language change or refresh can re-emit the previous debounced term before the new one settles.
             if (term == _searchTerm.value) {
                 _searchTermForLogging.emit(term)
@@ -127,6 +133,7 @@ class SearchResultsViewModel : ViewModel() {
     fun updateSearchTerm(term: String?) {
         if (_searchTerm.value != term) {
             lastXSearchIdSemantic = ""
+            requestScrollToTop()
         }
         _searchTerm.value = term
     }
@@ -134,12 +141,18 @@ class SearchResultsViewModel : ViewModel() {
     fun updateLanguageCode(code: String) {
         if (_languageCode.value != code) {
             lastXSearchIdSemantic = ""
+            requestScrollToTop()
         }
         _languageCode.value = code
     }
 
     fun refreshSearchResults() {
         _refreshSearchResults.value += 1
+        requestScrollToTop()
+    }
+
+    fun requestScrollToTop() {
+        _scrollToTopRequests.value += 1
     }
 
     fun getStandardEventActionContext(result: SearchResult? = null): Map<String, Any> {
@@ -187,6 +200,14 @@ class SearchResultsViewModel : ViewModel() {
             }
             _attributions.update { it + (key to (attribution ?: Attribution())) }
         }
+    }
+
+    fun rateResult(pageId: Int, isRelevant: Boolean): Boolean {
+        if (_relevanceRatings.value.containsKey(pageId)) {
+            return false
+        }
+        _relevanceRatings.update { it + (pageId to isRelevant) }
+        return true
     }
 
     fun disableSemanticSearch() {
