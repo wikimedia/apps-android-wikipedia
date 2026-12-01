@@ -19,7 +19,7 @@ object YearInReviewConfig {
         contributionsEndDate = LocalDateTime.of(2026, 11, 30, 23, 59),
         languages = 300,
         articles = 68755256,
-        editors = 1234567,
+        editors = 250000,
         savedArticlesApps = 46392587,
         viewsApps = 14085467928,
         editsApps = 1936242,
