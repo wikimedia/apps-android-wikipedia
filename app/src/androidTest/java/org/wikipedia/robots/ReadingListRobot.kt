@@ -25,6 +25,8 @@ import androidx.test.espresso.matcher.ViewMatchers.isDescendantOfA
 import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
 import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.espresso.matcher.ViewMatchers.withText
+import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.uiautomator.UiDevice
 import org.hamcrest.Matcher
 import org.hamcrest.Matchers.allOf
 import org.hamcrest.Matchers.not
@@ -183,10 +185,21 @@ class ReadingListRobot(
         val deadline = SystemClock.elapsedRealtime() + timeoutMillis
         while (!condition()) {
             if (SystemClock.elapsedRealtime() > deadline) {
-                throw AssertionError("Timed out waiting for $description", lastError())
+                throw AssertionError("Timed out waiting for $description. Focused window: ${focusedWindow()}", lastError())
             }
             SystemClock.sleep(POLL_INTERVAL_MILLIS)
         }
+    }
+
+    // Espresso searches whichever window has focus, so a stray tooltip or dialog shows up here
+    // as something like "PopupWindow:d3858e6" instead of the activity.
+    private fun focusedWindow(): String {
+        return UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
+            .executeShellCommand("dumpsys window")
+            .lineSequence()
+            .firstOrNull { it.contains("mCurrentFocus") }
+            ?.trim()
+            ?: "unknown"
     }
 
     private companion object {

@@ -24,7 +24,11 @@ object ReadingListTestData {
 
     fun pageTitle(articleTitle: String) = PageTitle(articleTitle, WikiSite.forLanguageCode("en"))
 
-    /** Turns off the first-run screens, promos and tooltips that would cover the screens under test. */
+    /**
+     * Turns off the first-run screens, promos and tooltips that would cover the screens under test.
+     * CI clears the app's data before every test, so each of these would show every time: a tooltip
+     * or dialog takes window focus, and Espresso then looks for views in that window instead.
+     */
     fun hidePromptsAndPromos() {
         Prefs.isInitialOnboardingEnabled = false
         Prefs.isExploreFeedUpdatePromptShown = true
@@ -37,6 +41,9 @@ object ReadingListTestData {
         Prefs.importReadingListsNewInstallDialogShown = true
         Prefs.isRecommendedReadingListOnboardingShown = true
         Prefs.isReadingListLoginReminderEnabled = false
+        Prefs.readingListShareTooltipShown = true
+        // Holds back fundraising campaign dialogs on articles for a day.
+        Prefs.announcementPauseTime = System.currentTimeMillis()
         Prefs.shouldMatchSystemTheme = false
         // Saved articles would otherwise start downloading for offline reading in the background.
         PrefsIoUtil.setBoolean(R.string.preference_key_download_reading_list_articles, false)
