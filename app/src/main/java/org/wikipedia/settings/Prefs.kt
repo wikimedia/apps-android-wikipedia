@@ -36,6 +36,7 @@ import org.wikipedia.readinglist.recommended.NotificationsExperimentDiscoverSour
 import org.wikipedia.readinglist.recommended.RecommendedReadingListSource
 import org.wikipedia.readinglist.recommended.RecommendedReadingListUpdateFrequency
 import org.wikipedia.readinglist.recommended.SourceWithOffset
+import org.wikipedia.search.interleave.InterleaveSearchForcedState
 import org.wikipedia.settings.dev.playground.YearInReviewPlaygroundData
 import org.wikipedia.settings.dev.playground.YearInReviewPlaygroundEntryPoint
 import org.wikipedia.suggestededits.SuggestedEditsRecentEditsFilterTypes
@@ -1065,4 +1066,9 @@ object Prefs {
     var interleaveSearchIsTestActive
         get() = PrefsIoUtil.getBoolean(R.string.preference_key_interleave_search_is_test_active, false)
         set(value) = PrefsIoUtil.setBoolean(R.string.preference_key_interleave_search_is_test_active, value)
+
+    var interleaveSearchForcedState
+        get() = InterleaveSearchForcedState.entries.find { it.name == PrefsIoUtil.getString(R.string.preference_key_interleave_search_forced_state, null) }
+            ?: InterleaveSearchForcedState.NONE
+        set(value) = PrefsIoUtil.setString(R.string.preference_key_interleave_search_forced_state, value.name)
 }

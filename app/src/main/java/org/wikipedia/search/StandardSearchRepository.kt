@@ -11,6 +11,7 @@ import org.wikipedia.dataclient.Service
 import org.wikipedia.dataclient.ServiceFactory
 import org.wikipedia.dataclient.WikiSite
 import org.wikipedia.dataclient.mwapi.MwQueryResponse
+import org.wikipedia.search.interleave.InterleaveState
 import org.wikipedia.util.StringUtil
 
 class StandardSearchRepository(
@@ -111,5 +112,6 @@ data class StandardSearchResults(
     val xSearchIdFullText: String? = null,
     val xSearchIdSemantic: String? = null,
     // Tab, history and reading list matches, shown above the results and never merged with them.
-    val localResults: List<SearchResult> = emptyList()
+    val localResults: List<SearchResult> = emptyList(),
+    val interleaveState: InterleaveState? = null
 )

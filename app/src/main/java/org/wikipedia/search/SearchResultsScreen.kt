@@ -7,15 +7,20 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -63,6 +68,7 @@ import org.wikipedia.compose.theme.WikipediaTheme
 import org.wikipedia.dataclient.restbase.Attribution
 import org.wikipedia.search.interleave.AttributionKey
 import org.wikipedia.search.interleave.InterleaveSearchEntryCard
+import org.wikipedia.search.interleave.InterleaveSearchNoResults
 import org.wikipedia.search.interleave.SearchResultCard
 import org.wikipedia.search.interleave.SearchResultCardSkeleton
 import org.wikipedia.search.interleave.attributionKey
@@ -154,17 +160,40 @@ fun SearchResultsScreen(
 
     val skeletonTransition = rememberInfiniteTransition(label = "searchResultSkeletonShimmer")
 
+    val interleaveSearchEntryCard = @Composable {
+        InterleaveSearchEntryCard(
+            languageCode = languageCode.value,
+            onInfoButtonClick = { onSemanticSearchInfoClick() }
+        )
+    }
+
     CompositionLocalProvider(LocalLayoutDirection provides layoutDirection) {
+        if (isInterleaveSearchEnabled && loadState.refresh is LoadState.NotLoading && shouldShowNoResults) {
+            BoxWithConstraints(modifier = modifier) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .verticalScroll(rememberScrollState())
+                        .heightIn(min = maxHeight)
+                ) {
+                    if (shouldShowInterleaveSearchEntry) {
+                        interleaveSearchEntryCard()
+                    }
+                    Spacer(modifier = Modifier.weight(1f))
+                    InterleaveSearchNoResults(languageCode = languageCode.value)
+                    Spacer(modifier = Modifier.weight(1f))
+                }
+            }
+            return@CompositionLocalProvider
+        }
+
         LazyColumn(
             modifier = modifier,
             state = listState
         ) {
             if (shouldShowInterleaveSearchEntry) {
                 item {
-                    InterleaveSearchEntryCard(
-                        languageCode = languageCode.value,
-                        onInfoButtonClick = { onSemanticSearchInfoClick() }
-                    )
+                    interleaveSearchEntryCard()
                 }
             }
 
@@ -199,7 +228,7 @@ fun SearchResultsScreen(
                     }
                 }
 
-                loadState.append is LoadState.NotLoading && loadState.append.endOfPaginationReached && searchResults.itemCount == 0 -> {
+                shouldShowNoResults -> {
                     noSearchResults(
                         countsPerLanguageCode = countsPerLanguageCode,
                         onLanguageClick = onLanguageClick

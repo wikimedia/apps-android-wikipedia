@@ -2,8 +2,11 @@ package org.wikipedia.search
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.paging.LoadState
+import androidx.paging.LoadStates
 import androidx.paging.Pager
 import androidx.paging.PagingConfig
+import androidx.paging.PagingData
 import androidx.paging.PagingSource
 import androidx.paging.PagingState
 import androidx.paging.cachedIn
@@ -19,6 +22,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -112,6 +116,11 @@ class SearchResultsViewModel : ViewModel() {
                     maybeSendInterleaveSearchExposure(lang)
                 }
             }
+            // Left without an end of the list, so the empty state does not show while the first search term is still debounced.
+            if (term.isNullOrBlank()) {
+                val notLoading = LoadState.NotLoading(endOfPaginationReached = false)
+                return@flatMapLatest flowOf(PagingData.empty(LoadStates(refresh = notLoading, prepend = notLoading, append = notLoading)))
+            }
             val repository = if (isInterleaveEnabled && invokeSource != Constants.InvokeSource.PLACES) interleaveSearchRepository else standardSearchRepository
             Pager(PagingConfig(pageSize = batchSize)) {
                 SearchResultsPagingSource(
@@ -120,6 +129,8 @@ class SearchResultsViewModel : ViewModel() {
                     countsPerLanguageCode = countsPerLanguageCode,
                     invokeSource = invokeSource,
                     repository = repository,
+                    // The interleaved empty state has no per-language counts, so they are not requested.
+                    loadsCountsPerLanguageCode = repository == standardSearchRepository,
                     onFirstPageLoaded = { result ->
                         lastXSearchIdPrefix = result.xSearchIdPrefix.orEmpty()
                         lastXSearchIdFullText = result.xSearchIdFullText.orEmpty()
@@ -221,12 +232,17 @@ class SearchResultsViewModel : ViewModel() {
         private var countsPerLanguageCode: MutableList<Pair<String, Int>>,
         private var invokeSource: Constants.InvokeSource,
         private val repository: SearchRepository<StandardSearchResults>,
+        private val loadsCountsPerLanguageCode: Boolean = true,
         private val onFirstPageLoaded: (StandardSearchResults) -> Unit
     ) : PagingSource<Int, SearchResult>() {
         private var localResultTitles = emptySet<String>()
 
         override suspend fun load(params: LoadParams<Int>): LoadResult<Int, SearchResult> {
             return try {
+                // Cleared first, so the empty state never shows the counts of an earlier search.
+                if (params.key == null) {
+                    countsPerLanguageCode.clear()
+                }
                 if (searchTerm.isNullOrEmpty() || languageCode.isNullOrEmpty()) {
                     return LoadResult.Page(emptyList(), null, null)
                 }
@@ -248,8 +264,7 @@ class SearchResultsViewModel : ViewModel() {
                 // Local results have no page ID, so their duplicates are matched by title and hidden on every page.
                 val pageResults = result.localResults + result.results.filterNot { it.pageTitle.prefixedText in localResultTitles }
 
-                if (params.key == null && pageResults.isEmpty() && result.continuation == null) {
-                    countsPerLanguageCode.clear()
+                if (loadsCountsPerLanguageCode && params.key == null && pageResults.isEmpty() && result.continuation == null) {
                     countsPerLanguageCode.addAll(loadCountsPerLanguageCode(searchTerm, languageCode, params.loadSize))
                 }
 
