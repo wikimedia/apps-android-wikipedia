@@ -41,7 +41,7 @@ object RemoteConfig {
     @Suppress("unused")
     @Serializable
     class RemoteConfigCommonV1(
-        @SerialName("yirv2") val yir: List<RemoteConfigYearInReview> = emptyList()
+        @SerialName("yirv3") val yir: List<RemoteConfigYearInReview> = emptyList()
     ) {
         fun getYirForYear(year: Int): RemoteConfigYearInReview? {
             return yir.find { it.year == year }
