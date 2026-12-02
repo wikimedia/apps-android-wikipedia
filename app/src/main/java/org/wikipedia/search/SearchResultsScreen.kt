@@ -163,7 +163,6 @@ fun SearchResultsScreen(
     }
 
     CompositionLocalProvider(LocalLayoutDirection provides layoutDirection) {
-        // Laid out outside the list, so the no results card is centered in the space below the entry card.
         if (isInterleaveSearchEnabled && loadState.refresh is LoadState.NotLoading && shouldShowNoResults) {
             Column(modifier = modifier) {
                 if (shouldShowInterleaveSearchEntry) {

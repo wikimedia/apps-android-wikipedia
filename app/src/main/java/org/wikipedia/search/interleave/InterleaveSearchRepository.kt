@@ -20,7 +20,7 @@ import retrofit2.HttpException
 import retrofit2.Response
 import java.io.IOException
 import kotlin.time.Duration
-import kotlin.time.Duration.Companion.seconds
+import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * Fetches lexical and semantic results on every first-page load, merges them with [SearchResultsInterleaver],
@@ -33,7 +33,7 @@ class InterleaveSearchRepository(
     private val lexicalRepository: SearchRepository<StandardSearchResults> = StandardSearchRepository(),
     private val semanticRepository: SearchRepository<StandardSearchResults> = SemanticSearchRepository(),
     private val newSeed: () -> ULong = SearchResultsInterleaver::newSeed,
-    private val semanticSearchTimeout: Duration = SEMANTIC_SEARCH_TIMEOUT
+    private val semanticSearchTimeout: Duration = SEMANTIC_SEARCH_TIMEOUT.milliseconds
 ) : SearchRepository<StandardSearchResults> {
     private var mergedSearchResults: MergedSearchResults? = null
 
@@ -175,6 +175,6 @@ class InterleaveSearchRepository(
         private const val LIST_LENGTH = 10
         private const val RESULTS_PER_SEARCH = 10
         // TODO: replace with the remote config value once T445336 settles it.
-        private val SEMANTIC_SEARCH_TIMEOUT = 5.seconds
+        private const val SEMANTIC_SEARCH_TIMEOUT = 5000L
     }
 }
