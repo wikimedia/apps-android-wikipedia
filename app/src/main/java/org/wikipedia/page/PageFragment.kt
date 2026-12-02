@@ -706,7 +706,7 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
                         return@launch
                     }
                     try {
-                        if (ServiceFactory.get(app.wikiSite).getUserInfo().query?.userInfo?.options?.wikimediaDonorCode?.isRecentDonor == true) {
+                        if (AccountUtil.isLoggedIn && ServiceFactory.get(app.wikiSite).getUserInfo().query?.userInfo?.options?.wikimediaDonorCode?.isRecentDonor == true) {
                             // If the user is a recent donor according to the Web preference, then explicitly mark this dialog as shown,
                             // so it will no longer count towards re-querying the user info next time.
                             Prefs.announcementShownDialogs = setOf(campaignId)
