@@ -17,12 +17,12 @@ enum class WebGame(
     val snapshotFileName: String
 ) {
     WIKI_RUN(
-        titleRes = R.string.wikirun_game_title,
+        titleRes = R.string.games_hub_web_game_wikirun_game_title,
         productionBaseUrl = BuildConfig.WIKIRUN_BASE_URL,
         snapshotFileName = "wikirun-state.json"
     ),
     WORLD_OF_WIKIPEDIA(
-        titleRes = R.string.world_of_wikipedia_game_title,
+        titleRes = R.string.games_hub_web_game_world_of_wikipedia_game_title,
         productionBaseUrl = BuildConfig.WORLD_OF_WIKIPEDIA_BASE_URL,
         snapshotFileName = "world-of-wikipedia-state.json"
     );

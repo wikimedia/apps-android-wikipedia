@@ -42,14 +42,14 @@ fun WebGameErrorScreen(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
-            text = stringResource(R.string.web_game_error_title),
+            text = stringResource(R.string.games_hub_web_game_error_title),
             style = MaterialTheme.typography.titleLarge,
             color = LocalWikipediaColor.current.primaryColor,
             textAlign = TextAlign.Center
         )
         Spacer(modifier = Modifier.height(8.dp))
         Text(
-            text = stringResource(R.string.web_game_error_message),
+            text = stringResource(R.string.games_hub_web_game_error_message),
             style = MaterialTheme.typography.bodyMedium,
             color = LocalWikipediaColor.current.secondaryColor,
             textAlign = TextAlign.Center
@@ -59,7 +59,7 @@ fun WebGameErrorScreen(
             Text(text = stringResource(R.string.page_error_retry))
         }
         AppTextButton(onClick = onClose) {
-            Text(text = stringResource(R.string.web_game_error_close))
+            Text(text = stringResource(R.string.games_hub_web_game_error_close))
         }
     }
 }
