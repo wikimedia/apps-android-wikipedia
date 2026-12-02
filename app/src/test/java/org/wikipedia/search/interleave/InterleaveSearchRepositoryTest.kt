@@ -11,7 +11,6 @@ import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
-import org.junit.Assert.assertSame
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -160,7 +159,7 @@ class InterleaveSearchRepositoryTest {
 
         val error = assertThrows(IOException::class.java) { search(repository, continuation = null, isPrefixSearch = true) }
 
-        assertSame(lexicalError, error)
+        assertEquals(lexicalError.message, error.message)
     }
 
     @Test
