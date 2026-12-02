@@ -119,6 +119,7 @@ import org.wikipedia.watchlist.WatchlistViewModel
 import org.wikipedia.wiktionary.WiktionaryDialog
 import java.time.Duration
 import java.time.Instant
+import kotlin.coroutines.cancellation.CancellationException
 
 class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.CommunicationBridgeListener, ThemeChooserDialog.Callback,
     ReferenceDialog.Callback, WiktionaryDialog.Callback, WatchlistExpiryDialog.Callback {
@@ -699,18 +700,29 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
             if (Prefs.hasVisitedArticlePage && dateDiff.toDays() >= 1) {
                 lifecycleScope.launch(CoroutineExceptionHandler { _, t -> L.e(t) }) {
                     val campaignList = CampaignCollection.getActiveCampaigns()
-                    val availableCampaign = campaignList.find { campaign -> campaign.getAssetsForLang(app.appOrSystemLanguageCode) != null }
-                    availableCampaign?.let {
-                        val campaignId = it.getIdForLang(app.appOrSystemLanguageCode)
-                        if (!Prefs.announcementShownDialogs.contains(campaignId)) {
-                            DonorExperienceEvent.logAction("impression", "article_banner", pageTitle.wikiSite.languageCode, campaignId)
-                            campaignDialog = CampaignDialog(requireActivity(), it, onNeutralButtonClick = {
-                                donationReminderLauncher.launch(DonationReminderActivity.newIntent(requireContext()))
-                            })
-                            campaignDialog?.setCancelable(false)
-                            campaignDialog?.show()
-                        }
+                    val availableCampaign = campaignList.find { campaign -> campaign.getAssetsForLang(app.appOrSystemLanguageCode) != null } ?: return@launch
+                    val campaignId = availableCampaign.getIdForLang(app.appOrSystemLanguageCode)
+                    if (Prefs.announcementShownDialogs.contains(campaignId)) {
+                        return@launch
                     }
+                    try {
+                        if (ServiceFactory.get(app.wikiSite).getUserInfo().query?.userInfo?.options?.wikimediaDonorCode?.isRecentDonor == true) {
+                            // If the user is a recent donor according to the Web preference, then explicitly mark this dialog as shown,
+                            // so it will no longer count towards re-querying the user info next time.
+                            Prefs.announcementShownDialogs = setOf(campaignId)
+                            return@launch
+                        }
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        L.e(e)
+                    }
+                    DonorExperienceEvent.logAction("impression", "article_banner", pageTitle.wikiSite.languageCode, campaignId)
+                    campaignDialog = CampaignDialog(requireActivity(), availableCampaign, onNeutralButtonClick = {
+                        donationReminderLauncher.launch(DonationReminderActivity.newIntent(requireContext()))
+                    })
+                    campaignDialog?.setCancelable(false)
+                    campaignDialog?.show()
                 }
             }
         }
