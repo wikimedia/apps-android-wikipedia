@@ -43,7 +43,7 @@ class InterleaveSearchAbTest(
         if (isGroupAssigned) {
             return true
         }
-        if (!Prefs.interleaveSearchIsTestActive && enrollmentValue > semanticSearchConfig().enrollmentPercentage) {
+        if (!Prefs.interleaveSearchIsTestActive && enrollmentValue >= semanticSearchConfig().enrollmentPercentage) {
             return false
         }
         // Reading the group assigns and persists it, which keeps the user enrolled from now on.
