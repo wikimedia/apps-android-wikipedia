@@ -58,7 +58,7 @@ interface Service {
     suspend fun prefixSearchResponse(@Query("gpssearch") searchTerm: String?,
                              @Query("gpslimit") maxResults: Int,
                              @Query("gpsoffset") gpsOffset: Int?,
-                             @Query("prop") prop: String = PREFIX_SEARCH_PROPS,
+                             @Query("prop", encoded = true) prop: String = PREFIX_SEARCH_PROPS,
                              @Query("exintro") exIntro: Boolean? = null,
                              @Query("exchars") exChars: Int? = null): Response<MwQueryResponse>
 
@@ -89,7 +89,7 @@ interface Service {
         @Query("gsrlimit") gsrLimit: Int,
         @Query("gsroffset") gsrOffset: Int?,
         @Query("cirrusSemanticSearch") semanticSearchType: String? = null,
-        @Query("prop") prop: String = FULL_TEXT_SEARCH_PROPS,
+        @Query("prop", encoded = true) prop: String = FULL_TEXT_SEARCH_PROPS,
         @Query("exintro") exIntro: Boolean? = null,
         @Query("exchars") exChars: Int? = null
     ): Response<MwQueryResponse>

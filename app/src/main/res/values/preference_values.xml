@@ -14,4 +14,13 @@
         <item>https://intake-analytics.wikimedia.org</item>
         <item>https://intake-analytics-beta.wmflabs.org</item>
     </string-array>
+    <string-array name="preference_values_interleave_search_forced_state">
+        <item>NONE</item>
+        <item>SEMANTIC_TIMEOUT</item>
+        <item>SEMANTIC_ERROR</item>
+        <item>SEMANTIC_RATE_LIMIT</item>
+        <item>SEMANTIC_ONLY</item>
+        <item>BOTH_EMPTY</item>
+        <item>BOTH_FAILED</item>
+    </string-array>
 </resources>
