@@ -224,6 +224,7 @@ fun YearInReviewRiveSlide(
     screenshotGetters: MutableMap<String, RiveSlideScreenshotFun>? = null,
     onUseWhiteTopBarIconsChange: (Boolean) -> Unit = {},
     onRiveLoaded: () -> Unit = {},
+    onGuessablePageRevealed: () -> Unit = {},
     onRiveError: (Throwable) -> Unit
 ) {
     when (riveFileResult) {
@@ -239,7 +240,8 @@ fun YearInReviewRiveSlide(
             slideId = slideId,
             screenshotGetters = screenshotGetters,
             onUseWhiteTopBarIconsChange = onUseWhiteTopBarIconsChange,
-            onRiveLoaded = onRiveLoaded
+            onRiveLoaded = onRiveLoaded,
+            onGuessablePageRevealed = onGuessablePageRevealed
         )
     }
 }
@@ -349,7 +351,8 @@ private fun YearInReviewRiveArtboard(
     slideId: String?,
     screenshotGetters: MutableMap<String, RiveSlideScreenshotFun>?,
     onUseWhiteTopBarIconsChange: (Boolean) -> Unit,
-    onRiveLoaded: () -> Unit
+    onRiveLoaded: () -> Unit,
+    onGuessablePageRevealed: () -> Unit
 ) {
     val guessResult = rememberPreparedRiveContent(riveFile, content, restartKey)
     // Prepared up front, so the Rive view can switch to it without going blank while it loads
@@ -431,6 +434,7 @@ private fun YearInReviewRiveArtboard(
                 guess.instance.getTriggerFlow(propertyName).collect {
                     if (currentPlaying) {
                         isRevealed = true
+                        onGuessablePageRevealed()
                     }
                 }
             }

@@ -134,6 +134,7 @@ fun YearInReviewScreen(
     onStatusBarIconColorChange: (useDarkIcons: Boolean) -> Unit = {},
     onPageImpression: (YearInReviewPage) -> Unit = {},
     onPageSettled: (YearInReviewPage) -> Unit = {},
+    onGuessablePageRevealed: (YearInReviewPage) -> Unit = {},
     onRiveError: (Throwable) -> Unit = {}
 ) {
     when (uiState) {
@@ -176,6 +177,7 @@ fun YearInReviewScreen(
                 onStatusBarIconColorChange = onStatusBarIconColorChange,
                 onPageImpression = onPageImpression,
                 onPageSettled = onPageSettled,
+                onGuessablePageRevealed = onGuessablePageRevealed,
                 onRiveError = onRiveError
             )
         }
@@ -226,6 +228,7 @@ private fun YearInReviewContent(
     onTabArticleOverflowItemClick: (PageOverflowMenuItem, HistoryEntry) -> Unit,
     onStatusBarIconColorChange: (useDarkIcons: Boolean) -> Unit,
     onPageImpression: (YearInReviewPage) -> Unit,
+    onGuessablePageRevealed: (YearInReviewPage) -> Unit,
     onPageSettled: (YearInReviewPage) -> Unit,
     onRiveError: (Throwable) -> Unit
 ) {
@@ -417,7 +420,8 @@ private fun YearInReviewContent(
                                 slideId = page.id,
                                 screenshotGetters = screenshotGetters,
                                 onUseWhiteTopBarIconsChange = { useWhiteTopBarIconsByPageId[page.id] = it },
-                                onRiveError = onRiveError
+                                onRiveError = onRiveError,
+                                onGuessablePageRevealed = { onGuessablePageRevealed(page) }
                             )
                             if (page is YearInReviewPage.YouMatter && showDonateButton) {
                                 YearInReviewSlideDonateButton(
