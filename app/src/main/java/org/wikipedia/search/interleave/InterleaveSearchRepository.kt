@@ -3,6 +3,7 @@ package org.wikipedia.search.interleave
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.withTimeoutOrNull
 import org.wikipedia.Constants
 import org.wikipedia.dataclient.ServiceFactory
 import org.wikipedia.dataclient.restbase.Attribution
@@ -11,6 +12,7 @@ import org.wikipedia.search.SearchResult
 import org.wikipedia.search.StandardSearchRepository
 import org.wikipedia.search.StandardSearchResults
 import org.wikipedia.search.semantic.SemanticSearchRepository
+import org.wikipedia.settings.RemoteConfig
 import org.wikipedia.util.log.L
 
 /**
@@ -21,7 +23,8 @@ import org.wikipedia.util.log.L
 class InterleaveSearchRepository(
     private val lexicalRepository: SearchRepository<StandardSearchResults> = StandardSearchRepository(),
     private val semanticRepository: SearchRepository<StandardSearchResults> = SemanticSearchRepository(),
-    private val newSeed: () -> ULong = SearchResultsInterleaver::newSeed
+    private val newSeed: () -> ULong = SearchResultsInterleaver::newSeed,
+    private val semanticSearchConfig: () -> RemoteConfig.RemoteConfigSemanticSearch = { RemoteConfig.config.semanticSearch }
 ) : SearchRepository<StandardSearchResults> {
     private var mergedSearchResults: MergedSearchResults? = null
 
@@ -52,19 +55,22 @@ class InterleaveSearchRepository(
         languageCode: String,
         invokeSource: Constants.InvokeSource
     ): MergedSearchResults = coroutineScope {
-        val semanticSearch = async { searchSemanticOrEmpty(searchTerm, languageCode, invokeSource) }
+        val config = semanticSearchConfig()
+        // Each source is asked for a full list, so results found by both cannot leave the merged list short.
+        val listLength = config.listLength
+        val semanticSearch = async { searchSemanticOrEmpty(searchTerm, languageCode, invokeSource, listLength, config.timeoutMillis) }
         val lexicalSearch = lexicalRepository.search(
             searchTerm = searchTerm,
             languageCode = languageCode,
             invokeSource = invokeSource,
-            batchSize = RESULTS_PER_SEARCH
+            batchSize = listLength
         )
         val semanticSearchResults = semanticSearch.await()
 
         MergedSearchResults(
             searchTerm = searchTerm,
             languageCode = languageCode,
-            interleaveResult = SearchResultsInterleaver.merge(lexicalSearch.results, semanticSearchResults.results, LIST_LENGTH, newSeed()) { it.pageId.toLong() },
+            interleaveResult = SearchResultsInterleaver.merge(lexicalSearch.results, semanticSearchResults.results, listLength, newSeed()) { it.pageId.toLong() },
             xSearchIdPrefix = lexicalSearch.xSearchIdPrefix,
             xSearchIdFullText = lexicalSearch.xSearchIdFullText,
             xSearchIdSemantic = semanticSearchResults.xSearchIdSemantic
@@ -84,15 +90,24 @@ class InterleaveSearchRepository(
         }
     }
 
-    // A failed semantic search must not break search, so the reader gets the lexical results instead.
-    private suspend fun searchSemanticOrEmpty(searchTerm: String, languageCode: String, invokeSource: Constants.InvokeSource): StandardSearchResults {
+    // A failed or slow semantic search must not break search, so the reader gets the lexical results instead.
+    private suspend fun searchSemanticOrEmpty(
+        searchTerm: String,
+        languageCode: String,
+        invokeSource: Constants.InvokeSource,
+        batchSize: Int,
+        timeoutMillis: Long
+    ): StandardSearchResults {
+        val emptyResults = StandardSearchResults(emptyList(), continuation = null)
         return try {
-            semanticRepository.search(searchTerm, languageCode, invokeSource, batchSize = RESULTS_PER_SEARCH)
+            withTimeoutOrNull(timeoutMillis) {
+                semanticRepository.search(searchTerm, languageCode, invokeSource, batchSize = batchSize)
+            } ?: emptyResults.also { L.w("Semantic search timed out after $timeoutMillis ms") }
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
             L.w(e)
-            StandardSearchResults(emptyList(), continuation = null)
+            emptyResults
         }
     }
 
@@ -104,9 +119,4 @@ class InterleaveSearchRepository(
         val xSearchIdFullText: String?,
         val xSearchIdSemantic: String?
     )
-
-    companion object {
-        private const val LIST_LENGTH = 10
-        private const val RESULTS_PER_SEARCH = 10
-    }
 }

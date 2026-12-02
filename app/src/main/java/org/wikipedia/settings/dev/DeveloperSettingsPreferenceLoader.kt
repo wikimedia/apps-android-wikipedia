@@ -4,9 +4,11 @@ import android.content.DialogInterface
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
+import androidx.preference.EditTextPreference
 import androidx.preference.ListPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
+import androidx.preference.PreferenceDataStore
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.PreferenceGroup
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -406,6 +408,18 @@ internal class DeveloperSettingsPreferenceLoader(fragment: PreferenceFragmentCom
                 title = "${abTest.name} exposure events sent"
             })
         }
+        category.addPreference(EditTextPreference(screen.context).apply {
+            key = INTERLEAVE_SEARCH_ENROLLMENT_VALUE_KEY
+            title = "${InterleaveSearchAbTest().name} enrollment value (0 - 1, -1 regenerates)"
+            preferenceDataStore = object : PreferenceDataStore() {
+                override fun getString(key: String?, defValue: String?) = Prefs.interleaveSearchEnrollmentValue.toString()
+
+                override fun putString(key: String?, value: String?) {
+                    value?.toFloatOrNull()?.let { Prefs.interleaveSearchEnrollmentValue = it }
+                }
+            }
+            summaryProvider = Preference.SummaryProvider<EditTextPreference> { Prefs.interleaveSearchEnrollmentValue.toString() }
+        })
     }
 
     private fun setUpMediaWikiSettings() {
@@ -509,5 +523,6 @@ internal class DeveloperSettingsPreferenceLoader(fragment: PreferenceFragmentCom
             "William Shakespeare", "Yoga"
         )
         private const val AB_TEST_CATEGORY_KEY = "ab_test_category"
+        private const val INTERLEAVE_SEARCH_ENROLLMENT_VALUE_KEY = "interleave_search_enrollment_value_dev"
     }
 }
