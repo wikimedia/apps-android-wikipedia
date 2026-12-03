@@ -2765,7 +2765,7 @@
   <string name="semantic_search_entry_point_card_message">Søg i artikler og hop direkte til den relevante passage</string>
   <string name="semantic_search_entry_point_card_text_button">Prøv det nu</string>
   <string name="semantic_search_info_dialog_title">Hvad er denne funktion?</string>
-  <string name="semantic_search_info_dialog_message">Find svar på dine spørgsmål i Wikipedia-artikler og spring direkte til den relevante passage. \n\nPassager er hentet fra artikler, som folk har undersøgt, skrevet og redigeret, og hver enkelt er understøttet af citerede kilder, du kan tjekke.</string>
+  <string name="semantic_search_info_dialog_message" fuzzy="true">Find svar på dine spørgsmål i Wikipedia-artikler og spring direkte til den relevante passage. \n\nPassager er hentet fra artikler, som folk har undersøgt, skrevet og redigeret, og hver enkelt er understøttet af citerede kilder, du kan tjekke.</string>
   <string name="semantic_search_info_dialog_button_text">Lær mere</string>
   <string name="semantic_search_info_btn_content_description">Ikonknap til semantisk søgeinformation</string>
   <string name="semantic_search_close_btn_content_description">Knap til deaktivering og luk af semantisk søgning</string>

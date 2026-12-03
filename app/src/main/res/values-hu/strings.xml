@@ -158,9 +158,9 @@
   <string name="menu_show_toc">Tartalomjegyzék</string>
   <string name="search_no_results_found">Nincs találat</string>
   <string name="search_reading_list_no_results">Nincs találat a(z) „%s” olvasólistában</string>
-  <string name="search_reading_lists_no_results" fuzzy="true">Nincs találat a gyűjteményekben</string>
+  <string name="search_reading_lists_no_results">Nincs találat az olvasólistákban</string>
   <string name="search_all_articles_no_results">Nincs találat az összes szócikk között</string>
-  <string name="search_collections_no_results" fuzzy="true">Nincs találat a gyűjteményekben</string>
+  <string name="search_collections_no_results">Nincs találat az olvasólistákban</string>
   <string name="search_history_no_results">Nincs találat az előzményekben</string>
   <string name="edit_section_captcha_message">Az automatikus spam elleni védekezés érdekében írd be az alább megjelenő szavakat</string>
   <string name="edit_section_captcha_request_an_account_message">Nem látod a képet? &lt;a href=\"https://hu.wikipedia.org/wiki/Wikipédia:Felhasználói_fiók_kérése\"&gt;Kérj egy fiókot&lt;/a&gt;</string>
@@ -261,10 +261,10 @@
   <string name="preferences_heading_syncing">Szinkronizálás</string>
   <string name="preferences_heading_data_usage">Adathasználat</string>
   <string name="preferences_heading_experimental">Kísérleti</string>
-  <string name="preference_title_sync_reading_lists_from_account" fuzzy="true">Gyűjtemények szinkronizálása</string>
-  <string name="preference_title_download_reading_list_articles" fuzzy="true">Gyűjtemény szócikkeinek letöltése</string>
-  <string name="preference_summary_sync_reading_lists" fuzzy="true">Gyűjteményeid szinkronizálása különböző eszközeid között, a Wikipédia-fiókodba mentve őket</string>
-  <string name="preference_summary_sync_reading_lists_from_account" fuzzy="true">Gyűjteményid szinkronizálása különböző eszközeid között, a(z) „%s” Wikipédia-fiókodba mentve őket</string>
+  <string name="preference_title_sync_reading_lists_from_account">Olvasólista szinkronizálása</string>
+  <string name="preference_title_download_reading_list_articles">Olvasólista szócikkeinek letöltése</string>
+  <string name="preference_summary_sync_reading_lists">Olvasólistáid szinkronizálása különböző eszközeid között, a Wikipédia-fiókodba mentve őket</string>
+  <string name="preference_summary_sync_reading_lists_from_account">Olvasólistáid szinkronizálása különböző eszközeid között, a(z) „%s” Wikipédia-fiókodba mentve őket</string>
   <string name="preference_dialog_of_turning_off_reading_list_sync_title" fuzzy="true">Szinkronizált gyűjtemények eltávolítása a(z) „%s” fiókból?</string>
   <string name="preference_dialog_of_turning_off_reading_list_sync_text" fuzzy="true">Ez teljesen eltávolítja az összes korábbi szinkronizált gyűjteményt. Az összes szinkronizált gyűjtemény eltávolítása a(z) „%s” fiókból?</string>
   <string name="preference_title_auto_upload_crash_reports">Hibajelentés küldése</string>
@@ -555,7 +555,7 @@
   <string name="reading_list_article_moved_to_named">%1$s átmozgatva a(z) %2$s listára.</string>
   <string name="reading_list_article_already_exists_message">Minden rendben! A(z) %1$s már tartalmazza ezt: %2$s.</string>
   <string name="reading_list_articles_already_exist_message">Minden rendben! A(z) %s már tartalmaz minden szócikket.</string>
-  <string name="reading_list_added_view_button" fuzzy="true">Gyűjtemény megtekintése</string>
+  <string name="reading_list_added_view_button">Olvasólista megtekintése</string>
   <string name="reading_list_add_to_list_button" fuzzy="true">Hozzáadás gyűjteményhez</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="one">%d szócikk</item>
@@ -581,8 +581,8 @@
   <string name="reading_list_sort_by_recent_desc">Rendezés a hozzáadás dátuma szerint (legrégebbi)</string>
   <string name="reading_list_sort_by_created">Rendezés a létrehozás dátuma szerint (legújabb)</string>
   <string name="reading_list_sort_by_created_desc">Rendezés a létrehozás dátuma szerint (legrégebbi)</string>
-  <string name="reading_list_menu_delete" fuzzy="true">Gyűjtemény törlése</string>
-  <string name="reading_list_menu_export" fuzzy="true">Gyűjtemény exportálása</string>
+  <string name="reading_list_menu_delete">Olvasólista törlése</string>
+  <string name="reading_list_menu_export">Lista exportálása</string>
   <string name="reading_list_menu_select">Kiválasztás</string>
   <string name="reading_list_menu_unselect">Kiválasztás törlése</string>
   <string name="reading_list_export_write_permission_rationale" fuzzy="true">A gyűjtemény exportálásához engedély szükséges az eszközöd tárhelyére való íráshoz.</string>
@@ -612,8 +612,8 @@
   </plurals>
   <string name="reading_lists_default_list_delete_message" fuzzy="true">Az alapértelmezett gyűjtemény (%s) nem törölhető</string>
   <string name="reading_lists_default_plus_one_list_delete_message" fuzzy="true">%1$s törölve. Az alapértelmezett gyűjtemény (%2$s) nem törölhető.</string>
-  <string name="reading_lists_default_plus_many_lists_delete_message" fuzzy="true">Gyűjtemények törölve. Az alapértelmezett gyűjtemény (%s) nem törölhető.</string>
-  <string name="single_list_json_file_name" fuzzy="true">%s (Wikipédia-gyűjtemény).json</string>
+  <string name="reading_lists_default_plus_many_lists_delete_message">Listák törölve. Az alapértelmezett lista (%s) nem törölhető.</string>
+  <string name="single_list_json_file_name">%s (Wikipédia-olvasólista).json</string>
   <string name="multiple_lists_json_file_name" fuzzy="true">Wikipédia-gyűjtemény (%s és több).json</string>
   <string name="reading_list_items_deleted" fuzzy="true">%d szócikk eltávolítva a gyűjteményből</string>
   <string name="reading_lists_item_deleted" fuzzy="true">%s eltávolítva a gyűjteményből</string>
@@ -645,7 +645,7 @@
   <string name="reading_lists_sync_reminder_title" fuzzy="true">Bekapcsolod a gyűjtemények szinkronizálását?</string>
   <string name="reading_lists_sync_reminder_text" fuzzy="true">A gyűjteményekbe mentett szócikkek mostantól szinkronizálhatók a Wikipédia-fiókoddal. &lt;a href=\"https://www.mediawiki.org/wiki/Wikimedia_Apps/FAQ/Android/hu#Olvasólisták_és_offline_olvasás\"&gt;További információk&lt;/a&gt;</string>
   <string name="reading_lists_sync_reminder_action">Szinkronizálás engedélyezése</string>
-  <string name="reading_list_login_reminder_title" fuzzy="true">Gyűjtemények szinkronizálása</string>
+  <string name="reading_list_login_reminder_title">Olvasólisták szinkronizálása</string>
   <string name="reading_lists_login_reminder_text" fuzzy="true">Az gyűjtemények mostantól szinkronizálhatók a különböző eszközeid között. Jelentkezz be a Wikipédia-fiókodba és engedélyezd a gyűjteményeid mentését.</string>
   <string name="reading_lists_login_button">Bejelentkezés / regisztrálás a Wikipédiába</string>
   <string name="reading_lists_ignore_button">Ne most</string>
@@ -664,7 +664,7 @@
   <string name="reading_list_preference_login_to_enable_sync_dialog_text" fuzzy="true">Jelentkezz be, ha az gyűjteményeidet a fiókodba akarod menteni.</string>
   <string name="reading_list_preference_login_to_enable_sync_dialog_cancel">Mégse</string>
   <string name="reading_list_preference_login_to_enable_sync_dialog_login">Bejelentkezés</string>
-  <string name="reading_list_turned_sync_off_dialog_title" fuzzy="true">Gyűjtemények szinkronizálása kikapcsolva</string>
+  <string name="reading_list_turned_sync_off_dialog_title">Olvasólisták  szinkronizálása kikapcsolva</string>
   <string name="reading_list_turned_sync_off_dialog_text" fuzzy="true">Az gyűjtemények szinkronizálása ki van kapcsolva a fiókodban, így a mentett szócikkek nem frissülnek a bejelentkezett eszközökön. Az gyűjtemények szinkronizálását a Beállítások alatt tudod bekapcsolni.</string>
   <string name="reading_list_turned_sync_off_dialog_ok">OK</string>
   <string name="reading_list_turned_sync_off_dialog_settings">Beállítások</string>
@@ -683,7 +683,7 @@
   <string name="reading_list_article_limit_message" fuzzy="true">Nem adható hozzá ehhez a gyűjteményhez. A(z) „%1$s” gyűjteményben elérted a gyűjteményenkénti %2$d szócikkes korlátot.</string>
   <string name="reading_lists_limit_message" fuzzy="true">Nem hozhatsz létre újabb gyűjteményt. Elérted a fiókonkénti 100 gyűjteményes korlátot.</string>
   <string name="reading_lists_menu_create_list" fuzzy="true">Új  gyűjtemény készítése</string>
-  <string name="reading_lists_menu_import_list" fuzzy="true">Gyűjtemény importálása</string>
+  <string name="reading_lists_menu_import_list">Olvasólista importálása</string>
   <string name="reading_lists_menu_sort_by">Rendezés</string>
   <string name="reading_lists_refresh_sync_option">Szinkronizálás frissítése</string>
   <plurals name="reading_list_article_offline_message">
@@ -694,7 +694,7 @@
     <item quantity="one">A szócikk mostantól nem érhető el kapcsolat nélkül.</item>
     <item quantity="other">A szócikkek mostantól nem érhetők el kapcsolat nélkül.</item>
   </plurals>
-  <string name="reading_list_toast_last_sync" fuzzy="true">A gyűjtemények szinkronizálva</string>
+  <string name="reading_list_toast_last_sync">Az olvasólista szinkronizálva</string>
   <string name="reading_list_menu_last_sync">Utolsó szinkronizálás: %s</string>
   <string name="reading_list_remove_list_dialog_ok_button_text">OK</string>
   <string name="reading_list_delete_dialog_ok_button_text">OK</string>
@@ -710,12 +710,12 @@
   <string name="reading_list_notification_detailed_text" fuzzy="true">Gyűjtemények exportálva „reading_lists export.json” néven</string>
   <string name="reading_lists_action_menu_export_lists">Exportálás</string>
   <string name="reading_lists_import_file_picker_title">Válaszd ki az importálandó fájlt</string>
-  <string name="reading_lists_import_failure_message" fuzzy="true">A gyűjtemények importálása sikertelen</string>
+  <string name="reading_lists_import_failure_message">Az olvasólisták importálása sikertelen</string>
   <string name="reading_lists_export_select_lists_message" fuzzy="true">Válaszd ki az exportálandó gyűjtemény(eke)t</string>
   <string name="reading_lists_export_completed_message" fuzzy="true">Gyűjtemény(ek) exportálva</string>
-  <plurals name="reading_list_export_failed_message" fuzzy="true">
-    <item quantity="one">A gyűjtemény exportálása sikertelen</item>
-    <item quantity="other">A gyűjtemények exportálása sikertelen</item>
+  <plurals name="reading_list_export_failed_message">
+    <item quantity="one">A olvasólista exportálása sikertelen</item>
+    <item quantity="other">Az olvasólisták exportálása sikertelen</item>
   </plurals>
   <plurals name="reading_list_import_success_message" fuzzy="true">
     <item quantity="one">Gyűjtemény importálva</item>
@@ -737,7 +737,7 @@
   <string name="notification_syncing_pause_button">Szünet</string>
   <string name="notification_syncing_resume_button">Folytatás</string>
   <string name="notification_syncing_cancel_button">Mégsem</string>
-  <string name="notification_syncing_reading_list_channel_title" fuzzy="true">Gyűjtemények szinkr.</string>
+  <string name="notification_syncing_reading_list_channel_title">Olvasólisták szinkr.</string>
   <string name="notification_syncing_reading_list_channel_description" fuzzy="true">Gyűjtemények frissítése folyamatban</string>
   <string name="notification_many_unread">%d olvasatlan értesítésed van</string>
   <plurals name="notification_channel_name">
@@ -2268,12 +2268,12 @@
   <string name="year_in_review_slide_reading_patterns_body_favorite_time">Kedvenc olvasási időpontod</string>
   <string name="year_in_review_slide_reading_patterns_body_favorite_day">Kedvenc olvasási napod</string>
   <string name="year_in_review_slide_reading_patterns_body_favorite_month">A hónap, amikor a legtöbbet olvastál</string>
-  <string name="year_in_review_slide_reading_pattern_morning" fuzzy="true">reggel</string>
-  <string name="year_in_review_slide_reading_pattern_midday" fuzzy="true">dél</string>
-  <string name="year_in_review_slide_reading_pattern_afternoon" fuzzy="true">délután</string>
-  <string name="year_in_review_slide_reading_pattern_evening" fuzzy="true">este</string>
-  <string name="year_in_review_slide_reading_pattern_night" fuzzy="true">éjszaka</string>
-  <string name="year_in_review_slide_reading_pattern_late_night" fuzzy="true">késő éjszaka</string>
+  <string name="year_in_review_slide_reading_pattern_morning">reggel</string>
+  <string name="year_in_review_slide_reading_pattern_midday">dél</string>
+  <string name="year_in_review_slide_reading_pattern_afternoon">délután</string>
+  <string name="year_in_review_slide_reading_pattern_evening">este</string>
+  <string name="year_in_review_slide_reading_pattern_night">éjszaka</string>
+  <string name="year_in_review_slide_reading_pattern_late_night">késő éjszaka</string>
   <plurals name="year_in_review_slide_english_reading_hours_headline">
     <item quantity="one">Összesen %,d órát töltöttünk olvasással</item>
     <item quantity="other">Összesen %,d órát töltöttünk olvasással</item>
@@ -2331,8 +2331,8 @@
     <item quantity="other">Az alkalmazás felhasználói %,d alkalommal tekintettek meg Wikipédia-szócikkeket</item>
   </plurals>
   <string name="year_in_review_slide_viewed_articles_times_body">Az emberek világszerte a Wikipédiához fordulnak először, ha egy kérdésre keresnek választ, iskolai vagy munkahelyi információ után kutatnak, vagy egy új tényt szeretnének megtudni.</string>
-  <string name="year_in_review_reading_list_dialog_title" fuzzy="true">Létrehozod a %d. évi Éves összefoglalóhoz tartozó gyűjteményedet?</string>
-  <string name="year_in_review_reading_list_dialog_message" fuzzy="true">A Wikipédia Éves összefoglaló egy gyűjteményt hoz létre azokból a szócikkekből, amelyekkel %1$d-ben a legtöbb időt töltötted. &lt;a href=\"%2$s\"&gt;Tudj meg többet&lt;/a&gt;</string>
+  <string name="year_in_review_reading_list_dialog_title">Létrehozod a %d. évi Éves összefoglalóhoz tartozó olvasólistát?</string>
+  <string name="year_in_review_reading_list_dialog_message">A Wikipédia Éves összefoglaló egy olvasólistát hoz létre azokból a szócikkekből, amelyekkel %1$d-ben a legtöbb időt töltötted. &lt;a href=\"%2$s\"&gt;Tudj meg többet&lt;/a&gt;</string>
   <string name="year_in_review_reading_list_dialog_positive_button_label">Létrehozás</string>
   <string name="year_in_review_reading_list_dialog_negative_button_label">Nem, köszönöm</string>
   <string name="year_in_review_reading_list_title">%d. évi Éves összefoglaló</string>
@@ -2387,14 +2387,17 @@
   </plurals>
   <string name="year_in_review_highlights_share_button_title">Oszd meg a legfontosabb pillanatokat</string>
   <string name="year_in_review_highlights_logo_description">Wikipédia logó</string>
+  <string name="year_in_review_swipe_tutorial_title">Lapozz a felfedezéshez</string>
+  <string name="year_in_review_swipe_tutorial_message">Lapozz felfelé az Éves összefoglaló böngészéséhez.</string>
+  <string name="year_in_review_illustration_credit">Az Éves összefoglaló illusztrációit Sharon Park készítette a Wikimédia Alapítvány számára.</string>
   <string name="recommended_reading_list_title">Felfedezés</string>
   <string name="recommended_reading_list_onboarding_card_title">Fedezz fel kifejezetten neked válogatott szócikkeket</string>
-  <string name="recommended_reading_list_onboarding_card_message" fuzzy="true">A heti gyűjteményed Wikipédia-szócikkekből, kifejezetten neked válogatva.</string>
+  <string name="recommended_reading_list_onboarding_card_message">A heti olvasó listád Wikipédia-szócikkekből, kifejezetten neked válogatva.</string>
   <string name="recommended_reading_list_onboarding_card_new">Újdonság!</string>
   <string name="recommended_reading_list_onboarding_card_positive_button">Kezdés</string>
   <string name="recommended_reading_list_onboarding_card_negative_button">Nem, köszönöm</string>
-  <string name="recommended_reading_list_onboarding_card_negative_snackbar" fuzzy="true">Ha később szeretnéd beállítani az ajánlott gyűjteményedet, menj a Beállításokhoz.</string>
-  <string name="recommended_reading_list_interest_source_message" fuzzy="true">Hogyan állítsuk össze az ajánlott gyűjteményedet?</string>
+  <string name="recommended_reading_list_onboarding_card_negative_snackbar">Ha később szeretnéd beállítani az ajánlott olvasólistádat, menj a Beállításokhoz.</string>
+  <string name="recommended_reading_list_interest_source_message">Hogyan állítsuk össze az ajánlott olvasólistádat?</string>
   <string name="recommended_reading_list_interest_source_interests">Szeretnék érdeklődési köreim alapján választani</string>
   <string name="recommended_reading_list_interest_source_saved">Válassz helyettem a mentett szócikkeim alapján</string>
   <string name="recommended_reading_list_interest_source_history">Válassz helyettem az olvasási előzményeim alapján</string>
@@ -2418,9 +2421,9 @@
     <item quantity="one">• %d szócikk</item>
     <item quantity="other">• %d szócikk</item>
   </plurals>
-  <string name="recommended_reading_list_page_description_daily" fuzzy="true">Napi gyűjteményed. Ismerj meg új témákat, csak neked válogatva. Éjfélkor frissül.</string>
-  <string name="recommended_reading_list_page_description_weekly" fuzzy="true">A heti gyűjteményed – új témákról tanulhatsz, kifejezetten neked válogatva. A hét elején frissül.</string>
-  <string name="recommended_reading_list_page_description_monthly" fuzzy="true">A havi gyűjteményed – új témákról tanulhatsz, kifejezetten neked válogatva. Minden hónap első napján frissül.</string>
+  <string name="recommended_reading_list_page_description_daily">Napi olvasólistád. Ismerj meg új témákat, csak neked válogatva. Éjfélkor frissül.</string>
+  <string name="recommended_reading_list_page_description_weekly">A heti olvasólistád – új témákról tanulhatsz, kifejezetten neked válogatva. A hét elején frissül.</string>
+  <string name="recommended_reading_list_page_description_monthly">A havi olvasólistád – új témákról tanulhatsz, kifejezetten neked válogatva. Minden hónap első napján frissül.</string>
   <string name="recommended_reading_list_page_overflow_customize">Testreszabás</string>
   <string name="recommended_reading_list_page_overflow_about">Erről a funkcióról</string>
   <string name="recommended_reading_list_page_snackbar">A Felfedezés minden %2$s %1$d új szócikkel frissül. Az ajánlások helyileg, az eszközödön kerülnek tárolásra.</string>
@@ -2430,7 +2433,7 @@
   <string name="recommended_reading_list_page_snackbar_month">hónapban</string>
   <string name="recommended_reading_list_settings_section_header">Javaslatok</string>
   <string name="recommended_reading_list_settings_title">Felfedezés beállításai</string>
-  <string name="recommended_reading_list_settings_toggle" fuzzy="true">Felfedezés gyűjteményed</string>
+  <string name="recommended_reading_list_settings_toggle">Felfedezés olvasólista</string>
   <string name="recommended_reading_list_settings_toggle_disable_message">A Felfedezés ki van kapcsolva. A Wikipédia nem fog számodra olvasásra ajánlani szócikkeket.</string>
   <string name="recommended_reading_list_settings_turn_off_dialog_title">Biztosan kikapcsolod a Felfedezést?</string>
   <string name="recommended_reading_list_settings_turn_off_dialog_message">Ha kikapcsolod a Felfedezést, nem fogsz többé %s olvasási ajánlást kapni a Wikipédiától.</string>
@@ -2465,7 +2468,7 @@
   <string name="recommended_reading_list_settings_notifications_dialog_message">Ha kikapcsolod az értesítéseket, többé nem kapsz emlékeztetőt a Felfedezés frissítéseiről.</string>
   <string name="recommended_reading_list_settings_notifications_dialog_positive_button">Kapcsold ki őket</string>
   <string name="recommended_reading_list_settings_notifications_dialog_negative_button">Nem, maradjanak bekapcsolva</string>
-  <string name="recommended_reading_list_notification_title" fuzzy="true">Elkészült a %s Felfedezés gyűjteményed.</string>
+  <string name="recommended_reading_list_notification_title">Elkészült a %s Felfedezés olvasólistád.</string>
   <string name="recommended_reading_list_notification_subtitle">Koppints ide a legújabb ajánlások megtekintéséhez.</string>
   <string name="recommended_reading_list_settings_notification_subtitle_enable">Amikor a Felfedezés frissül, a Wikipédia értesítést küld számodra.</string>
   <string name="recommended_reading_list_settings_toggle_enable_message">A Felfedezés be van kapcsolva. A Wikipédia ajánlani fog számodra olvasnivaló szócikkeket.</string>
@@ -2613,7 +2616,7 @@
   <string name="explore_feed_for_you_tab_label">Neked</string>
   <string name="explore_feed_date_today">Ma - %s</string>
   <string name="explore_feed_load_previous_day_label">Előző nap betöltése</string>
-  <string name="explore_feed_from_reading_list" fuzzy="true">A gyűjteményedből</string>
+  <string name="explore_feed_from_reading_list">Az olvasólistádból</string>
   <string name="explore_feed_because_of_interest">Érdeklődési köröd alapján: %s</string>
   <string name="explore_feed_onboarding_curiosity_title">Kövesd a kíváncsiságodat</string>
   <string name="explore_feed_onboarding_curiosity_description">Válassz témákat, amelyek érdekelnek, és személyre szabjuk a hírfolyamodat.\n\nCsak minimális, anonimizált adatokat gyűjtünk.</string>
@@ -2714,13 +2717,13 @@
   <string name="read_aloud_lead_section_report_body">Problémát tapasztaltam a „Szócikk-bevezetők meghallgatása” funkcióval:\n- [Írd le a konkrét problémát]\n\nA kívánt működés:\n- [Írd le a javasolt megoldást]</string>
   <string name="read_aloud_lead_section_about_experiment">Erről a kísérletről</string>
   <string name="read_aloud_lead_section_report_issue">Hibabejelentés</string>
-  <string name="home_feed_settings_discover_subtitle" fuzzy="true">Szócikkek a Felfedezés gyűjteményedből</string>
+  <string name="home_feed_settings_discover_subtitle">Szócikkek a Felfedezés olvasólistából</string>
   <string name="home_feed_discover_cta_title">A Felfedezésből</string>
   <string name="home_feed_discover_cta_description">Ismerj meg új témákat, kifejezetten neked válogatva. Válassz napi, heti vagy havi frissítéseket.</string>
-  <string name="home_feed_discover_cta_button" fuzzy="true">A Felfedezés gyűjtemény engedélyezése</string>
+  <string name="home_feed_discover_cta_button">A Felfedezés olvasólista engedélyezése</string>
   <string name="home_feed_discover_card_footer">A Felfedezésből • %s frissítve</string>
   <string name="home_feed_discover_see_all_title">További felfedeznivalók</string>
-  <string name="home_feed_discover_see_all_description" fuzzy="true">A személyre szabott gyűjteményeden további, kifejezetten neked válogatott történetek várnak.</string>
+  <string name="home_feed_discover_see_all_description">A személyre szabott olvasólistádon további, kifejezetten neked válogatott történetek várnak.</string>
   <string name="home_feed_discover_see_all_button">Az összes ajánlás felfedezése</string>
   <string name="home_feed_places_of_interest_card_footer">%1$s • A Helyekben megadott tartózkodási helyed alapján</string>
   <string name="home_feed_for_you_screen_end_of_feed_title">Ennyi volt mára!</string>
@@ -2734,36 +2737,36 @@
   <string name="home_feed_games_module_cta_prompt_button_text">Játékközpont</string>
   <string name="random_article_widget_name">Szócikk találomra</string>
   <string name="reading_lists_tab_all_articles">Minden szócikk</string>
-  <string name="reading_lists_tab_collections" fuzzy="true">Gyűjtemények</string>
+  <string name="reading_lists_tab_collections">olvasólisták</string>
   <string name="reading_lists_filter_content_description">Mentett szócikkek szűrése</string>
-  <string name="reading_lists_filter_not_in_collection" fuzzy="true">Nincs gyűjteményben</string>
-  <string name="reading_lists_empty_not_in_collection_title" fuzzy="true">Minden mentett szócikk gyűjteményben van.</string>
+  <string name="reading_lists_filter_not_in_collection">Nincs olvasólistában</string>
+  <string name="reading_lists_empty_not_in_collection_title">Minden mentett szócikk olvasólistában van.</string>
   <string name="reading_lists_search_saved_articles">Keresés a mentett szócikkeidben</string>
-  <string name="reading_lists_search_collections" fuzzy="true">Gyűjtemények keresése</string>
-  <string name="reading_lists_empty_collections_title" fuzzy="true">Rendszerezd gyűjteményekbe a mentett szócikkeket</string>
-  <string name="reading_lists_empty_collections_description" fuzzy="true">Hozz létre gyűjteményeket a felkeresendő helyeknek, kedvenc témáidnak és más dolgoknak.</string>
-  <string name="reading_lists_create_new_collection" fuzzy="true">Új gyűjtemény létrehozása</string>
+  <string name="reading_lists_search_collections">Olvasólisták keresése</string>
+  <string name="reading_lists_empty_collections_title">Rendszerezd olvasólistába a mentett szócikkeket</string>
+  <string name="reading_lists_empty_collections_description">Hozz létre olvasólistákat a felkeresendő helyeknek, kedvenc témáidnak és más dolgoknak.</string>
+  <string name="reading_lists_create_new_collection">Új olvasólista létrehozása</string>
   <string name="reading_lists_remove_articles_confirm_dialog_title">Megszünteted a szócikk mentését?</string>
   <string name="reading_lists_remove_articles_confirm_button">Mentés megszüntetése</string>
-  <plurals name="reading_lists_remove_articles_confirm_dialog_message" fuzzy="true">
-    <item quantity="one">Ez a szócikk minden kapcsolódó gyűjteményből el lesz távolítva.</item>
-    <item quantity="other">Ez a(z) %d szócikk minden kapcsolódó gyűjteményből el lesz távolítva.</item>
+  <plurals name="reading_lists_remove_articles_confirm_dialog_message">
+    <item quantity="one">Ez a szócikk minden kapcsolódó olvasólistából el lesz távolítva.</item>
+    <item quantity="other">Ez a(z) %d szócikk minden kapcsolódó olvasólistából el lesz távolítva.</item>
   </plurals>
-  <plurals name="reading_lists_articles_removed_from_collections" fuzzy="true">
-    <item quantity="one">A szócikket eltávolítottuk minden kapcsolódó gyűjteményből.</item>
-    <item quantity="other">A(z) %d szócikket eltávolítottuk minden kapcsolódó gyűjteményből.</item>
+  <plurals name="reading_lists_articles_removed_from_collections">
+    <item quantity="one">A szócikket eltávolítottuk minden kapcsolódó olvasólistából.</item>
+    <item quantity="other">A(z) %d szócikket eltávolítottuk minden kapcsolódó olvasólistából.</item>
   </plurals>
   <string name="reading_lists_save_sheet_empty_title">Gyűjtsd össze a kedvenc szócikkeidet</string>
-  <string name="reading_lists_save_sheet_empty_message" fuzzy="true">Mentsd a szócikkeket gyűjteményekbe.</string>
+  <string name="reading_lists_save_sheet_empty_message">Mentsd a szócikkeket olvasólistákba.</string>
   <string name="reading_lists_save_sheet_create">Létrehozás</string>
-  <plurals name="reading_lists_unsave_articles_confirm_dialog_message" fuzzy="true">
-    <item quantity="one">A szócikk mentésének megszüntetésével az összes kapcsolódó gyűjteményből eltávolítod.</item>
-    <item quantity="other">A szócikkek mentésének megszüntetésével az összes kapcsolódó gyűjteményből eltávolítod őket.</item>
+  <plurals name="reading_lists_unsave_articles_confirm_dialog_message">
+    <item quantity="one">A szócikk mentésének megszüntetésével az összes kapcsolódó olvasólistából eltávolítod.</item>
+    <item quantity="other">A szócikkek mentésének megszüntetésével az összes kapcsolódó olvasólistából eltávolítod őket.</item>
   </plurals>
   <string name="semantic_search_entry_point_card_message">Keress a szócikkeken belül, és ugorj közvetlenül a releváns szövegrészhez</string>
   <string name="semantic_search_entry_point_card_text_button">Próbáld ki most</string>
   <string name="semantic_search_info_dialog_title">Mi ez a funkció?</string>
-  <string name="semantic_search_info_dialog_message">Találd meg a kérdéseidre adott válaszokat a Wikipédia szócikkeiben, és ugorj közvetlenül a releváns szövegrészhez.\n\nA szövegrészletek emberek által kutatott, írt és szerkesztett szócikkekből származnak, és mindegyiket olyan hivatkozott források támasztják alá, amelyeket te is ellenőrizhetsz.</string>
+  <string name="semantic_search_info_dialog_message">Egyes találatok emberek által kutatott, írt és szerkesztett szócikkekből származó szövegrészleteket tartalmaznak, amelyek mindegyikét olyan hivatkozott források támasztják alá, amelyeket te is ellenőrizhetsz.\n\nEz egy kísérlet, amely a keresés fejlesztését segíti.</string>
   <string name="semantic_search_info_dialog_button_text">További információk</string>
   <string name="semantic_search_info_btn_content_description">A tartalmi keresés információs gombja</string>
   <string name="semantic_search_close_btn_content_description">A tartalmi keresés kikapcsolására és bezárására szolgáló ikongomb</string>
@@ -2793,4 +2796,15 @@
   <string name="preference_summary_semantic_search_jump_to_passage">Ugrás közvetlenül a releváns szövegrészhez</string>
   <string name="semantic_search_snackbar_message">A modul elrejtve. A Beállításokban újra láthatóvá teheted.</string>
   <string name="semantic_search_snackbar_action_label">Beállítások módosítása</string>
+  <string name="semantic_search_trail_lead">Bevezető</string>
+  <string name="semantic_search_relevance_question">Releváns ez a találat?</string>
+  <string name="semantic_search_learn_more_button_text">Tudj meg többet</string>
+  <string name="semantic_search_turn_feature_off_button_text">Funkció kikapcsolása</string>
+  <string name="notifications_experiment_discover_interests_title">Mert érdekel ez a téma: %s</string>
+  <string name="notifications_experiment_discover_saved_or_history_title">Mert erről a témáról olvastál: %s</string>
+  <string name="notifications_experiment_discover_message">Ez és más érdeklődési köreid alapján új olvasólistát állítottunk össze neked.</string>
+  <string name="notifications_experiment_weekly_most_read_channel_title">A hét legolvasottabb szócikkei</string>
+  <string name="notifications_experiment_weekly_most_read_channel_description">Értesítések a hét legolvasottabb szócikkeiről</string>
+  <string name="notifications_experiment_weekly_most_read_notification_title">A hét felkapott szócikke 📈</string>
+  <string name="notifications_experiment_weekly_most_read_notification_description">Az első helyen: %s. Tudd meg, mi mindenről olvasnak még mások.</string>
 </resources>
