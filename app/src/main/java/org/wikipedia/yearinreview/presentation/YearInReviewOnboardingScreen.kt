@@ -124,10 +124,12 @@ fun YearInReviewOnboardingCover(entryStats: YearInReviewEntryStats, onCoverReady
     // If Rive fails, the cover's placeholder background stays in place and Explore is still shown
     val riveWorker = rememberYearInReviewRiveWorker(onRiveError = {})
     val riveFontsResult = rememberYearInReviewRiveFonts(riveWorker, YearInReviewRiveFonts)
+    // Only the cover is shown here, so only this artboard is decoded when first used rather than all at load
     val riveFiles = rememberYearInReviewRiveFiles(
         riveWorker = riveWorker,
         resourceIds = listOf(content.spec.resourceId),
-        riveFontsResult = riveFontsResult
+        riveFontsResult = riveFontsResult,
+        deferDecoding = true
     )
     InstallRiveSystemFontFallback()
     YearInReviewRiveSlide(
