@@ -3033,7 +3033,7 @@
   <string name="semantic_search_entry_point_card_message">Шукайте у статтях та одразу переходьте до відповідного абзацу</string>
   <string name="semantic_search_entry_point_card_text_button">Спробувати зараз</string>
   <string name="semantic_search_info_dialog_title">Що це за функція?</string>
-  <string name="semantic_search_info_dialog_message">Знаходьте відповіді на свої запитання у статтях Вікіпедії та одразу переходьте до відповідного уривку. \n\nУривки взяті зі статей, які люди досліджували, писали та редагували, кожен з яких підкріплений посиланнями на джерела, які ви можете перевірити.</string>
+  <string name="semantic_search_info_dialog_message" fuzzy="true">Знаходьте відповіді на свої запитання у статтях Вікіпедії та одразу переходьте до відповідного уривку. \n\nУривки взяті зі статей, які люди досліджували, писали та редагували, кожен з яких підкріплений посиланнями на джерела, які ви можете перевірити.</string>
   <string name="semantic_search_info_dialog_button_text">Дізнатися більше</string>
   <string name="semantic_search_info_btn_content_description">Кнопка значка інформації про семантичний пошук</string>
   <string name="semantic_search_close_btn_content_description">Кнопка вимкнення та закриття семантичного пошуку</string>
