@@ -242,6 +242,7 @@
   <string name="all_tab_items_closed">Kõik vahekaardid on suletud.</string>
   <string name="preference_title_customize_explore_feed">Sisuvoog \"Avasta\"</string>
   <string name="preference_summary_customize_explore_feed">Kohanda sisuvoogu \"Avasta\"</string>
+  <string name="nav_item_year_in_review">Aasta Ülevaade</string>
   <string name="location_permissions_enable_prompt">Kui soovid näha kohti sinu lähedal, siis luba rakendusel kasutada tuvastatud asukohta.</string>
   <string name="link_preview_dialog_saved_button">Salvestatud</string>
   <string name="crash_report_relaunch">Alusta uuesti</string>
@@ -294,6 +295,7 @@
   <string name="feed_configure_menu_deselect_all">Peida kõik</string>
   <string name="feed_item_type_on_this_day">Tänase päeva sündmused ajaloos</string>
   <string name="feed_item_type_randomizer">Koosta lugemiseks juhuslike artiklite loend</string>
+  <string name="feed_configure_onboarding_action">Kohanda</string>
   <string name="feed_lang_selection_dialog_ok_button_text">Sobib</string>
   <string name="feed_lang_selection_dialog_cancel_button_text">Loobu</string>
   <string name="feed_accessibility_card_text">Oled jõudnud sisuvoo lõppu.</string>
@@ -320,4 +322,19 @@
   <string name="places_card_distance_unknown">Tundmatus kauguses</string>
   <string name="places_empty_message_snackbar">Sinu lähikonnaga pole seotud ühtegi artiklit. Proovi kaarti vähendada või nihutada.</string>
   <string name="survey_dialog_input_hint">Täiendav tagasiside</string>
+  <string name="yir_intro_headline">Sinu Vikipeedia Aasta Ülevaade on kohal</string>
+  <string name="yir_community_intro_headline">Meie Aasta Ülevaade on kohal</string>
+  <string name="yir_community_intro_supporting">Sel korral ei olnud piisavalt aktiivsust, et luua oma Aasta Ülevaade, kuid sa võid ikka uurida, mida kogukond koos avastas.</string>
+  <string name="yir_community_recap_headline">Meie Aasta Ülevaade</string>
+  <string name="yir_share_text">Siin on minu %1$d Vikipeedia Aasta Ülevaade Vikipeedia äpist: %2$s</string>
+  <string name="yir_feature_card_title">Vikipeedia Aasta Ülevaade %1$d</string>
+  <string name="year_in_review_feedback_email_subject">Aastal Ülevaate tagasiside</string>
+  <string name="year_in_review_get_started_headline">Avasta oma Vikipeedia Aasta Ülevaade</string>
+  <string name="year_in_review_get_started_later_activity">Saad hiljem juurde pääseda oma Aasta Ülevaatele tegevuse jaotises.</string>
+  <string name="year_in_review_entry_card_title_collective">Meie Aasta Ülevaade on kohal</string>
+  <string name="year_in_review_entry_card_title_personalized">Sinu Aasta Ülevaade on kohal</string>
+  <string name="year_in_review_entry_card_data_low_subtitle">Sel korral ei olnud piisavalt aktiivsust, et luua oma Aasta Ülevaade, kuid sa võid ikka uurida, mida maailm koos avastas.</string>
+  <string name="year_in_review_survey_title">Aita Aasta Ülevaadet paremaks teha</string>
+  <string name="year_in_review_share_subject">Minu Vikipeedia Aasta Ülevaade</string>
+  <string name="year_in_review_reading_list_title">Aasta Ülevaade %d</string>
 </resources>

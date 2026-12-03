@@ -3134,7 +3134,7 @@
   <string name="semantic_search_entry_point_card_message">Furchal pennadoù ha mont war-eeun d\'an arroud kenglotus</string>
   <string name="semantic_search_entry_point_card_text_button">Klaskit bremañ</string>
   <string name="semantic_search_info_dialog_title">Petra eo an arc\'hweladur-mañ ?</string>
-  <string name="semantic_search_info_dialog_message">Kavit respontoù d\'ho koulennoù e-barzh pennadoù Wikipedia ha kit war-eeun d\'an arroud kenglotus.\n\nTennet eo an arroudoù diwar pennadoù a zo bet enklasket, skrivet ha kemmet gant tud, skoret gant mammennoù a c\'hallit gwiriañ.</string>
+  <string name="semantic_search_info_dialog_message" fuzzy="true">Kavit respontoù d\'ho koulennoù e-barzh pennadoù Wikipedia ha kit war-eeun d\'an arroud kenglotus.\n\nTennet eo an arroudoù diwar pennadoù a zo bet enklasket, skrivet ha kemmet gant tud, skoret gant mammennoù a c\'hallit gwiriañ.</string>
   <string name="semantic_search_info_dialog_button_text">Gouzout hiroc\'h</string>
   <string name="semantic_search_info_btn_content_description">Arlun bouton an titouroù a-zivout ar c\'hlask steroniel</string>
   <string name="semantic_search_close_btn_content_description">Arlun bouton diweredekaat ha serriñ ar c\'hlask steroniel</string>

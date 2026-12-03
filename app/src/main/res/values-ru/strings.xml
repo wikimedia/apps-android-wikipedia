@@ -387,6 +387,11 @@
   <string name="edit_notices_please_read">Пожалуйста, прочтите перед редактированием</string>
   <string name="edit_notices_show_auto">Показывать уведомления о правках автоматически</string>
   <string name="edit_notices_tooltip">Нажмите на эту кнопку, чтобы увидеть уведомления о правках для этой статьи.</string>
+  <string name="editor_select_dialog_ve_title">Визуальный редактор</string>
+  <string name="editor_select_dialog_ve_subtitle">Редактируйте статью так, как она выглядит при чтении. Откроется в браузере.</string>
+  <string name="editor_select_dialog_source_title">Редактирование кода</string>
+  <string name="editor_select_dialog_source_subtitle">Редактируйте статью с помощью вики-разметки прямо в приложении.</string>
+  <string name="editor_select_title_settings_screen">Настройки редактирования</string>
   <string name="find_next">Найти далее</string>
   <string name="find_previous">Найти ранее</string>
   <string name="find_first_occurence">Это первое совпадение</string>
@@ -2063,12 +2068,12 @@
   <string name="on_this_day_game_stats_log_in_prompt_card_description">Просматривайте свои серии побед, результаты и многое другое.</string>
   <string name="wikipedia_games_title">Игры Википедии</string>
   <string name="wikipedia_games_subtitle">Ежедневные викторины на основе содержимого Википедии.</string>
-  <string name="yir_intro_headline">Ваши итоги года в Википедии готовы</string>
+  <string name="yir_intro_headline">Итоги года в Википедии</string>
   <plurals name="yir_intro_supporting">
-    <item quantity="one">Спасибо, что в %2$d году вы провели %1$d день с вашим надёжным приложением Википедии.</item>
-    <item quantity="few">Спасибо, что в %2$d году вы провели %1$d дня с вашим надёжным приложением Википедии.</item>
-    <item quantity="many">Спасибо, что в %2$d году вы провели %1$d дней с вашим надёжным приложением Википедии.</item>
-    <item quantity="other">Спасибо, что в %2$d году вы провели %1$d дней с вашим надёжным приложением Википедии.</item>
+    <item quantity="one">Спасибо, что в %2$d году вы провели %1$d день с приложением Википедии.</item>
+    <item quantity="few">Спасибо, что в %2$d году вы провели %1$d дня с приложением Википедии.</item>
+    <item quantity="many">Спасибо, что в %2$d году вы провели %1$d дней с приложением Википедии.</item>
+    <item quantity="other">Спасибо, что в %2$d году вы провели %1$d дней с приложением Википедии.</item>
   </plurals>
   <string name="yir_article_count_headline">Всего прочитано статей:</string>
   <plurals name="yir_article_count_supporting_top">
@@ -2275,7 +2280,10 @@
     <item quantity="other">Это больше, чем %1$d целых дней.</item>
   </plurals>
   <string name="year_in_review_learn_more">Подробнее</string>
+  <string name="year_in_review_about_your_insights">О вашей статистике</string>
+  <string name="year_in_review_share_feedback">Обратная связь</string>
   <string name="year_in_review_get_started">Начать</string>
+  <string name="year_in_review_announcement_explore">Изучить</string>
   <string name="year_in_review_topbar_w_icon">Значок Википедии W</string>
   <string name="year_in_review_navigate_left">Навигация влево</string>
   <string name="year_in_review_close">Закрыть</string>
@@ -2321,6 +2329,8 @@
   <string name="year_in_review_login_dialog_body">Авторизация открывает вам доступ к персонализированным данным. Вы по-прежнему сможете просматривать общие данные без авторизации.</string>
   <string name="year_in_review_login_dialog_title_nodata">С учётной записью итоги года будут ещё интереснее.</string>
   <string name="year_in_review_login_dialog_body_nodata">Войдя в учётную запись, вы получите доступ к самым интересным возможностям приложения. Создайте её уже сегодня, чтобы начать собирать итоги следующего года.</string>
+  <string name="year_in_review_login_dialog_title_data">Итоги года подробнее в аккаунте</string>
+  <string name="year_in_review_login_dialog_body_data">Войдите в аккаунт, чтобы узнать о своих любимых темах, самых читаемых статьях, переходах по ссылкам и многом другом. Общую статистику можно посмотреть и без входа в аккаунт.</string>
   <string name="year_in_review_login_dialog_positive">Войти / Присоединиться к Википедии</string>
   <string name="year_in_review_login_dialog_negative">Продолжить без входа</string>
   <plurals name="year_in_review_slide_top_articles_headline">
@@ -2920,5 +2930,9 @@
   <string name="random_article_widget_name">Случайная статья</string>
   <string name="reading_lists_tab_all_articles">Все статьи</string>
   <string name="reading_lists_tab_collections" fuzzy="true">Коллекции</string>
+  <string name="reading_lists_empty_collections_title">Распределяйте сохранённые статьи по спискам для чтения</string>
+  <string name="reading_lists_empty_collections_description">Собирайте статьи в списки о любимых темах и всём, что вас интересует.</string>
+  <string name="reading_lists_create_new_collection">Создать список для чтения</string>
   <string name="reading_lists_remove_articles_confirm_button" fuzzy="true">Удалить</string>
+  <string name="reading_lists_save_sheet_create">Создать</string>
 </resources>
