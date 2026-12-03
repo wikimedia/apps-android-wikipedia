@@ -350,6 +350,7 @@
   <string name="editor_select_dialog_ve_subtitle">보고 있는 페이지를 직접 수정하세요. 브라우저에서 열립니다.</string>
   <string name="editor_select_dialog_source_title">원본 편집</string>
   <string name="editor_select_dialog_source_subtitle">마크업을 사용하여 변경합니다. 앱을 벗어나지 않습니다.</string>
+  <string name="editor_select_dialog_dont_show_again">다시 표시하지 않기. 이 기본값은 나중에 설정에서 변경할 수 있습니다.</string>
   <string name="editor_select_dialog_continue">계속</string>
   <string name="editor_select_icon_ve_title">외부 브라우저에서 열기 아이콘</string>
   <string name="editor_select_title_settings_screen">환경 설정 편집</string>
