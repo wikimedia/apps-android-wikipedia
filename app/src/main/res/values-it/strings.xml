@@ -1025,7 +1025,7 @@
   <string name="suggested_edits_task_translate_description_edit_disable_text">Bloccato fino a quando non avrai modificato %d descrizioni di voci (verificate)</string>
   <string name="suggested_edits_task_multilingual_negative">Non per me</string>
   <string name="suggested_edits_task_multilingual_positive">Aggiungi lingue</string>
-  <string name="suggested_edits_image_caption_summary_title_image">File</string>
+  <string name="suggested_edits_image_caption_summary_title_image">Immagine</string>
   <string name="suggested_edits_image_caption_summary_title_artist">Artista</string>
   <string name="suggested_edits_image_caption_summary_title_author">Autore</string>
   <string name="suggested_edits_image_caption_summary_title_source">Fonte</string>
@@ -1040,7 +1040,7 @@
   <string name="suggested_edits_feed_card_add_translation_in_language_button">Aggiungi descrizione della voce (%s)</string>
   <string name="suggested_edits_tasks_onboarding_get_started">Inizia</string>
   <string name="suggested_edits_image_preview_dialog_caption_in_language_title">Didascalia immagine (%s)</string>
-  <string name="suggested_edits_image_preview_dialog_image">File</string>
+  <string name="suggested_edits_image_preview_dialog_image">Immagine</string>
   <string name="suggested_edits_image_preview_dialog_file_commons">File da Wikimedia Commons</string>
   <string name="suggested_edits_image_preview_dialog_artist">Artista</string>
   <string name="suggested_edits_image_preview_dialog_tags">Etichette</string>

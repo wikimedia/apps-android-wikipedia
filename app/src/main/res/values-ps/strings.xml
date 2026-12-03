@@ -2757,7 +2757,7 @@
   <string name="semantic_search_entry_point_card_message">د ليکنو دننه لټون وکړئ او نېغ په نېغه اړوند برخې ته لاړ شئ</string>
   <string name="semantic_search_entry_point_card_text_button">اوس يې هڅه وکړئ</string>
   <string name="semantic_search_info_dialog_title">دا ځانگړنه څه ده؟</string>
-  <string name="semantic_search_info_dialog_message">د ويکي‌پېډيا د ليکنو دننه د خپلو پوښتنو ځوابونه ومومئ او نېغ په نېغه اړوند برخې ته لاړ شئ.\n\nاړوند برخې د هغه ليکنو څخه اخيستل شوې چې خلکو څېړلې، ليکلې او سمې کړې دي، هر يو د هغو اخځ‌شويو سرچينو له‌خوا ملاتړ کېږي چې تاسو يې کتلی شئ.</string>
+  <string name="semantic_search_info_dialog_message" fuzzy="true">د ويکي‌پېډيا د ليکنو دننه د خپلو پوښتنو ځوابونه ومومئ او نېغ په نېغه اړوند برخې ته لاړ شئ.\n\nاړوند برخې د هغه ليکنو څخه اخيستل شوې چې خلکو څېړلې، ليکلې او سمې کړې دي، هر يو د هغو اخځ‌شويو سرچينو له‌خوا ملاتړ کېږي چې تاسو يې کتلی شئ.</string>
   <string name="semantic_search_info_dialog_button_text">نور زده کړئ</string>
   <string name="semantic_search_info_btn_content_description">د ماناپوهنيزه لټون مالوماتو انځورن تڼۍ</string>
   <string name="semantic_search_close_btn_content_description">د ماناپوهنيزه لټون ناچارنولو او تړلو انځورن تڼۍ</string>
