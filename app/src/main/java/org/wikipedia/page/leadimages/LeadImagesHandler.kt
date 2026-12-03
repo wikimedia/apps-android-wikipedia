@@ -60,7 +60,6 @@ class LeadImagesHandler(private val parentFragment: PageFragment,
     private val activity get() = parentFragment.requireActivity()
     private var handlerJob: Job? = null
     private var pageContentState = PageContentState.SHOWN
-    private val isWaitingForPageContent get() = pageContentState != PageContentState.SHOWN
     private var isLeadImageLoadPending = false
     private var displayedPageTitle: PageTitle? = null
 
@@ -309,7 +308,7 @@ class LeadImagesHandler(private val parentFragment: PageFragment,
     }
 
     fun onPageContentRequested() {
-        if (isWaitingForPageContent) {
+        if (pageContentState != PageContentState.SHOWN) {
             pageContentState = PageContentState.REQUESTED
         }
     }
@@ -369,7 +368,7 @@ class LeadImagesHandler(private val parentFragment: PageFragment,
     }
 
     fun loadLeadImage() {
-        if (isWaitingForPageContent) {
+        if (pageContentState != PageContentState.SHOWN) {
             isLeadImageLoadPending = true
             return
         }
@@ -388,7 +387,7 @@ class LeadImagesHandler(private val parentFragment: PageFragment,
     }
 
     fun openImageInGallery(language: String?) {
-        if (isWaitingForPageContent || displayedPageTitle != title) {
+        if (pageContentState != PageContentState.SHOWN || displayedPageTitle != title) {
             return
         }
         if (isLeadImageEnabled) {
