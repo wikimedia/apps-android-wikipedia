@@ -23,21 +23,19 @@ interface PageTopicDao {
     @Query("DELETE FROM PageTopic")
     suspend fun deleteAll()
 
-    @Query("SELECT PageTopic.topic AS topic, COUNT(*) AS articleCount, CAST(SUM(COALESCE(PageImage.timeSpentSec, 0)) AS INTEGER) AS timeSpentSec FROM" +
-            "  (SELECT DISTINCT lang, namespace, apiTitle FROM HistoryEntry WHERE timestamp BETWEEN :startMillis AND :endMillis) AS ReadArticles" +
+    @Query("SELECT PageTopic.topic AS topic, COUNT(*) AS articleCount, SUM(ReadArticles.timeSpentSec) AS timeSpentSec FROM" +
+            "  (SELECT lang, namespace, apiTitle, SUM(timeSpentSec) AS timeSpentSec FROM HistoryEntry WHERE timestamp BETWEEN :startMillis AND :endMillis GROUP BY lang, namespace, apiTitle) AS ReadArticles" +
             "  INNER JOIN PageTopic ON (PageTopic.lang = ReadArticles.lang AND PageTopic.namespace = ReadArticles.namespace AND PageTopic.apiTitle = ReadArticles.apiTitle)" +
-            "  LEFT OUTER JOIN PageImage ON (PageImage.lang = ReadArticles.lang AND PageImage.namespace = ReadArticles.namespace AND PageImage.apiTitle = ReadArticles.apiTitle)" +
             "  GROUP BY PageTopic.topic ORDER BY articleCount DESC LIMIT :limit")
     suspend fun getTopTopicsByArticleCount(startMillis: Long, endMillis: Long = System.currentTimeMillis(), limit: Int = 10): List<TopicReadStats>
 
-    @Query("SELECT PageTopic.topic AS topic, COUNT(*) AS articleCount, CAST(SUM(COALESCE(PageImage.timeSpentSec, 0)) AS INTEGER) AS timeSpentSec FROM" +
-            "  (SELECT DISTINCT lang, namespace, apiTitle FROM HistoryEntry WHERE timestamp BETWEEN :startMillis AND :endMillis) AS ReadArticles" +
+    @Query("SELECT PageTopic.topic AS topic, COUNT(*) AS articleCount, SUM(ReadArticles.timeSpentSec) AS timeSpentSec FROM" +
+            "  (SELECT lang, namespace, apiTitle, SUM(timeSpentSec) AS timeSpentSec FROM HistoryEntry WHERE timestamp BETWEEN :startMillis AND :endMillis GROUP BY lang, namespace, apiTitle) AS ReadArticles" +
             "  INNER JOIN PageTopic ON (PageTopic.lang = ReadArticles.lang AND PageTopic.namespace = ReadArticles.namespace AND PageTopic.apiTitle = ReadArticles.apiTitle)" +
-            "  LEFT OUTER JOIN PageImage ON (PageImage.lang = ReadArticles.lang AND PageImage.namespace = ReadArticles.namespace AND PageImage.apiTitle = ReadArticles.apiTitle)" +
             "  GROUP BY PageTopic.topic ORDER BY timeSpentSec DESC LIMIT :limit")
     suspend fun getTopTopicsByTimeSpent(startMillis: Long, endMillis: Long = System.currentTimeMillis(), limit: Int = 10): List<TopicReadStats>
 
-    @Query("SELECT HistoryEntry.*, PageImage.imageName, PageImage.description, PageImage.geoLat, PageImage.geoLon, PageImage.timeSpentSec FROM HistoryEntry" +
+    @Query("SELECT HistoryEntry.*, PageImage.imageName, PageImage.description, PageImage.geoLat, PageImage.geoLon FROM HistoryEntry" +
             "  INNER JOIN PageTopic ON (HistoryEntry.lang = PageTopic.lang AND HistoryEntry.namespace = PageTopic.namespace AND HistoryEntry.apiTitle = PageTopic.apiTitle)" +
             "  LEFT OUTER JOIN PageImage ON (HistoryEntry.lang = PageImage.lang AND HistoryEntry.namespace = PageImage.namespace AND HistoryEntry.apiTitle = PageImage.apiTitle)" +
             "  INNER JOIN (SELECT lang, namespace, apiTitle, MAX(timestamp) AS max_timestamp FROM HistoryEntry WHERE timestamp BETWEEN :startMillis AND :endMillis GROUP BY lang, namespace, apiTitle) LatestEntries" +

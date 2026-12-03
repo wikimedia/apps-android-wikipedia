@@ -45,7 +45,7 @@ import org.wikipedia.topics.db.PageTopicDao
 import java.time.LocalDate
 
 const val DATABASE_NAME = "wikipedia.db"
-const val DATABASE_VERSION = 35
+const val DATABASE_VERSION = 36
 
 @Database(
     entities = [
@@ -406,13 +406,63 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_35_36 = object : Migration(35, 36) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE HistoryEntry ADD COLUMN timeSpentSec INTEGER NOT NULL DEFAULT 0")
+
+                // Time spent used to be kept only per article in PageImage, as a total across all of its visits.
+                // Split each article's total evenly across its visits, giving the remainder to the most recent one.
+                db.execSQL("CREATE TEMP TABLE ArticleTimeSpent (" +
+                        "lang TEXT NOT NULL," +
+                        "namespace TEXT NOT NULL," +
+                        "apiTitle TEXT NOT NULL," +
+                        "totalTimeSpentSec INTEGER NOT NULL," +
+                        "visitCount INTEGER NOT NULL," +
+                        "latestId INTEGER NOT NULL," +
+                        "PRIMARY KEY (lang, namespace, apiTitle)" +
+                        ")")
+                db.execSQL("INSERT INTO ArticleTimeSpent (lang, namespace, apiTitle, totalTimeSpentSec, visitCount, latestId)" +
+                        " SELECT HistoryEntry.lang, HistoryEntry.namespace, HistoryEntry.apiTitle, MAX(PageImage.timeSpentSec), COUNT(*), MAX(HistoryEntry.id)" +
+                        " FROM HistoryEntry" +
+                        " INNER JOIN PageImage ON (HistoryEntry.lang = PageImage.lang AND HistoryEntry.namespace = PageImage.namespace AND HistoryEntry.apiTitle = PageImage.apiTitle)" +
+                        " WHERE PageImage.timeSpentSec > 0" +
+                        " GROUP BY HistoryEntry.lang, HistoryEntry.namespace, HistoryEntry.apiTitle")
+                db.execSQL("UPDATE HistoryEntry SET timeSpentSec = (" +
+                        "  SELECT totalTimeSpentSec / visitCount + CASE WHEN HistoryEntry.id = latestId THEN totalTimeSpentSec % visitCount ELSE 0 END" +
+                        "  FROM ArticleTimeSpent" +
+                        "  WHERE ArticleTimeSpent.lang = HistoryEntry.lang AND ArticleTimeSpent.namespace = HistoryEntry.namespace AND ArticleTimeSpent.apiTitle = HistoryEntry.apiTitle" +
+                        ") WHERE EXISTS (" +
+                        "  SELECT 1 FROM ArticleTimeSpent" +
+                        "  WHERE ArticleTimeSpent.lang = HistoryEntry.lang AND ArticleTimeSpent.namespace = HistoryEntry.namespace AND ArticleTimeSpent.apiTitle = HistoryEntry.apiTitle" +
+                        ")")
+                db.execSQL("DROP TABLE ArticleTimeSpent")
+
+                // Rebuild PageImage without its timeSpentSec column.
+                db.execSQL("CREATE TABLE PageImage_new (" +
+                        "lang TEXT NOT NULL," +
+                        "namespace TEXT NOT NULL," +
+                        "apiTitle TEXT NOT NULL," +
+                        "imageName TEXT," +
+                        "description TEXT," +
+                        "geoLat REAL NOT NULL," +
+                        "geoLon REAL NOT NULL," +
+                        "PRIMARY KEY (lang, namespace, apiTitle)" +
+                        ")")
+                db.execSQL("INSERT INTO PageImage_new (lang, namespace, apiTitle, imageName, description, geoLat, geoLon)" +
+                        " SELECT lang, namespace, apiTitle, imageName, description, geoLat, geoLon FROM PageImage")
+                db.execSQL("DROP TABLE PageImage")
+                db.execSQL("ALTER TABLE PageImage_new RENAME TO PageImage")
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_PageImage_lang_namespace_apiTitle ON PageImage (lang, namespace, apiTitle)")
+            }
+        }
+
         val instance: AppDatabase by lazy(LazyThreadSafetyMode.SYNCHRONIZED) {
             Room.databaseBuilder(WikipediaApp.instance, AppDatabase::class.java, DATABASE_NAME)
                 .addMigrations(MIGRATION_19_20, MIGRATION_20_21, MIGRATION_21_22, MIGRATION_22_23,
                     MIGRATION_23_24, MIGRATION_24_25, MIGRATION_25_26, MIGRATION_26_27,
                     MIGRATION_26_28, MIGRATION_27_28, MIGRATION_28_29, MIGRATION_29_30,
                     MIGRATION_30_31, MIGRATION_31_32, MIGRATION_32_33, MIGRATION_33_34,
-                    MIGRATION_34_35)
+                    MIGRATION_34_35, MIGRATION_35_36)
                 .fallbackToDestructiveMigration(false)
                 .build()
         }

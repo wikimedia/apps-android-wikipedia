@@ -20,6 +20,7 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.wikipedia.history.HistoryEntry
+import org.wikipedia.history.db.DayTimeSpent
 import org.wikipedia.history.db.HistoryEntryDao
 import org.wikipedia.history.db.MonthVisitedDays
 import org.wikipedia.json.JsonUtil
@@ -175,6 +176,67 @@ class AppDatabaseTests {
             millisAtNoon(LocalDate.of(2026, 12, 31))
         )
         assertEquals(MonthVisitedDays(month = 2, visitedDays = 3), peakMonth)
+    }
+
+    @Test
+    fun testAddTimeSpent() = runBlocking {
+        val timestamp = Date(millisAtNoon(LocalDate.of(2026, 3, 1)))
+        val firstVisit = HistoryEntry(authority = "en.wikipedia.org", lang = "en", apiTitle = "Foo", displayTitle = "Foo", timestamp = timestamp)
+        firstVisit.id = historyEntryDao.upsert(firstVisit)
+        val secondVisit = HistoryEntry(authority = "en.wikipedia.org", lang = "en", apiTitle = "Foo", displayTitle = "Foo", timestamp = Date(timestamp.time + 1000))
+        historyEntryDao.upsert(secondVisit)
+
+        historyEntryDao.addTimeSpent(firstVisit, 30)
+        historyEntryDao.addTimeSpent(firstVisit, 15)
+        // Not yet given its id, so it's matched by its other fields.
+        historyEntryDao.addTimeSpent(HistoryEntry(authority = "en.wikipedia.org", lang = "en", apiTitle = "Foo", displayTitle = "Foo", timestamp = secondVisit.timestamp), 5)
+        // Doesn't match any saved visit.
+        historyEntryDao.addTimeSpent(HistoryEntry(authority = "en.wikipedia.org", lang = "en", apiTitle = "Foo", displayTitle = "Foo", timestamp = Date(0)), 100)
+
+        assertEquals(45, historyEntryDao.findEntryBy("en.wikipedia.org", "en", "Foo", timestamp.time)!!.timeSpentSec)
+        assertEquals(5, historyEntryDao.findEntryBy("en.wikipedia.org", "en", "Foo", secondVisit.timestamp.time)!!.timeSpentSec)
+
+        // Saving the same visit again keeps its time spent.
+        historyEntryDao.upsert(HistoryEntry(authority = "en.wikipedia.org", lang = "en", apiTitle = "Foo", displayTitle = "Foo!", timestamp = timestamp))
+        assertEquals(45, historyEntryDao.findEntryBy("en.wikipedia.org", "en", "Foo", timestamp.time)!!.timeSpentSec)
+    }
+
+    @Test
+    fun testTimeSpentIsCountedPerPeriod() = runBlocking {
+        val historyEntryWithImageDao = db.historyEntryWithImageDao()
+        // The same article read on three different days.
+        insertVisit(LocalDate.of(2026, 3, 1), "Foo", timeSpentSec = 600)
+        insertVisit(LocalDate.of(2026, 3, 8), "Foo", timeSpentSec = 60)
+        insertVisit(LocalDate.of(2026, 3, 9), "Foo", timeSpentSec = 30)
+        insertVisit(LocalDate.of(2026, 3, 9), "Bar", timeSpentSec = 120, hour = 13)
+        insertVisit(LocalDate.of(2026, 3, 9), "Main_Page", timeSpentSec = 1000, hour = 14)
+
+        val weekStart = millisAtNoon(LocalDate.of(2026, 3, 5))
+        val weekEnd = millisAtNoon(LocalDate.of(2026, 3, 10))
+        assertEquals(1210L, historyEntryDao.getTimeSpentBetween(weekStart, weekEnd))
+
+        val wholeMonthStart = millisAtNoon(LocalDate.of(2026, 2, 28))
+        val biggestDay = historyEntryDao.getBiggestReadingDayBetween(wholeMonthStart, weekEnd, listOf("Main_Page"))
+        assertEquals(DayTimeSpent("2026-03-01", 600), biggestDay)
+
+        val longestRead = historyEntryWithImageDao.findLongestReadEntriesBetween(weekStart, weekEnd, listOf("Main_Page"), 5)
+        assertEquals(listOf("Bar" to 120, "Foo" to 90), longestRead.map { it.first.displayTitle to it.second })
+
+        val longestReadOnDay = historyEntryWithImageDao.findLongestReadEntriesOnDay("2026-03-09", wholeMonthStart, weekEnd, listOf("Main_Page"), 5)
+        assertEquals(listOf("Bar", "Foo"), longestReadOnDay.map { it.displayTitle })
+    }
+
+    private suspend fun insertVisit(date: LocalDate, apiTitle: String, timeSpentSec: Int, hour: Int = 12) {
+        historyEntryDao.insertEntry(
+            HistoryEntry(
+                authority = "en.wikipedia.org",
+                lang = "en",
+                apiTitle = apiTitle,
+                displayTitle = apiTitle,
+                timestamp = Date(date.atTime(hour, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()),
+                timeSpentSec = timeSpentSec
+            )
+        )
     }
 
     private suspend fun insertHistoryEntry(date: LocalDate, titleSuffix: String = date.toString()) {

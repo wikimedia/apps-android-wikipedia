@@ -158,6 +158,7 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
     val binding get() = _binding!!
 
     private val activeTimer = ActiveTimer()
+    private var curEntryTimeSpentSec = 0
     private val scrollTriggerListener = WebViewScrollTriggerListener()
     private val pageRefreshListener = OnRefreshListener {
         webView.clearCache(true)
@@ -296,6 +297,7 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
         }
         activeTimer.pause()
         addTimeSpentReading(activeTimer.elapsedSec)
+        activeTimer.reset()
         pageFragmentLoadState.updateCurrentBackStackItem()
         app.commitTabState()
         val time = if (app.tabList.size >= 1 && !pageFragmentLoadState.backStackEmpty()) System.currentTimeMillis() else 0
@@ -611,11 +613,12 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
     private fun addTimeSpentReading(timeSpentSec: Int) {
         model.curEntry?.let {
             MainScope().launch(CoroutineExceptionHandler { _, throwable -> L.e(throwable) }) {
-                AppDatabase.instance.pageImagesDao().upsertForTimeSpent(it, timeSpentSec)
+                AppDatabase.instance.historyEntryDao().addTimeSpent(it, timeSpentSec)
             }
+            curEntryTimeSpentSec += timeSpentSec
 
             // Update the article visit for Donation Reminder
-            DonationReminderHelper.increaseArticleVisitCount(timeSpentSec)
+            DonationReminderHelper.increaseArticleVisitCount(curEntryTimeSpentSec)
         }
     }
 
@@ -1060,6 +1063,7 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
         // update the time spent reading of the current page, before loading the new one
         addTimeSpentReading(activeTimer.elapsedSec)
         activeTimer.reset()
+        curEntryTimeSpentSec = 0
         callback()?.onPageSetToolbarElevationEnabled(false)
         sidePanelHandler.setEnabled(false)
         errorState = false
@@ -1248,7 +1252,6 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
                 binding.pageError.visibility = View.GONE
                 binding.pageActionsTabLayout.enableAllTabs()
                 errorState = false
-                model.curEntry = HistoryEntry(title, HistoryEntry.SOURCE_HISTORY)
                 loadPage(title, entry, false, stagedScrollY, app.isOnline)
             }
         }

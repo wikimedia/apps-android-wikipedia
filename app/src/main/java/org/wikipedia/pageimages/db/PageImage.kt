@@ -17,11 +17,10 @@ data class PageImage(
     val apiTitle: String,
     var imageName: String?,
     var description: String?,
-    var timeSpentSec: Int = 0,
     var geoLat: Double = 0.0,
     var geoLon: Double = 0.0
 ) : Parcelable {
 
     constructor(title: PageTitle, imageName: String?, description: String?, geoLat: Double?, geoLon: Double?) : this(title.wikiSite.languageCode,
-        title.namespace, title.text, imageName, description, 0, geoLat ?: 0.0, geoLon ?: 0.0)
+        title.namespace, title.text, imageName, description, geoLat ?: 0.0, geoLon ?: 0.0)
 }
