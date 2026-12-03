@@ -296,8 +296,12 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
             updateProgressBar(false)
         }
         activeTimer.pause()
-        addTimeSpentReading(activeTimer.elapsedSec)
-        activeTimer.reset()
+        // The visit is saved, and given its id, once the page's metadata loads. Until then, its time stays in
+        // the timer to be recorded on a later pause.
+        if ((model.curEntry?.id ?: 0) > 0) {
+            addTimeSpentReading(activeTimer.elapsedSec)
+            activeTimer.reset()
+        }
         pageFragmentLoadState.updateCurrentBackStackItem()
         app.commitTabState()
         val time = if (app.tabList.size >= 1 && !pageFragmentLoadState.backStackEmpty()) System.currentTimeMillis() else 0
