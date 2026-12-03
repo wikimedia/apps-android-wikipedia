@@ -39,7 +39,7 @@ import org.wikipedia.search.interleave.InterleaveSearchAbTest
 import org.wikipedia.search.interleave.InterleaveSearchRepository
 import org.wikipedia.search.interleave.attributionKey
 import org.wikipedia.settings.Prefs
-import kotlin.time.Duration.Companion.milliseconds
+import org.wikipedia.settings.RemoteConfig
 
 class SearchResultsViewModel : ViewModel() {
     private val interleaveSearchAbTest = InterleaveSearchAbTest()
@@ -105,7 +105,7 @@ class SearchResultsViewModel : ViewModel() {
         ExperimentalCoroutinesApi::class
     ) // TODO: revisit if the debounce method changed.
     val searchResultsFlow =
-        combine(_searchTerm.debounce(delayMillis.milliseconds), languageCodeWithInterleaveSearchEnabled, _refreshSearchResults) { term, (lang, isInterleaveEnabled), _ ->
+        combine(_searchTerm.debounce { searchDebounceMillis() }, languageCodeWithInterleaveSearchEnabled, _refreshSearchResults) { term, (lang, isInterleaveEnabled), _ ->
             Triple(term, lang, isInterleaveEnabled)
         }.flatMapLatest { (term, lang, isInterleaveEnabled) ->
             _relevanceRatings.value = emptyMap()
@@ -140,6 +140,15 @@ class SearchResultsViewModel : ViewModel() {
                 )
             }.flow
         }.cachedIn(viewModelScope)
+
+    // Interleaved search sends a semantic search with every lexical one, so it waits longer for typing to settle.
+    private fun searchDebounceMillis(): Long {
+        return if (isInterleaveSearchEnabled.value && invokeSource != Constants.InvokeSource.PLACES) {
+            RemoteConfig.config.semanticSearch.debounceMillis
+        } else {
+            delayMillis
+        }
+    }
 
     fun updateSearchTerm(term: String?) {
         if (_searchTerm.value != term) {

@@ -27,8 +27,8 @@ import org.wikipedia.search.SearchRepository
 import org.wikipedia.search.SearchResult
 import org.wikipedia.search.StandardSearchResults
 import org.wikipedia.settings.Prefs
+import org.wikipedia.settings.RemoteConfig
 import java.io.IOException
-import kotlin.time.Duration.Companion.milliseconds
 
 @RunWith(RobolectricTestRunner::class)
 class InterleaveSearchRepositoryTest {
@@ -104,6 +104,26 @@ class InterleaveSearchRepositoryTest {
     }
 
     @Test
+    fun testListLengthComesFromRemoteConfig() {
+        val lexicalRepository = FakeSearchRepository {
+            StandardSearchResults((1..3).map { searchResult("Lexical $it", SearchResult.SearchResultType.PREFIX, pageId = it) }, continuation = null)
+        }
+        val semanticRepository = FakeSearchRepository {
+            StandardSearchResults((4..6).map { searchResult("Semantic $it", SearchResult.SearchResultType.SEMANTIC, pageId = it) }, continuation = null)
+        }
+        val repository = InterleaveSearchRepository(lexicalRepository, semanticRepository, newSeed = { SEMANTIC_FIRST_SEED },
+            semanticSearchConfig = { RemoteConfig.RemoteConfigSemanticSearch(listLength = 4) })
+
+        val firstPage = search(repository, continuation = null, isPrefixSearch = true)
+        val nextPage = search(repository, continuation = firstPage.continuation, isPrefixSearch = false)
+
+        assertEquals(4, (firstPage.results + nextPage.results).size)
+        assertNull(nextPage.continuation)
+        assertEquals(4, lexicalRepository.lastBatchSize)
+        assertEquals(4, semanticRepository.lastBatchSize)
+    }
+
+    @Test
     fun testFailedLexicalSearchFallsBackToSemanticResults() {
         val semanticResults = listOf(searchResult("Gustave Eiffel", SearchResult.SearchResultType.SEMANTIC, pageId = 3))
         val repository = InterleaveSearchRepository(
@@ -140,7 +160,7 @@ class InterleaveSearchRepositoryTest {
                 delay(10_000)
                 StandardSearchResults(listOf(searchResult("Gustave Eiffel", SearchResult.SearchResultType.SEMANTIC, pageId = 3)), continuation = null)
             },
-            semanticSearchTimeout = 10.milliseconds
+            semanticSearchConfig = { RemoteConfig.RemoteConfigSemanticSearch(timeoutMillis = 10) }
         )
 
         val firstPage = search(repository, continuation = null, isPrefixSearch = true)
@@ -189,7 +209,7 @@ class InterleaveSearchRepositoryTest {
         val repository = InterleaveSearchRepository(
             lexicalRepository = FakeSearchRepository { StandardSearchResults(lexicalResults, continuation = null) },
             semanticRepository = FakeSearchRepository { StandardSearchResults(semanticResults, continuation = null) },
-            semanticSearchTimeout = 10.milliseconds
+            semanticSearchConfig = { RemoteConfig.RemoteConfigSemanticSearch(timeoutMillis = 10) }
         )
         val expectedStates = mapOf(
             InterleaveSearchForcedState.NONE to InterleaveState.FULL,
@@ -269,6 +289,8 @@ class InterleaveSearchRepositoryTest {
     private class FakeSearchRepository(private val searchResults: suspend () -> StandardSearchResults) : SearchRepository<StandardSearchResults> {
         var searchCount = 0
             private set
+        var lastBatchSize = 0
+            private set
 
         override suspend fun search(
             searchTerm: String,
@@ -279,6 +301,7 @@ class InterleaveSearchRepositoryTest {
             isPrefixSearch: Boolean
         ): StandardSearchResults {
             searchCount++
+            lastBatchSize = batchSize
             return searchResults()
         }
     }

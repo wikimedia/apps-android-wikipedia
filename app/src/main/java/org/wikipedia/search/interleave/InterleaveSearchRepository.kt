@@ -15,12 +15,11 @@ import org.wikipedia.search.StandardSearchRepository
 import org.wikipedia.search.StandardSearchResults
 import org.wikipedia.search.semantic.SemanticSearchRepository
 import org.wikipedia.settings.Prefs
+import org.wikipedia.settings.RemoteConfig
 import org.wikipedia.util.log.L
 import retrofit2.HttpException
 import retrofit2.Response
 import java.io.IOException
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * Fetches lexical and semantic results on every first-page load, merges them with [SearchResultsInterleaver],
@@ -33,7 +32,7 @@ class InterleaveSearchRepository(
     private val lexicalRepository: SearchRepository<StandardSearchResults> = StandardSearchRepository(),
     private val semanticRepository: SearchRepository<StandardSearchResults> = SemanticSearchRepository(),
     private val newSeed: () -> ULong = SearchResultsInterleaver::newSeed,
-    private val semanticSearchTimeout: Duration = SEMANTIC_SEARCH_TIMEOUT.milliseconds
+    private val semanticSearchConfig: () -> RemoteConfig.RemoteConfigSemanticSearch = { RemoteConfig.config.semanticSearch }
 ) : SearchRepository<StandardSearchResults> {
     private var mergedSearchResults: MergedSearchResults? = null
 
@@ -65,14 +64,17 @@ class InterleaveSearchRepository(
         languageCode: String,
         invokeSource: Constants.InvokeSource
     ): MergedSearchResults = coroutineScope {
+        val config = semanticSearchConfig()
+        // Each source is asked for a full list, so results found by both cannot leave the merged list short.
+        val listLength = config.listLength
         val forcedState = Prefs.interleaveSearchForcedState
         // Null means semantic search timed out; cancelling it there drops late results, so they never reorder the list.
         val semanticSearch = async {
-            withTimeoutOrNull(semanticSearchTimeout) {
-                searchOrFailure { searchSemantic(searchTerm, languageCode, invokeSource, forcedState) }
+            withTimeoutOrNull(config.timeoutMillis) {
+                searchOrFailure { searchSemantic(searchTerm, languageCode, invokeSource, listLength, forcedState) }
             }
         }
-        val lexicalSearch = searchOrFailure { searchLexical(searchTerm, languageCode, invokeSource, forcedState) }
+        val lexicalSearch = searchOrFailure { searchLexical(searchTerm, languageCode, invokeSource, listLength, forcedState) }
         val semanticSearchResult = semanticSearch.await()
 
         val lexicalError = lexicalSearch.exceptionOrNull()
@@ -85,7 +87,7 @@ class InterleaveSearchRepository(
         val interleaveResult = SearchResultsInterleaver.merge(
             lexicalResults?.results.orEmpty(),
             semanticResults?.results.orEmpty(),
-            LIST_LENGTH,
+            listLength,
             newSeed()
         ) { it.pageId.toLong() }
 
@@ -98,7 +100,7 @@ class InterleaveSearchRepository(
                 semanticSearchResult == null -> InterleaveState.LEXICAL_ONLY_TIMEOUT
                 semanticResults == null -> InterleaveState.LEXICAL_ONLY_ERROR
                 lexicalResults?.results.isNullOrEmpty() -> InterleaveState.SEMANTIC_ONLY
-                interleaveResult.slots.size == LIST_LENGTH -> InterleaveState.FULL
+                interleaveResult.slots.size == listLength -> InterleaveState.FULL
                 else -> InterleaveState.PARTIAL
             },
             lexicalResults = lexicalResults,
@@ -110,13 +112,14 @@ class InterleaveSearchRepository(
         searchTerm: String,
         languageCode: String,
         invokeSource: Constants.InvokeSource,
+        batchSize: Int,
         forcedState: InterleaveSearchForcedState
     ): StandardSearchResults {
         return when (forcedState) {
             InterleaveSearchForcedState.SEMANTIC_ONLY,
             InterleaveSearchForcedState.BOTH_EMPTY -> StandardSearchResults(emptyList(), continuation = null)
             InterleaveSearchForcedState.BOTH_FAILED -> throw IOException("Forced lexical search failure")
-            else -> lexicalRepository.search(searchTerm, languageCode, invokeSource, batchSize = RESULTS_PER_SEARCH)
+            else -> lexicalRepository.search(searchTerm, languageCode, invokeSource, batchSize = batchSize)
         }
     }
 
@@ -124,6 +127,7 @@ class InterleaveSearchRepository(
         searchTerm: String,
         languageCode: String,
         invokeSource: Constants.InvokeSource,
+        batchSize: Int,
         forcedState: InterleaveSearchForcedState
     ): StandardSearchResults {
         return when (forcedState) {
@@ -132,7 +136,7 @@ class InterleaveSearchRepository(
             InterleaveSearchForcedState.BOTH_FAILED -> throw IOException("Forced semantic search failure")
             InterleaveSearchForcedState.SEMANTIC_RATE_LIMIT -> throw HttpException(Response.error<Unit>(429, "".toResponseBody()))
             InterleaveSearchForcedState.BOTH_EMPTY -> StandardSearchResults(emptyList(), continuation = null)
-            else -> semanticRepository.search(searchTerm, languageCode, invokeSource, batchSize = RESULTS_PER_SEARCH)
+            else -> semanticRepository.search(searchTerm, languageCode, invokeSource, batchSize = batchSize)
         }
     }
 
@@ -169,12 +173,4 @@ class InterleaveSearchRepository(
         val lexicalResults: StandardSearchResults?,
         val semanticResults: StandardSearchResults?
     )
-
-    companion object {
-        // TODO: replace with the remote config value.
-        private const val LIST_LENGTH = 10
-        private const val RESULTS_PER_SEARCH = 10
-        // TODO: replace with the remote config value once T445336 settles it.
-        private const val SEMANTIC_SEARCH_TIMEOUT = 5000L
-    }
 }

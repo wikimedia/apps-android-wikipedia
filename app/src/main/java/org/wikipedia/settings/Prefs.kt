@@ -1067,6 +1067,11 @@ object Prefs {
         get() = PrefsIoUtil.getBoolean(R.string.preference_key_interleave_search_is_test_active, false)
         set(value) = PrefsIoUtil.setBoolean(R.string.preference_key_interleave_search_is_test_active, value)
 
+    // A value in [0, 1) generated once per install; -1 means it has not been generated yet.
+    var interleaveSearchEnrollmentValue
+        get() = PrefsIoUtil.getFloat(R.string.preference_key_interleave_search_enrollment_value, -1f)
+        set(value) = PrefsIoUtil.setFloat(R.string.preference_key_interleave_search_enrollment_value, value)
+
     var interleaveSearchForcedState
         get() = InterleaveSearchForcedState.entries.find { it.name == PrefsIoUtil.getString(R.string.preference_key_interleave_search_forced_state, null) }
             ?: InterleaveSearchForcedState.NONE

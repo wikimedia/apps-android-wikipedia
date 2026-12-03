@@ -5,9 +5,14 @@ import org.wikipedia.WikipediaApp
 import org.wikipedia.analytics.ABTest
 import org.wikipedia.analytics.testkitchen.TestKitchenAdapter
 import org.wikipedia.settings.Prefs
+import org.wikipedia.settings.PrefsIoUtil
 import org.wikipedia.settings.RemoteConfig
+import kotlin.random.Random
 
-class InterleaveSearchAbTest : ABTest("semantic-search-phase-2-interleave", GROUP_SIZE_2) {
+class InterleaveSearchAbTest(
+    private val semanticSearchConfig: () -> RemoteConfig.RemoteConfigSemanticSearch = { RemoteConfig.config.semanticSearch },
+    private val newEnrollmentValue: () -> Float = { Random.nextFloat() }
+) : ABTest("semantic-search-phase-2-interleave", GROUP_SIZE_2) {
     override fun getGroupName(): String {
         return when (group) {
             GROUP_2 -> "treatment"
@@ -16,7 +21,36 @@ class InterleaveSearchAbTest : ABTest("semantic-search-phase-2-interleave", GROU
     }
 
     private fun isTestActive(): Boolean {
-        return Prefs.interleaveSearchIsTestActive || RemoteConfig.config.androidv1?.semanticSearchEnabledv2 ?: false
+        return Prefs.interleaveSearchIsTestActive || semanticSearchConfig().enabled
+    }
+
+    private val isGroupAssigned get() = PrefsIoUtil.getInt(preferenceKey, -1) != -1
+
+    // A value outside 0-1, such as 20 meant as 20%, enrolls nobody, because enrollment cannot be undone.
+    private val enrollmentPercentage get() = semanticSearchConfig().enrollmentPercentage.takeIf { it in 0.0..1.0 } ?: 0.0
+
+    private val enrollmentValue: Float
+        get() {
+            if (Prefs.interleaveSearchEnrollmentValue < 0f) {
+                Prefs.interleaveSearchEnrollmentValue = newEnrollmentValue()
+            }
+            return Prefs.interleaveSearchEnrollmentValue
+        }
+
+    /**
+     * Only the share of users given by the remote enrollment percentage takes part in the test, and enrolled users
+     * are then split between control and treatment. Because each install keeps the same enrollment value, raising
+     * the percentage enrolls new users without moving existing ones, and lowering it never un-enrolls anyone.
+     */
+    fun isUserEnrolled(): Boolean {
+        if (isGroupAssigned) {
+            return true
+        }
+        if (!Prefs.interleaveSearchIsTestActive && enrollmentValue >= enrollmentPercentage) {
+            return false
+        }
+        // Reading the group assigns and persists it, which keeps the user enrolled from now on.
+        return group in 0 until groupCount
     }
 
     private fun isTestGroupUser(): Boolean {
@@ -24,17 +58,15 @@ class InterleaveSearchAbTest : ABTest("semantic-search-phase-2-interleave", GROU
     }
 
     private fun isLanguageSupported(languageCode: String?): Boolean {
-        return Prefs.interleaveSearchLanguageOverride || supportedLanguages.any { it.equals(languageCode, true) }
+        return Prefs.interleaveSearchLanguageOverride || semanticSearchConfig().languages.any { it.equals(languageCode, true) }
     }
 
-    private val supportedLanguages = RemoteConfig.config.androidv1?.semanticSearchLanguagesv2.orEmpty()
-
     fun isInterleaveSearchSettingVisible(): Boolean {
-        return isTestActive() && isTestGroupUser()
+        return isTestActive() && isUserEnrolled() && isTestGroupUser()
     }
 
     fun isInterleaveSearchEligible(languageCode: String?): Boolean {
-        return isTestActive() && isLanguageSupported(languageCode)
+        return isTestActive() && isLanguageSupported(languageCode) && isUserEnrolled()
     }
 
     fun isInterleaveSearchEnabled(languageCode: String?): Boolean {
