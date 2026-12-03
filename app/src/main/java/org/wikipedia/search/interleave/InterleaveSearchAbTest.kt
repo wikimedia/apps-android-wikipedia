@@ -26,6 +26,9 @@ class InterleaveSearchAbTest(
 
     private val isGroupAssigned get() = PrefsIoUtil.getInt(preferenceKey, -1) != -1
 
+    // A value outside 0-1, such as 20 meant as 20%, enrolls nobody, because enrollment cannot be undone.
+    private val enrollmentPercentage get() = semanticSearchConfig().enrollmentPercentage.takeIf { it in 0.0..1.0 } ?: 0.0
+
     private val enrollmentValue: Float
         get() {
             if (Prefs.interleaveSearchEnrollmentValue < 0f) {
@@ -43,7 +46,7 @@ class InterleaveSearchAbTest(
         if (isGroupAssigned) {
             return true
         }
-        if (!Prefs.interleaveSearchIsTestActive && enrollmentValue >= semanticSearchConfig().enrollmentPercentage) {
+        if (!Prefs.interleaveSearchIsTestActive && enrollmentValue >= enrollmentPercentage) {
             return false
         }
         // Reading the group assigns and persists it, which keeps the user enrolled from now on.

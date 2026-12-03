@@ -54,6 +54,15 @@ class InterleaveSearchAbTestTest {
     }
 
     @Test
+    fun testEnrollmentPercentageAboveOneEnrollsNobody() {
+        enrollmentPercentage = 20.0
+        val abTest = abTest(enrollmentValue = 0.1f)
+
+        assertFalse(abTest.isUserEnrolled())
+        assertEquals(-1, assignedGroup(abTest))
+    }
+
+    @Test
     fun testRaisingEnrollmentPercentageEnrollsPreviouslyExcludedUser() {
         val abTest = abTest(enrollmentValue = 0.29f)
         assertFalse(abTest.isUserEnrolled())
