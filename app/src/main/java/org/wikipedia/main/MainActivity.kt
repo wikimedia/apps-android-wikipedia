@@ -45,6 +45,7 @@ class MainActivity : SingleFragmentActivity<MainFragment>(), MainFragment.Callba
 
     private var statusBarInsets = Insets.NONE
     private var navBarInsets = Insets.NONE
+    private var displayCutoutInsets = Insets.NONE
     private var controlNavTabInFragment = false
     private val onboardingLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         val fragment = fragment.currentFragment
@@ -74,6 +75,7 @@ class MainActivity : SingleFragmentActivity<MainFragment>(), MainFragment.Callba
             val insetsCompat = WindowInsetsCompat.toWindowInsetsCompat(windowInsets, view)
             statusBarInsets = insetsCompat.getInsets(WindowInsetsCompat.Type.statusBars())
             navBarInsets = insetsCompat.getInsets(WindowInsetsCompat.Type.navigationBars())
+            displayCutoutInsets = insetsCompat.getInsets(WindowInsetsCompat.Type.displayCutout())
             applyInsets()
             WindowInsetsCompat.CONSUMED.toWindowInsets()!!
         }
@@ -143,15 +145,17 @@ class MainActivity : SingleFragmentActivity<MainFragment>(), MainFragment.Callba
     }
 
     private fun applyInsets() {
+        val rootLeftPadding = statusBarInsets.left + navBarInsets.left
         binding.root.updatePadding(
             top = if (fragment.currentFragment is HomeFragment) 0 else statusBarInsets.top + navBarInsets.top,
-            left = statusBarInsets.left + navBarInsets.left,
-            right = statusBarInsets.right + navBarInsets.right
+            left = rootLeftPadding,
+            right = maxOf(statusBarInsets.right + navBarInsets.right, displayCutoutInsets.right)
         )
         fragment.binding.mainNavTabContainer.updatePadding(
             bottom = statusBarInsets.bottom + navBarInsets.bottom
         )
         binding.mainNavRailContainer.updatePadding(
+            left = (displayCutoutInsets.left - rootLeftPadding).coerceAtLeast(0),
             top = if (fragment.currentFragment is HomeFragment) statusBarInsets.top + navBarInsets.top else 0,
             bottom = statusBarInsets.bottom + navBarInsets.bottom
         )
@@ -161,6 +165,7 @@ class MainActivity : SingleFragmentActivity<MainFragment>(), MainFragment.Callba
         val wrapper = ContextThemeWrapper(this, theme.resourceId)
         val paperColor = ResourceUtil.getThemedColor(wrapper, R.attr.paper_color)
         fragment.navigationState.theme = theme
+        binding.root.setBackgroundColor(paperColor)
         fragment.binding.mainNavTabContainer.setBackgroundColor(paperColor)
         binding.mainNavRailContainer.setBackgroundColor(paperColor)
         setNavigationBarColor(paperColor)
