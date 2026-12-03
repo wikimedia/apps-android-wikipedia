@@ -14,7 +14,7 @@ class ClientErrorEvent {
             stackTrace = throwable.stackTrace.take(2).joinToString(","),
             errorContext = ErrorContext(
                 appInstallId = WikipediaApp.instance.appInstallID,
-                component = "androidapp"
+                component = COMPONENT_NAME
             )
         ))
     }
@@ -31,7 +31,7 @@ class ClientErrorEvent {
             ),
             errorContext = ErrorContext(
                 appInstallId = WikipediaApp.instance.appInstallID,
-                component = "androidapp"
+                component = COMPONENT_NAME
             )
         ))
     }
@@ -62,4 +62,8 @@ class ClientErrorEvent {
         @SerialName("app_install_id") private val appInstallId: String? = null,
         private val component: String? = null
     )
+
+    companion object {
+        private const val COMPONENT_NAME = "androidapp"
+    }
 }
