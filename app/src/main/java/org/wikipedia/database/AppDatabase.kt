@@ -422,7 +422,10 @@ abstract class AppDatabase : RoomDatabase() {
                         "PRIMARY KEY (lang, namespace, apiTitle)" +
                         ")")
                 db.execSQL("INSERT INTO ArticleTimeSpent (lang, namespace, apiTitle, totalTimeSpentSec, visitCount, latestId)" +
-                        " SELECT HistoryEntry.lang, HistoryEntry.namespace, HistoryEntry.apiTitle, MAX(PageImage.timeSpentSec), COUNT(*), MAX(HistoryEntry.id)" +
+                        " SELECT HistoryEntry.lang, HistoryEntry.namespace, HistoryEntry.apiTitle, MAX(PageImage.timeSpentSec), COUNT(*)," +
+                        "  (SELECT Latest.id FROM HistoryEntry AS Latest" +
+                        "   WHERE Latest.lang = HistoryEntry.lang AND Latest.namespace = HistoryEntry.namespace AND Latest.apiTitle = HistoryEntry.apiTitle" +
+                        "   ORDER BY Latest.timestamp DESC, Latest.id DESC LIMIT 1)" +
                         " FROM HistoryEntry" +
                         " INNER JOIN PageImage ON (HistoryEntry.lang = PageImage.lang AND HistoryEntry.namespace = PageImage.namespace AND HistoryEntry.apiTitle = PageImage.apiTitle)" +
                         " WHERE PageImage.timeSpentSec > 0" +

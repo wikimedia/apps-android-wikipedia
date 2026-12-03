@@ -38,6 +38,11 @@ class Migration35To36Test {
             insertHistoryEntry(db, id = 7, apiTitle = "Foo", namespace = "Talk", timestamp = 7000)
             insertPageImage(db, apiTitle = "Foo", namespace = "Talk", timeSpentSec = 7)
 
+            // Visits whose ids aren't in timestamp order; the remainder goes to the latest by timestamp (id 8).
+            insertHistoryEntry(db, id = 8, apiTitle = "Quux", timestamp = 9000)
+            insertHistoryEntry(db, id = 9, apiTitle = "Quux", timestamp = 8000)
+            insertPageImage(db, apiTitle = "Quux", timeSpentSec = 11)
+
             // An article whose visits were all deleted from history.
             insertPageImage(db, apiTitle = "Deleted", timeSpentSec = 500)
         }
@@ -49,7 +54,7 @@ class Migration35To36Test {
                     timeSpentById[cursor.getLong(0)] = cursor.getInt(1)
                 }
             }
-            assertEquals(mapOf(1L to 33, 2L to 33, 3L to 34, 4L to 42, 5L to 0, 6L to 0, 7L to 7), timeSpentById)
+            assertEquals(mapOf(1L to 33, 2L to 33, 3L to 34, 4L to 42, 5L to 0, 6L to 0, 7L to 7, 8L to 6, 9L to 5), timeSpentById)
 
             db.query("SELECT imageName FROM PageImage WHERE apiTitle = 'Foo' AND namespace = ''").use { cursor ->
                 cursor.moveToFirst()
@@ -57,7 +62,7 @@ class Migration35To36Test {
             }
             db.query("SELECT COUNT(*) FROM PageImage").use { cursor ->
                 cursor.moveToFirst()
-                assertEquals(5, cursor.getInt(0))
+                assertEquals(6, cursor.getInt(0))
             }
             db.query("SELECT name FROM pragma_table_info('PageImage')").use { cursor ->
                 val columns = mutableListOf<String>()
