@@ -188,8 +188,8 @@ class AppDatabaseTests {
 
         historyEntryDao.addTimeSpent(firstVisit, 30)
         historyEntryDao.addTimeSpent(firstVisit, 15)
-        // Not yet given its id, so it's matched by its other fields.
-        historyEntryDao.addTimeSpent(HistoryEntry(authority = "en.wikipedia.org", lang = "en", apiTitle = "Foo", displayTitle = "Foo", timestamp = secondVisit.timestamp), 5)
+        // Carries another visit's id, which doesn't affect which visit is credited.
+        historyEntryDao.addTimeSpent(HistoryEntry(authority = "en.wikipedia.org", lang = "en", apiTitle = "Foo", displayTitle = "Foo", id = firstVisit.id, timestamp = secondVisit.timestamp), 5)
         // Doesn't match any saved visit.
         historyEntryDao.addTimeSpent(HistoryEntry(authority = "en.wikipedia.org", lang = "en", apiTitle = "Foo", displayTitle = "Foo", timestamp = Date(0)), 100)
 

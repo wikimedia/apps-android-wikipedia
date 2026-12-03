@@ -83,23 +83,15 @@ interface HistoryEntryDao {
     @Query("SELECT * FROM HistoryEntry ORDER BY timestamp DESC LIMIT 1")
     suspend fun getMostRecentEntry(): HistoryEntry?
 
-    @Query("UPDATE HistoryEntry SET timeSpentSec = timeSpentSec + :timeSpentSec WHERE id = :id")
-    suspend fun addTimeSpentById(id: Long, timeSpentSec: Int): Int
-
     @Query("UPDATE HistoryEntry SET timeSpentSec = timeSpentSec + :timeSpentSec WHERE authority = :authority AND lang = :lang AND namespace = :namespace AND apiTitle = :apiTitle AND timestamp = :timestamp")
     suspend fun addTimeSpentByVisit(authority: String, lang: String, namespace: String, apiTitle: String, timestamp: Long, timeSpentSec: Int): Int
 
-    // The entry's id is assigned asynchronously after it's first saved, so fall back to the fields that
-    // identify the same visit in upsert().
-    @Transaction
+    // The visit is matched by its fields rather than its id, since the id is assigned asynchronously after the
+    // entry is first saved.
     suspend fun addTimeSpent(entry: HistoryEntry, timeSpentSec: Int) {
-        if (timeSpentSec <= 0) {
-            return
+        if (timeSpentSec > 0) {
+            addTimeSpentByVisit(entry.authority, entry.lang, entry.namespace, entry.apiTitle, entry.timestamp.time, timeSpentSec)
         }
-        if (entry.id > 0 && addTimeSpentById(entry.id, timeSpentSec) > 0) {
-            return
-        }
-        addTimeSpentByVisit(entry.authority, entry.lang, entry.namespace, entry.apiTitle, entry.timestamp.time, timeSpentSec)
     }
 
     // Article visits per local hour of the day. Hours without any visits are left out.

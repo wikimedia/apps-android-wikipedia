@@ -288,9 +288,8 @@ class PageFragmentLoadState(private var model: PageViewModel,
 
                 MainScope().launch {
                     // Insert and/or update this history entry in the DB
-                    AppDatabase.instance.historyEntryDao().upsert(entry).run {
-                        model.curEntry?.id = this
-                    }
+                    // Assigned to this entry rather than model.curEntry, which may be a newer page by now.
+                    entry.id = AppDatabase.instance.historyEntryDao().upsert(entry)
 
                     // Update metadata in the DB
                     AppDatabase.instance.pageImagesDao().upsertForMetadata(entry, title.thumbUrl, title.description, pageSummary?.coordinates?.latitude, pageSummary?.coordinates?.longitude)
