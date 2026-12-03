@@ -124,8 +124,21 @@ interface HistoryEntryDao {
         }
     }
 
+    @Query("SELECT * FROM HistoryEntry WHERE authority = :authority AND lang = :lang AND namespace = :namespace AND apiTitle = :apiTitle")
+    suspend fun findAllVisitsBy(authority: String, lang: String, namespace: String, apiTitle: String): List<HistoryEntry>
+
     suspend fun delete(entry: HistoryEntry) {
         deleteBy(entry.authority, entry.lang, entry.namespace, entry.apiTitle)
+    }
+
+    // Deletes every visit to the articles of the given entries, and returns the deleted visits so that they can be restored.
+    @Transaction
+    suspend fun deleteAllVisits(entries: List<HistoryEntry>): List<HistoryEntry> {
+        return entries.flatMap { entry ->
+            findAllVisitsBy(entry.authority, entry.lang, entry.namespace, entry.apiTitle).also {
+                delete(entry)
+            }
+        }
     }
 
     @Transaction

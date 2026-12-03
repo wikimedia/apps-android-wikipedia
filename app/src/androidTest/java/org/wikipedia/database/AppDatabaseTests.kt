@@ -226,6 +226,24 @@ class AppDatabaseTests {
         assertEquals(listOf("Bar", "Foo"), longestReadOnDay.map { it.displayTitle })
     }
 
+    @Test
+    fun testDeleteAllVisitsCanBeRestored() = runBlocking {
+        insertVisit(LocalDate.of(2026, 3, 1), "Foo", timeSpentSec = 600)
+        insertVisit(LocalDate.of(2026, 3, 8), "Foo", timeSpentSec = 60)
+        insertVisit(LocalDate.of(2026, 3, 9), "Bar", timeSpentSec = 120)
+        val start = millisAtNoon(LocalDate.of(2026, 2, 1))
+        val end = millisAtNoon(LocalDate.of(2026, 4, 1))
+        val latestFooVisit = historyEntryDao.findEntryBy("en.wikipedia.org", "en", "Foo", millisAtNoon(LocalDate.of(2026, 3, 8)))!!
+
+        val deletedVisits = historyEntryDao.deleteAllVisits(listOf(latestFooVisit))
+        assertEquals(2, deletedVisits.size)
+        assertEquals(120L, historyEntryDao.getTimeSpentBetween(start, end))
+
+        historyEntryDao.insert(deletedVisits)
+        assertEquals(780L, historyEntryDao.getTimeSpentBetween(start, end))
+        assertEquals(3, historyEntryDao.getHistoryCount())
+    }
+
     private suspend fun insertVisit(date: LocalDate, apiTitle: String, timeSpentSec: Int, hour: Int = 12) {
         historyEntryDao.insertEntry(
             HistoryEntry(
