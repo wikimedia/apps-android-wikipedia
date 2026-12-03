@@ -73,7 +73,7 @@ class YearInReviewOnboardingActivity : BaseActivity() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.CREATED) {
                 viewModel.uiState.collectLatest {
-                    if (it is UiState.Success && it.data.first) {
+                    if (it is UiState.Success) {
                         submitInteraction(it.data.second.isDataRich, action = "impression")
                     }
                     if (it is UiState.Error && it.error is MwNotLoggedInException) {
