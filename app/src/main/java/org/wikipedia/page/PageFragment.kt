@@ -168,7 +168,6 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
     private lateinit var bridge: CommunicationBridge
     private lateinit var leadImagesHandler: LeadImagesHandler
     private lateinit var pageFragmentLoadState: PageFragmentLoadState
-    private lateinit var pageLoadMaskHandler: PageLoadMaskHandler
     private lateinit var bottomBarHideHandler: ViewHideHandler
     internal var articleInteractionEvent: ArticleInteractionEvent? = null
     private var pageRefreshed = false
@@ -255,7 +254,6 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
         editHandler = EditHandler(this, bridge)
         sidePanelHandler = SidePanelHandler(this, bridge)
         leadImagesHandler = LeadImagesHandler(this, webView, binding.pageHeaderView, callback())
-        pageLoadMaskHandler = PageLoadMaskHandler(binding.pageLoadMask, listOf(webView, binding.pageHeaderView)) { updateProgressBar(false) }
         shareHandler = ShareHandler(this, bridge)
         pageFragmentLoadState = PageFragmentLoadState(model, this, webView, bridge, leadImagesHandler, currentTab)
 
@@ -405,6 +403,12 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
 
             override val linkHandler get() = this@PageFragment.linkHandler
 
+            override fun onPageCommitVisible(view: WebView, url: String) {
+                if (isAdded) {
+                    leadImagesHandler.onPageContentVisible()
+                }
+            }
+
             override fun onPageFinished(view: WebView, url: String) {
                 bridge.evaluateImmediate("(function() { return (typeof pcs !== 'undefined'); })();") { pcsExists ->
                     if (!isAdded) {
@@ -422,7 +426,6 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
                             bridge.execute(JavaScriptActionHandler.mobileWebSetDarkMode())
                         }
                         onPageSetupEvent()
-                        pageLoadMaskHandler.onWebContentReady()
                         bridge.onMetadataReady()
                         bridge.onPcsReady()
                         bridge.execute(JavaScriptActionHandler.mobileWebChromeShim(DimenUtil.roundedPxToDp(((requireActivity() as AppCompatActivity).supportActionBar?.height ?: 0).toFloat()),
@@ -464,6 +467,7 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
         }
         updateProgressBar(false)
         webView.visibility = View.VISIBLE
+        leadImagesHandler.onPageContentVisible()
         bridge.evaluate(JavaScriptActionHandler.getRevision()) { value ->
             if (!isAdded || value == null || value == "null") {
                 return@evaluate
@@ -595,8 +599,7 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
     }
 
     private fun updateProgressBar(visible: Boolean) {
-        // Never hide the progress bar while the page is still covered, so that it doesn't look blank.
-        callback()?.onPageUpdateProgressBar(visible || pageLoadMaskHandler.isCovering)
+        callback()?.onPageUpdateProgressBar(visible)
     }
 
     private fun startLangLinksActivity() {
@@ -792,7 +795,6 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
             if (!isAdded) {
                 return@addListener
             }
-            notifyWebContentReadyAfterMarginsRender()
             bridge.onPcsReady()
             articleInteractionEvent?.logLoaded()
             callback()?.onPageLoadComplete()
@@ -951,7 +953,6 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
 
     fun onPageMetadataLoaded(redirectedFrom: String? = null, editCount: Int = -1) {
         this.editCount = editCount
-        pageLoadMaskHandler.onMetadataReady()
         updateQuickActionsAndMenuOptions()
         if (model.page == null) {
             return
@@ -989,34 +990,11 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
 
         maybeShowAnnouncement()
 
+        bridge.onMetadataReady()
         // Explicitly set the top margin (even though it might have already been set in the setup
         // handler), since the page metadata might have altered the lead image display state.
-        // These are queued before marking the metadata as ready, so that they are flushed ahead of
-        // the pending evaluation that reveals the page.
         bridge.execute(JavaScriptActionHandler.setTopMargin(leadImagesHandler.topMargin))
         bridge.execute(JavaScriptActionHandler.setFooter(model))
-        bridge.onMetadataReady()
-    }
-
-    fun onLeadImageLoadFinished() {
-        pageLoadMaskHandler.onLeadImageReady()
-    }
-
-    private fun notifyWebContentReadyAfterMarginsRender() {
-        // The bridge runs this only once both PCS and the page metadata are ready, after any queued
-        // margin updates, and the visual state callback then waits until those updates are drawn.
-        bridge.evaluate(WEB_CONTENT_RENDERED_PROBE) {
-            if (!isAdded) {
-                return@evaluate
-            }
-            webView.postVisualStateCallback(0, object : WebView.VisualStateCallback() {
-                override fun onComplete(requestId: Long) {
-                    if (isAdded) {
-                        pageLoadMaskHandler.onWebContentReady()
-                    }
-                }
-            })
-        }
     }
 
     fun openInNewBackgroundTab(title: PageTitle, entry: HistoryEntry) {
@@ -1106,10 +1084,7 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
         pageRefreshed = isRefresh
         references = null
         revision = 0
-        // Hide the previous article's lead image, so that it can't appear over the new article's
-        // content if the content is revealed before the new page summary arrives.
-        leadImagesHandler.hide()
-        pageLoadMaskHandler.onLoadStarted(waitForScrollRestore = stagedScrollY > 0)
+        leadImagesHandler.onPageLoadStarted()
         pageFragmentLoadState.load(pushBackStack)
         scrollTriggerListener.stagedScrollY = stagedScrollY
     }
@@ -1247,7 +1222,6 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
                 pageRefreshed = false
             }
             hidePageContent()
-            pageLoadMaskHandler.onLoadFailed()
             bridge.onMetadataReady()
             if (binding.pageError.visibility != View.VISIBLE) {
                 binding.pageError.setError(caught, it)
@@ -1398,7 +1372,6 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
             if (stagedScrollY > 0 && contentHeight * DimenUtil.densityScalar - webView.height > stagedScrollY) {
                 webView.scrollY = stagedScrollY
                 stagedScrollY = 0
-                pageLoadMaskHandler.onScrollRestored()
             }
         }
     }
@@ -1567,7 +1540,6 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
 
     companion object {
         private const val ARG_THEME_CHANGE_SCROLLED = "themeChangeScrolled"
-        private const val WEB_CONTENT_RENDERED_PROBE = "true"
         private val REFRESH_SPINNER_ADDITIONAL_OFFSET = (16 * DimenUtil.densityScalar).toInt()
     }
 }

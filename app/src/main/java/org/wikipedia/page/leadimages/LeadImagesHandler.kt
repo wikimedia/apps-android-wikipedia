@@ -40,7 +40,6 @@ import org.wikipedia.util.StringUtil
 import org.wikipedia.util.log.L
 import org.wikipedia.views.ObservableWebView
 import org.wikipedia.views.SurveyDialog
-import org.wikipedia.views.imageservice.ImageLoadListener
 
 class LeadImagesHandler(private val parentFragment: PageFragment,
                         webView: ObservableWebView,
@@ -60,8 +59,12 @@ class LeadImagesHandler(private val parentFragment: PageFragment,
     private val page get() = parentFragment.page
     private val activity get() = parentFragment.requireActivity()
     private var handlerJob: Job? = null
+    private var isWaitingForPageContent = false
+    private var isLeadImageLoadPending = false
+    private var displayedPageTitle: PageTitle? = null
 
-    private val isLeadImageEnabled get() = Prefs.isImageDownloadEnabled && !DimenUtil.isLandscape(activity) && displayHeightDp >= MIN_SCREEN_HEIGHT_DP && !isMainPage && !leadImageUrl.isNullOrEmpty()
+    private val canShowLeadImage get() = Prefs.isImageDownloadEnabled && !DimenUtil.isLandscape(activity) && displayHeightDp >= MIN_SCREEN_HEIGHT_DP
+    private val isLeadImageEnabled get() = canShowLeadImage && !isMainPage && !leadImageUrl.isNullOrEmpty()
     private val leadImageWidth get() = page?.leadImageWidth ?: pageHeaderView.imageView.width
     private val leadImageHeight get() = page?.leadImageHeight ?: pageHeaderView.imageView.height
 
@@ -288,7 +291,46 @@ class LeadImagesHandler(private val parentFragment: PageFragment,
     }
 
     fun hide() {
+        isWaitingForPageContent = false
+        isLeadImageLoadPending = false
+        displayedPageTitle = null
         pageHeaderView.hide()
+    }
+
+    /**
+     * Keeps the header in sync with what the WebView is showing: the previous article keeps its
+     * own lead image until the new article's content replaces it, so that neither the previous
+     * nor the new lead image appears on top of the wrong article.
+     */
+    fun onPageLoadStarted() {
+        isWaitingForPageContent = true
+        isLeadImageLoadPending = false
+    }
+
+    fun onPageContentVisible() {
+        if (!isWaitingForPageContent) {
+            return
+        }
+        isWaitingForPageContent = false
+        if (isLeadImageLoadPending) {
+            loadLeadImage()
+        } else if (title != displayedPageTitle) {
+            showPlaceholderUntilPageLoaded()
+        }
+    }
+
+    private fun showPlaceholderUntilPageLoaded() {
+        dispose()
+        displayedPageTitle = null
+        pageHeaderView.callToActionText = null
+        initDisplayDimensions()
+        if (canShowLeadImage && !parentFragment.model.shouldLoadAsMobileWeb) {
+            // The new content reserves room for a lead image until the page summary arrives, so
+            // fill that room with a placeholder rather than keep showing the previous article's image.
+            pageHeaderView.showImagePlaceholder()
+        } else {
+            pageHeaderView.hideImage()
+        }
     }
 
     fun refreshCallToActionVisibility() {
@@ -304,32 +346,22 @@ class LeadImagesHandler(private val parentFragment: PageFragment,
     }
 
     fun loadLeadImage() {
+        if (isWaitingForPageContent) {
+            isLeadImageLoadPending = true
+            return
+        }
+        isLeadImageLoadPending = false
+        displayedPageTitle = title
         val url = leadImageUrl
         initDisplayDimensions()
         if (page != null && !isMainPage && !url.isNullOrEmpty() && isLeadImageEnabled) {
             pageHeaderView.show()
-            pageHeaderView.loadImage(url, object : ImageLoadListener {
-                override fun onSuccess(image: Any, width: Int, height: Int) {
-                    notifyLeadImageLoadFinished(url)
-                }
-
-                override fun onError(error: Throwable) {
-                    notifyLeadImageLoadFinished(url)
-                }
-            })
+            pageHeaderView.loadImage(url)
             updateCallToAction()
         } else {
             pageHeaderView.loadImage(null)
-            parentFragment.onLeadImageLoadFinished()
         }
         parentFragment.updateMessageCardHeight()
-    }
-
-    private fun notifyLeadImageLoadFinished(requestedUrl: String) {
-        // Ignore a late result for an image that belongs to a previously loaded page.
-        if (parentFragment.isAdded && requestedUrl == leadImageUrl) {
-            parentFragment.onLeadImageLoadFinished()
-        }
     }
 
     fun openImageInGallery(language: String?) {

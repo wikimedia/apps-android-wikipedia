@@ -24,7 +24,7 @@ import org.wikipedia.util.GradientUtil
 import org.wikipedia.util.ResourceUtil
 import org.wikipedia.views.LinearLayoutOverWebView
 import org.wikipedia.views.ObservableWebView
-import org.wikipedia.views.imageservice.ImageLoadListener
+import org.wikipedia.views.imageservice.ImageService
 import java.util.Date
 
 class PageHeaderView(context: Context, attrs: AttributeSet? = null) : LinearLayoutOverWebView(context, attrs), ObservableWebView.OnScrollChangeListener {
@@ -131,14 +131,19 @@ class PageHeaderView(context: Context, attrs: AttributeSet? = null) : LinearLayo
         }
     }
 
-    fun loadImage(url: String?, listener: ImageLoadListener? = null) {
+    fun loadImage(url: String?) {
         maybeShowDonationReminderCard()
         if (url.isNullOrEmpty()) {
             hideImage()
         } else {
             showImage()
-            binding.viewPageHeaderImage.loadImage(url.toUri(), listener)
+            binding.viewPageHeaderImage.loadImage(url.toUri())
         }
+    }
+
+    fun showImagePlaceholder() {
+        showImage()
+        ImageService.loadImage(binding.viewPageHeaderImage, null)
     }
 
     private fun updateDonationReminderCardContent(config: DonationReminderConfig?) {
