@@ -59,7 +59,8 @@ class LeadImagesHandler(private val parentFragment: PageFragment,
     private val page get() = parentFragment.page
     private val activity get() = parentFragment.requireActivity()
     private var handlerJob: Job? = null
-    private var isWaitingForPageContent = false
+    private var pageContentState = PageContentState.SHOWN
+    private val isWaitingForPageContent get() = pageContentState != PageContentState.SHOWN
     private var isLeadImageLoadPending = false
     private var displayedPageTitle: PageTitle? = null
 
@@ -291,7 +292,7 @@ class LeadImagesHandler(private val parentFragment: PageFragment,
     }
 
     fun hide() {
-        isWaitingForPageContent = false
+        pageContentState = PageContentState.SHOWN
         isLeadImageLoadPending = false
         displayedPageTitle = null
         pageHeaderView.hide()
@@ -303,19 +304,41 @@ class LeadImagesHandler(private val parentFragment: PageFragment,
      * nor the new lead image appears on top of the wrong article.
      */
     fun onPageLoadStarted() {
-        isWaitingForPageContent = true
+        pageContentState = PageContentState.AWAITING_REQUEST
         isLeadImageLoadPending = false
     }
 
+    fun onPageContentRequested() {
+        if (isWaitingForPageContent) {
+            pageContentState = PageContentState.REQUESTED
+        }
+    }
+
+    /**
+     * WebViewClient callbacks arrive in order, so once the requested content has started loading,
+     * any later commit belongs to it rather than to the previous article.
+     */
+    fun onPageNavigationStarted() {
+        if (pageContentState == PageContentState.REQUESTED) {
+            pageContentState = PageContentState.STARTED
+        }
+    }
+
     fun onPageContentVisible() {
-        if (!isWaitingForPageContent) {
+        if (pageContentState != PageContentState.STARTED) {
             return
         }
-        isWaitingForPageContent = false
-        if (isLeadImageLoadPending) {
+        pageContentState = PageContentState.SHOWN
+        // Without the page summary the header would collapse and then grow again once it arrives,
+        // unless the page is never given a lead image anyway.
+        if (isLeadImageLoadPending && (page != null || parentFragment.model.shouldLoadAsMobileWeb)) {
             loadLeadImage()
-        } else if (title != displayedPageTitle) {
-            showPlaceholderUntilPageLoaded()
+            parentFragment.updateHeaderTopMargin()
+        } else {
+            isLeadImageLoadPending = false
+            if (title != displayedPageTitle) {
+                showPlaceholderUntilPageLoaded()
+            }
         }
     }
 
@@ -365,6 +388,9 @@ class LeadImagesHandler(private val parentFragment: PageFragment,
     }
 
     fun openImageInGallery(language: String?) {
+        if (isWaitingForPageContent || displayedPageTitle != title) {
+            return
+        }
         if (isLeadImageEnabled) {
             page?.leadImageName?.let { imageName ->
                 title?.let {
@@ -386,6 +412,13 @@ class LeadImagesHandler(private val parentFragment: PageFragment,
         callToActionSourceSummary = null
         callToActionTargetSummary = null
         callToActionIsTranslation = false
+    }
+
+    private enum class PageContentState {
+        AWAITING_REQUEST,
+        REQUESTED,
+        STARTED,
+        SHOWN
     }
 
     companion object {
