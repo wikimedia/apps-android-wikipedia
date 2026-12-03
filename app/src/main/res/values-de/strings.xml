@@ -2802,7 +2802,7 @@
   <string name="semantic_search_entry_point_card_message">Innerhalb von Artikeln suchen und direkt zur passenden Textstelle springen</string>
   <string name="semantic_search_entry_point_card_text_button">Jetzt ausprobieren</string>
   <string name="semantic_search_info_dialog_title">Was ist das für eine Funktion?</string>
-  <string name="semantic_search_info_dialog_message">Finde Antworten auf deine Fragen direkt in Wikipedia-Artikeln und springe gleich zur passenden Textstelle. \n\nDie Textstellen stammen aus Artikeln, die Menschen recherchiert, geschrieben und bearbeitet haben – jede davon ist durch Belege gestützt, die du überprüfen kannst.</string>
+  <string name="semantic_search_info_dialog_message" fuzzy="true">Finde Antworten auf deine Fragen direkt in Wikipedia-Artikeln und springe gleich zur passenden Textstelle. \n\nDie Textstellen stammen aus Artikeln, die Menschen recherchiert, geschrieben und bearbeitet haben – jede davon ist durch Belege gestützt, die du überprüfen kannst.</string>
   <string name="semantic_search_info_dialog_button_text">Mehr erfahren</string>
   <string name="semantic_search_info_btn_content_description">Informationen zur Suche in Artikeln</string>
   <string name="semantic_search_close_btn_content_description">Suche in Artikeln deaktivieren und schließen</string>
