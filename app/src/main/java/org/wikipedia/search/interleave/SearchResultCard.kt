@@ -342,7 +342,7 @@ private fun SearchResultRelevanceRow(
                             if (isPositive) R.string.semantic_search_results_feedback_thumb_up_content_description
                             else R.string.semantic_search_results_feedback_thumb_down_content_description
                         ),
-                        tint = WikipediaTheme.colors.primaryColor
+                        tint = WikipediaTheme.colors.secondaryColor
                     )
                 }
             }
