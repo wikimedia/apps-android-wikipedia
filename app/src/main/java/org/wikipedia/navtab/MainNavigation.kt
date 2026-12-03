@@ -34,6 +34,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalWindowInfo
@@ -45,6 +46,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.wikipedia.R
 import org.wikipedia.WikipediaApp
+import org.wikipedia.analytics.eventplatform.BreadCrumbLogEvent
 import org.wikipedia.compose.ComposeColors
 import org.wikipedia.compose.components.AppButton
 import org.wikipedia.compose.theme.BaseTheme
@@ -53,6 +55,7 @@ import org.wikipedia.theme.Theme
 
 class MainNavigationState(initialTheme: Theme = WikipediaApp.instance.currentTheme) {
     var selectedTab by mutableStateOf(NavTab.HOME)
+    var isVisible by mutableStateOf(true)
     var theme by mutableStateOf(initialTheme)
     val tabsWithDot = mutableStateMapOf<NavTab, Boolean>()
     var tooltip by mutableStateOf<NavTabTooltip?>(null)
@@ -76,11 +79,16 @@ fun MainNavigation(
     state: MainNavigationState,
     onTabClick: (NavTab) -> Unit
 ) {
-    if (rememberMainNavigationType() != type) return
+    if (!state.isVisible || rememberMainNavigationType() != type) return
+    val context = LocalContext.current
+    val onTabClickWithBreadcrumb: (NavTab) -> Unit = { tab ->
+        BreadCrumbLogEvent.logClick(context, "nav_tab_${tab.name.lowercase()}")
+        onTabClick(tab)
+    }
     BaseTheme(currentTheme = state.theme) {
         when (type) {
-            MainNavigationType.BAR -> MainNavigationBar(state, onTabClick)
-            MainNavigationType.RAIL -> MainNavigationRail(state, onTabClick)
+            MainNavigationType.BAR -> MainNavigationBar(state, onTabClickWithBreadcrumb)
+            MainNavigationType.RAIL -> MainNavigationRail(state, onTabClickWithBreadcrumb)
         }
     }
 }

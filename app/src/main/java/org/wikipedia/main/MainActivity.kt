@@ -175,13 +175,13 @@ class MainActivity : SingleFragmentActivity<MainFragment>(), MainFragment.Callba
     override fun onSupportActionModeStarted(mode: ActionMode) {
         super.onSupportActionModeStarted(mode)
         if (!controlNavTabInFragment) {
-            fragment.setBottomNavVisible(false)
+            fragment.setNavigationVisible(false)
         }
     }
 
     override fun onSupportActionModeFinished(mode: ActionMode) {
         super.onSupportActionModeFinished(mode)
-        fragment.setBottomNavVisible(true)
+        fragment.setNavigationVisible(true)
     }
 
     override fun updateToolbarElevation(elevate: Boolean) {

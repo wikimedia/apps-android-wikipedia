@@ -18,7 +18,6 @@ import android.view.ViewGroup
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.core.view.MenuProvider
-import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -475,8 +474,8 @@ class MainFragment : Fragment(), BackPressedHandler, MenuProvider, HistoryFragme
         (requireActivity() as? BaseActivity)?.launchDonateDialog(campaignId = campaignId)
     }
 
-    fun setBottomNavVisible(visible: Boolean) {
-        binding.mainNavBar.isVisible = visible
+    fun setNavigationVisible(visible: Boolean) {
+        navigationState.isVisible = visible
     }
 
     fun onGoOffline() {
@@ -568,7 +567,9 @@ class MainFragment : Fragment(), BackPressedHandler, MenuProvider, HistoryFragme
 
     private inner class PageChangeCallback : OnPageChangeCallback() {
         override fun onPageSelected(position: Int) {
-            callback()?.onTabChanged(NavTab.of(position))
+            val tab = NavTab.of(position)
+            navigationState.selectedTab = tab
+            callback()?.onTabChanged(tab)
         }
     }
 
