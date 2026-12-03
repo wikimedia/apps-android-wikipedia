@@ -2,6 +2,7 @@ package org.wikipedia.search.interleave
 
 import androidx.compose.ui.text.font.FontStyle
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -27,9 +28,29 @@ class SearchResultCardContentTest {
     }
 
     @Test
-    fun testLexicalExcerptIsLeadNotSearchSnippet() {
-        val result = result(SearchResult.SearchResultType.FULL_TEXT, snippet = "<span class=\"searchmatch\">match</span>", leadText = "The lead.")
-        assertEquals("The lead.", result.cardExcerpt())
+    fun testLexicalExcerptIsSearchSnippetBeforeLead() {
+        val result = result(SearchResult.SearchResultType.FULL_TEXT, snippet = "The <span class=\"searchmatch\">match</span>.", leadText = "The lead.")
+        assertEquals("The match.", result.cardExcerpt())
+    }
+
+    @Test
+    fun testBlankSnippetFallsBackToLead() {
+        assertEquals("The lead.", result(SearchResult.SearchResultType.FULL_TEXT, snippet = " ", leadText = "The lead.").cardExcerpt())
+        assertEquals("The lead.", result(SearchResult.SearchResultType.PREFIX, leadText = "The lead.").cardExcerpt())
+    }
+
+    @Test
+    fun testLexicalResultWithoutSnippetNeedsLead() {
+        assertTrue(result(SearchResult.SearchResultType.PREFIX).needsLeadText)
+        assertTrue(result(SearchResult.SearchResultType.FULL_TEXT, snippet = "").needsLeadText)
+    }
+
+    @Test
+    fun testResultWithSnippetOrLoadedLeadNeedsNoLead() {
+        assertFalse(result(SearchResult.SearchResultType.FULL_TEXT, snippet = "A match").needsLeadText)
+        assertFalse(result(SearchResult.SearchResultType.PREFIX, leadText = "").needsLeadText)
+        assertFalse(result(SearchResult.SearchResultType.SEMANTIC).needsLeadText)
+        assertFalse(result(SearchResult.SearchResultType.HISTORY).needsLeadText)
     }
 
     @Test

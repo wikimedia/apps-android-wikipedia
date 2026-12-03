@@ -165,6 +165,18 @@ class InterleaveSearchRepository(
         }
     }
 
+    suspend fun getLeadText(result: SearchResult): String? {
+        return try {
+            val summary = ServiceFactory.getRest(result.pageTitle.wikiSite).getPageSummaryForSearch(result.pageTitle.prefixedText)
+            summary.extractHtml ?: summary.extract.orEmpty()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            L.w(e)
+            null
+        }
+    }
+
     private class MergedSearchResults(
         val searchTerm: String,
         val languageCode: String,

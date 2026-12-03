@@ -45,6 +45,10 @@ interface RestService {
         @Header(OfflineCacheInterceptor.TITLE_HEADER) titleHeader: String? = null
     ): PageSummary
 
+    @Headers("Accept: $ACCEPT_HEADER_SUMMARY")
+    @GET("page/summary/{title}")
+    suspend fun getPageSummaryForSearch(@Path("title") title: String): PageSummary
+
     @Headers("x-analytics: preview=1", "Accept: $ACCEPT_HEADER_SUMMARY")
     @GET("page/summary/{title}")
     suspend fun getSummaryResponse(

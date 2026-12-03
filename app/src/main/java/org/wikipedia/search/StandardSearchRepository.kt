@@ -7,7 +7,6 @@ import kotlinx.coroutines.withContext
 import org.wikipedia.Constants
 import org.wikipedia.WikipediaApp
 import org.wikipedia.database.AppDatabase
-import org.wikipedia.dataclient.Service
 import org.wikipedia.dataclient.ServiceFactory
 import org.wikipedia.dataclient.WikiSite
 import org.wikipedia.dataclient.mwapi.MwQueryResponse
@@ -15,8 +14,8 @@ import org.wikipedia.search.interleave.InterleaveState
 import org.wikipedia.util.StringUtil
 
 class StandardSearchRepository(
-    private val includesLeads: Boolean = false,
-    private val includesLocalResults: Boolean = true
+    private val includesLocalResults: Boolean = true,
+    private val mergesFullTextSnippets: Boolean = false
 ) : SearchRepository<StandardSearchResults> {
     override suspend fun search(
         searchTerm: String,
@@ -34,10 +33,6 @@ class StandardSearchRepository(
         var currentContinuation = continuation
         var lastXSearchIdPrefix: String? = null
         var lastXSearchIdFullText: String? = null
-        // Leads come with the search as HTML intros, so superscripts and italics survive. Null values are left out of the request.
-        val leadProp = if (includesLeads) "|extracts" else ""
-        val exIntro = true.takeIf { includesLeads }
-        val exChars = LEAD_EXTRACT_CHARS.takeIf { includesLeads }
 
         if (isPrefixSearch) {
             if (includesLocalResults && searchTerm.length >= 2 && invokeSource != Constants.InvokeSource.PLACES) {
@@ -53,12 +48,7 @@ class StandardSearchRepository(
                     }
                 }
             }
-            val prefixResponse = ServiceFactory.get(wikiSite).prefixSearchResponse(
-                searchTerm, batchSize, 0,
-                prop = Service.PREFIX_SEARCH_PROPS + leadProp,
-                exIntro = exIntro,
-                exChars = exChars
-            )
+            val prefixResponse = ServiceFactory.get(wikiSite).prefixSearchResponse(searchTerm, batchSize, 0)
             lastXSearchIdPrefix = prefixResponse.headers()["x-search-id"]
             response = prefixResponse.body()
             currentContinuation = 0
@@ -67,12 +57,7 @@ class StandardSearchRepository(
         lexicalResults.addAll(SearchResultsViewModel.buildList(response, invokeSource, wikiSite, SearchResult.SearchResultType.PREFIX))
 
         if (lexicalResults.size < batchSize) {
-            val fullTextResponse = ServiceFactory.get(wikiSite).fullTextSearchResponse(
-                searchTerm, batchSize, currentContinuation,
-                prop = Service.FULL_TEXT_SEARCH_PROPS + leadProp,
-                exIntro = exIntro,
-                exChars = exChars
-            )
+            val fullTextResponse = ServiceFactory.get(wikiSite).fullTextSearchResponse(searchTerm, batchSize, currentContinuation)
             lastXSearchIdFullText = fullTextResponse.headers()["x-search-id"]
             response = fullTextResponse.body()
             currentContinuation = response?.continuation?.gsroffset
@@ -80,7 +65,7 @@ class StandardSearchRepository(
         }
 
         return StandardSearchResults(
-            results = lexicalResults.distinctBy { it.pageId },
+            results = if (mergesFullTextSnippets) mergeDuplicates(lexicalResults) else lexicalResults.distinctBy { it.pageId },
             continuation = currentContinuation,
             xSearchIdPrefix = lastXSearchIdPrefix,
             xSearchIdFullText = lastXSearchIdFullText,
@@ -100,8 +85,21 @@ class StandardSearchRepository(
     }
 
     companion object {
-        // fetch enough chars to fill 8 lines on the card for different devices and orientations
-        private const val LEAD_EXTRACT_CHARS = 800
+        fun mergeDuplicates(results: List<SearchResult>): List<SearchResult> {
+            val snippetSources = results.filter { !it.snippet.isNullOrBlank() }.associateBy { it.pageId }
+            return results.distinctBy { it.pageId }.map { result ->
+                val snippetSource = snippetSources[result.pageId]
+                if (result.snippet.isNullOrBlank() && snippetSource != null) {
+                    result.copy(
+                        pageTitle = result.pageTitle.copy(fragment = snippetSource.pageTitle.fragment),
+                        snippet = snippetSource.snippet,
+                        sectionTitle = snippetSource.sectionTitle
+                    )
+                } else {
+                    result
+                }
+            }
+        }
     }
 }
 
