@@ -106,7 +106,7 @@ class WebViewFullscreenHandler(
     private fun goToFilePage(fileTitle: PageTitle) {
         val activity = activity ?: return
         exit()
-        bridge.evaluateImmediate("document.querySelectorAll('video, audio').forEach(function(media) { media.pause(); });", null)
+        bridge.execute(JavaScriptActionHandler.pauseAllMedia())
         activity.startActivity(FilePageActivity.newIntent(activity, fileTitle))
     }
 
@@ -114,16 +114,7 @@ class WebViewFullscreenHandler(
     // The page's fullscreen element is only set once the page has actually entered fullscreen, which can be
     // slightly after the WebView shows the fullscreen view, so the lookup is retried briefly until it's set.
     private fun fetchMediaFileTitle(attemptsLeft: Int = 10) {
-        bridge.evaluateImmediate("""
-            (function() {
-                var element = document.fullscreenElement;
-                if (!element) {
-                    return null;
-                }
-                var media = element.matches('video, audio') ? element : element.querySelector('video, audio');
-                return { resource: media ? media.getAttribute('resource') : null };
-            })();
-        """.trimIndent()) { result ->
+        bridge.evaluateImmediate(JavaScriptActionHandler.getResourceOfFullScreenMedia()) { result ->
             if (fullscreenContainer == null) {
                 return@evaluateImmediate
             }
@@ -148,15 +139,6 @@ class WebViewFullscreenHandler(
     // asynchronously, so the restore waits for the fullscreenchange event.
     private fun restoreScrollAfterFullscreen() {
         val scrollY = scrollYBeforeFullscreen / webView.resources.displayMetrics.density
-        bridge.evaluateImmediate("""
-            (function() {
-                function restoreScroll() { window.scrollTo(window.scrollX, $scrollY); }
-                if (document.fullscreenElement) {
-                    document.addEventListener('fullscreenchange', restoreScroll, { once: true });
-                } else {
-                    restoreScroll();
-                }
-            })();
-        """.trimIndent(), null)
+        bridge.execute(JavaScriptActionHandler.prepareScrollAfterFullScreen(scrollY))
     }
 }
