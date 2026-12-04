@@ -415,6 +415,5 @@
   <string name="reading_lists_save_sheet_create">ⵙⵏⵓⵍⴼⵓ</string>
   <string name="semantic_search_info_dialog_button_text">ⵍⵎⴷ ⵓⴳⴳⴰⵔ</string>
   <string name="semantic_search_results_last_updated_label">ⴰⵙⴷⵖⵉ ⴰⵏⴳⴳⴰⵔⵓ %s</string>
-  <string name="semantic_search_feedback_dialog_title">ⴰⵖⴼⴰⵡⴰⵍ</string>
   <string name="preference_heading_semantic_search">ⵔⵣⵓ</string>
 </resources>

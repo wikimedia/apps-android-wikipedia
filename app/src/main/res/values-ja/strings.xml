@@ -2721,14 +2721,9 @@
     <item quantity="other">%d 参考文献</item>
   </plurals>
   <string name="semantic_search_results_last_updated_label">最終更新 %s</string>
-  <string name="semantic_search_results_feedback_title">お探しのものは見つかりましたか？</string>
   <string name="semantic_search_results_feedback_thumb_up_content_description">いいぞ</string>
   <string name="semantic_search_results_feedback_thumb_down_content_description">難しいです</string>
-  <string name="semantic_search_results_feedback_input_hint">詳しく教えてください（任意）</string>
-  <string name="semantic_search_results_feedback_submit_button_text">送信</string>
   <string name="semantic_search_results_feedback_submitted_message">フィードバックありがとうございます</string>
-  <string name="semantic_search_feedback_dialog_title">フィードバック</string>
-  <string name="semantic_search_feedback_dialog_close_button_content_description">セマンティック検索のフィードバックを閉じる</string>
   <string name="preference_heading_semantic_search">検索</string>
   <string name="preference_title_semantic_search_within_articles">記事内を検索</string>
   <string name="preference_summary_semantic_search_jump_to_passage">該当する箇所に直接ジャンプ</string>

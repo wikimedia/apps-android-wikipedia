@@ -2559,14 +2559,9 @@
     <item quantity="other">%d المراجع</item>
   </plurals>
   <string name="semantic_search_results_last_updated_label">آخر تحديث%s</string>
-  <string name="semantic_search_results_feedback_title">هل وجدت ما كنت تبحث عنه؟</string>
   <string name="semantic_search_results_feedback_thumb_up_content_description">ممتاز</string>
   <string name="semantic_search_results_feedback_thumb_down_content_description">اعترض</string>
-  <string name="semantic_search_results_feedback_input_hint">أخبرنا المزيد (اختياري)</string>
-  <string name="semantic_search_results_feedback_submit_button_text">إرسال</string>
   <string name="semantic_search_results_feedback_submitted_message">شكراً على ملاحظاتك</string>
-  <string name="semantic_search_feedback_dialog_title">ملاحظات</string>
-  <string name="semantic_search_feedback_dialog_close_button_content_description">إغلاق ملاحظات البحث الدلالي</string>
   <string name="semantic_search_snackbar_message">الوحدة مخفية يمكنك إظهارها مرة أخرى من الإعدادات</string>
   <string name="semantic_search_snackbar_action_label">تعديل</string>
   <string name="semantic_search_trail_lead">المقدمة</string>

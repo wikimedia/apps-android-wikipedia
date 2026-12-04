@@ -2783,14 +2783,9 @@
     <item quantity="other">%d forrás</item>
   </plurals>
   <string name="semantic_search_results_last_updated_label">Utoljára frissítve: %s</string>
-  <string name="semantic_search_results_feedback_title">Megtaláltad, amit kerestél?</string>
   <string name="semantic_search_results_feedback_thumb_up_content_description">Megtaláltam</string>
   <string name="semantic_search_results_feedback_thumb_down_content_description">Nem találtam meg</string>
-  <string name="semantic_search_results_feedback_input_hint">Mondd el részletesebben (nem kötelező)</string>
-  <string name="semantic_search_results_feedback_submit_button_text">Beküldés</string>
   <string name="semantic_search_results_feedback_submitted_message">Köszönjük a visszajelzésedet</string>
-  <string name="semantic_search_feedback_dialog_title">Visszajelzés</string>
-  <string name="semantic_search_feedback_dialog_close_button_content_description">A tartalmi keresés visszajelzésének bezárása</string>
   <string name="preference_heading_semantic_search">Keresés</string>
   <string name="preference_title_semantic_search_within_articles">Keresés a szócikkekben</string>
   <string name="preference_summary_semantic_search_jump_to_passage">Ugrás közvetlenül a releváns szövegrészhez</string>
