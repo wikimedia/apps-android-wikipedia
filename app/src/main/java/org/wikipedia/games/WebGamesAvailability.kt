@@ -11,17 +11,19 @@ import org.wikipedia.settings.RemoteConfig
  * opened, so no reader is exposed while something is broken. Readers already taking part keep
  * their saved state and their experiment arm.
  *
- * Both remote conditions fail open — a missing key or a failed fetch leaves the games on — so a
- * config problem can never quietly pause the experiment. A developer override takes precedence
- * over both.
+ * The kill switch fails closed: a missing flag or failed fetch leaves the games off. A developer
+ * override takes precedence over both.
  */
 object WebGamesAvailability {
 
     val isEnabled: Boolean
-        get() = Prefs.webGamesEnabled ?: (remoteEnabled && isVersionSupported)
+        get() = isEnabledFor(Prefs.webGamesEnabled, remoteEnabled, isVersionSupported)
+
+    internal fun isEnabledFor(forced: Boolean?, remoteEnabled: Boolean, versionSupported: Boolean): Boolean =
+        forced ?: (remoteEnabled && versionSupported)
 
     private val remoteEnabled: Boolean
-        get() = RemoteConfig.config.androidv1?.webGamesEnabled != false
+        get() = RemoteConfig.config.androidv1?.webGamesEnabled == true
 
     private val isVersionSupported: Boolean
         get() = RemoteConfig.config.androidv1?.webGamesMinVersionCode
