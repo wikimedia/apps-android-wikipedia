@@ -2774,14 +2774,9 @@
     <item quantity="other">%d سرچينې</item>
   </plurals>
   <string name="semantic_search_results_last_updated_label">وروستۍ هممهالېدنه %s</string>
-  <string name="semantic_search_results_feedback_title">هغه څه مو وموندل چې په لټه کې يې واست؟</string>
   <string name="semantic_search_results_feedback_thumb_up_content_description">ملاتړ گوته</string>
   <string name="semantic_search_results_feedback_thumb_down_content_description">نه ملاتړ گوته</string>
-  <string name="semantic_search_results_feedback_input_hint">نور راته وواياست (اختياري)</string>
-  <string name="semantic_search_results_feedback_submit_button_text">سپارل</string>
   <string name="semantic_search_results_feedback_submitted_message">له غبرگون مو مننه</string>
-  <string name="semantic_search_feedback_dialog_title">غبرگون</string>
-  <string name="semantic_search_feedback_dialog_close_button_content_description">د ماناپوهنيزه لټون غبرگون وتړئ</string>
   <string name="preference_heading_semantic_search">پلټل</string>
   <string name="preference_title_semantic_search_within_articles">د ليکنونه دننه يې وپلټئ</string>
   <string name="preference_summary_semantic_search_jump_to_passage">نېغ په نېغه اړوند برخې ته ورشئ</string>

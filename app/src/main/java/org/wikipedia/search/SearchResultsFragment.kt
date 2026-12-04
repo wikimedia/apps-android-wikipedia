@@ -196,12 +196,6 @@ class SearchResultsFragment : Fragment() {
         viewModel.lastXSearchIdSemantic = searchId
     }
 
-    val isSemanticSearchFeedbackShown get() = viewModel.isSemanticSearchFeedbackShown
-
-    fun onSemanticSearchFeedbackShown() {
-        viewModel.isSemanticSearchFeedbackShown = true
-    }
-
     private val searchLanguageCode
         get() =
             if (isAdded) (requireParentFragment() as SearchFragment).searchLanguageCode else WikipediaApp.instance.languageState.appLanguageCode

@@ -33,17 +33,6 @@ fun SearchResultCardSkeleton(
     shimmerColors: List<Color> = WikipediaTheme.colors.shimmerColors(),
     transition: InfiniteTransition = rememberInfiniteTransition(label = "searchResultCardShimmer")
 ) {
-    @Composable
-    fun Bar(widthFraction: Float, height: Dp) {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth(widthFraction)
-                .height(height)
-                .clip(RoundedCornerShape(4.dp))
-                .shimmerEffect(shimmerColors = shimmerColors, heightMultiplier = 0f, transition = transition)
-        )
-    }
-
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -59,9 +48,9 @@ fun SearchResultCardSkeleton(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Bar(widthFraction = 0.6f, height = 16.dp)
-                Bar(widthFraction = 0.85f, height = 12.dp)
-                Bar(widthFraction = 0.4f, height = 12.dp)
+                SkeletonBar(widthFraction = 0.6f, height = 16.dp, shimmerColors = shimmerColors, transition = transition)
+                SkeletonBar(widthFraction = 0.85f, height = 12.dp, shimmerColors = shimmerColors, transition = transition)
+                SkeletonBar(widthFraction = 0.4f, height = 12.dp, shimmerColors = shimmerColors, transition = transition)
             }
             Box(
                 modifier = Modifier
@@ -77,10 +66,7 @@ fun SearchResultCardSkeleton(
             thickness = 1.dp
         )
 
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf(1f, 1f, 1f, 0.6f).forEach { Bar(widthFraction = it, height = 12.dp) }
-            Bar(widthFraction = 0.3f, height = 12.dp)
-        }
+        SearchResultExcerptSkeleton(shimmerColors = shimmerColors, transition = transition)
 
         HorizontalDivider(
             modifier = Modifier.padding(top = 8.dp, bottom = 8.dp),
@@ -88,8 +74,37 @@ fun SearchResultCardSkeleton(
             thickness = 1.dp
         )
 
-        Bar(widthFraction = 0.55f, height = 12.dp)
+        SkeletonBar(widthFraction = 0.55f, height = 12.dp, shimmerColors = shimmerColors, transition = transition)
     }
+}
+
+// The excerpt lines and the "Read in article" label, also shown on a loaded card while its lead is still loading.
+@Composable
+fun SearchResultExcerptSkeleton(
+    modifier: Modifier = Modifier,
+    shimmerColors: List<Color> = WikipediaTheme.colors.shimmerColors(),
+    transition: InfiniteTransition = rememberInfiniteTransition(label = "searchResultExcerptShimmer")
+) {
+    Column(
+        modifier = modifier.clearAndSetSemantics {},
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        listOf(1f, 1f, 1f, 0.6f).forEach {
+            SkeletonBar(widthFraction = it, height = 12.dp, shimmerColors = shimmerColors, transition = transition)
+        }
+        SkeletonBar(widthFraction = 0.3f, height = 12.dp, shimmerColors = shimmerColors, transition = transition)
+    }
+}
+
+@Composable
+private fun SkeletonBar(widthFraction: Float, height: Dp, shimmerColors: List<Color>, transition: InfiniteTransition) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth(widthFraction)
+            .height(height)
+            .clip(RoundedCornerShape(4.dp))
+            .shimmerEffect(shimmerColors = shimmerColors, heightMultiplier = 0f, transition = transition)
+    )
 }
 
 @Composable
