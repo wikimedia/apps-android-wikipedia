@@ -6,6 +6,7 @@ import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkObject
 import io.mockk.unmockkAll
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -18,8 +19,10 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.wikipedia.Constants
 import org.wikipedia.dataclient.CoreRestService
+import org.wikipedia.dataclient.RestService
 import org.wikipedia.dataclient.ServiceFactory
 import org.wikipedia.dataclient.WikiSite
+import org.wikipedia.dataclient.page.PageSummary
 import org.wikipedia.dataclient.restbase.Attribution
 import org.wikipedia.json.JsonUtil
 import org.wikipedia.page.PageTitle
@@ -258,6 +261,65 @@ class InterleaveSearchRepositoryTest {
         val result = runBlocking { emptyRepository().getAttribution(searchResult("Paris", SearchResult.SearchResultType.PREFIX, pageId = 2)) }
 
         assertNull(result)
+    }
+
+    @Test
+    fun testLeadTextPrefersTheHtmlExtract() {
+        val restService = mockRestService()
+        coEvery { restService.getPageSummary(any(), any(), any(), any(), any(), any()) } returns
+            PageSummary(extract = "Paris is the capital of France.", extractHtml = "<p><b>Paris</b> is the capital of France.</p>")
+
+        val leadText = runBlocking { emptyRepository().getLeadText(searchResult("Paris", SearchResult.SearchResultType.PREFIX, pageId = 2)) }
+
+        coVerify { restService.getPageSummary("Paris", any(), any(), any(), any(), any()) }
+        assertEquals("<p><b>Paris</b> is the capital of France.</p>", leadText)
+    }
+
+    @Test
+    fun testLeadTextFallsBackToThePlainTextExtract() {
+        val restService = mockRestService()
+        coEvery { restService.getPageSummary(any(), any(), any(), any(), any(), any()) } returns PageSummary(extract = "Paris is the capital of France.")
+
+        val leadText = runBlocking { emptyRepository().getLeadText(searchResult("Paris", SearchResult.SearchResultType.PREFIX, pageId = 2)) }
+
+        assertEquals("Paris is the capital of France.", leadText)
+    }
+
+    @Test
+    fun testSummaryWithoutExtractGivesEmptyLeadText() {
+        val restService = mockRestService()
+        coEvery { restService.getPageSummary(any(), any(), any(), any(), any(), any()) } returns PageSummary()
+
+        val leadText = runBlocking { emptyRepository().getLeadText(searchResult("Paris", SearchResult.SearchResultType.PREFIX, pageId = 2)) }
+
+        assertEquals("", leadText)
+    }
+
+    @Test
+    fun testFailedSummaryRequestReturnsNullLeadText() {
+        val restService = mockRestService()
+        coEvery { restService.getPageSummary(any(), any(), any(), any(), any(), any()) } throws IOException("offline")
+
+        val leadText = runBlocking { emptyRepository().getLeadText(searchResult("Paris", SearchResult.SearchResultType.PREFIX, pageId = 2)) }
+
+        assertNull(leadText)
+    }
+
+    @Test
+    fun testCancelledSummaryRequestIsRethrown() {
+        val restService = mockRestService()
+        coEvery { restService.getPageSummary(any(), any(), any(), any(), any(), any()) } throws CancellationException("cancelled")
+
+        assertThrows(CancellationException::class.java) {
+            runBlocking { emptyRepository().getLeadText(searchResult("Paris", SearchResult.SearchResultType.PREFIX, pageId = 2)) }
+        }
+    }
+
+    private fun mockRestService(): RestService {
+        val restService = mockk<RestService>()
+        mockkObject(ServiceFactory)
+        every { ServiceFactory.getRest(any()) } returns restService
+        return restService
     }
 
     private fun mockCoreRestService(): CoreRestService {
