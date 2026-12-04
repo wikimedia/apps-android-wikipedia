@@ -13,7 +13,8 @@ class ClientErrorEvent {
             errorClass = throwable::class.simpleName,
             stackTrace = throwable.stackTrace.take(2).joinToString(","),
             errorContext = ErrorContext(
-                appInstallId = WikipediaApp.instance.appInstallID
+                appInstallId = WikipediaApp.instance.appInstallID,
+                component = COMPONENT_NAME
             )
         ))
     }
@@ -29,7 +30,8 @@ class ClientErrorEvent {
                 statusCode = response.code
             ),
             errorContext = ErrorContext(
-                appInstallId = WikipediaApp.instance.appInstallID
+                appInstallId = WikipediaApp.instance.appInstallID,
+                component = COMPONENT_NAME
             )
         ))
     }
@@ -57,6 +59,11 @@ class ClientErrorEvent {
     @Suppress("unused")
     @Serializable
     class ErrorContext(
-        @SerialName("app_install_id") private val appInstallId: String? = null
+        @SerialName("app_install_id") private val appInstallId: String? = null,
+        private val component: String? = null
     )
+
+    companion object {
+        private const val COMPONENT_NAME = "androidapp"
+    }
 }
