@@ -2759,14 +2759,9 @@
     <item quantity="other">%d références</item>
   </plurals>
   <string name="semantic_search_results_last_updated_label">Dernière mise à jour %s</string>
-  <string name="semantic_search_results_feedback_title">Avez-vous trouvé ce que vous cherchiez ?</string>
   <string name="semantic_search_results_feedback_thumb_up_content_description">Pouce levé</string>
   <string name="semantic_search_results_feedback_thumb_down_content_description">Pouces vers le bas</string>
-  <string name="semantic_search_results_feedback_input_hint">Dites-nous en plus (facultatif)</string>
-  <string name="semantic_search_results_feedback_submit_button_text">Envoyer</string>
   <string name="semantic_search_results_feedback_submitted_message">Merci pour votre retour</string>
-  <string name="semantic_search_feedback_dialog_title">Commentaires</string>
-  <string name="semantic_search_feedback_dialog_close_button_content_description">Fermer le retour de recherche sémantique</string>
   <string name="semantic_search_snackbar_message">Module masqué. Vous pouvez le rendre de nouveau visible dans les paramètres</string>
   <string name="semantic_search_snackbar_action_label">Modifier</string>
   <string name="semantic_search_trail_lead">Introduction</string>

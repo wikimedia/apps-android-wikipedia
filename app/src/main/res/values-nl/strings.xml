@@ -2809,14 +2809,9 @@
     <item quantity="other">%d referenties</item>
   </plurals>
   <string name="semantic_search_results_last_updated_label">Laatst bijgewerkt %s</string>
-  <string name="semantic_search_results_feedback_title">Heeft u gevonden wat u zocht?</string>
   <string name="semantic_search_results_feedback_thumb_up_content_description">Duim omhoog</string>
   <string name="semantic_search_results_feedback_thumb_down_content_description">Duim omlaag</string>
-  <string name="semantic_search_results_feedback_input_hint">Vertel ons meer (optioneel)</string>
-  <string name="semantic_search_results_feedback_submit_button_text">Versturen</string>
   <string name="semantic_search_results_feedback_submitted_message">Bedankt voor uw terugkoppeling</string>
-  <string name="semantic_search_feedback_dialog_title">Terugkoppeling</string>
-  <string name="semantic_search_feedback_dialog_close_button_content_description">De terugkoppeling over het semantisch zoeken sluiten</string>
   <string name="preference_heading_semantic_search">Zoeken</string>
   <string name="preference_title_semantic_search_within_articles">Zoeken binnen artikelen</string>
   <string name="preference_summary_semantic_search_jump_to_passage">Spring rechtstreeks naar de relevante passage</string>

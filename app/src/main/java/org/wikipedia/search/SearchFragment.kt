@@ -32,9 +32,8 @@ import org.wikipedia.page.PageTitle
 import org.wikipedia.places.PlacesActivity
 import org.wikipedia.readinglist.SaveArticleSheetDialog
 import org.wikipedia.search.db.RecentSearch
-import org.wikipedia.search.semantic.SemanticSearchAbTest
+import org.wikipedia.search.interleave.InterleaveSearchAbTest
 import org.wikipedia.search.semantic.SemanticSearchInfoDialog
-import org.wikipedia.search.semantic.SemanticSearchResultsDialog
 import org.wikipedia.settings.Prefs
 import org.wikipedia.settings.languages.WikipediaLanguagesActivity
 import org.wikipedia.settings.languages.WikipediaLanguagesFragment
@@ -134,7 +133,7 @@ class SearchFragment : Fragment(), SearchResultCallback, RecentSearchesFragment.
             PlacesEvent.logImpression("search_view")
         }
 
-        SemanticSearchAbTest().runIfEligible {
+        InterleaveSearchAbTest().runIfEligible {
             requireActivity().instrument?.submitInteraction("impression",
                 actionSubtype = invokeSource.value
             )
@@ -214,7 +213,7 @@ class SearchFragment : Fragment(), SearchResultCallback, RecentSearchesFragment.
         switchToSearch(text)
     }
 
-    override fun navigateToTitle(item: PageTitle, inNewTab: Boolean, position: Int, location: Location?, showSemanticSearchFeedback: Boolean, highlightText: String?, semanticSearchId: String?) {
+    override fun navigateToTitle(item: PageTitle, inNewTab: Boolean, position: Int, location: Location?, highlightText: String?) {
         if (!isAdded) {
             return
         }
@@ -233,9 +232,6 @@ class SearchFragment : Fragment(), SearchResultCallback, RecentSearchesFragment.
             else PageActivity.newIntentForCurrentTab(requireContext(), historyEntry, historyEntry.title, false)
             startActivity(
                 intent
-                    .putExtra(PageActivity.EXTRA_SHOW_SEMANTIC_SEARCH_FEEDBACK, showSemanticSearchFeedback)
-                    .putExtra(PageActivity.EXTRA_SEMANTIC_SEARCH_ID, semanticSearchId)
-                    .putExtra(PageActivity.EXTRA_SEMANTIC_SEARCH_FUNNEL, requireActivity().instrument?.funnel)
                     .putExtra(PageActivity.EXTRA_HIGHLIGHT_TEXT, highlightText)
             )
         }
@@ -251,19 +247,9 @@ class SearchFragment : Fragment(), SearchResultCallback, RecentSearchesFragment.
         binding.searchProgressBar.visibility = if (enabled) View.VISIBLE else View.GONE
     }
 
-    override fun showSemanticSearchResultsDialog(query: String) {
-        DeviceUtil.hideSoftKeyboard(requireActivity())
-        ExclusiveBottomSheetPresenter.show(childFragmentManager, SemanticSearchResultsDialog.newInstance(query, searchLanguageCode, invokeSource,
-            showFeedback = !searchResultsFragment.isSemanticSearchFeedbackShown))
-    }
-
     override fun showSemanticSearchInfoDialog() {
         DeviceUtil.hideSoftKeyboard(requireActivity())
         ExclusiveBottomSheetPresenter.show(childFragmentManager, SemanticSearchInfoDialog.newInstance(searchLanguageCode))
-    }
-
-    override fun onSemanticSearchFeedbackShown() {
-        searchResultsFragment.onSemanticSearchFeedbackShown()
     }
 
     override fun onSemanticSearchIdLoaded(searchId: String) {

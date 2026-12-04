@@ -2,24 +2,34 @@ package org.wikipedia.search
 
 import android.location.Location
 import android.view.View
+import androidx.compose.animation.core.InfiniteTransition
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -48,6 +58,7 @@ import androidx.paging.compose.collectAsLazyPagingItems
 import coil3.compose.AsyncImage
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.drop
 import org.wikipedia.Constants
 import org.wikipedia.R
 import org.wikipedia.analytics.eventplatform.PlacesEvent
@@ -55,14 +66,28 @@ import org.wikipedia.compose.components.error.WikiErrorClickEvents
 import org.wikipedia.compose.components.error.WikiErrorView
 import org.wikipedia.compose.extensions.toAnnotatedStringWithBoldQuery
 import org.wikipedia.compose.theme.WikipediaTheme
-import org.wikipedia.search.semantic.SemanticSearchEntryCard
-import org.wikipedia.settings.Prefs
+import org.wikipedia.dataclient.restbase.Attribution
+import org.wikipedia.search.interleave.InterleaveSearchEntryCard
+import org.wikipedia.search.interleave.InterleaveSearchNoResults
+import org.wikipedia.search.interleave.SearchResultCard
+import org.wikipedia.search.interleave.SearchResultCardSkeleton
+import org.wikipedia.search.interleave.SearchResultKey
+import org.wikipedia.search.interleave.needsLeadText
+import org.wikipedia.search.interleave.searchResultKey
 import org.wikipedia.util.DeviceUtil
 import org.wikipedia.util.L10nUtil
 import org.wikipedia.views.imageservice.ImageService
 import kotlin.time.Duration.Companion.milliseconds
 
 const val SEARCH_LIST_TAG = "search_list"
+
+private const val SKELETON_CARD_COUNT = 3
+
+private val INTERLEAVED_RESULT_TYPES = setOf(
+    SearchResult.SearchResultType.PREFIX,
+    SearchResult.SearchResultType.FULL_TEXT,
+    SearchResult.SearchResultType.SEMANTIC
+)
 
 @OptIn(FlowPreview::class)
 @Composable
@@ -71,25 +96,33 @@ fun SearchResultsScreen(
     viewModel: SearchResultsViewModel,
     onNavigateToTitle: (SearchResult, Boolean, Int, Location?) -> Unit,
     onItemLongClick: (View, SearchResult, Int) -> Unit,
+    onRelevanceClick: (SearchResult, Boolean) -> Unit,
     onLanguageClick: (Int) -> Unit,
-    onSemanticSearchClick: (String?, Boolean) -> Unit,
     onSemanticSearchInfoClick: () -> Unit,
-    onSemanticSearchCloseClick: () -> Unit,
     onCloseSearch: () -> Unit,
     onRetrySearch: () -> Unit,
     onLoading: (Boolean) -> Unit
 ) {
     val searchResults = viewModel.searchResultsFlow.collectAsLazyPagingItems()
     val searchTerm = viewModel.searchTerm.collectAsState()
-    val isSemanticSearchEnabledState = viewModel.isSemanticSearchEnabled.collectAsState()
-    val isSemanticSearchEnabled = isSemanticSearchEnabledState.value && viewModel.invokeSource != Constants.InvokeSource.PLACES
-    val isSemanticSearchFirstUse = viewModel.isSemanticSearchFirstUse.collectAsState()
+    val isInterleaveSearchEnabledState = viewModel.isInterleaveSearchEnabled.collectAsState()
+    val isInterleaveSearchEnabled = isInterleaveSearchEnabledState.value && viewModel.invokeSource != Constants.InvokeSource.PLACES
     val loadState = searchResults.loadState
+    val attributions = viewModel.attributions.collectAsState()
+    val leadTexts = viewModel.leadTexts.collectAsState()
+    val relevanceRatings = viewModel.relevanceRatings.collectAsState()
     val countsPerLanguageCode = viewModel.countsPerLanguageCode
 
     val languageCode = viewModel.languageCode.collectAsState()
     val layoutDirection =
         if (L10nUtil.isLangRTL(languageCode.value)) LayoutDirection.Rtl else LayoutDirection.Ltr
+
+    val listState = rememberLazyListState()
+    LaunchedEffect(listState) {
+        viewModel.scrollToTopRequests
+            .drop(1)
+            .collect { listState.scrollToItem(0) }
+    }
 
     // this is a callback to show loading indicator in the SearchFragment.
     // It is placed outside the UI logic to prevent flickering. We need to show the loader both initial load (refresh) and pagination (append) without hiding the list or conflicting with other UI states.
@@ -109,16 +142,15 @@ fun SearchResultsScreen(
     val shouldShowNoResults =
         loadState.append is LoadState.NotLoading &&
         loadState.append.endOfPaginationReached &&
-        searchResults.itemCount == 0 &&
-        !isSemanticSearchEnabled
+        searchResults.itemCount == 0
 
     val shouldLogNoResultsImpression =
         shouldShowNoResults &&
         countsPerLanguageCode.isNotEmpty() &&
         viewModel.invokeSource == Constants.InvokeSource.PLACES
 
-    val shouldShowSemanticSearchEntryPoint =
-        isSemanticSearchEnabled &&
+    val shouldShowInterleaveSearchEntry =
+        isInterleaveSearchEnabled &&
                 !searchTerm.value.isNullOrBlank() &&
                 loadState.refresh !is LoadState.Error &&
                 !isErrorState
@@ -129,34 +161,57 @@ fun SearchResultsScreen(
         }
     }
 
+    val skeletonTransition = rememberInfiniteTransition(label = "searchResultSkeletonShimmer")
+
+    val interleaveSearchEntryCard = @Composable {
+        InterleaveSearchEntryCard(
+            languageCode = languageCode.value,
+            onInfoButtonClick = { onSemanticSearchInfoClick() }
+        )
+    }
+
     CompositionLocalProvider(LocalLayoutDirection provides layoutDirection) {
+        if (isInterleaveSearchEnabled && loadState.refresh is LoadState.NotLoading && shouldShowNoResults) {
+            BoxWithConstraints(modifier = modifier) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .verticalScroll(rememberScrollState())
+                        .heightIn(min = maxHeight)
+                ) {
+                    if (shouldShowInterleaveSearchEntry) {
+                        interleaveSearchEntryCard()
+                    }
+                    Spacer(modifier = Modifier.weight(1f))
+                    InterleaveSearchNoResults(languageCode = languageCode.value)
+                    Spacer(modifier = Modifier.weight(1f))
+                }
+            }
+            return@CompositionLocalProvider
+        }
+
         LazyColumn(
-            modifier = modifier
+            modifier = modifier,
+            state = listState
         ) {
-            if (shouldShowSemanticSearchEntryPoint) {
+            if (shouldShowInterleaveSearchEntry) {
                 item {
-                    SemanticSearchEntryCard(
-                        languageCode = languageCode.value,
-                        searchTerm = searchTerm.value,
-                        onCloseClick = {
-                            viewModel.disableSemanticSearch()
-                            onSemanticSearchCloseClick()
-                        },
-                        onInfoBtnClick = { onSemanticSearchInfoClick() },
-                        onSemanticSearchClick = {
-                            val isSemanticSearchFirstUse = isSemanticSearchFirstUse.value
-                            if (isSemanticSearchFirstUse) {
-                                Prefs.isSemanticSearchFirstUse = false
-                            }
-                            onSemanticSearchClick(searchTerm.value, isSemanticSearchFirstUse)
-                        },
-                        isFirstUse = isSemanticSearchFirstUse.value
-                    )
+                    interleaveSearchEntryCard()
                 }
             }
 
             when {
-                loadState.refresh is LoadState.Loading -> {} // when offline prevents UI from loading old list
+                // Showing nothing else while loading also keeps an old list from appearing when offline.
+                loadState.refresh is LoadState.Loading -> {
+                    if (isInterleaveSearchEnabled) {
+                        items(SKELETON_CARD_COUNT) {
+                            SearchResultCardSkeleton(
+                                modifier = Modifier.padding(bottom = 8.dp),
+                                transition = skeletonTransition
+                            )
+                        }
+                    }
+                }
 
                 loadState.refresh is LoadState.Error -> {
                     val error = (loadState.refresh as LoadState.Error).error
@@ -176,19 +231,25 @@ fun SearchResultsScreen(
                     }
                 }
 
-                loadState.append is LoadState.NotLoading && loadState.append.endOfPaginationReached && searchResults.itemCount == 0 -> {
-                    if (!isSemanticSearchEnabled) {
-                        noSearchResults(
-                            countsPerLanguageCode = countsPerLanguageCode,
-                            onLanguageClick = onLanguageClick
-                        )
-                    }
+                shouldShowNoResults -> {
+                    noSearchResults(
+                        countsPerLanguageCode = countsPerLanguageCode,
+                        onLanguageClick = onLanguageClick
+                    )
                 }
 
                 else -> {
                     searchResultItems(
                         searchResultsPage = searchResults,
                         searchTerm = searchTerm.value,
+                        isInterleaveSearchEnabled = isInterleaveSearchEnabled,
+                        attributions = attributions,
+                        onAttributionNeeded = viewModel::loadAttribution,
+                        leadTexts = leadTexts,
+                        onLeadTextNeeded = viewModel::loadLeadText,
+                        shimmerTransition = skeletonTransition,
+                        relevanceRatings = relevanceRatings,
+                        onRelevanceClick = onRelevanceClick,
                         onItemClick = onNavigateToTitle,
                         onItemLongClick = onItemLongClick
                     )
@@ -201,6 +262,14 @@ fun SearchResultsScreen(
 private fun LazyListScope.searchResultItems(
     searchResultsPage: LazyPagingItems<SearchResult>,
     searchTerm: String?,
+    isInterleaveSearchEnabled: Boolean,
+    attributions: State<Map<SearchResultKey, Attribution>>,
+    relevanceRatings: State<Map<Int, Boolean>>,
+    onAttributionNeeded: (SearchResult) -> Unit,
+    leadTexts: State<Map<SearchResultKey, String>>,
+    onLeadTextNeeded: (SearchResult) -> Unit,
+    shimmerTransition: InfiniteTransition,
+    onRelevanceClick: (SearchResult, Boolean) -> Unit,
     onItemClick: (SearchResult, Boolean, Int, Location?) -> Unit,
     onItemLongClick: (View, SearchResult, Int) -> Unit,
 ) {
@@ -208,18 +277,61 @@ private fun LazyListScope.searchResultItems(
         count = searchResultsPage.itemCount
     ) { index ->
         searchResultsPage[index]?.let { result ->
-            SearchResultPageItem(
-                modifier = Modifier
-                    .testTag("$SEARCH_LIST_TAG$index"),
-                searchResultPage = result,
-                searchTerm = searchTerm,
-                onItemClick = {
-                    onItemClick(result, false, index, result.location)
-                },
-                onItemLongClick = { view ->
-                    onItemLongClick(view, result, index)
+            if (isInterleaveSearchEnabled && result.type in INTERLEAVED_RESULT_TYPES) {
+                LaunchedEffect(result.searchResultKey) {
+                    onAttributionNeeded(result)
                 }
-            )
+                val attribution by remember(result.searchResultKey) {
+                    derivedStateOf { attributions.value[result.searchResultKey] }
+                }
+                val needsLeadText = result.needsLeadText
+                if (needsLeadText) {
+                    LaunchedEffect(result.searchResultKey) {
+                        onLeadTextNeeded(result)
+                    }
+                }
+                val leadText by remember(result.searchResultKey) {
+                    derivedStateOf { leadTexts.value[result.searchResultKey] }
+                }
+
+                SearchResultCard(
+                    modifier = Modifier
+                        .testTag("$SEARCH_LIST_TAG$index")
+                        .padding(bottom = 8.dp),
+                    searchResult = remember(result, attribution, leadText) {
+                        val resultWithLead = if (needsLeadText && leadText != null) result.copy(leadText = leadText) else result
+                        attribution?.trustAndRelevance?.let {
+                            resultWithLead.copy(editCounts = it.contributorCounts?.totalUnique, referenceCounts = it.referenceCount)
+                        } ?: resultWithLead
+                    },
+                    isAttributionLoading = attribution == null,
+                    isExcerptLoading = needsLeadText && leadText == null,
+                    shimmerTransition = shimmerTransition,
+                    relevance = relevanceRatings.value[result.pageId],
+                    onRelevanceClick = { isRelevant ->
+                        onRelevanceClick(result, isRelevant)
+                    },
+                    onItemLongClick = { view ->
+                        onItemLongClick(view, result, index)
+                    },
+                    onItemClick = {
+                        onItemClick(result, false, index, result.location)
+                    }
+                )
+            } else {
+                SearchResultPageItem(
+                    modifier = Modifier
+                        .testTag("$SEARCH_LIST_TAG$index"),
+                    searchResultPage = result,
+                    searchTerm = searchTerm,
+                    onItemClick = {
+                        onItemClick(result, false, index, result.location)
+                    },
+                    onItemLongClick = { view ->
+                        onItemLongClick(view, result, index)
+                    }
+                )
+            }
         }
     }
 }
@@ -240,7 +352,8 @@ fun SearchResultPageItem(
     val iconResId = when (type) {
         SearchResult.SearchResultType.HISTORY -> R.drawable.ic_history_24
         SearchResult.SearchResultType.TAB_LIST -> R.drawable.ic_tab_one_24px
-        else -> R.drawable.ic_bookmark_border_white_24dp
+        SearchResult.SearchResultType.READING_LIST -> R.drawable.ic_bookmark_border_white_24dp
+        else -> null
     }
 
     val showImage =
@@ -323,7 +436,7 @@ fun SearchResultPageItem(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                if (type != SearchResult.SearchResultType.PREFIX && type != SearchResult.SearchResultType.FULL_TEXT) {
+                if (iconResId != null) {
                     Image(
                         modifier = Modifier
                             .size(20.dp),
