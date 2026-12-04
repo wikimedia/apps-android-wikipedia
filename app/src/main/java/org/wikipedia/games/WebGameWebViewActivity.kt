@@ -333,6 +333,11 @@ class WebGameWebViewActivity : BaseActivity() {
     override fun onResume() {
         super.onResume()
         webView?.onResume()
+        if (loadState.value == LoadState.LOADED) {
+            // The login flow runs in a separate activity, so its event can be
+            // emitted while this activity is stopped and cannot collect it.
+            pushAuth(AccountUtil.isLoggedIn)
+        }
     }
 
     override fun onDestroy() {
