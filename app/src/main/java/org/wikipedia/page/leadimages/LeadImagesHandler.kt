@@ -59,8 +59,12 @@ class LeadImagesHandler(private val parentFragment: PageFragment,
     private val page get() = parentFragment.page
     private val activity get() = parentFragment.requireActivity()
     private var handlerJob: Job? = null
+    private var pageContentState = PageContentState.SHOWN
+    private var isLeadImageLoadPending = false
+    private var displayedPageTitle: PageTitle? = null
 
-    private val isLeadImageEnabled get() = Prefs.isImageDownloadEnabled && !DimenUtil.isLandscape(activity) && displayHeightDp >= MIN_SCREEN_HEIGHT_DP && !isMainPage && !leadImageUrl.isNullOrEmpty()
+    private val canShowLeadImage get() = Prefs.isImageDownloadEnabled && !DimenUtil.isLandscape(activity) && displayHeightDp >= MIN_SCREEN_HEIGHT_DP
+    private val isLeadImageEnabled get() = canShowLeadImage && !isMainPage && !leadImageUrl.isNullOrEmpty()
     private val leadImageWidth get() = page?.leadImageWidth ?: pageHeaderView.imageView.width
     private val leadImageHeight get() = page?.leadImageHeight ?: pageHeaderView.imageView.height
 
@@ -287,7 +291,68 @@ class LeadImagesHandler(private val parentFragment: PageFragment,
     }
 
     fun hide() {
+        pageContentState = PageContentState.SHOWN
+        isLeadImageLoadPending = false
+        displayedPageTitle = null
         pageHeaderView.hide()
+    }
+
+    /**
+     * Keeps the header in sync with what the WebView is showing: the previous article keeps its
+     * own lead image until the new article's content replaces it, so that neither the previous
+     * nor the new lead image appears on top of the wrong article.
+     */
+    fun onPageLoadStarted() {
+        pageContentState = PageContentState.AWAITING_REQUEST
+        isLeadImageLoadPending = false
+    }
+
+    fun onPageContentRequested() {
+        if (pageContentState != PageContentState.SHOWN) {
+            pageContentState = PageContentState.REQUESTED
+        }
+    }
+
+    /**
+     * WebViewClient callbacks arrive in order, so once the requested content has started loading,
+     * any later commit belongs to it rather than to the previous article.
+     */
+    fun onPageNavigationStarted() {
+        if (pageContentState == PageContentState.REQUESTED) {
+            pageContentState = PageContentState.STARTED
+        }
+    }
+
+    fun onPageContentVisible() {
+        if (pageContentState != PageContentState.STARTED) {
+            return
+        }
+        pageContentState = PageContentState.SHOWN
+        // Without the page summary the header would collapse and then grow again once it arrives,
+        // unless the page is never given a lead image anyway.
+        if (isLeadImageLoadPending && (page != null || parentFragment.model.shouldLoadAsMobileWeb)) {
+            loadLeadImage()
+            parentFragment.updateHeaderTopMargin()
+        } else {
+            isLeadImageLoadPending = false
+            if (title != displayedPageTitle) {
+                showPlaceholderUntilPageLoaded()
+            }
+        }
+    }
+
+    private fun showPlaceholderUntilPageLoaded() {
+        dispose()
+        displayedPageTitle = null
+        pageHeaderView.callToActionText = null
+        initDisplayDimensions()
+        if (canShowLeadImage && !parentFragment.model.shouldLoadAsMobileWeb) {
+            // The new content reserves room for a lead image until the page summary arrives, so
+            // fill that room with a placeholder rather than keep showing the previous article's image.
+            pageHeaderView.showImagePlaceholder()
+        } else {
+            pageHeaderView.hideImage()
+        }
     }
 
     fun refreshCallToActionVisibility() {
@@ -303,6 +368,12 @@ class LeadImagesHandler(private val parentFragment: PageFragment,
     }
 
     fun loadLeadImage() {
+        if (pageContentState != PageContentState.SHOWN) {
+            isLeadImageLoadPending = true
+            return
+        }
+        isLeadImageLoadPending = false
+        displayedPageTitle = title
         val url = leadImageUrl
         initDisplayDimensions()
         if (page != null && !isMainPage && !url.isNullOrEmpty() && isLeadImageEnabled) {
@@ -316,6 +387,9 @@ class LeadImagesHandler(private val parentFragment: PageFragment,
     }
 
     fun openImageInGallery(language: String?) {
+        if (pageContentState != PageContentState.SHOWN || displayedPageTitle != title) {
+            return
+        }
         if (isLeadImageEnabled) {
             page?.leadImageName?.let { imageName ->
                 title?.let {
@@ -337,6 +411,13 @@ class LeadImagesHandler(private val parentFragment: PageFragment,
         callToActionSourceSummary = null
         callToActionTargetSummary = null
         callToActionIsTranslation = false
+    }
+
+    private enum class PageContentState {
+        AWAITING_REQUEST,
+        REQUESTED,
+        STARTED,
+        SHOWN
     }
 
     companion object {
