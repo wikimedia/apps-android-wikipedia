@@ -199,10 +199,7 @@ object JavaScriptActionHandler {
     }
 
     fun pauseAllMedia(): String {
-        return "(function() {" +
-                "var elements = document.getElementsByTagName('audio');" +
-                "for(i=0; i<elements.length; i++) elements[i].pause();" +
-                "})();"
+        return "document.querySelectorAll('video, audio').forEach(function(media) { media.pause(); });"
     }
 
     fun jumpToHighlightOrSection(headingId: String?, highlightText: String?, scroll: Boolean = true): String {
@@ -213,6 +210,32 @@ object JavaScriptActionHandler {
 
     fun clearHighlight(): String {
         return "pcs.c1.Highlight.clearHighlight()"
+    }
+
+    fun getResourceOfFullScreenMedia(): String {
+        return """
+            (function() {
+                var element = document.fullscreenElement;
+                if (!element) {
+                    return null;
+                }
+                var media = element.matches('video, audio') ? element : element.querySelector('video, audio');
+                return { resource: media ? media.getAttribute('resource') : null };
+            })();
+        """
+    }
+
+    fun prepareScrollAfterFullScreen(scrollY: Float): String {
+        return """
+            (function() {
+                function restoreScroll() { window.scrollTo(window.scrollX, $scrollY); }
+                if (document.fullscreenElement) {
+                    document.addEventListener('fullscreenchange', restoreScroll, { once: true });
+                } else {
+                    restoreScroll();
+                }
+            })();
+        """
     }
 
     @Serializable
