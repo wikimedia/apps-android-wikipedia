@@ -34,10 +34,10 @@ import org.wikipedia.dataclient.ServiceFactory
 import org.wikipedia.dataclient.WikiSite
 import org.wikipedia.dataclient.mwapi.MwQueryResponse
 import org.wikipedia.dataclient.restbase.Attribution
-import org.wikipedia.search.interleave.AttributionKey
 import org.wikipedia.search.interleave.InterleaveSearchAbTest
 import org.wikipedia.search.interleave.InterleaveSearchRepository
-import org.wikipedia.search.interleave.attributionKey
+import org.wikipedia.search.interleave.SearchResultKey
+import org.wikipedia.search.interleave.searchResultKey
 import org.wikipedia.settings.Prefs
 import org.wikipedia.settings.RemoteConfig
 
@@ -49,7 +49,10 @@ class SearchResultsViewModel : ViewModel() {
         R.string.preference_key_interleave_search_override_supported_language
     )
     private val standardSearchRepository = StandardSearchRepository()
-    private val interleaveSearchRepository = InterleaveSearchRepository(lexicalRepository = StandardSearchRepository(includesLeads = true, includesLocalResults = false))
+    private val interleaveSearchRepository = InterleaveSearchRepository(lexicalRepository = StandardSearchRepository(
+        includesLocalResults = false,
+        mergesFullTextSnippets = true
+    ))
     private val batchSize = 10
     private val delayMillis = 200L
     var countsPerLanguageCode = mutableListOf<Pair<String, Int>>()
@@ -78,9 +81,12 @@ class SearchResultsViewModel : ViewModel() {
     var lastXSearchIdSemantic = ""
     private var isInterleaveSearchExposureSent = false
 
-    private val _attributions = MutableStateFlow<Map<AttributionKey, Attribution>>(emptyMap())
+    private val _attributions = MutableStateFlow<Map<SearchResultKey, Attribution>>(emptyMap())
     val attributions = _attributions.asStateFlow()
-    private val requestedAttributions = mutableSetOf<AttributionKey>()
+    private val requestedAttributions = mutableSetOf<SearchResultKey>()
+    private val _leadTexts = MutableStateFlow<Map<SearchResultKey, String>>(emptyMap())
+    val leadTexts = _leadTexts.asStateFlow()
+    private val requestedLeadTexts = mutableSetOf<SearchResultKey>()
     private val _relevanceRatings = MutableStateFlow<Map<Int, Boolean>>(emptyMap())
     val relevanceRatings = _relevanceRatings.asStateFlow()
 
@@ -208,7 +214,7 @@ class SearchResultsViewModel : ViewModel() {
     }
 
     fun loadAttribution(result: SearchResult) {
-        val key = result.attributionKey
+        val key = result.searchResultKey
         if (!requestedAttributions.add(key)) {
             return
         }
@@ -218,6 +224,20 @@ class SearchResultsViewModel : ViewModel() {
                 requestedAttributions.remove(key)
             }
             _attributions.update { it + (key to (attribution ?: Attribution())) }
+        }
+    }
+
+    fun loadLeadText(result: SearchResult) {
+        val key = result.searchResultKey
+        if (!requestedLeadTexts.add(key)) {
+            return
+        }
+        viewModelScope.launch {
+            val leadText = interleaveSearchRepository.getLeadText(result)
+            if (leadText == null) {
+                requestedLeadTexts.remove(key)
+            }
+            _leadTexts.update { it + (key to leadText.orEmpty()) }
         }
     }
 
