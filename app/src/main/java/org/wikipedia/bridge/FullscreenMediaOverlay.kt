@@ -2,9 +2,12 @@ package org.wikipedia.bridge
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -40,9 +43,11 @@ fun FullscreenMediaOverlay(
     }
     var menuExpanded by remember { mutableStateOf(false) }
     Box(
+        // In fullscreen, the WebView's media controls show a button in the top-right corner,
+        // independently of any display cutout. We should keep our overlay button below it.
         modifier = Modifier
             .fillMaxSize()
-            .safeDrawingPadding()
+            .windowInsetsPadding(WindowInsets.safeDrawing.union(WindowInsets(top = 52.dp)))
             .padding(8.dp)
     ) {
         Box(modifier = Modifier.align(Alignment.TopEnd)) {
