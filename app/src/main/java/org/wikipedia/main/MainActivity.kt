@@ -145,17 +145,15 @@ class MainActivity : SingleFragmentActivity<MainFragment>(), MainFragment.Callba
     }
 
     private fun applyInsets() {
-        val rootLeftPadding = statusBarInsets.left + navBarInsets.left
         binding.root.updatePadding(
             top = if (fragment.currentFragment is HomeFragment) 0 else statusBarInsets.top + navBarInsets.top,
-            left = rootLeftPadding,
+            left = maxOf(statusBarInsets.left + navBarInsets.left, displayCutoutInsets.left),
             right = maxOf(statusBarInsets.right + navBarInsets.right, displayCutoutInsets.right)
         )
         fragment.binding.mainNavTabContainer.updatePadding(
             bottom = statusBarInsets.bottom + navBarInsets.bottom
         )
         binding.mainNavRailContainer.updatePadding(
-            left = (displayCutoutInsets.left - rootLeftPadding).coerceAtLeast(0),
             top = if (fragment.currentFragment is HomeFragment) statusBarInsets.top + navBarInsets.top else 0,
             bottom = statusBarInsets.bottom + navBarInsets.bottom
         )

@@ -4,7 +4,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -138,6 +140,7 @@ private fun MainNavigationRail(
     val colors = WikipediaTheme.colors
     Row {
         NavigationRail(
+            modifier = Modifier.verticalScroll(rememberScrollState()),
             containerColor = colors.paperColor,
             windowInsets = WindowInsets(0)
         ) {
