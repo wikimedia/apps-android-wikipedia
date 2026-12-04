@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.annotation.VisibleForTesting
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -108,7 +109,8 @@ class SemanticSearchInfoDialog : ExtendedBottomSheetDialogFragment(startExpanded
 }
 
 @Composable
-private fun SemanticSearchInfoDialogContent(
+@VisibleForTesting
+internal fun SemanticSearchInfoDialogContent(
     onCloseClick: () -> Unit,
     onLearnMoreClick: () -> Unit,
     onTurnOffFeatureClick: () -> Unit,

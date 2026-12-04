@@ -8,6 +8,13 @@ import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.text.TextLayoutResult
 
+fun SemanticsNodeInteraction.textLayoutResult(): TextLayoutResult {
+    val textLayoutResults = mutableListOf<TextLayoutResult>()
+    fetchSemanticsNode().config.getOrNull(SemanticsActions.GetTextLayoutResult)
+        ?.action?.invoke(textLayoutResults)
+    return textLayoutResults.first()
+}
+
 fun SemanticsNodeInteraction.assertTextColor(
     color: Color
 ): SemanticsNodeInteraction = assert(hasColor(color))
