@@ -2702,14 +2702,9 @@
     <item quantity="other">%d Referenzen</item>
   </plurals>
   <string name="semantic_search_results_last_updated_label">Fir d\'lescht aktualiséiert %s</string>
-  <string name="semantic_search_results_feedback_title">Hutt Dir fonnt, wouno Dir gesicht hutt?</string>
   <string name="semantic_search_results_feedback_thumb_up_content_description">Daum no uewen</string>
   <string name="semantic_search_results_feedback_thumb_down_content_description">Daum no ënnen</string>
-  <string name="semantic_search_results_feedback_input_hint">Erzielt eis méi (fakultativ)</string>
-  <string name="semantic_search_results_feedback_submit_button_text">Ofschécken</string>
   <string name="semantic_search_results_feedback_submitted_message">Merci fir Äre Feedback</string>
-  <string name="semantic_search_feedback_dialog_title">Feedback</string>
-  <string name="semantic_search_feedback_dialog_close_button_content_description">Feedback fir d\'semantesch Sich zoumaachen</string>
   <string name="preference_heading_semantic_search">Sich</string>
   <string name="preference_title_semantic_search_within_articles">An Artikele sichen</string>
   <string name="preference_summary_semantic_search_jump_to_passage">Direkt op de relevante Passage sprangen</string>

@@ -2,6 +2,8 @@ package org.wikipedia.search.interleave
 
 import android.view.View
 import androidx.annotation.DrawableRes
+import androidx.compose.animation.core.InfiniteTransition
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -71,6 +73,8 @@ fun SearchResultCard(
     searchResult: SearchResult,
     modifier: Modifier = Modifier,
     isAttributionLoading: Boolean = false,
+    isExcerptLoading: Boolean = false,
+    shimmerTransition: InfiniteTransition = rememberInfiniteTransition(label = "searchResultCardShimmer"),
     relevance: Boolean? = null,
     onRelevanceClick: ((Boolean) -> Unit)? = null,
     onItemLongClick: ((View) -> Unit)? = null,
@@ -190,7 +194,14 @@ fun SearchResultCard(
             }
         }
 
-        if (excerpt.isNotEmpty()) {
+        if (isExcerptLoading) {
+            HorizontalDivider(
+                modifier = Modifier.padding(vertical = 8.dp),
+                color = WikipediaTheme.colors.borderColor,
+                thickness = 1.dp
+            )
+            SearchResultExcerptSkeleton(transition = shimmerTransition)
+        } else if (excerpt.isNotEmpty()) {
             HorizontalDivider(
                 modifier = Modifier.padding(vertical = 8.dp),
                 color = WikipediaTheme.colors.borderColor,
@@ -407,7 +418,8 @@ private fun SearchResultCardPreviewList(
     theme: Theme,
     layoutDirection: LayoutDirection,
     results: List<SearchResult>,
-    attributionLoading: Set<SearchResult> = emptySet()
+    attributionLoading: Set<SearchResult> = emptySet(),
+    excerptLoading: Set<SearchResult> = emptySet()
 ) {
     BaseTheme(currentTheme = theme) {
         CompositionLocalProvider(LocalLayoutDirection provides layoutDirection) {
@@ -421,6 +433,7 @@ private fun SearchResultCardPreviewList(
                     SearchResultCard(
                         searchResult = it,
                         isAttributionLoading = it in attributionLoading,
+                        isExcerptLoading = it in excerptLoading,
                         onRelevanceClick = {},
                         onItemClick = {}
                     )
@@ -489,6 +502,23 @@ private fun SearchResultCardRedirectPreview() {
                 redirectFrom = "JFK"
             )
         )
+    )
+}
+
+@Preview(showBackground = true, widthDp = 360)
+@Composable
+private fun SearchResultCardExcerptLoadingPreview() {
+    val loadingResult = previewResult(
+        title = "Communications satellite",
+        description = "Artificial satellite that relays radio signals",
+        type = SearchResult.SearchResultType.PREFIX,
+        sectionTitle = null,
+        text = ""
+    )
+    SearchResultCardPreviewList(
+        Theme.LIGHT, LayoutDirection.Ltr, listOf(loadingResult),
+        attributionLoading = setOf(loadingResult),
+        excerptLoading = setOf(loadingResult)
     )
 }
 

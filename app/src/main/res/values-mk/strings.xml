@@ -2771,14 +2771,9 @@
     <item quantity="other">%d наводи</item>
   </plurals>
   <string name="semantic_search_results_last_updated_label">Последна измена %s</string>
-  <string name="semantic_search_results_feedback_title">Дали го најдовте она што го барате?</string>
   <string name="semantic_search_results_feedback_thumb_up_content_description">Палец нагоре</string>
   <string name="semantic_search_results_feedback_thumb_down_content_description">Палец надолу</string>
-  <string name="semantic_search_results_feedback_input_hint">Кажете ни повеќе (незадол.)</string>
-  <string name="semantic_search_results_feedback_submit_button_text">Поднеси</string>
   <string name="semantic_search_results_feedback_submitted_message">Ви благодариме за искажаното мислење</string>
-  <string name="semantic_search_feedback_dialog_title">Мислења</string>
-  <string name="semantic_search_feedback_dialog_close_button_content_description">Затвори мислења за семантичко пребарување</string>
   <string name="preference_heading_semantic_search">Пребарување</string>
   <string name="preference_title_semantic_search_within_articles">Пребарување во статии</string>
   <string name="preference_summary_semantic_search_jump_to_passage">Прејди право на релевантниот пасус</string>

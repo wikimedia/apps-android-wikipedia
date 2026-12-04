@@ -213,7 +213,7 @@ class SearchFragment : Fragment(), SearchResultCallback, RecentSearchesFragment.
         switchToSearch(text)
     }
 
-    override fun navigateToTitle(item: PageTitle, inNewTab: Boolean, position: Int, location: Location?, showSemanticSearchFeedback: Boolean, highlightText: String?, semanticSearchId: String?) {
+    override fun navigateToTitle(item: PageTitle, inNewTab: Boolean, position: Int, location: Location?, highlightText: String?) {
         if (!isAdded) {
             return
         }
@@ -232,9 +232,6 @@ class SearchFragment : Fragment(), SearchResultCallback, RecentSearchesFragment.
             else PageActivity.newIntentForCurrentTab(requireContext(), historyEntry, historyEntry.title, false)
             startActivity(
                 intent
-                    .putExtra(PageActivity.EXTRA_SHOW_SEMANTIC_SEARCH_FEEDBACK, showSemanticSearchFeedback)
-                    .putExtra(PageActivity.EXTRA_SEMANTIC_SEARCH_ID, semanticSearchId)
-                    .putExtra(PageActivity.EXTRA_SEMANTIC_SEARCH_FUNNEL, requireActivity().instrument?.funnel)
                     .putExtra(PageActivity.EXTRA_HIGHLIGHT_TEXT, highlightText)
             )
         }
@@ -253,10 +250,6 @@ class SearchFragment : Fragment(), SearchResultCallback, RecentSearchesFragment.
     override fun showSemanticSearchInfoDialog() {
         DeviceUtil.hideSoftKeyboard(requireActivity())
         ExclusiveBottomSheetPresenter.show(childFragmentManager, SemanticSearchInfoDialog.newInstance(searchLanguageCode))
-    }
-
-    override fun onSemanticSearchFeedbackShown() {
-        searchResultsFragment.onSemanticSearchFeedbackShown()
     }
 
     override fun onSemanticSearchIdLoaded(searchId: String) {

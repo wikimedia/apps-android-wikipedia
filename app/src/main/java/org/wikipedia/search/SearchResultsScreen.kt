@@ -2,6 +2,7 @@ package org.wikipedia.search
 
 import android.location.Location
 import android.view.View
+import androidx.compose.animation.core.InfiniteTransition
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.combinedClickable
@@ -66,12 +67,13 @@ import org.wikipedia.compose.components.error.WikiErrorView
 import org.wikipedia.compose.extensions.toAnnotatedStringWithBoldQuery
 import org.wikipedia.compose.theme.WikipediaTheme
 import org.wikipedia.dataclient.restbase.Attribution
-import org.wikipedia.search.interleave.AttributionKey
 import org.wikipedia.search.interleave.InterleaveSearchEntryCard
 import org.wikipedia.search.interleave.InterleaveSearchNoResults
 import org.wikipedia.search.interleave.SearchResultCard
 import org.wikipedia.search.interleave.SearchResultCardSkeleton
-import org.wikipedia.search.interleave.attributionKey
+import org.wikipedia.search.interleave.SearchResultKey
+import org.wikipedia.search.interleave.needsLeadText
+import org.wikipedia.search.interleave.searchResultKey
 import org.wikipedia.util.DeviceUtil
 import org.wikipedia.util.L10nUtil
 import org.wikipedia.views.imageservice.ImageService
@@ -107,6 +109,7 @@ fun SearchResultsScreen(
     val isInterleaveSearchEnabled = isInterleaveSearchEnabledState.value && viewModel.invokeSource != Constants.InvokeSource.PLACES
     val loadState = searchResults.loadState
     val attributions = viewModel.attributions.collectAsState()
+    val leadTexts = viewModel.leadTexts.collectAsState()
     val relevanceRatings = viewModel.relevanceRatings.collectAsState()
     val countsPerLanguageCode = viewModel.countsPerLanguageCode
 
@@ -242,6 +245,9 @@ fun SearchResultsScreen(
                         isInterleaveSearchEnabled = isInterleaveSearchEnabled,
                         attributions = attributions,
                         onAttributionNeeded = viewModel::loadAttribution,
+                        leadTexts = leadTexts,
+                        onLeadTextNeeded = viewModel::loadLeadText,
+                        shimmerTransition = skeletonTransition,
                         relevanceRatings = relevanceRatings,
                         onRelevanceClick = onRelevanceClick,
                         onItemClick = onNavigateToTitle,
@@ -257,9 +263,12 @@ private fun LazyListScope.searchResultItems(
     searchResultsPage: LazyPagingItems<SearchResult>,
     searchTerm: String?,
     isInterleaveSearchEnabled: Boolean,
-    attributions: State<Map<AttributionKey, Attribution>>,
+    attributions: State<Map<SearchResultKey, Attribution>>,
     relevanceRatings: State<Map<Int, Boolean>>,
     onAttributionNeeded: (SearchResult) -> Unit,
+    leadTexts: State<Map<SearchResultKey, String>>,
+    onLeadTextNeeded: (SearchResult) -> Unit,
+    shimmerTransition: InfiniteTransition,
     onRelevanceClick: (SearchResult, Boolean) -> Unit,
     onItemClick: (SearchResult, Boolean, Int, Location?) -> Unit,
     onItemLongClick: (View, SearchResult, Int) -> Unit,
@@ -269,23 +278,35 @@ private fun LazyListScope.searchResultItems(
     ) { index ->
         searchResultsPage[index]?.let { result ->
             if (isInterleaveSearchEnabled && result.type in INTERLEAVED_RESULT_TYPES) {
-                LaunchedEffect(result.attributionKey) {
+                LaunchedEffect(result.searchResultKey) {
                     onAttributionNeeded(result)
                 }
-                val attribution by remember(result.attributionKey) {
-                    derivedStateOf { attributions.value[result.attributionKey] }
+                val attribution by remember(result.searchResultKey) {
+                    derivedStateOf { attributions.value[result.searchResultKey] }
+                }
+                val needsLeadText = result.needsLeadText
+                if (needsLeadText) {
+                    LaunchedEffect(result.searchResultKey) {
+                        onLeadTextNeeded(result)
+                    }
+                }
+                val leadText by remember(result.searchResultKey) {
+                    derivedStateOf { leadTexts.value[result.searchResultKey] }
                 }
 
                 SearchResultCard(
                     modifier = Modifier
                         .testTag("$SEARCH_LIST_TAG$index")
                         .padding(bottom = 8.dp),
-                    searchResult = remember(result, attribution) {
+                    searchResult = remember(result, attribution, leadText) {
+                        val resultWithLead = if (needsLeadText && leadText != null) result.copy(leadText = leadText) else result
                         attribution?.trustAndRelevance?.let {
-                            result.copy(editCounts = it.contributorCounts?.totalUnique, referenceCounts = it.referenceCount, lastUpdated = it.lastUpdated)
-                        } ?: result
+                            resultWithLead.copy(editCounts = it.contributorCounts?.totalUnique, referenceCounts = it.referenceCount, lastUpdated = it.lastUpdated)
+                        } ?: resultWithLead
                     },
                     isAttributionLoading = attribution == null,
+                    isExcerptLoading = needsLeadText && leadText == null,
+                    shimmerTransition = shimmerTransition,
                     relevance = relevanceRatings.value[result.pageId],
                     onRelevanceClick = { isRelevant ->
                         onRelevanceClick(result, isRelevant)

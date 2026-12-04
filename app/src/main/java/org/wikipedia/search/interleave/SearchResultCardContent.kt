@@ -29,13 +29,18 @@ internal fun SearchResult.cardTrail(): String? {
     return sectionTitle?.let { StringUtil.removeHTMLTags(it).trim() }?.takeIf { it.isNotEmpty() }
 }
 
-// Keeps superscripts, subscripts and italics, but drops the search-match highlight, which only appears in
-// the article after a tap (US-3). Lexical leads should be requested as HTML extracts (prop=extracts&exintro=1,
-// without explaintext=1), so they keep the same formatting as semantic passages instead of arriving flattened.
+// Drops the search-match highlight, which only appears in the article after a tap (US-3).
+// Results without a search snippet, such as prefix matches, fall back to the lead from the page summary.
 internal fun SearchResult.cardExcerpt(): String {
-    val html = if (type == SearchResult.SearchResultType.SEMANTIC) snippet else leadText
+    val html = snippet?.takeIf { it.isNotBlank() } ?: leadText
     return StringUtil.removeHTMLTags(html).replace(WHITESPACE_REGEX, " ").trim()
 }
+
+// Null means the lead is not loaded yet; an empty lead means it was loaded but there is nothing to show.
+internal val SearchResult.needsLeadText get() =
+    type in LEXICAL_RESULT_TYPES && snippet.isNullOrBlank() && leadText == null
+
+private val LEXICAL_RESULT_TYPES = setOf(SearchResult.SearchResultType.PREFIX, SearchResult.SearchResultType.FULL_TEXT)
 
 internal fun SearchResult.cardThumbUrl(): String? {
     return pageTitle.thumbUrl?.takeIf { it.isNotEmpty() }
