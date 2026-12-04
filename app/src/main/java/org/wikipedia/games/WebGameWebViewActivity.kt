@@ -41,7 +41,6 @@ import org.wikipedia.WikipediaApp
 import org.wikipedia.activity.BaseActivity
 import org.wikipedia.auth.AccountUtil
 import org.wikipedia.compose.theme.BaseTheme
-import org.wikipedia.compose.theme.LocalWikipediaColor
 import org.wikipedia.concurrency.FlowEventBus
 import org.wikipedia.dataclient.WikiSite
 import org.wikipedia.events.LoggedInEvent
@@ -96,6 +95,7 @@ class WebGameWebViewActivity : BaseActivity() {
             .appendQueryParameter("embed", "1")
             .build()
         snapshotStore = WebGameSnapshotStore(File(noBackupFilesDir, webGame.snapshotFileName))
+        applyGameBackgroundColor()
 
         // Keep the device awake while developing the games in the host app.
         if (BuildConfig.DEBUG) {
@@ -107,7 +107,7 @@ class WebGameWebViewActivity : BaseActivity() {
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .background(LocalWikipediaColor.current.paperColor)
+                        .background(androidx.compose.ui.graphics.Color(gameBackgroundColor))
                 ) {
                     key(webViewGeneration.intValue) {
                         AndroidView(
@@ -161,6 +161,7 @@ class WebGameWebViewActivity : BaseActivity() {
             settings.javaScriptEnabled = true
             settings.domStorageEnabled = true
             overScrollMode = View.OVER_SCROLL_NEVER
+            setBackgroundColor(android.graphics.Color.TRANSPARENT)
             webViewClient = object : WebViewClient() {
                 override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                     val uri = request.url
@@ -208,6 +209,14 @@ class WebGameWebViewActivity : BaseActivity() {
 
         view.loadUrl(webGameUri.toString())
         return view
+    }
+
+    private val gameBackgroundColor: Int
+        get() = webGame.backgroundColor(WikipediaApp.instance.currentTheme.isDark)
+
+    private fun applyGameBackgroundColor() {
+        setStatusBarColor(gameBackgroundColor)
+        setNavigationBarColor(gameBackgroundColor)
     }
 
     /** Reports sign-in changes while the game is open, so it can unlock without a reload. */
