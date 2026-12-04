@@ -10,6 +10,7 @@ import org.robolectric.RobolectricTestRunner
 import org.wikipedia.dataclient.WikiSite
 import org.wikipedia.page.PageTitle
 import org.wikipedia.search.SearchResult
+import java.time.Instant
 
 @RunWith(RobolectricTestRunner::class)
 class SearchResultCardContentTest {
@@ -84,10 +85,24 @@ class SearchResultCardContentTest {
     }
 
     @Test
-    fun testWikiWithoutReferenceCountsHidesThem() {
-        val result = result(SearchResult.SearchResultType.SEMANTIC, languageCode = "ar", editCounts = 10, referenceCounts = 5)
+    fun testArabicShowsLastUpdatedInPlaceOfReferences() {
+        val result = result(SearchResult.SearchResultType.SEMANTIC, languageCode = "ar", editCounts = 10, referenceCounts = 5, lastUpdated = LAST_UPDATED)
         assertEquals(10, result.cardContributorCount())
         assertNull(result.cardReferenceCount())
+        assertEquals(Instant.parse(LAST_UPDATED), result.cardLastUpdated()?.toInstant())
+    }
+
+    @Test
+    fun testOtherWikisShowReferencesAndNotLastUpdated() {
+        val result = result(SearchResult.SearchResultType.SEMANTIC, languageCode = "ja", referenceCounts = 5, lastUpdated = LAST_UPDATED)
+        assertEquals(5, result.cardReferenceCount())
+        assertNull(result.cardLastUpdated())
+    }
+
+    @Test
+    fun testMissingOrUnreadableLastUpdatedIsHidden() {
+        assertNull(result(SearchResult.SearchResultType.SEMANTIC, languageCode = "ar", lastUpdated = null).cardLastUpdated())
+        assertNull(result(SearchResult.SearchResultType.SEMANTIC, languageCode = "ar", lastUpdated = "not a date").cardLastUpdated())
     }
 
     @Test
@@ -106,7 +121,8 @@ class SearchResultCardContentTest {
         thumbUrl: String? = null,
         editCounts: Int? = null,
         referenceCounts: Int? = null,
-        redirectFrom: String? = null
+        redirectFrom: String? = null,
+        lastUpdated: String? = null
     ): SearchResult {
         val pageTitle = PageTitle("Test", WikiSite.forLanguageCode(languageCode)).apply {
             displayText?.let { this.displayText = it }
@@ -121,7 +137,12 @@ class SearchResultCardContentTest {
             sectionTitle = sectionTitle,
             editCounts = editCounts,
             referenceCounts = referenceCounts,
+            lastUpdated = lastUpdated,
             leadText = leadText
         )
+    }
+
+    companion object {
+        private const val LAST_UPDATED = "2026-11-21T01:36:38Z"
     }
 }

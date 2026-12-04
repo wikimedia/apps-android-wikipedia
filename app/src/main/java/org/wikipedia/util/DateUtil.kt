@@ -62,6 +62,10 @@ object DateUtil {
         return getDateStringWithSkeletonPattern(date, "MM/yyyy")
     }
 
+    fun getMonthNameWithYearString(date: Date): String {
+        return getDateStringWithSkeletonPattern(date, "MMMM yyyy")
+    }
+
     fun getMonthOnlyDateStringFromTimeString(dateStr: String): String {
         return getMonthOnlyDateString(SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).parse(dateStr)!!)
     }

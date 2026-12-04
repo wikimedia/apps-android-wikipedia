@@ -3,10 +3,13 @@ package org.wikipedia.search.interleave
 import androidx.compose.ui.text.AnnotatedString
 import org.wikipedia.compose.extensions.toAnnotatedStringWithBoldQuery
 import org.wikipedia.search.SearchResult
+import org.wikipedia.util.DateUtil
 import org.wikipedia.util.StringUtil
+import java.util.Date
 
-// Remove a wiki once its reference counts become available.
-private val WIKIS_WITHOUT_REFERENCE_COUNTS = setOf("ar")
+// Wikis that show the last update instead of the reference count, as in Dive, since the attribution API does not
+// give reference counts for all of their articles. Remove a wiki once its reference counts are reliable.
+private val WIKIS_WITH_LAST_UPDATED_IN_PLACE_OF_REFERENCES = setOf("ar")
 private val WHITESPACE_REGEX = "\\s+".toRegex()
 
 internal fun SearchResult.cardTitle(): AnnotatedString {
@@ -43,5 +46,16 @@ internal fun SearchResult.cardContributorCount(): Int? {
 }
 
 internal fun SearchResult.cardReferenceCount(): Int? {
-    return referenceCounts.takeIf { pageTitle.wikiSite.languageCode !in WIKIS_WITHOUT_REFERENCE_COUNTS }
+    return referenceCounts.takeUnless { showsLastUpdatedInPlaceOfReferences }
 }
+
+// A missing or unreadable date leaves the figure out, rather than showing a wrong one.
+internal fun SearchResult.cardLastUpdated(): Date? {
+    if (!showsLastUpdatedInPlaceOfReferences) {
+        return null
+    }
+    return lastUpdated?.let { runCatching { DateUtil.iso8601DateParse(it) }.getOrNull() }
+}
+
+private val SearchResult.showsLastUpdatedInPlaceOfReferences
+    get() = pageTitle.wikiSite.languageCode in WIKIS_WITH_LAST_UPDATED_IN_PLACE_OF_REFERENCES

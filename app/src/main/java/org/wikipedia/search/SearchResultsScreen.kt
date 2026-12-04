@@ -282,7 +282,7 @@ private fun LazyListScope.searchResultItems(
                         .padding(bottom = 8.dp),
                     searchResult = remember(result, attribution) {
                         attribution?.trustAndRelevance?.let {
-                            result.copy(editCounts = it.contributorCounts?.totalUnique, referenceCounts = it.referenceCount)
+                            result.copy(editCounts = it.contributorCounts?.totalUnique, referenceCounts = it.referenceCount, lastUpdated = it.lastUpdated)
                         } ?: result
                     },
                     isAttributionLoading = attribution == null,
