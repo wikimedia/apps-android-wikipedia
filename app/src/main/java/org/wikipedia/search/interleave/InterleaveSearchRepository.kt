@@ -167,7 +167,7 @@ class InterleaveSearchRepository(
 
     suspend fun getLeadText(result: SearchResult): String? {
         return try {
-            val summary = ServiceFactory.getRest(result.pageTitle.wikiSite).getPageSummaryForSearch(result.pageTitle.prefixedText)
+            val summary = ServiceFactory.getRest(result.pageTitle.wikiSite).getPageSummary(result.pageTitle.prefixedText)
             summary.extractHtml ?: summary.extract.orEmpty()
         } catch (e: CancellationException) {
             throw e
