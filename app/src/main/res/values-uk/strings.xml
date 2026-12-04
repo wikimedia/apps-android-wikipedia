@@ -3054,14 +3054,9 @@
     <item quantity="other">%d приміток</item>
   </plurals>
   <string name="semantic_search_results_last_updated_label">Останнє оновлення %s</string>
-  <string name="semantic_search_results_feedback_title">Вам вдалося знайти те, що ви шукали?</string>
   <string name="semantic_search_results_feedback_thumb_up_content_description">Палець вгору</string>
   <string name="semantic_search_results_feedback_thumb_down_content_description">Палець донизу</string>
-  <string name="semantic_search_results_feedback_input_hint">Розкажіть нам більше (необов\'язково)</string>
-  <string name="semantic_search_results_feedback_submit_button_text">Надіслати</string>
   <string name="semantic_search_results_feedback_submitted_message">Дякуємо за ваш відгук</string>
-  <string name="semantic_search_feedback_dialog_title">Зворотний зв\'язок</string>
-  <string name="semantic_search_feedback_dialog_close_button_content_description">Закрити відгук про семантичний пошук</string>
   <string name="preference_heading_semantic_search">Пошук</string>
   <string name="preference_title_semantic_search_within_articles">Пошук у статтях</string>
   <string name="preference_summary_semantic_search_jump_to_passage">Переходьте безпосередньо до відповідного уривку</string>

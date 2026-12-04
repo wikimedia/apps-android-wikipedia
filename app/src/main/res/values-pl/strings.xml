@@ -3064,14 +3064,9 @@
     <item quantity="other">%d przypisu</item>
   </plurals>
   <string name="semantic_search_results_last_updated_label">Ostatnia aktualizacja: %s</string>
-  <string name="semantic_search_results_feedback_title">Czy ten wynik był pomocny?</string>
   <string name="semantic_search_results_feedback_thumb_up_content_description">Tak, to pomocne</string>
   <string name="semantic_search_results_feedback_thumb_down_content_description">Nie, to nie było pomocne</string>
-  <string name="semantic_search_results_feedback_input_hint">Napisz coś więcej (opcjonalnie)</string>
-  <string name="semantic_search_results_feedback_submit_button_text">Wyślij</string>
   <string name="semantic_search_results_feedback_submitted_message">Dziękujemy za Twoją opinię!</string>
-  <string name="semantic_search_feedback_dialog_title">Opinia</string>
-  <string name="semantic_search_feedback_dialog_close_button_content_description">Zamknij formularz opinii</string>
   <string name="preference_heading_semantic_search">Szukaj</string>
   <string name="preference_title_semantic_search_within_articles">Przeszukiwanie treści artykułów</string>
   <string name="preference_summary_semantic_search_jump_to_passage">Przechodzenie bezpośrednio do szukanego fragmentu tekstu</string>
