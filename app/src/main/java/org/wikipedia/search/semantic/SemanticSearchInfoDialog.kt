@@ -85,6 +85,12 @@ class SemanticSearchInfoDialog : ExtendedBottomSheetDialogFragment(startExpanded
                         dismiss()
                     },
                     onTurnOffFeatureClick = {
+                        InterleaveSearchAbTest().runIfEligible {
+                            requireActivity().instrument?.submitInteraction("click",
+                                actionSubtype = "feature_info",
+                                elementId = "feature_disable"
+                            )
+                        }
                         startActivity(SettingsActivity.newIntent(requireContext(), getString(R.string.preference_key_interleave_search_settings_category)))
                         dismiss()
                     },

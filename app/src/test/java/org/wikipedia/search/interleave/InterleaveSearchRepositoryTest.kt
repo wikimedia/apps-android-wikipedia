@@ -11,6 +11,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
@@ -22,6 +23,7 @@ import org.wikipedia.dataclient.CoreRestService
 import org.wikipedia.dataclient.RestService
 import org.wikipedia.dataclient.ServiceFactory
 import org.wikipedia.dataclient.WikiSite
+import org.wikipedia.dataclient.okhttp.HttpStatusException
 import org.wikipedia.dataclient.page.PageSummary
 import org.wikipedia.dataclient.restbase.Attribution
 import org.wikipedia.json.JsonUtil
@@ -186,18 +188,18 @@ class InterleaveSearchRepositoryTest {
     }
 
     @Test
-    fun testInterleaveStateOfFullPartialAndEmptyLists() {
+    fun testInterleaveStateOfFullShortAndEmptyLists() {
         val fullRepository = InterleaveSearchRepository(
             lexicalRepository = FakeSearchRepository { StandardSearchResults(searchResults(SearchResult.SearchResultType.PREFIX, pageIds = 1..5), continuation = null) },
             semanticRepository = FakeSearchRepository { StandardSearchResults(searchResults(SearchResult.SearchResultType.SEMANTIC, pageIds = 6..10), continuation = null) }
         )
         assertEquals(InterleaveState.FULL, search(fullRepository, continuation = null, isPrefixSearch = true).interleaveState)
 
-        val partialRepository = InterleaveSearchRepository(
+        val shortRepository = InterleaveSearchRepository(
             lexicalRepository = FakeSearchRepository { StandardSearchResults(searchResults(SearchResult.SearchResultType.PREFIX, pageIds = 1..5), continuation = null) },
             semanticRepository = FakeSearchRepository { StandardSearchResults(searchResults(SearchResult.SearchResultType.SEMANTIC, pageIds = 6..9), continuation = null) }
         )
-        assertEquals(InterleaveState.PARTIAL, search(partialRepository, continuation = null, isPrefixSearch = true).interleaveState)
+        assertEquals(InterleaveState.FULL, search(shortRepository, continuation = null, isPrefixSearch = true).interleaveState)
 
         val emptyPage = search(emptyRepository(), continuation = null, isPrefixSearch = true)
         assertTrue(emptyPage.results.isEmpty())
@@ -218,7 +220,7 @@ class InterleaveSearchRepositoryTest {
             InterleaveSearchForcedState.NONE to InterleaveState.FULL,
             InterleaveSearchForcedState.SEMANTIC_TIMEOUT to InterleaveState.LEXICAL_ONLY_TIMEOUT,
             InterleaveSearchForcedState.SEMANTIC_ERROR to InterleaveState.LEXICAL_ONLY_ERROR,
-            InterleaveSearchForcedState.SEMANTIC_RATE_LIMIT to InterleaveState.LEXICAL_ONLY_ERROR,
+            InterleaveSearchForcedState.SEMANTIC_RATE_LIMIT to InterleaveState.LEXICAL_ONLY_RATE_LIMITED,
             InterleaveSearchForcedState.SEMANTIC_ONLY to InterleaveState.SEMANTIC_ONLY,
             InterleaveSearchForcedState.BOTH_EMPTY to InterleaveState.NONE
         )
@@ -230,6 +232,68 @@ class InterleaveSearchRepositoryTest {
 
         Prefs.interleaveSearchForcedState = InterleaveSearchForcedState.BOTH_FAILED
         assertThrows(IOException::class.java) { search(repository, continuation = null, isPrefixSearch = true) }
+    }
+
+    @Test
+    fun testSemanticSearchWithoutHitsGivesLexicalOnlyList() {
+        val repository = InterleaveSearchRepository(
+            lexicalRepository = FakeSearchRepository { StandardSearchResults(searchResults(SearchResult.SearchResultType.PREFIX, pageIds = 1..3), continuation = null) },
+            semanticRepository = FakeSearchRepository { StandardSearchResults(emptyList(), continuation = null) }
+        )
+
+        val firstPage = search(repository, continuation = null, isPrefixSearch = true)
+
+        assertEquals(InterleaveState.LEXICAL_ONLY, firstPage.interleaveState)
+        assertNull(firstPage.interleaveListInfo?.semanticFailure)
+    }
+
+    @Test
+    fun testFailedSemanticSearchWithoutLexicalHitsGivesEmptyLexicalOnlyList() {
+        val repository = InterleaveSearchRepository(
+            lexicalRepository = FakeSearchRepository { StandardSearchResults(emptyList(), continuation = null) },
+            semanticRepository = FakeSearchRepository { throw IOException() }
+        )
+
+        val firstPage = search(repository, continuation = null, isPrefixSearch = true)
+
+        assertTrue(firstPage.results.isEmpty())
+        assertEquals(InterleaveState.LEXICAL_ONLY_EMPTY, firstPage.interleaveState)
+        assertEquals(SemanticSearchFailure.ERROR, firstPage.interleaveListInfo?.semanticFailure)
+    }
+
+    @Test
+    fun testRateLimitedSemanticSearchIsTold() {
+        val repository = InterleaveSearchRepository(
+            lexicalRepository = FakeSearchRepository { StandardSearchResults(searchResults(SearchResult.SearchResultType.PREFIX, pageIds = 1..3), continuation = null) },
+            semanticRepository = FakeSearchRepository { throw HttpStatusException(429, url = "", message = null) }
+        )
+
+        val firstPage = search(repository, continuation = null, isPrefixSearch = true)
+
+        assertEquals(InterleaveState.LEXICAL_ONLY_RATE_LIMITED, firstPage.interleaveState)
+        assertEquals(SemanticSearchFailure.RATE_LIMITED, firstPage.interleaveListInfo?.semanticFailure)
+    }
+
+    @Test
+    fun testEveryMergeHasItsOwnListIdThatPagesKeep() {
+        val repository = InterleaveSearchRepository(
+            lexicalRepository = FakeSearchRepository { StandardSearchResults(searchResults(SearchResult.SearchResultType.PREFIX, pageIds = 1..3), continuation = null) },
+            semanticRepository = FakeSearchRepository {
+                StandardSearchResults(searchResults(SearchResult.SearchResultType.SEMANTIC, pageIds = 4..6), continuation = null, xSearchIdSemantic = "semantic-id")
+            }
+        )
+
+        val firstPage = search(repository, continuation = null, isPrefixSearch = true)
+        val nextPage = search(repository, continuation = firstPage.continuation, isPrefixSearch = false)
+        val newFirstPage = search(repository, continuation = null, isPrefixSearch = true)
+
+        val listId = firstPage.interleaveListInfo?.listId
+        assertTrue(!listId.isNullOrEmpty())
+        assertEquals(listId, nextPage.interleaveListInfo?.listId)
+        assertNotEquals(listId, newFirstPage.interleaveListInfo?.listId)
+        assertEquals("semantic-id", firstPage.interleaveListInfo?.xSearchIdSemantic)
+        assertEquals("eiffel", firstPage.interleaveListInfo?.searchTerm)
+        assertEquals(6, firstPage.interleaveListInfo?.interleaveResult?.slots?.size)
     }
 
     @After

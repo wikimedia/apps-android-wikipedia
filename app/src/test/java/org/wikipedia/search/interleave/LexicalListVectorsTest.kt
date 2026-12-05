@@ -53,7 +53,7 @@ class LexicalListVectorsTest {
 
     @Test
     fun testLexicalVersionMatchesVectors() {
-        assertEquals(LEXICAL_VERSION, LexicalListVectors.load().lexicalVersion)
+        assertEquals(StandardSearchRepository.LEXICAL_VERSION, LexicalListVectors.load().lexicalVersion)
     }
 
     @Test
@@ -97,8 +97,6 @@ class LexicalListVectorsTest {
     }
 
     companion object {
-        private const val LEXICAL_VERSION = 1
-
         // A single character skips the open tab, history and reading list matches, which are not inputs to the lexical list spec.
         private const val SEARCH_TERM = "a"
     }

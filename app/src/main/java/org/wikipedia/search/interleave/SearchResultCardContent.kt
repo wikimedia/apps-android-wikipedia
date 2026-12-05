@@ -43,6 +43,23 @@ internal fun SearchResult.cardThumbUrl(): String? {
     return pageTitle.thumbUrl?.takeIf { it.isNotEmpty() }
 }
 
+internal val SearchResult.searchType get() = if (type == SearchResult.SearchResultType.SEMANTIC) SearchType.SEMANTIC else SearchType.LEXICAL
+
+/**
+ * The display format that the card shows, as the result_state of the instrumentation spec (T441464).
+ * A lead that is still loading counts as shown, since the card shows it once it arrives.
+ */
+internal fun SearchResult.cardResultState(): String {
+    if (searchType == SearchType.SEMANTIC) {
+        return if (cardTrail() != null) "sem_snippet_section" else "sem_snippet_only"
+    }
+    return when {
+        needsLeadText || cardExcerpt().isNotEmpty() -> "lex_intro"
+        cardRedirectFrom() == null && cardDescription() != null -> "lex_description_only"
+        else -> "lex_none"
+    }
+}
+
 internal fun SearchResult.cardContributorCount(): Int? {
     return editCounts
 }
