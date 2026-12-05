@@ -30,13 +30,17 @@ import kotlinx.coroutines.launch
 import org.wikipedia.Constants
 import org.wikipedia.R
 import org.wikipedia.WikipediaApp
+import org.wikipedia.analytics.eventplatform.EventPlatformClient
 import org.wikipedia.dataclient.ServiceFactory
 import org.wikipedia.dataclient.WikiSite
 import org.wikipedia.dataclient.mwapi.MwQueryResponse
 import org.wikipedia.dataclient.restbase.Attribution
+import org.wikipedia.search.interleave.InterleaveListInfo
 import org.wikipedia.search.interleave.InterleaveSearchAbTest
+import org.wikipedia.search.interleave.InterleaveSearchAnalytics
 import org.wikipedia.search.interleave.InterleaveSearchRepository
 import org.wikipedia.search.interleave.SearchResultKey
+import org.wikipedia.search.interleave.needsLeadText
 import org.wikipedia.search.interleave.searchResultKey
 import org.wikipedia.settings.Prefs
 import org.wikipedia.settings.RemoteConfig
@@ -65,8 +69,9 @@ class SearchResultsViewModel : ViewModel() {
 
     private val _searchTermForLogging = MutableSharedFlow<String?>()
     var searchTermForLogging = _searchTermForLogging.asSharedFlow()
-    private val _lexicalResultsForLogging = MutableStateFlow<List<SearchResult>?>(null)
-    var lexicalResultsForLogging = _lexicalResultsForLogging.asStateFlow()
+    // Emits once for every list loaded, so a list that is loaded again is logged again.
+    private val _firstPageResultsForLogging = MutableSharedFlow<StandardSearchResults>(extraBufferCapacity = 1)
+    val firstPageResultsForLogging = _firstPageResultsForLogging.asSharedFlow()
 
     private var _languageCode = MutableStateFlow(WikipediaApp.instance.languageState.appLanguageCode)
     var languageCode = _languageCode.asStateFlow()
@@ -80,6 +85,9 @@ class SearchResultsViewModel : ViewModel() {
     private var lastXSearchIdFullText = ""
     var lastXSearchIdSemantic = ""
     private var isInterleaveSearchExposureSent = false
+    private var searchStartMillis = 0L
+    private var timeToDisplayMillis = 0L
+    private var interleaveListInfo: InterleaveListInfo? = null
 
     private val _attributions = MutableStateFlow<Map<SearchResultKey, Attribution>>(emptyMap())
     val attributions = _attributions.asStateFlow()
@@ -121,6 +129,7 @@ class SearchResultsViewModel : ViewModel() {
                     maybeSendInterleaveSearchExposure(lang)
                 }
             }
+            searchStartMillis = System.currentTimeMillis()
             // Left without an end of the list, so the empty state does not show while the first search term is still debounced.
             if (term.isNullOrBlank()) {
                 val notLoading = LoadState.NotLoading(endOfPaginationReached = false)
@@ -140,7 +149,9 @@ class SearchResultsViewModel : ViewModel() {
                         lastXSearchIdPrefix = result.xSearchIdPrefix.orEmpty()
                         lastXSearchIdFullText = result.xSearchIdFullText.orEmpty()
                         result.xSearchIdSemantic?.let { lastXSearchIdSemantic = it }
-                        _lexicalResultsForLogging.value = result.results
+                        interleaveListInfo = result.interleaveListInfo
+                        timeToDisplayMillis = System.currentTimeMillis() - searchStartMillis
+                        _firstPageResultsForLogging.tryEmit(result)
                     }
                 )
             }.flow
@@ -191,16 +202,50 @@ class SearchResultsViewModel : ViewModel() {
         }
     }
 
-    fun getSemanticEventActionContext(result: SearchResult? = null): Map<String, Any> {
-        return buildMap {
-            put("search_id_pre", lastXSearchIdPrefix)
-            put("search_id_ful", lastXSearchIdFullText)
-            put("search_id_sem", lastXSearchIdSemantic)
-            if (result != null) {
-                put("position", result.indexInApiCall)
-                put("type", result.type)
-            }
+    // For a result on screen; the index is where it was tapped, when that is known.
+    fun getExperimentPosition(result: SearchResult, index: Int? = null): Int {
+        return interleaveListInfo?.displayPositionOf(result.pageId) ?: ((index ?: 0) + 1)
+    }
+
+    fun getExperimentResultsActionContext(): Map<String, Any> {
+        return interleaveListInfo?.let { InterleaveSearchAnalytics.listActionContext(it) } ?: getStandardEventActionContext()
+    }
+
+    fun getExperimentResultActionContext(result: SearchResult, position: Int): Map<String, Any> {
+        return interleaveListInfo?.let { InterleaveSearchAnalytics.resultActionContext(it, withLoadedLeadText(result), position) }
+            ?: (getStandardEventActionContext() + ("position" to position) + ("type" to result.type.name))
+    }
+
+    fun submitResearchResultsEvent(sessionToken: String) {
+        val listInfo = interleaveListInfo ?: return
+        EventPlatformClient.submit(InterleaveSearchAnalytics.researchResultsEvent(
+            listInfo = listInfo,
+            arm = interleaveSearchAbTest.getGroupName(),
+            invokeSource = invokeSource,
+            sessionToken = sessionToken,
+            primaryLanguage = WikipediaApp.instance.languageState.appLanguageCode,
+            timeToDisplayMillis = timeToDisplayMillis
+        ))
+    }
+
+    fun submitResearchClickEvent(result: SearchResult, position: Int, sessionToken: String) {
+        val listInfo = interleaveListInfo ?: return
+        EventPlatformClient.submit(InterleaveSearchAnalytics.researchClickEvent(
+            listInfo = listInfo,
+            result = withLoadedLeadText(result),
+            position = position,
+            invokeSource = invokeSource,
+            sessionToken = sessionToken,
+            primaryLanguage = WikipediaApp.instance.languageState.appLanguageCode
+        ))
+    }
+
+    // The card shows a lead that loaded after the list, so its display format is read from the loaded lead.
+    private fun withLoadedLeadText(result: SearchResult): SearchResult {
+        if (!result.needsLeadText) {
+            return result
         }
+        return _leadTexts.value[result.searchResultKey]?.let { result.copy(leadText = it) } ?: result
     }
 
     // Sent for both groups at the point where the semantic search entry card can appear.

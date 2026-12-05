@@ -116,6 +116,27 @@ class SearchResultCardContentTest {
         assertEquals(0, result(SearchResult.SearchResultType.PREFIX, referenceCounts = 0).cardReferenceCount())
     }
 
+    @Test
+    fun testSemanticResultState() {
+        assertEquals("sem_snippet_section", result(SearchResult.SearchResultType.SEMANTIC, snippet = "A passage", sectionTitle = "History").cardResultState())
+        assertEquals("sem_snippet_only", result(SearchResult.SearchResultType.SEMANTIC, snippet = "A passage").cardResultState())
+    }
+
+    @Test
+    fun testLexicalResultState() {
+        assertEquals("lex_intro", result(SearchResult.SearchResultType.PREFIX, leadText = "The lead.", description = "A city").cardResultState())
+        assertEquals("lex_intro", result(SearchResult.SearchResultType.FULL_TEXT, snippet = "A match").cardResultState())
+        assertEquals("lex_description_only", result(SearchResult.SearchResultType.PREFIX, leadText = "", description = "A city").cardResultState())
+        assertEquals("lex_none", result(SearchResult.SearchResultType.PREFIX, leadText = "").cardResultState())
+        // A redirect replaces the description on the card.
+        assertEquals("lex_none", result(SearchResult.SearchResultType.PREFIX, leadText = "", description = "A city", redirectFrom = "JFK").cardResultState())
+    }
+
+    @Test
+    fun testLexicalResultWithLeadStillLoadingCountsAsIntro() {
+        assertEquals("lex_intro", result(SearchResult.SearchResultType.PREFIX).cardResultState())
+    }
+
     private fun result(
         type: SearchResult.SearchResultType,
         languageCode: String = "fr",

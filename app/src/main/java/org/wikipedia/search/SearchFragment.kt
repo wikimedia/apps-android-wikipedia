@@ -23,6 +23,7 @@ import org.wikipedia.WikipediaApp
 import org.wikipedia.analytics.eventplatform.PlacesEvent
 import org.wikipedia.database.AppDatabase
 import org.wikipedia.databinding.FragmentSearchBinding
+import org.wikipedia.dataclient.WikiSite
 import org.wikipedia.extensions.instrument
 import org.wikipedia.history.HistoryEntry
 import org.wikipedia.json.JsonUtil
@@ -61,6 +62,9 @@ class SearchFragment : Fragment(), SearchResultCallback, RecentSearchesFragment.
 
     private val searchCloseListener = View.OnClickListener {
         requireActivity().instrument?.submitInteraction("click", elementId = "search_close")
+        InterleaveSearchAbTest().runIfEligible {
+            requireActivity().instrument?.submitInteraction("click", elementId = "close_result_button")
+        }
         closeSearch()
         setSearchText("")
     }
@@ -132,6 +136,10 @@ class SearchFragment : Fragment(), SearchResultCallback, RecentSearchesFragment.
             Prefs.selectedLanguagePositionInSearch = app.languageState.appLanguageCodes.indexOf(Prefs.placesWikiCode)
             PlacesEvent.logImpression("search_view")
         }
+
+        // The language tabs are set up later, so the wiki of the first events is read from the saved tab.
+        val initialSearchLanguageCode = app.languageState.appLanguageCodes.getOrNull(Prefs.selectedLanguagePositionInSearch) ?: searchLanguageCode
+        requireActivity().instrument?.setDefaultMediaWikiData(WikiSite.forLanguageCode(initialSearchLanguageCode).dbName())
 
         InterleaveSearchAbTest().runIfEligible {
             requireActivity().instrument?.submitInteraction("impression",
