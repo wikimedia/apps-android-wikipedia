@@ -26,6 +26,36 @@
     <color name="taupe200">#CBC8C1</color>
     <color name="taupe600">#646059</color>
 
+    <color name="solarized_base03">#002B36</color>
+    <color name="solarized_base02">#073642</color>
+    <color name="solarized_base01">#586E75</color>
+    <color name="solarized_base00">#657B83</color>
+    <color name="solarized_base0">#839496</color>
+    <color name="solarized_base1">#93A1A1</color>
+    <color name="solarized_base2">#EEE8D5</color>
+    <color name="solarized_base3">#FDF6E3</color>
+    <color name="solarized_blue">#268BD2</color>
+    <color name="solarized_blue_light">#17679A</color>
+    <color name="solarized_blue_dark">#4AA8E8</color>
+    <color name="solarized_blue_15">#26268BD2</color>
+    <color name="solarized_blue_30">#4D268BD2</color>
+    <color name="solarized_green">#859900</color>
+    <color name="solarized_green_light">#667500</color>
+    <color name="solarized_green_dark">#9DBB20</color>
+    <color name="solarized_red">#DC322F</color>
+    <color name="solarized_red_light">#B4231F</color>
+    <color name="solarized_red_dark">#FF6C5F</color>
+    <color name="solarized_yellow">#B58900</color>
+    <color name="solarized_yellow_light">#806000</color>
+    <color name="solarized_yellow_30">#4DB58900</color>
+    <color name="solarized_yellow_40">#66B58900</color>
+    <color name="solarized_yellow_70">#B3B58900</color>
+    <color name="solarized_orange">#CB4B16</color>
+    <color name="solarized_orange_dark">#D78335</color>
+    <color name="solarized_orange_50">#80CB4B16</color>
+    <color name="solarized_base03_30">#4D002B36</color>
+    <color name="solarized_base03_70">#B3002B36</color>
+
     <color name="blue300">#6699FF</color>
     <color name="blue300_15">#266699FF</color>
     <color name="blue300_20">#336699FF</color>

@@ -10,6 +10,7 @@ import org.wikipedia.compose.ComposeColors
 data class WikipediaColor(
     val isDarkTheme: Boolean = false,
     val primaryColor: Color,
+    val onProgressiveColor: Color,
     val paperColor: Color,
     val backgroundColor: Color,
     val inactiveColor: Color,
@@ -29,6 +30,7 @@ data class WikipediaColor(
 val LocalWikipediaColor = staticCompositionLocalOf {
     WikipediaColor(
         primaryColor = Color.Unspecified,
+        onProgressiveColor = Color.Unspecified,
         paperColor = Color.Unspecified,
         backgroundColor = Color.Unspecified,
         inactiveColor = Color.Unspecified,
@@ -48,6 +50,7 @@ val LocalWikipediaColor = staticCompositionLocalOf {
 
 val LightColors = WikipediaColor(
     primaryColor = ComposeColors.Gray700,
+    onProgressiveColor = ComposeColors.White,
     paperColor = ComposeColors.White,
     backgroundColor = ComposeColors.Gray100,
     inactiveColor = ComposeColors.Gray400,
@@ -67,6 +70,7 @@ val LightColors = WikipediaColor(
 val DarkColors = WikipediaColor(
     isDarkTheme = true,
     primaryColor = ComposeColors.Gray200,
+    onProgressiveColor = ComposeColors.Gray700,
     paperColor = ComposeColors.Gray700,
     backgroundColor = ComposeColors.Gray675,
     inactiveColor = ComposeColors.Gray500,
@@ -86,6 +90,7 @@ val DarkColors = WikipediaColor(
 val BlackColors = WikipediaColor(
     isDarkTheme = true,
     primaryColor = ComposeColors.Gray200,
+    onProgressiveColor = ComposeColors.Black,
     paperColor = ComposeColors.Black,
     backgroundColor = ComposeColors.Gray700,
     inactiveColor = ComposeColors.Gray500,
@@ -104,6 +109,7 @@ val BlackColors = WikipediaColor(
 
 val SepiaColors = WikipediaColor(
     primaryColor = ComposeColors.Gray700,
+    onProgressiveColor = ComposeColors.White,
     paperColor = ComposeColors.Beige100,
     backgroundColor = ComposeColors.Beige300,
     inactiveColor = ComposeColors.Taupe200,
@@ -118,6 +124,45 @@ val SepiaColors = WikipediaColor(
     focusColor = ComposeColors.Orange500,
     additionColor = ComposeColors.Blue300_15,
     overlayColor = ComposeColors.Black_30
+)
+
+val SolarizedLightColors = WikipediaColor(
+    primaryColor = ComposeColors.SolarizedBase02,
+    onProgressiveColor = ComposeColors.SolarizedBase3,
+    paperColor = ComposeColors.SolarizedBase3,
+    backgroundColor = ComposeColors.SolarizedBase2,
+    inactiveColor = ComposeColors.SolarizedBase1,
+    placeholderColor = ComposeColors.SolarizedBase01,
+    secondaryColor = ComposeColors.SolarizedBase01,
+    borderColor = ComposeColors.SolarizedBase00,
+    progressiveColor = ComposeColors.SolarizedBlueLight,
+    successColor = ComposeColors.SolarizedGreenLight,
+    destructiveColor = ComposeColors.SolarizedRedLight,
+    warningColor = ComposeColors.SolarizedYellowLight,
+    highlightColor = ComposeColors.SolarizedYellow_30,
+    focusColor = ComposeColors.SolarizedOrange,
+    additionColor = ComposeColors.SolarizedBlue_15,
+    overlayColor = ComposeColors.SolarizedBase03_30
+)
+
+val SolarizedDarkColors = WikipediaColor(
+    isDarkTheme = true,
+    primaryColor = ComposeColors.SolarizedBase1,
+    onProgressiveColor = ComposeColors.SolarizedBase03,
+    paperColor = ComposeColors.SolarizedBase03,
+    backgroundColor = ComposeColors.SolarizedBase02,
+    inactiveColor = ComposeColors.SolarizedBase01,
+    placeholderColor = ComposeColors.SolarizedBase0,
+    secondaryColor = ComposeColors.SolarizedBase0,
+    borderColor = ComposeColors.SolarizedBase00,
+    progressiveColor = ComposeColors.SolarizedBlueDark,
+    successColor = ComposeColors.SolarizedGreenDark,
+    destructiveColor = ComposeColors.SolarizedRedDark,
+    warningColor = ComposeColors.SolarizedOrangeDark,
+    highlightColor = ComposeColors.SolarizedYellow_70,
+    focusColor = ComposeColors.SolarizedOrangeDark,
+    additionColor = ComposeColors.SolarizedBlue_30,
+    overlayColor = ComposeColors.SolarizedBase03_70
 )
 
 @Composable

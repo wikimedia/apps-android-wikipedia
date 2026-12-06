@@ -13,6 +13,7 @@ import org.wikipedia.page.Namespace
 import org.wikipedia.page.PageTitle
 import org.wikipedia.page.PageViewModel
 import org.wikipedia.settings.Prefs
+import org.wikipedia.theme.Theme
 import org.wikipedia.util.DimenUtil
 import java.time.LocalDateTime
 import java.time.temporal.ChronoUnit
@@ -102,7 +103,7 @@ object JavaScriptActionHandler {
                 "       \"tableOther\": \"${res[R.string.table_other]}\"," +
                 "       \"tableClose\": \"${res[R.string.table_close]}\"" +
                 "   }," +
-                "   \"theme\": \"${app.currentTheme.tag}\"," +
+                "   \"theme\": \"${app.currentTheme.pageLibraryTag}\"," +
                 "   \"bodyFont\": \"$fontFamily\"," +
                 "   \"dimImages\": ${(app.currentTheme.isDark && Prefs.dimDarkModeImages)}," +
                 "   \"margins\": { \"top\": \"%dpx\", \"bottom\": \"%dpx\" }," +
@@ -113,6 +114,35 @@ object JavaScriptActionHandler {
                 "   \"userGroups\": ${JsonUtil.encodeToString(AccountUtil.groups)}," +
                 "   \"isEditable\": ${!Prefs.readingFocusModeEnabled}" +
                 "}", topMargin, 48, leadImageHeight)
+    }
+
+    fun applyCustomTheme(): String {
+        val colors = when (WikipediaApp.instance.currentTheme) {
+            Theme.SOLARIZED_LIGHT -> listOf("#fdf6e3", "#eee8d5", "#073642", "#586e75", "#657b83", "#17679a", "light")
+            Theme.SOLARIZED_DARK -> listOf("#002b36", "#073642", "#93a1a1", "#839496", "#657b83", "#4aa8e8", "dark")
+            else -> return ""
+        }
+        return """
+            (() => {
+                let style = document.getElementById('wikipedia-solarized-theme');
+                if (!style) {
+                    style = document.createElement('style');
+                    style.id = 'wikipedia-solarized-theme';
+                    document.head.appendChild(style);
+                }
+                document.documentElement.style.colorScheme = '${colors[6]}';
+                style.textContent = `
+                    html, body { background-color: ${colors[0]} !important; color: ${colors[2]} !important; }
+                    .mw-body, .content, .mw-parser-output { background-color: ${colors[0]} !important; color: ${colors[2]} !important; }
+                    a, a.external, .mw-parser-output a { color: ${colors[5]} !important; }
+                    blockquote, .hatnote, .dablink, .metadata { color: ${colors[3]} !important; }
+                    table, table.wikitable, .wikitable, .infobox, .navbox { background-color: ${colors[0]} !important; color: ${colors[2]} !important; border-color: ${colors[4]} !important; }
+                    table.wikitable th, .wikitable th { background-color: ${colors[1]} !important; color: ${colors[2]} !important; }
+                    table.wikitable tr:nth-child(even), .wikitable tr:nth-child(even), .infobox tr, .navbox th { background-color: ${colors[1]} !important; }
+                    table td, table th, .infobox td, .infobox th { border-color: ${colors[4]} !important; }
+                `;
+            })();
+        """.trimIndent()
     }
 
     fun setUpEditButtons(isEditable: Boolean, isProtected: Boolean): String {

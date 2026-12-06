@@ -3,6 +3,7 @@ package org.wikipedia.compose.theme
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LocalRippleConfiguration
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RippleConfiguration
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
@@ -21,6 +22,8 @@ fun BaseTheme(
         Theme.DARK -> DarkColors
         Theme.BLACK -> BlackColors
         Theme.SEPIA -> SepiaColors
+        Theme.SOLARIZED_LIGHT -> SolarizedLightColors
+        Theme.SOLARIZED_DARK -> SolarizedDarkColors
     }
 
     val rippleConfig = RippleConfiguration(color = wikipediaColorSystem.overlayColor)
@@ -30,7 +33,27 @@ fun BaseTheme(
         LocalRippleConfiguration provides rippleConfig,
         LocalIndication provides ripple()
     ) {
-        content()
+        MaterialTheme(
+            colorScheme = MaterialTheme.colorScheme.copy(
+                primary = wikipediaColorSystem.progressiveColor,
+                onPrimary = wikipediaColorSystem.onProgressiveColor,
+                primaryContainer = wikipediaColorSystem.paperColor,
+                onPrimaryContainer = wikipediaColorSystem.primaryColor,
+                secondaryContainer = wikipediaColorSystem.additionColor,
+                onSecondaryContainer = wikipediaColorSystem.progressiveColor,
+                background = wikipediaColorSystem.backgroundColor,
+                onBackground = wikipediaColorSystem.primaryColor,
+                surface = wikipediaColorSystem.paperColor,
+                onSurface = wikipediaColorSystem.primaryColor,
+                surfaceVariant = wikipediaColorSystem.backgroundColor,
+                onSurfaceVariant = wikipediaColorSystem.secondaryColor,
+                outline = wikipediaColorSystem.borderColor,
+                error = wikipediaColorSystem.destructiveColor,
+                onError = wikipediaColorSystem.onProgressiveColor
+            )
+        ) {
+            content()
+        }
     }
 }
 

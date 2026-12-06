@@ -61,6 +61,9 @@ class CommunicationBridge constructor(private val communicationBridgeListener: C
     fun onPcsReady() {
         isPcsReady = true
         flushMessages()
+        JavaScriptActionHandler.applyCustomTheme().takeIf { it.isNotEmpty() }?.let {
+            execute(it)
+        }
     }
 
     fun loadBlankPage() {

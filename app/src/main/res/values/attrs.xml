@@ -9,6 +9,7 @@
     <attr name="secondary_color" format="color" />
     <attr name="primary_color" format="color" />
     <attr name="progressive_color" format="color" />
+    <attr name="on_progressive_color" format="color" />
     <attr name="success_color" format="color" />
     <attr name="destructive_color" format="color" />
     <attr name="warning_color" format="color" />

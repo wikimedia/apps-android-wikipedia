@@ -227,10 +227,11 @@
                 android:textColor="?attr/primary_color"
                 android:textStyle="bold"/>
 
-            <LinearLayout
-                android:layout_width="match_parent"
+            <GridLayout
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:gravity="center"
+                android:layout_gravity="center"
+                android:columnCount="3"
                 android:clipChildren="false">
 
                 <com.google.android.material.button.MaterialButton
@@ -248,6 +249,13 @@
                     android:backgroundTint="@color/beige300"/>
 
                 <com.google.android.material.button.MaterialButton
+                    android:id="@+id/button_theme_solarized_light"
+                    style="@style/ThemeColorCircularButton"
+                    android:layout_margin="5dp"
+                    android:textColor="@color/solarized_base00"
+                    android:backgroundTint="@color/solarized_base3" />
+
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/button_theme_dark"
                     style="@style/ThemeColorCircularButton"
                     android:layout_margin="5dp"
@@ -261,7 +269,14 @@
                     android:textColor="@color/gray100"
                     android:backgroundTint="@color/color_state_black" />
 
-            </LinearLayout>
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/button_theme_solarized_dark"
+                    style="@style/ThemeColorCircularButton"
+                    android:layout_margin="5dp"
+                    android:textColor="@color/solarized_base1"
+                    android:backgroundTint="@color/solarized_base03" />
+
+            </GridLayout>
 
             <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/theme_chooser_match_system_theme_switch"

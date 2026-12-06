@@ -68,6 +68,8 @@ class ThemeChooserDialog : ExtendedBottomSheetDialogFragment() {
         binding.buttonThemeDark.setOnClickListener(ThemeButtonListener(Theme.DARK))
         binding.buttonThemeBlack.setOnClickListener(ThemeButtonListener(Theme.BLACK))
         binding.buttonThemeSepia.setOnClickListener(ThemeButtonListener(Theme.SEPIA))
+        binding.buttonThemeSolarizedLight.setOnClickListener(ThemeButtonListener(Theme.SOLARIZED_LIGHT))
+        binding.buttonThemeSolarizedDark.setOnClickListener(ThemeButtonListener(Theme.SOLARIZED_DARK))
         binding.buttonFontFamilySansSerif.setOnClickListener(FontFamilyListener())
         binding.buttonFontFamilySerif.setOnClickListener(FontFamilyListener())
 
@@ -205,12 +207,16 @@ class ThemeChooserDialog : ExtendedBottomSheetDialogFragment() {
     private fun conditionallyDisableThemeButtons() {
         updateThemeButtonAlpha(binding.buttonThemeLight, isMatchingSystemThemeEnabled && app.currentTheme.isDark)
         updateThemeButtonAlpha(binding.buttonThemeSepia, isMatchingSystemThemeEnabled && app.currentTheme.isDark)
+        updateThemeButtonAlpha(binding.buttonThemeSolarizedLight, isMatchingSystemThemeEnabled && app.currentTheme.isDark)
         updateThemeButtonAlpha(binding.buttonThemeDark, isMatchingSystemThemeEnabled && !app.currentTheme.isDark)
         updateThemeButtonAlpha(binding.buttonThemeBlack, isMatchingSystemThemeEnabled && !app.currentTheme.isDark)
+        updateThemeButtonAlpha(binding.buttonThemeSolarizedDark, isMatchingSystemThemeEnabled && !app.currentTheme.isDark)
         binding.buttonThemeLight.isEnabled = !isMatchingSystemThemeEnabled || !app.currentTheme.isDark
         binding.buttonThemeSepia.isEnabled = !isMatchingSystemThemeEnabled || !app.currentTheme.isDark
+        binding.buttonThemeSolarizedLight.isEnabled = !isMatchingSystemThemeEnabled || !app.currentTheme.isDark
         binding.buttonThemeDark.isEnabled = !isMatchingSystemThemeEnabled || app.currentTheme.isDark
         binding.buttonThemeBlack.isEnabled = !isMatchingSystemThemeEnabled || app.currentTheme.isDark
+        binding.buttonThemeSolarizedDark.isEnabled = !isMatchingSystemThemeEnabled || app.currentTheme.isDark
     }
 
     private fun updateThemeButtonAlpha(button: View, translucent: Boolean) {
@@ -269,6 +275,8 @@ class ThemeChooserDialog : ExtendedBottomSheetDialogFragment() {
         updateThemeButtonStroke(binding.buttonThemeSepia, app.currentTheme === Theme.SEPIA)
         updateThemeButtonStroke(binding.buttonThemeDark, app.currentTheme === Theme.DARK)
         updateThemeButtonStroke(binding.buttonThemeBlack, app.currentTheme === Theme.BLACK)
+        updateThemeButtonStroke(binding.buttonThemeSolarizedLight, app.currentTheme === Theme.SOLARIZED_LIGHT)
+        updateThemeButtonStroke(binding.buttonThemeSolarizedDark, app.currentTheme === Theme.SOLARIZED_DARK)
     }
 
     private fun updateThemeButtonStroke(button: MaterialButton, selected: Boolean) {

@@ -11,6 +11,7 @@
         <item name="secondary_color">@color/gray600</item>
         <item name="primary_color">@color/gray700</item>
         <item name="progressive_color">@color/blue600</item>
+        <item name="on_progressive_color">@color/white</item>
         <item name="success_color">@color/green700</item>
         <item name="destructive_color">@color/red700</item>
         <item name="warning_color">@color/yellow700</item>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="ThemeSolarizedLight">
+        <item name="paper_color">@color/solarized_base3</item>
+        <item name="background_color">@color/solarized_base2</item>
+        <item name="border_color">@color/solarized_base00</item>
+        <item name="inactive_color">@color/solarized_base1</item>
+        <item name="placeholder_color">@color/solarized_base01</item>
+        <item name="secondary_color">@color/solarized_base01</item>
+        <item name="primary_color">@color/solarized_base02</item>
+        <item name="progressive_color">@color/solarized_blue_light</item>
+        <item name="on_progressive_color">@color/solarized_base3</item>
+        <item name="success_color">@color/solarized_green_light</item>
+        <item name="destructive_color">@color/solarized_red_light</item>
+        <item name="warning_color">@color/solarized_yellow_light</item>
+        <item name="highlight_color">@color/solarized_yellow_30</item>
+        <item name="focus_color">@color/solarized_orange</item>
+        <item name="addition_color">@color/solarized_blue_15</item>
+        <item name="overlay_color">@color/solarized_base03_30</item>
+        <item name="list_divider">@drawable/divider_solarized_light</item>
+        <item name="shadow_border">@drawable/shadow_solarized_light</item>
+        <item name="input_stroke_color_state">@color/color_state_input_field_solarized_light</item>
+    </style>
+</resources>

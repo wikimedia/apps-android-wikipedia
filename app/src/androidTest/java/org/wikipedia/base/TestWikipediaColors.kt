@@ -16,6 +16,7 @@ enum class TestThemeColorType {
     SECONDARY,
     PRIMARY,
     PROGRESSIVE,
+    ON_PROGRESSIVE,
     SUCCESS,
     DESTRUCTIVE,
     WARNING,
@@ -34,6 +35,8 @@ object TestWikipediaColors {
             Theme.DARK -> getDarkThemeColor(colorType)
             Theme.BLACK -> getBlackThemeColor(colorType)
             Theme.SEPIA -> getSepiaThemeColor(colorType)
+            Theme.SOLARIZED_LIGHT -> getSolarizedLightThemeColor(colorType)
+            Theme.SOLARIZED_DARK -> getSolarizedDarkThemeColor(colorType)
         }
     }
 
@@ -47,6 +50,7 @@ object TestWikipediaColors {
         TestThemeColorType.SECONDARY -> R.color.gray600
         TestThemeColorType.PRIMARY -> R.color.gray700
         TestThemeColorType.PROGRESSIVE -> R.color.blue600
+        TestThemeColorType.ON_PROGRESSIVE -> R.color.white
         TestThemeColorType.SUCCESS -> R.color.green700
         TestThemeColorType.DESTRUCTIVE -> R.color.red700
         TestThemeColorType.WARNING -> R.color.yellow700
@@ -66,6 +70,7 @@ object TestWikipediaColors {
         TestThemeColorType.SECONDARY -> R.color.gray300
         TestThemeColorType.PRIMARY -> R.color.gray200
         TestThemeColorType.PROGRESSIVE -> R.color.blue300
+        TestThemeColorType.ON_PROGRESSIVE -> R.color.gray700
         TestThemeColorType.SUCCESS -> R.color.green600
         TestThemeColorType.DESTRUCTIVE -> R.color.red500
         TestThemeColorType.WARNING -> R.color.orange500
@@ -85,6 +90,7 @@ object TestWikipediaColors {
         TestThemeColorType.SECONDARY -> R.color.gray600
         TestThemeColorType.PRIMARY -> R.color.gray700
         TestThemeColorType.PROGRESSIVE -> R.color.blue600
+        TestThemeColorType.ON_PROGRESSIVE -> R.color.white
         TestThemeColorType.SUCCESS -> R.color.green700
         TestThemeColorType.DESTRUCTIVE -> R.color.red700
         TestThemeColorType.WARNING -> R.color.yellow700
@@ -104,6 +110,7 @@ object TestWikipediaColors {
         TestThemeColorType.SECONDARY -> R.color.gray300
         TestThemeColorType.PRIMARY -> R.color.gray200
         TestThemeColorType.PROGRESSIVE -> R.color.blue300
+        TestThemeColorType.ON_PROGRESSIVE -> R.color.black
         TestThemeColorType.SUCCESS -> R.color.green600
         TestThemeColorType.DESTRUCTIVE -> R.color.red500
         TestThemeColorType.WARNING -> R.color.orange500
@@ -111,5 +118,43 @@ object TestWikipediaColors {
         TestThemeColorType.FOCUS -> R.color.orange500_50
         TestThemeColorType.ADDITION -> R.color.blue600_30
         TestThemeColorType.OVERLAY -> R.color.black_70
+    }
+
+    private fun getSolarizedLightThemeColor(colorType: TestThemeColorType): Int = when (colorType) {
+        TestThemeColorType.PAPER -> R.color.solarized_base3
+        TestThemeColorType.BACKGROUND -> R.color.solarized_base2
+        TestThemeColorType.BORDER -> R.color.solarized_base00
+        TestThemeColorType.INACTIVE -> R.color.solarized_base1
+        TestThemeColorType.PLACEHOLDER -> R.color.solarized_base01
+        TestThemeColorType.SECONDARY -> R.color.solarized_base01
+        TestThemeColorType.PRIMARY -> R.color.solarized_base02
+        TestThemeColorType.PROGRESSIVE -> R.color.solarized_blue_light
+        TestThemeColorType.ON_PROGRESSIVE -> R.color.solarized_base3
+        TestThemeColorType.SUCCESS -> R.color.solarized_green_light
+        TestThemeColorType.DESTRUCTIVE -> R.color.solarized_red_light
+        TestThemeColorType.WARNING -> R.color.solarized_yellow_light
+        TestThemeColorType.HIGHLIGHT -> R.color.solarized_yellow_30
+        TestThemeColorType.FOCUS -> R.color.solarized_orange
+        TestThemeColorType.ADDITION -> R.color.solarized_blue_15
+        TestThemeColorType.OVERLAY -> R.color.solarized_base03_30
+    }
+
+    private fun getSolarizedDarkThemeColor(colorType: TestThemeColorType): Int = when (colorType) {
+        TestThemeColorType.PAPER -> R.color.solarized_base03
+        TestThemeColorType.BACKGROUND -> R.color.solarized_base02
+        TestThemeColorType.BORDER -> R.color.solarized_base00
+        TestThemeColorType.INACTIVE -> R.color.solarized_base01
+        TestThemeColorType.PLACEHOLDER -> R.color.solarized_base0
+        TestThemeColorType.SECONDARY -> R.color.solarized_base0
+        TestThemeColorType.PRIMARY -> R.color.solarized_base1
+        TestThemeColorType.PROGRESSIVE -> R.color.solarized_blue_dark
+        TestThemeColorType.ON_PROGRESSIVE -> R.color.solarized_base03
+        TestThemeColorType.SUCCESS -> R.color.solarized_green_dark
+        TestThemeColorType.DESTRUCTIVE -> R.color.solarized_red_dark
+        TestThemeColorType.WARNING -> R.color.solarized_orange_dark
+        TestThemeColorType.HIGHLIGHT -> R.color.solarized_yellow_70
+        TestThemeColorType.FOCUS -> R.color.solarized_orange_dark
+        TestThemeColorType.ADDITION -> R.color.solarized_blue_30
+        TestThemeColorType.OVERLAY -> R.color.solarized_base03_70
     }
 }

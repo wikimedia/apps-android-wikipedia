@@ -29,9 +29,9 @@ fun AppButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     backgroundColor: Color = WikipediaTheme.colors.progressiveColor,
-    contentColor: Color = WikipediaTheme.colors.paperColor,
+    contentColor: Color = WikipediaTheme.colors.onProgressiveColor,
     disabledContainerColor: Color = WikipediaTheme.colors.inactiveColor,
-    disabledContentColor: Color = WikipediaTheme.colors.paperColor,
+    disabledContentColor: Color = WikipediaTheme.colors.onProgressiveColor,
     content: @Composable (() -> Unit)
 ) {
     Button(

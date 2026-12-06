@@ -51,6 +51,7 @@
         <item name="talk_page_empty_state_drawable">@drawable/talk_page_empty_state_illustration_light</item>
 
         <item name="colorPrimary">?attr/progressive_color</item>
+        <item name="colorOnPrimary">?attr/on_progressive_color</item>
         <item name="colorAccent">?attr/progressive_color</item>
         <item name="colorError">?attr/destructive_color</item>
 
@@ -79,6 +80,7 @@
         <item name="secondary_color">@color/gray600</item>
         <item name="primary_color">@color/gray700</item>
         <item name="progressive_color">@color/blue600</item>
+        <item name="on_progressive_color">@color/white</item>
         <item name="success_color">@color/green700</item>
         <item name="destructive_color">@color/red700</item>
         <item name="warning_color">@color/yellow700</item>
@@ -419,10 +421,10 @@
 
     <style name="App.Button" parent="@style/Widget.Material3.Button">
         <item name="backgroundTint">?attr/progressive_color</item>
-        <item name="iconTint">@color/white</item>
+        <item name="iconTint">?attr/on_progressive_color</item>
         <item name="iconSize">24dp</item>
         <item name="android:textSize">16sp</item>
-        <item name="android:textColor">@color/white</item>
+        <item name="android:textColor">?attr/on_progressive_color</item>
         <item name="android:minHeight">48dp</item>
         <item name="android:minWidth">0dp</item>
         <item name="android:paddingStart">16dp</item>
