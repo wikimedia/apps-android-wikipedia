@@ -125,9 +125,6 @@ class SearchResultsViewModel : ViewModel() {
             // A language change or refresh can re-emit the previous debounced term before the new one settles.
             if (term == _searchTerm.value) {
                 _searchTermForLogging.emit(term)
-                if (!term.isNullOrBlank()) {
-                    maybeSendInterleaveSearchExposure(lang)
-                }
             }
             searchStartMillis = System.currentTimeMillis()
             // Left without an end of the list, so the empty state does not show while the first search term is still debounced.
@@ -172,6 +169,7 @@ class SearchResultsViewModel : ViewModel() {
             requestScrollToTop()
         }
         _searchTerm.value = term
+        maybeSendInterleaveSearchExposure()
     }
 
     fun updateLanguageCode(code: String) {
@@ -180,6 +178,7 @@ class SearchResultsViewModel : ViewModel() {
             requestScrollToTop()
         }
         _languageCode.value = code
+        maybeSendInterleaveSearchExposure()
     }
 
     fun refreshSearchResults() {
@@ -248,10 +247,10 @@ class SearchResultsViewModel : ViewModel() {
         return _leadTexts.value[result.searchResultKey]?.let { result.copy(leadText = it) } ?: result
     }
 
-    // Sent for both groups at the point where the semantic search entry card can appear.
-    private fun maybeSendInterleaveSearchExposure(languageCode: String) {
-        if (isInterleaveSearchExposureSent || invokeSource == Constants.InvokeSource.PLACES ||
-            !Prefs.isInterleaveSearchEnabled || !interleaveSearchAbTest.isInterleaveSearchEligible(languageCode)) {
+    // Sent for both groups on the first keystroke, before the debounce, so both apps count exposure at the same point.
+    private fun maybeSendInterleaveSearchExposure() {
+        if (isInterleaveSearchExposureSent || _searchTerm.value.isNullOrBlank() || invokeSource == Constants.InvokeSource.PLACES ||
+            !Prefs.isInterleaveSearchEnabled || !interleaveSearchAbTest.isInterleaveSearchEligible(_languageCode.value)) {
             return
         }
         isInterleaveSearchExposureSent = true
