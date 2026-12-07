@@ -2817,7 +2817,6 @@
   <string name="semantic_search_results_feedback_submitted_message">Agradecemos os seus comentários</string>
   <string name="preference_heading_semantic_search">Pesquisar</string>
   <string name="preference_title_semantic_search_within_articles">Pesquisar nos artigos</string>
-  <string name="preference_summary_semantic_search_jump_to_passage">Ir direto para a passagem relevante</string>
   <string name="semantic_search_snackbar_message">Módulo oculto. Você pode torná-lo visível novamente nas Configurações</string>
   <string name="semantic_search_snackbar_action_label">Modificar</string>
   <string name="notifications_experiment_discover_interests_title">Porque você tem interesse em %s</string>

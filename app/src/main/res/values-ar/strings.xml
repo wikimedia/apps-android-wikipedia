@@ -2562,7 +2562,13 @@
   <string name="semantic_search_results_feedback_thumb_up_content_description">ممتاز</string>
   <string name="semantic_search_results_feedback_thumb_down_content_description">اعترض</string>
   <string name="semantic_search_results_feedback_submitted_message">شكراً على ملاحظاتك</string>
+  <string name="preference_heading_semantic_search">البحث</string>
+  <string name="preference_title_semantic_search_within_articles">البحث داخل المقالات</string>
+  <string name="preference_summary_semantic_search_passages_from_articles">تتضمن بعض النتائج مقتطفات من مقالات بحث فيها أشخاص وكتبوها وحرروها.</string>
   <string name="semantic_search_snackbar_message">الوحدة مخفية يمكنك إظهارها مرة أخرى من الإعدادات</string>
   <string name="semantic_search_snackbar_action_label">تعديل</string>
   <string name="semantic_search_trail_lead">المقدمة</string>
+  <string name="semantic_search_relevance_question">هل هذه النتيجة ذات صلة؟</string>
+  <string name="semantic_search_learn_more_button_text">المزيد من المعلومات</string>
+  <string name="semantic_search_turn_feature_off_button_text">إيقاف الميزة</string>
 </resources>

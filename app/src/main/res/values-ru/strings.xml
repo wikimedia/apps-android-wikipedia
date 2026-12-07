@@ -2614,6 +2614,8 @@
   </plurals>
   <string name="year_in_review_highlights_share_button_title">Поделиться итогами</string>
   <string name="year_in_review_highlights_logo_description">Логотип Википедии</string>
+  <string name="year_in_review_swipe_tutorial_title">Листайте слайды</string>
+  <string name="year_in_review_swipe_tutorial_message">Проведите пальцем вверх, чтобы листать обзор года.</string>
   <string name="recommended_reading_list_title">Открытия</string>
   <string name="recommended_reading_list_onboarding_card_title">Исследуйте статьи, подобранные специально для вас</string>
   <string name="recommended_reading_list_onboarding_card_message">Ваш еженедельный список для чтения, отобранный специально для вас.</string>

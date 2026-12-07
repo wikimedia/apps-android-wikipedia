@@ -530,4 +530,5 @@
   <string name="email_report_image_recommendations_subject">ಸಂಚಿಕೆ ವರದಿ - ಚಿತ್ರ ಶಿಫಾರಸುಗಳ ವೈಶಿಷ್ಟ್ಯ</string>
   <string name="email_report_patroller_tasks_subject">ಸಂಚಿಕೆ ವರದಿ- ಪೆಟ್ರೋಲ್ ವೈಶಿಷ್ಟ್ಯವನ್ನು ಸಂಪಾದಿಸಿ</string>
   <string name="donation_campaign_maybe_later_snackbar">ನಾಳೆ ಮತ್ತೊಮ್ಮೆ ನಿಮಗೆ ನೆನಪಿಸುತ್ತೇವೆ.</string>
+  <string name="semantic_search_learn_more_button_text">ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ</string>
 </resources>
