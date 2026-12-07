@@ -271,7 +271,7 @@ class HomeViewModel : ViewModel() {
             if (hasLocationPermission()) {
                 emit(ForYouModule.PlacesOfInterest(age = 0, index = 0, cards = emptyList(), isLoading = true, hasLocationPermission = true))
             }
-            emit(buildPlacesModule())
+            emit(ForYouLatencyLog.time("Places (reactive)") { buildPlacesModule() })
         }
         .catch {
             L.e(it)
@@ -306,7 +306,7 @@ class HomeViewModel : ViewModel() {
             if (Prefs.isRecommendedReadingListEnabled) {
                 emit(ForYouModule.Discover(age = 0, index = 0, cards = emptyList(), isEnabled = true, isLoading = true))
             }
-            emit(buildDiscoverModule())
+            emit(ForYouLatencyLog.time("Discover (reactive)") { buildDiscoverModule() })
         }
         .catch {
             L.e(it)
@@ -341,7 +341,7 @@ class HomeViewModel : ViewModel() {
             )
             .transformLatest<DailyGameHistory?, ForYouModule.Games?> {
                 emit(ForYouModule.Games(age = 0, index = 0, cards = emptyList(), isLoading = true))
-                emit(buildGameModule(supportedGames))
+                emit(ForYouLatencyLog.time("Games (reactive)") { buildGameModule(supportedGames) })
             }
         }
         .catch {
@@ -575,7 +575,9 @@ class HomeViewModel : ViewModel() {
     fun loadForYouContent() {
         if (_forYouState.value.isInitialLoading || _forYouState.value.isLoadingMore) return
 
+        ForYouLatencyLog.startRun()
         viewModelScope.launch(forYouHandler) {
+            ForYouLatencyLog.log("[prelude] coroutine started")
             val isInitial = _forYouState.value.modules.isEmpty()
             _forYouState.value = _forYouState.value.copy(
                 wikiSite = wikiSite.value,
@@ -595,6 +597,7 @@ class HomeViewModel : ViewModel() {
                 isLoadingMore = false,
                 error = null
             )
+            ForYouLatencyLog.log("[state] batched modules handed to UI: ${newModules.joinToString { it.moduleKey() + "(" + it.cards.size + ")" }}")
         }
     }
 
@@ -636,12 +639,15 @@ class HomeViewModel : ViewModel() {
 
     private suspend fun fetchForYouModules(age: Int): List<ForYouModule> {
         val modules = mutableListOf<ForYouModule>()
-        val hiddenCards = SettingsRepository.hiddenCards.first()
+        val hiddenCards = ForYouLatencyLog.time("DataStore: hidden cards", "prelude") { SettingsRepository.hiddenCards.first() }
         var forYouCollectionSaved = ForYouCollectionSaved()
 
+        val savedFeedJson = ForYouLatencyLog.time("Prefs: read saved feed", "prelude") { Prefs.homeForYouModulesToday }
         try {
-            withContext(Dispatchers.Default) {
-                forYouCollectionSaved = JsonUtil.decodeFromString<ForYouCollectionSaved>(Prefs.homeForYouModulesToday)!!
+            ForYouLatencyLog.time("Decode saved feed (${savedFeedJson.length} chars, incl. thread switch)", "prelude") {
+                withContext(Dispatchers.Default) {
+                    forYouCollectionSaved = JsonUtil.decodeFromString<ForYouCollectionSaved>(savedFeedJson)!!
+                }
             }
         } catch (e: Exception) {
             L.e("Failed to load modules from cache.")
@@ -657,6 +663,7 @@ class HomeViewModel : ViewModel() {
         }
 
         val cachedModules = cachedModulesByLanguage[languageCode]
+        ForYouLatencyLog.log("[cache] today's saved feed for $languageCode: ${if (cachedModules != null) "HIT, skipping network" else "miss, loading from network"}")
         if (cachedModules != null) {
             L.d("Loading modules from cache...")
             return cachedModules.mapNotNull { module ->
@@ -670,7 +677,7 @@ class HomeViewModel : ViewModel() {
         }
 
         L.d("Loading modules from network...")
-        val seedEntries = getRandomSeedEntries(languageCode, limit = 2)
+        val seedEntries = ForYouLatencyLog.time("DB: history seed entries") { getRandomSeedEntries(languageCode, limit = 2) }
         val becauseYouReadSeed = seedEntries.getOrNull(0)
         val continueReadingSeed = seedEntries.getOrNull(1)
         val startMillis = System.currentTimeMillis()
@@ -678,20 +685,21 @@ class HomeViewModel : ViewModel() {
         coroutineScope {
             // --- Interests ---
 
-            val interestTopics = AppDatabase.instance.topicInterestDao().getAllRandom().distinctBy { it.topicId }.take(5)
+            val interestTopics = ForYouLatencyLog.time("DB: interest topics") { AppDatabase.instance.topicInterestDao().getAllRandom().distinctBy { it.topicId }.take(5) }
             val interestTopicCalls = interestTopics.map { topic ->
-                async(Dispatchers.IO) {
+                async(Dispatchers.IO) { ForYouLatencyLog.time("Interest topic ${topic.topicId}") {
                     val articleTopic = ArticleTopics.all.find { it.topicId == topic.topicId }
                     InterestSelectionRepository.getArticlesByTopic(currentWikiSite, articleTopic?.queryTopicId ?: topic.topicId).map {
                         // TODO: filter items that have already been suggested.
                         BasedOnInterestCard(it, interestTopic = topic)
                     }.filterNot { hiddenCards.contains(it.hideKey) }.take(4)
-                }
+                } }
             }
 
-            val interestArticles = AppDatabase.instance.articleInterestDao().getAllRandom(languageCode).take(5)
+            val interestArticles = ForYouLatencyLog.time("DB: interest articles") { AppDatabase.instance.articleInterestDao().getAllRandom(languageCode).take(5) }
+            ForYouLatencyLog.log("[input] ${interestTopics.size} topics ${interestTopics.map { it.topicId }}, ${interestArticles.size} articles ${interestArticles.map { it.apiTitle }}, seeds: ${seedEntries.map { it.title.prefixedText }}")
             val interestArticleCalls = interestArticles.map { article ->
-                async(Dispatchers.IO) {
+                async(Dispatchers.IO) { ForYouLatencyLog.time("Interest article ${article.apiTitle}") {
                     val searchTerm = StringUtil.removeUnderscores(article.apiTitle)
                     ServiceFactory.get(currentWikiSite).searchMoreLike("morelike:$searchTerm", 10, 10)
                         .query?.pages?.filter { it.title != searchTerm && it.title != MainPageNameData.valueFor(languageCode) }?.map { page ->
@@ -709,12 +717,12 @@ class HomeViewModel : ViewModel() {
                             // TODO: filter items that have already been suggested.
                             BasedOnInterestCard(it, interestArticle = article)
                         }.filterNot { hiddenCards.contains(it.hideKey) }.take(4)
-                }
+                } }
             }
 
             // --- Because you read ---
 
-            val becauseYouReadDeferred = async(Dispatchers.IO) {
+            val becauseYouReadDeferred = async(Dispatchers.IO) { ForYouLatencyLog.time("Because you read") {
                 buildList {
                     becauseYouReadSeed?.let { entry ->
                         val hasParentLanguageCode = !WikipediaApp.instance.languageState.getDefaultLanguageCode(languageCode).isNullOrEmpty()
@@ -746,11 +754,11 @@ class HomeViewModel : ViewModel() {
                         } ?: emptyList())
                     }
                 }.filterNot { hiddenCards.contains(it.hideKey) }.take(4)
-            }
+            } }
 
             // --- Continue reading ---
 
-            val continueReadingDeferred = async(Dispatchers.IO) {
+            val continueReadingDeferred = async(Dispatchers.IO) { ForYouLatencyLog.time("Continue reading") {
                 val continueReadingCards = buildList {
                     continueReadingSeed?.let { entry ->
                         add(
@@ -782,14 +790,14 @@ class HomeViewModel : ViewModel() {
                         }
                 }
                 continueReadingCards
-            }
+            } }
 
             // --- Random article ---
 
-            val randomDeferred = async(Dispatchers.IO) {
+            val randomDeferred = async(Dispatchers.IO) { ForYouLatencyLog.time("Random") {
                 val random = ServiceFactory.getRest(currentWikiSite).getRandomSummary()
                 RandomCard(random.getPageTitle(currentWikiSite))
-            }
+            } }
 
             // -- Read aloud lead section --
 
@@ -800,7 +808,7 @@ class HomeViewModel : ViewModel() {
                 readAloudLeadSectionTest.maybeSendExposureEvent()
             }
 
-            val readAloudDeferred = async(Dispatchers.IO) {
+            val readAloudDeferred = async(Dispatchers.IO) { ForYouLatencyLog.time("Read aloud") {
                 if (!readAloudLeadSectionTest.isTestActive() ||
                     !readAloudLeadSectionTest.isTestGroupUser() ||
                     !ReadAloudArticlesRepository.isSupported(currentWikiSite)) {
@@ -832,7 +840,7 @@ class HomeViewModel : ViewModel() {
                     }
                 }
                 readAloudCards
-            }
+            } }
 
             // Combine all the deferred results and add them to the modules list if they have content.
 
@@ -873,6 +881,7 @@ class HomeViewModel : ViewModel() {
         }
 
         _forYouNetworkLatency.value = System.currentTimeMillis() - startMillis
+        ForYouLatencyLog.log("[batch] all batched modules finished (existing for_you_latency metric = ${_forYouNetworkLatency.value} ms)")
 
         forYouCollectionSaved = ForYouCollectionSaved(
             dateTime = currentDateTime,

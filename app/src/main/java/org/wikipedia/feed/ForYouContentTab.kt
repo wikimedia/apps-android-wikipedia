@@ -83,6 +83,7 @@ fun ForYouContentTab(
 ) {
     when {
         state.isInitialLoading -> {
+            LaunchedEffect(Unit) { ForYouLatencyLog.log("[ui] full-screen spinner shown") }
             Box(
                 modifier = Modifier
                     .fillMaxSize()
@@ -143,6 +144,13 @@ fun ForYouContentTab(
             CompositionLocalProvider(LocalLayoutDirection provides layoutDirection) {
                 val listState = rememberLazyListState()
                 val modules = state.modules
+
+                LaunchedEffect(modules.isNotEmpty()) {
+                    if (modules.isNotEmpty()) {
+                        androidx.compose.runtime.withFrameNanos { }
+                        ForYouLatencyLog.log("[ui] first frame with modules drawn: ${modules.joinToString { it.moduleKey() }}")
+                    }
+                }
 
                 LaunchedEffect(listState, modules.size) {
                     snapshotFlow {

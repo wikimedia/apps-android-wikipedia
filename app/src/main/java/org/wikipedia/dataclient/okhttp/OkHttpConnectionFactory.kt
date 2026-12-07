@@ -34,6 +34,7 @@ object OkHttpConnectionFactory {
                 .addInterceptor(TestStubInterceptor())
                 .addInterceptor(TitleEncodeInterceptor())
                 .addInterceptor(HttpLoggingInterceptor().setLevel(Prefs.retrofitLogLevel))
+                .eventListenerFactory(org.wikipedia.feed.ForYouLatencyLog.eventListenerFactory)
 
         return builder.build()
     }
