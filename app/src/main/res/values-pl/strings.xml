@@ -425,6 +425,7 @@
   <string name="read_more_section">Czytaj więcej</string>
   <string name="about_article_section">O tym artykule</string>
   <string name="menu_gallery_visit_image_page">Przejdź do strony grafiki</string>
+  <string name="menu_fullscreen_media_visit_file_page">Przejdź do strony pliku</string>
   <string name="gallery_error_draw_failed">Nie udało się wyświetlić obrazu.</string>
   <string name="license_title">Licencja dla %s</string>
   <string name="gallery_menu_share">Udostępnij</string>
@@ -3074,7 +3075,6 @@
   <string name="semantic_search_feedback_dialog_close_button_content_description">Zamknij formularz opinii</string>
   <string name="preference_heading_semantic_search">Szukaj</string>
   <string name="preference_title_semantic_search_within_articles">Przeszukiwanie treści artykułów</string>
-  <string name="preference_summary_semantic_search_jump_to_passage">Przechodzenie bezpośrednio do szukanego fragmentu tekstu</string>
   <string name="semantic_search_snackbar_message">Ukryto moduł. Przywrócisz go w dowolnym momencie w ustawieniach.</string>
   <string name="semantic_search_snackbar_action_label">Zmień</string>
   <string name="semantic_search_trail_lead">Wstęp</string>
