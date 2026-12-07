@@ -2819,7 +2819,6 @@
   <string name="semantic_search_feedback_dialog_close_button_content_description">De terugkoppeling over het semantisch zoeken sluiten</string>
   <string name="preference_heading_semantic_search">Zoeken</string>
   <string name="preference_title_semantic_search_within_articles">Zoeken binnen artikelen</string>
-  <string name="preference_summary_semantic_search_jump_to_passage">Spring rechtstreeks naar de relevante passage</string>
   <string name="semantic_search_snackbar_message">Module verborgen. U kunt die via Instellingen weer zichtbaar maken</string>
   <string name="semantic_search_snackbar_action_label">Wijzigen</string>
   <string name="notifications_experiment_discover_interests_title">Omdat u geïnteresseerd bent in %s</string>
