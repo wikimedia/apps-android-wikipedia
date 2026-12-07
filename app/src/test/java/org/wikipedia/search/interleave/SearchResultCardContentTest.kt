@@ -28,27 +28,29 @@ class SearchResultCardContentTest {
     }
 
     @Test
-    fun testLexicalExcerptIsSearchSnippetBeforeLead() {
+    fun testLexicalExcerptIsLeadEvenWithSearchSnippet() {
         val result = result(SearchResult.SearchResultType.FULL_TEXT, snippet = "The <span class=\"searchmatch\">match</span>.", leadText = "The lead.")
-        assertEquals("The match.", result.cardExcerpt())
+        assertEquals("The lead.", result.cardExcerpt())
+        assertEquals("The lead.", result(SearchResult.SearchResultType.PREFIX, snippet = "A match", leadText = "The lead.").cardExcerpt())
     }
 
     @Test
-    fun testBlankSnippetFallsBackToLead() {
-        assertEquals("The lead.", result(SearchResult.SearchResultType.FULL_TEXT, snippet = " ", leadText = "The lead.").cardExcerpt())
-        assertEquals("The lead.", result(SearchResult.SearchResultType.PREFIX, leadText = "The lead.").cardExcerpt())
+    fun testLexicalExcerptIgnoresSnippetUntilLeadLoads() {
+        assertEquals("", result(SearchResult.SearchResultType.FULL_TEXT, snippet = "A match").cardExcerpt())
     }
 
     @Test
-    fun testLexicalResultWithoutSnippetNeedsLead() {
+    fun testLexicalResultWithoutLoadedLeadNeedsLead() {
         assertTrue(result(SearchResult.SearchResultType.PREFIX).needsLeadText)
         assertTrue(result(SearchResult.SearchResultType.FULL_TEXT, snippet = "").needsLeadText)
+        assertTrue(result(SearchResult.SearchResultType.FULL_TEXT, snippet = "A match").needsLeadText)
+        assertTrue(result(SearchResult.SearchResultType.PREFIX, snippet = "A match").needsLeadText)
     }
 
     @Test
-    fun testResultWithSnippetOrLoadedLeadNeedsNoLead() {
-        assertFalse(result(SearchResult.SearchResultType.FULL_TEXT, snippet = "A match").needsLeadText)
+    fun testResultWithLoadedLeadOrNonLexicalNeedsNoLead() {
         assertFalse(result(SearchResult.SearchResultType.PREFIX, leadText = "").needsLeadText)
+        assertFalse(result(SearchResult.SearchResultType.FULL_TEXT, snippet = "A match", leadText = "The lead.").needsLeadText)
         assertFalse(result(SearchResult.SearchResultType.SEMANTIC).needsLeadText)
         assertFalse(result(SearchResult.SearchResultType.HISTORY).needsLeadText)
     }
@@ -86,9 +88,9 @@ class SearchResultCardContentTest {
     }
 
     @Test
-    fun testFullTextTrailIsMatchedSection() {
-        assertEquals("Tour Eiffel", result(SearchResult.SearchResultType.FULL_TEXT, sectionTitle = "Tour Eiffel").cardTrail())
-        assertNull(result(SearchResult.SearchResultType.PREFIX).cardTrail())
+    fun testLexicalTrailIsAlwaysLead() {
+        assertNull(result(SearchResult.SearchResultType.FULL_TEXT, sectionTitle = "Tour Eiffel").cardTrail())
+        assertNull(result(SearchResult.SearchResultType.PREFIX, sectionTitle = "Tour Eiffel").cardTrail())
     }
 
     @Test
