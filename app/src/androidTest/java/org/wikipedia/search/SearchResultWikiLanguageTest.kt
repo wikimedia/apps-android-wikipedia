@@ -42,25 +42,10 @@ class SearchResultWikiLanguageTest {
         assertNotEquals("Only Japanese gets strict line breaking", LineBreak.Strictness.Strict, styleOf("Chat").lineBreak.strictness)
     }
 
-    @Test
-    fun standardRowLaysOutWikiTextInTheWikiLanguage() {
-        showStandardRow(JA_SECTION_MATCH)
-        assertLaidOutIn("ja", "ネコ")
-        assertLaidOutIn("ja", "食肉目ネコ科の動物")
-    }
-
     private fun showCard(result: SearchResult) {
         composeTestRule.setContent {
             BaseTheme(currentTheme = Theme.LIGHT) {
                 SearchResultCard(searchResult = result)
-            }
-        }
-    }
-
-    private fun showStandardRow(result: SearchResult) {
-        composeTestRule.setContent {
-            BaseTheme(currentTheme = Theme.LIGHT) {
-                SearchResultPageItem(searchResultPage = result, searchTerm = null, onItemClick = {}, onItemLongClick = {})
             }
         }
     }

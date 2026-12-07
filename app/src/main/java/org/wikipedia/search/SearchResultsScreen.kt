@@ -65,7 +65,6 @@ import org.wikipedia.analytics.eventplatform.PlacesEvent
 import org.wikipedia.compose.components.error.WikiErrorClickEvents
 import org.wikipedia.compose.components.error.WikiErrorView
 import org.wikipedia.compose.extensions.toAnnotatedStringWithBoldQuery
-import org.wikipedia.compose.extensions.withWikiLanguage
 import org.wikipedia.compose.theme.WikipediaTheme
 import org.wikipedia.dataclient.restbase.Attribution
 import org.wikipedia.search.interleave.InterleaveSearchEntryCard
@@ -346,7 +345,6 @@ fun SearchResultPageItem(
     onItemLongClick: (View) -> Unit,
 ) {
     val (pageTitle, redirectFrom, type) = searchResultPage
-    val languageCode = pageTitle.wikiSite.languageCode
     var anchorView by remember { mutableStateOf<View?>(null) }
 
     val isRedirect = !redirectFrom.isNullOrEmpty()
@@ -392,7 +390,7 @@ fun SearchResultPageItem(
                 Text(
                     text = boldenTitle,
                     color = WikipediaTheme.colors.primaryColor,
-                    style = MaterialTheme.typography.bodyLarge.withWikiLanguage(languageCode)
+                    style = MaterialTheme.typography.bodyLarge
                 )
 
                 if (isRedirect) {
@@ -411,7 +409,7 @@ fun SearchResultPageItem(
                             color = WikipediaTheme.colors.secondaryColor,
                             style = MaterialTheme.typography.bodyLarge.copy(
                                 fontSize = 14.sp
-                            ).withWikiLanguage(languageCode),
+                            ),
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis
                         )
@@ -426,7 +424,7 @@ fun SearchResultPageItem(
                             color = WikipediaTheme.colors.secondaryColor,
                             style = MaterialTheme.typography.bodyLarge.copy(
                                 fontSize = 14.sp
-                            ).withWikiLanguage(languageCode),
+                            ),
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis
                         )
