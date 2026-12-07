@@ -222,6 +222,9 @@ class YearInReviewActivity : BaseActivity() {
                             YearInReviewEndScreenABTest().maybeSendExposureEvent()
                         }
                     },
+                    onGuessablePageRevealed = { page ->
+                        submitInteraction(uiState, action = "reveal", actionContext = mapOf("page" to page.id))
+                    },
                     onRetryClick = {
                         viewModel.loadYearInReview()
                     },

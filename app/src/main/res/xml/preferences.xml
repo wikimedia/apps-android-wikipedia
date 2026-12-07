@@ -67,7 +67,7 @@
             android:key="@string/preference_key_semantic_search_enabled"
             android:defaultValue="true"
             android:title="@string/preference_title_semantic_search_within_articles"
-            android:summary="@string/preference_summary_semantic_search_jump_to_passage" />
+            android:summary="@string/preference_summary_semantic_search_passages_from_articles" />
     </PreferenceCategory>
     <PreferenceCategory
         android:key="@string/preference_category_sync"

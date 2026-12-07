@@ -2791,7 +2791,7 @@
   <string name="semantic_search_entry_point_card_message">Pesquise nos artigos e vá diretamente para a passagem relevante</string>
   <string name="semantic_search_entry_point_card_text_button">Experimentar agora</string>
   <string name="semantic_search_info_dialog_title">O que é este recurso?</string>
-  <string name="semantic_search_info_dialog_message">Encontre respostas para suas perguntas nos artigos da Wikipédia e acesse diretamente a passagem relevante. \n\nAs passagens são extraídas de artigos que foram pesquisados, escritos e editados por pessoas, sendo que cada uma delas é respaldada por fontes citadas que você pode verificar.</string>
+  <string name="semantic_search_info_dialog_message" fuzzy="true">Encontre respostas para suas perguntas nos artigos da Wikipédia e acesse diretamente a passagem relevante. \n\nAs passagens são extraídas de artigos que foram pesquisados, escritos e editados por pessoas, sendo que cada uma delas é respaldada por fontes citadas que você pode verificar.</string>
   <string name="semantic_search_info_dialog_button_text">Saiba mais</string>
   <string name="semantic_search_info_btn_content_description">Botão com ícone de informações sobre pesquisa semântica</string>
   <string name="semantic_search_close_btn_content_description">Botão de desativação e fechamento da pesquisa semântica</string>
@@ -2818,7 +2818,6 @@
   <string name="semantic_search_feedback_dialog_close_button_content_description">Fechar os comentários sobre a pesquisa semântica</string>
   <string name="preference_heading_semantic_search">Pesquisar</string>
   <string name="preference_title_semantic_search_within_articles">Pesquisar nos artigos</string>
-  <string name="preference_summary_semantic_search_jump_to_passage">Ir direto para a passagem relevante</string>
   <string name="semantic_search_snackbar_message">Módulo oculto. Você pode torná-lo visível novamente nas Configurações</string>
   <string name="semantic_search_snackbar_action_label">Modificar</string>
   <string name="notifications_experiment_discover_interests_title">Porque você tem interesse em %s</string>

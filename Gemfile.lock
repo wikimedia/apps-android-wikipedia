@@ -6,7 +6,7 @@ GEM
       nkf
       rexml
     abbrev (0.1.2)
-    addressable (2.9.1)
+    addressable (2.10.0)
       public_suffix (>= 2.0.2, < 8.0)
     artifactory (3.0.17)
     atomos (0.1.3)

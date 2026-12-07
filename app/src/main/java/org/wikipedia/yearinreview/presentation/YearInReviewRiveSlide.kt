@@ -190,11 +190,13 @@ fun rememberYearInReviewRiveFonts(riveWorker: RiveWorker?, fonts: List<RiveSlide
 // A slide can also use its own .riv file: give its spec a different resourceId and that file is loaded separately.
 // Specs with the same resourceId but a different artboard still share the one loaded file.
 // riveFontsResult can be null if the app doesn't use any fonts, otherwise it should be the result of rememberYearInReviewRiveFonts().
+// deferDecoding makes Rive decode each artboard only when it's first used, for screens that show only few artboards.
 @Composable
 fun rememberYearInReviewRiveFiles(
     riveWorker: RiveWorker?,
     resourceIds: List<Int>,
-    riveFontsResult: Result<Unit>? = null
+    riveFontsResult: Result<Unit>? = null,
+    deferDecoding: Boolean = false
 ): Map<Int, Result<RiveFile>> {
     return resourceIds.distinct().associateWith { resourceId ->
         key(resourceId) {
@@ -204,7 +206,8 @@ fun rememberYearInReviewRiveFiles(
                 (riveFontsResult ?: Result.Success(Unit)).andThen {
                     rememberRiveFile(
                         source = RiveFileSource.RawRes.from(resourceId),
-                        riveWorker = riveWorker
+                        riveWorker = riveWorker,
+                        deferDecoding = deferDecoding
                     )
                 }
             }
@@ -224,6 +227,7 @@ fun YearInReviewRiveSlide(
     screenshotGetters: MutableMap<String, RiveSlideScreenshotFun>? = null,
     onUseWhiteTopBarIconsChange: (Boolean) -> Unit = {},
     onRiveLoaded: () -> Unit = {},
+    onGuessablePageRevealed: () -> Unit = {},
     onRiveError: (Throwable) -> Unit
 ) {
     when (riveFileResult) {
@@ -239,7 +243,8 @@ fun YearInReviewRiveSlide(
             slideId = slideId,
             screenshotGetters = screenshotGetters,
             onUseWhiteTopBarIconsChange = onUseWhiteTopBarIconsChange,
-            onRiveLoaded = onRiveLoaded
+            onRiveLoaded = onRiveLoaded,
+            onGuessablePageRevealed = onGuessablePageRevealed
         )
     }
 }
@@ -349,7 +354,8 @@ private fun YearInReviewRiveArtboard(
     slideId: String?,
     screenshotGetters: MutableMap<String, RiveSlideScreenshotFun>?,
     onUseWhiteTopBarIconsChange: (Boolean) -> Unit,
-    onRiveLoaded: () -> Unit
+    onRiveLoaded: () -> Unit,
+    onGuessablePageRevealed: () -> Unit
 ) {
     val guessResult = rememberPreparedRiveContent(riveFile, content, restartKey)
     // Prepared up front, so the Rive view can switch to it without going blank while it loads
@@ -431,6 +437,7 @@ private fun YearInReviewRiveArtboard(
                 guess.instance.getTriggerFlow(propertyName).collect {
                     if (currentPlaying) {
                         isRevealed = true
+                        onGuessablePageRevealed()
                     }
                 }
             }
