@@ -283,11 +283,14 @@ private fun SearchResultAttributionRow(
         }
         // The second figure: the last update on the wikis that show it instead of the reference count, otherwise the references.
         lastUpdated?.let {
+            val locale = resources.configuration.locales[0]
+            val numericDate = remember(it, locale) { DateUtil.getMonthWithYearString(it, locale) }
+            val spelledOutDate = remember(it, locale) { DateUtil.getMonthNameWithYearString(it, locale) }
             SearchResultAttributionItem(
                 iconRes = R.drawable.ic_schedule_24dp,
-                text = resources.getString(R.string.semantic_search_results_last_updated_label, DateUtil.getMonthWithYearString(it)),
+                text = resources.getString(R.string.semantic_search_results_last_updated_label, numericDate),
                 // Spelled out, so a screen reader does not read the numeric month and year as a fraction or a sum.
-                contentDescription = resources.getString(R.string.semantic_search_results_last_updated_label, DateUtil.getMonthNameWithYearString(it))
+                contentDescription = resources.getString(R.string.semantic_search_results_last_updated_label, spelledOutDate)
             )
         } ?: referenceCount?.let {
             SearchResultAttributionItem(
