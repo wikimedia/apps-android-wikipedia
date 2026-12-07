@@ -2829,7 +2829,6 @@
   <string name="semantic_search_feedback_dialog_close_button_content_description">Feedback zur Suche in Artikeln schließen</string>
   <string name="preference_heading_semantic_search">Suche</string>
   <string name="preference_title_semantic_search_within_articles">In Artikeln suchen</string>
-  <string name="preference_summary_semantic_search_jump_to_passage">Direkt zur passenden Textstelle springen</string>
   <string name="semantic_search_snackbar_message">Modul ausgeblendet. Du kannst es in den Einstellungen wieder einblenden</string>
   <string name="semantic_search_snackbar_action_label">Ändern</string>
   <string name="notifications_experiment_discover_interests_title">Weil du dich für %s interessierst</string>

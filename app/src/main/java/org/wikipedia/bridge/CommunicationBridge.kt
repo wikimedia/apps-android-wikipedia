@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.os.Handler
 import android.os.Looper
 import android.os.Message
+import android.view.View
 import android.webkit.ConsoleMessage
 import android.webkit.JavascriptInterface
 import android.webkit.ValueCallback
@@ -35,6 +36,7 @@ class CommunicationBridge constructor(private val communicationBridgeListener: C
     private var isPcsReady = false
     private val pendingJSMessages = ArrayList<String>()
     private val pendingEvals = HashMap<String, ValueCallback<String>>()
+    private val fullscreenHandler = WebViewFullscreenHandler(this, communicationBridgeListener.webView) { communicationBridgeListener.model.title?.wikiSite }
 
     fun interface JSEventListener {
         fun onMessage(messageType: String, messagePayload: JsonObject?)
@@ -92,6 +94,7 @@ class CommunicationBridge constructor(private val communicationBridgeListener: C
         eventListeners.clear()
         incomingMessageHandler?.removeCallbacksAndMessages(null)
         incomingMessageHandler = null
+        fullscreenHandler.exit()
         communicationBridgeListener.webView.webViewClient = WebViewClient()
         communicationBridgeListener.webView.removeJavascriptInterface("pcsClient")
         // Explicitly load a blank page into the WebView, to stop playback of any media.
@@ -148,10 +151,18 @@ class CommunicationBridge constructor(private val communicationBridgeListener: C
         false
     })
 
-    private class CommunicatingChrome : WebChromeClient() {
+    private inner class CommunicatingChrome : WebChromeClient() {
         override fun onConsoleMessage(consoleMessage: ConsoleMessage): Boolean {
             L.d(consoleMessage.sourceId() + ":" + consoleMessage.lineNumber() + " - " + consoleMessage.message())
             return true
+        }
+
+        override fun onShowCustomView(view: View, callback: CustomViewCallback) {
+            fullscreenHandler.show(view, callback)
+        }
+
+        override fun onHideCustomView() {
+            fullscreenHandler.hide()
         }
     }
 

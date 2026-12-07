@@ -8,7 +8,6 @@ import android.view.View
 import androidx.activity.addCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.content.res.AppCompatResources
 import androidx.appcompat.view.ActionMode
 import androidx.appcompat.view.ContextThemeWrapper
 import androidx.appcompat.widget.Toolbar
@@ -27,6 +26,8 @@ import org.wikipedia.databinding.ActivityMainBinding
 import org.wikipedia.feed.HomeFragment
 import org.wikipedia.feed.HomeTab
 import org.wikipedia.feed.personalization.homepreference.HomePreferenceType
+import org.wikipedia.navtab.MainNavigation
+import org.wikipedia.navtab.MainNavigationType
 import org.wikipedia.navtab.NavTab
 import org.wikipedia.onboarding.InitialOnboardingActivity
 import org.wikipedia.page.ExclusiveBottomSheetPresenter
@@ -34,7 +35,6 @@ import org.wikipedia.settings.Prefs
 import org.wikipedia.theme.Theme
 import org.wikipedia.util.DeviceUtil
 import org.wikipedia.util.DimenUtil
-import org.wikipedia.util.FeedbackUtil
 import org.wikipedia.util.ResourceUtil
 import org.wikipedia.widgets.readingchallenge.ReadingChallengeInstallWidgetDialog
 import org.wikipedia.widgets.readingchallenge.ReadingChallengeWidgetRepository
@@ -45,6 +45,7 @@ class MainActivity : SingleFragmentActivity<MainFragment>(), MainFragment.Callba
 
     private var statusBarInsets = Insets.NONE
     private var navBarInsets = Insets.NONE
+    private var displayCutoutInsets = Insets.NONE
     private var controlNavTabInFragment = false
     private val onboardingLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         val fragment = fragment.currentFragment
@@ -74,6 +75,7 @@ class MainActivity : SingleFragmentActivity<MainFragment>(), MainFragment.Callba
             val insetsCompat = WindowInsetsCompat.toWindowInsetsCompat(windowInsets, view)
             statusBarInsets = insetsCompat.getInsets(WindowInsetsCompat.Type.statusBars())
             navBarInsets = insetsCompat.getInsets(WindowInsetsCompat.Type.navigationBars())
+            displayCutoutInsets = insetsCompat.getInsets(WindowInsetsCompat.Type.displayCutout())
             applyInsets()
             WindowInsetsCompat.CONSUMED.toWindowInsets()!!
         }
@@ -91,6 +93,9 @@ class MainActivity : SingleFragmentActivity<MainFragment>(), MainFragment.Callba
             onboardingLauncher.launch(InitialOnboardingActivity.newIntent(this))
         }
         setNavigationBarColor(Color.TRANSPARENT)
+        binding.mainNavRail.setContent {
+            MainNavigation(MainNavigationType.RAIL, fragment.navigationState, fragment::onNavTabClick)
+        }
         setSupportActionBar(binding.mainToolbar)
         supportActionBar?.title = ""
         supportActionBar?.setDisplayHomeAsUpEnabled(false)
@@ -116,7 +121,7 @@ class MainActivity : SingleFragmentActivity<MainFragment>(), MainFragment.Callba
             applyNavBarTheme(if ((fragment.currentFragment as? HomeFragment)?.getCurrentTab() == HomeTab.FOR_YOU) Theme.BLACK else WikipediaApp.instance.currentTheme)
         } else {
             if (tab == NavTab.SEARCH && Prefs.showSearchTabTooltip) {
-                FeedbackUtil.showTooltip(this, fragment.binding.mainNavTabLayout.findViewById(NavTab.SEARCH.id), getString(R.string.search_tab_tooltip), aboveOrBelow = true, autoDismiss = false)
+                fragment.showNavTabTooltip(NavTab.SEARCH, getString(R.string.search_tab_tooltip))
                 Prefs.showSearchTabTooltip = false
             }
             if (tab == NavTab.EDITS) {
@@ -142,10 +147,14 @@ class MainActivity : SingleFragmentActivity<MainFragment>(), MainFragment.Callba
     private fun applyInsets() {
         binding.root.updatePadding(
             top = if (fragment.currentFragment is HomeFragment) 0 else statusBarInsets.top + navBarInsets.top,
-            left = statusBarInsets.left + navBarInsets.left,
-            right = statusBarInsets.right + navBarInsets.right
+            left = maxOf(statusBarInsets.left + navBarInsets.left, displayCutoutInsets.left),
+            right = maxOf(statusBarInsets.right + navBarInsets.right, displayCutoutInsets.right)
         )
         fragment.binding.mainNavTabContainer.updatePadding(
+            bottom = statusBarInsets.bottom + navBarInsets.bottom
+        )
+        binding.mainNavRailContainer.updatePadding(
+            top = if (fragment.currentFragment is HomeFragment) statusBarInsets.top + navBarInsets.top else 0,
             bottom = statusBarInsets.bottom + navBarInsets.bottom
         )
     }
@@ -153,11 +162,10 @@ class MainActivity : SingleFragmentActivity<MainFragment>(), MainFragment.Callba
     private fun applyNavBarTheme(theme: Theme) {
         val wrapper = ContextThemeWrapper(this, theme.resourceId)
         val paperColor = ResourceUtil.getThemedColor(wrapper, R.attr.paper_color)
-        val borderColor = ResourceUtil.getThemedColor(wrapper, R.attr.border_color)
-        val colorStateList = AppCompatResources.getColorStateList(wrapper, R.color.color_state_nav_tab)
-        fragment.binding.mainNavTabLayout.applyColors(paperColor, colorStateList)
-        fragment.binding.mainNavTabBorder.setBackgroundColor(borderColor)
+        fragment.navigationState.theme = theme
+        binding.root.setBackgroundColor(paperColor)
         fragment.binding.mainNavTabContainer.setBackgroundColor(paperColor)
+        binding.mainNavRailContainer.setBackgroundColor(paperColor)
         setNavigationBarColor(paperColor)
         DeviceUtil.setLightSystemUiVisibility(this@MainActivity, light = !theme.isDark)
     }
@@ -165,13 +173,13 @@ class MainActivity : SingleFragmentActivity<MainFragment>(), MainFragment.Callba
     override fun onSupportActionModeStarted(mode: ActionMode) {
         super.onSupportActionModeStarted(mode)
         if (!controlNavTabInFragment) {
-            fragment.setBottomNavVisible(false)
+            fragment.setNavigationVisible(false)
         }
     }
 
     override fun onSupportActionModeFinished(mode: ActionMode) {
         super.onSupportActionModeFinished(mode)
-        fragment.setBottomNavVisible(true)
+        fragment.setNavigationVisible(true)
     }
 
     override fun updateToolbarElevation(elevate: Boolean) {

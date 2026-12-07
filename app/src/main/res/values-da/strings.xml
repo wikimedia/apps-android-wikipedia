@@ -388,6 +388,7 @@
   <string name="read_more_section">Læs mere</string>
   <string name="about_article_section">Om denne artikel</string>
   <string name="menu_gallery_visit_image_page">Gå til filside</string>
+  <string name="menu_fullscreen_media_visit_file_page">Gå til filside</string>
   <string name="gallery_error_draw_failed">Kunne ikke tegne billede.</string>
   <string name="license_title">Licens for %s</string>
   <string name="gallery_menu_share">Del</string>
@@ -2765,7 +2766,7 @@
   <string name="semantic_search_entry_point_card_message">Søg i artikler og hop direkte til den relevante passage</string>
   <string name="semantic_search_entry_point_card_text_button">Prøv det nu</string>
   <string name="semantic_search_info_dialog_title">Hvad er denne funktion?</string>
-  <string name="semantic_search_info_dialog_message" fuzzy="true">Find svar på dine spørgsmål i Wikipedia-artikler og spring direkte til den relevante passage. \n\nPassager er hentet fra artikler, som folk har undersøgt, skrevet og redigeret, og hver enkelt er understøttet af citerede kilder, du kan tjekke.</string>
+  <string name="semantic_search_info_dialog_message">Nogle af resultaterne er afsnit fra artikler, som folk har undersøgt, skrevet og redigeret, og hver af dem er understøttet af citerede kilder. \n\nDette er et eksperiment, der hjælper os med at forbedre søgningen.</string>
   <string name="semantic_search_info_dialog_button_text">Lær mere</string>
   <string name="semantic_search_info_btn_content_description">Ikonknap til semantisk søgeinformation</string>
   <string name="semantic_search_close_btn_content_description">Knap til deaktivering og luk af semantisk søgning</string>
@@ -2792,9 +2793,13 @@
   <string name="semantic_search_feedback_dialog_close_button_content_description">Luk den semantiske søgetilbagemelding</string>
   <string name="preference_heading_semantic_search">Søg</string>
   <string name="preference_title_semantic_search_within_articles">Søg i artikler</string>
-  <string name="preference_summary_semantic_search_jump_to_passage">Spring direkte til den relevante passage</string>
+  <string name="preference_summary_semantic_search_passages_from_articles">Nogle af resultaterne omfatter afsnit fra artikler, som folk har undersøgt, skrevet og redigeret.</string>
   <string name="semantic_search_snackbar_message">Modul skjult. Du kan gøre det synligt igen via Indstillinger</string>
   <string name="semantic_search_snackbar_action_label">Ændr</string>
+  <string name="semantic_search_trail_lead">Intro</string>
+  <string name="semantic_search_relevance_question">Er dette resultat relevant?</string>
+  <string name="semantic_search_learn_more_button_text">Lær mere</string>
+  <string name="semantic_search_turn_feature_off_button_text">Sluk funktion</string>
   <string name="notifications_experiment_discover_interests_title">Fordi du er interesseret i %s</string>
   <string name="notifications_experiment_discover_saved_or_history_title">Fordi du læste om %s</string>
   <string name="notifications_experiment_discover_message">Vi har lavet en ny læseliste til dig baseret på dette og andre interesser.</string>
