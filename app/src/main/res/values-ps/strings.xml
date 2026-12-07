@@ -2757,7 +2757,7 @@
   <string name="semantic_search_entry_point_card_message">د ليکنو دننه لټون وکړئ او نېغ په نېغه اړوند برخې ته لاړ شئ</string>
   <string name="semantic_search_entry_point_card_text_button">اوس يې هڅه وکړئ</string>
   <string name="semantic_search_info_dialog_title">دا ځانگړنه څه ده؟</string>
-  <string name="semantic_search_info_dialog_message">د ويکي‌پېډيا د ليکنو دننه د خپلو پوښتنو ځوابونه ومومئ او نېغ په نېغه اړوند برخې ته لاړ شئ.\n\nاړوند برخې د هغه ليکنو څخه اخيستل شوې چې خلکو څېړلې، ليکلې او سمې کړې دي، هر يو د هغو اخځ‌شويو سرچينو له‌خوا ملاتړ کېږي چې تاسو يې کتلی شئ.</string>
+  <string name="semantic_search_info_dialog_message">ځينو پايلو کې د هغه ليکنو برخې رانغاړل شوې چې خلکو څېړلې، ليکلې او سمې کړې دي، هر يو د هغو اخځ‌شويو سرچينو له‌خوا ملاتړ شوي چې تاسو يې کتلی شئ.\n\nدا يوه تجربه ده چې له موږ سره به د لټون ښه‌کولو کې مرسته وکړي.</string>
   <string name="semantic_search_info_dialog_button_text">نور زده کړئ</string>
   <string name="semantic_search_info_btn_content_description">د ماناپوهنيزه لټون مالوماتو انځورن تڼۍ</string>
   <string name="semantic_search_close_btn_content_description">د ماناپوهنيزه لټون ناچارنولو او تړلو انځورن تڼۍ</string>
@@ -2784,9 +2784,13 @@
   <string name="semantic_search_feedback_dialog_close_button_content_description">د ماناپوهنيزه لټون غبرگون وتړئ</string>
   <string name="preference_heading_semantic_search">پلټل</string>
   <string name="preference_title_semantic_search_within_articles">د ليکنونه دننه يې وپلټئ</string>
-  <string name="preference_summary_semantic_search_jump_to_passage">نېغ په نېغه اړوند برخې ته ورشئ</string>
+  <string name="preference_summary_semantic_search_passages_from_articles">ځينې پايلې په خپل ځان کې د ليکنو هغه برخې لري چې د خلکو له‌خوا څېړل شوې، ليکل شوې او سمې شوې دي.</string>
   <string name="semantic_search_snackbar_message">چلنوال پټ شوی. تاسو کولی شئ دا د اوڼنو له لارې بيا ښکاره کړئ</string>
   <string name="semantic_search_snackbar_action_label">بدلول</string>
+  <string name="semantic_search_trail_lead">سريزه</string>
+  <string name="semantic_search_relevance_question">ايا دا لټون سره تړاو لري؟</string>
+  <string name="semantic_search_learn_more_button_text">نور مالومات</string>
+  <string name="semantic_search_turn_feature_off_button_text">ځانگړنه گوله کړئ</string>
   <string name="notifications_experiment_discover_interests_title">ځکه چې تاسو په %s کې لېوالتيا لرئ</string>
   <string name="notifications_experiment_discover_saved_or_history_title">ځکه چې تاسو د %s په اړه لولئ</string>
   <string name="notifications_experiment_discover_message">د دې او نورو لېوالتياوو پربنسټ موږ تاسو ته يو نوی لوستلړ جوړ کړی دی.</string>

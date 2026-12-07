@@ -219,6 +219,7 @@
   <string name="email_recommendation_dialog_create_without_email_action">Nadaljuj brez e-poštnega naslova</string>
   <string name="email_recommendation_dialog_create_with_email_action">Dodajte e-poštni naslov</string>
   <string name="create_account_button">Ustvari račun</string>
+  <string name="create_account_encourage_edits_title">Pridobite zasluge za svoja urejanja</string>
   <string name="create_account_name_unavailable">Uporabniško ime »%s« ni na voljo. Prosimo, izberite drugo ime.</string>
   <string name="create_account_ip_block_message">Žal je ustvarjanje novih računov z vašega IP-naslova trenutno preprečeno.</string>
   <string name="create_account_ip_block_help_url">https://en.wikipedia.org/wiki/Help:I_have_been_blocked</string>
@@ -311,6 +312,7 @@
   <string name="edit_notices_please_read">Prosimo, preberite pred urejanjem</string>
   <string name="edit_notices_show_auto">Samodejno prikazuj obvestila o urejanju</string>
   <string name="edit_notices_tooltip">Za ogled obvestil o urejanju tega članka tapnite ta gumb.</string>
+  <string name="editor_select_dialog_source_subtitle">Opravite spremembe z uporabo označevanja. Ostane v aplikaciji.</string>
   <string name="find_next">Najdi naslednje</string>
   <string name="find_previous">Najdi prejšnje</string>
   <string name="find_first_occurence">To je prva pojavitev</string>
@@ -356,6 +358,7 @@
   <string name="read_more_section">Preberi še kaj</string>
   <string name="about_article_section">O članku</string>
   <string name="menu_gallery_visit_image_page">Pojdi na stran s sliko</string>
+  <string name="menu_fullscreen_media_visit_file_page">Pojdi na stran datoteke</string>
   <string name="gallery_error_draw_failed">Slike ni mogoče narisati.</string>
   <string name="license_title">Licenca za %s</string>
   <string name="gallery_menu_share">Deli</string>
@@ -1920,6 +1923,7 @@
   <string name="on_this_day_game_notification_undo">Razveljavi</string>
   <string name="on_this_day_game_share_link_message">Igram \"Kaj se je zgodilo najprej?\", vsakodnevno zanimivo igro v aplikaciji Wikipedia Android %s</string>
   <string name="year_in_review_learn_more">Izvedite več</string>
+  <string name="year_in_review_get_started">Začni</string>
   <string name="year_in_review_reading_list_survey_title" fuzzy="true">Pomagajte izboljšati zbirko Pregled leta %d</string>
   <string name="year_in_review_reading_list_survey_subtitle" fuzzy="true">Ste zadovoljni s svojo zbirko?</string>
   <string name="year_in_review_disable_negative_button">Ne, hvala</string>
@@ -1952,6 +1956,7 @@
   <string name="year_in_review_reading_list_description">Narejeno za %1$s. Članki, s katerimi ste preživeli največ časa v letu %2$d.</string>
   <string name="year_in_review_illustration_credit">Ilustracije »Pregled leta«, avtorica Sharon Park, za Fundacijo Wikimedia</string>
   <string name="recommended_reading_list_onboarding_card_message" fuzzy="true">Vaša tedenska zbirka člankov Wikipedije, pripravljena samo za vas.</string>
+  <string name="recommended_reading_list_onboarding_card_positive_button">Začni</string>
   <string name="recommended_reading_list_onboarding_card_negative_button">Ne, hvala</string>
   <string name="recommended_reading_list_onboarding_card_negative_snackbar" fuzzy="true">Če želite nastaviti priporočeno zbirko pozneje, pojdite v Nastavitve.</string>
   <string name="recommended_reading_list_interest_source_message" fuzzy="true">Kako naj sestavimo vašo priporočeno zbirko?</string>
@@ -1979,6 +1984,7 @@
   <string name="recommended_reading_list_settings_section_header">Priporočila</string>
   <string name="recommended_reading_list_settings_toggle" fuzzy="true">Zbirka Odkrijte</string>
   <string name="recommended_reading_list_settings_updates_frequency_weekly">tedensko</string>
+  <string name="recommended_reading_list_settings_updates_base_dialog_positive_button">Prilagodi</string>
   <string name="recommended_reading_list_notification_title" fuzzy="true">Vaša zbirka %s Odkrijte je pripravljena.</string>
   <string name="donation_settings_section_header">Donacije</string>
   <string name="donation_reminders_settings_donation_info" fuzzy="true">Donacije gredo fundaciji Wikimedia in njenim podružnicam, ponosnim gostiteljem Wikipedije in drugih prostih projektov znanja.</string>
@@ -2075,6 +2081,12 @@
     <item quantity="few">Odstranitev teh člankov jih bo odstranila iz vseh povezanih zbirk</item>
     <item quantity="other">Odstranitev teh člankov jih bo odstranila iz vseh povezanih zbirk.</item>
   </plurals>
+  <string name="semantic_search_info_dialog_message">Nekateri rezultati vključujejo odlomke iz člankov, ki so jih ljudje raziskovali, napisali in urejali, vsak od njih pa je podprt z navedenimi viri, ki jih lahko preverite.\n\nTo je poskus, ki nam bo pomagal izboljšati iskanje.</string>
+  <string name="preference_summary_semantic_search_passages_from_articles">Nekateri zadetki vključujejo odlomke iz člankov, ki so jih ljudje raziskovali, pisali in urejali.</string>
+  <string name="semantic_search_trail_lead">Uvod</string>
+  <string name="semantic_search_relevance_question">Je ta zadetek relevanten?</string>
+  <string name="semantic_search_learn_more_button_text">Več o tem</string>
+  <string name="semantic_search_turn_feature_off_button_text">Izklopi možnost</string>
   <string name="notifications_experiment_weekly_most_read_channel_title">Tedensko najbolj brano</string>
   <string name="notifications_experiment_weekly_most_read_channel_description">Obvestila o tedensko najbolj branih člankih</string>
   <string name="notifications_experiment_weekly_most_read_notification_title">Trendi tega tedna 📈</string>

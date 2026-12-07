@@ -190,11 +190,13 @@ fun rememberYearInReviewRiveFonts(riveWorker: RiveWorker?, fonts: List<RiveSlide
 // A slide can also use its own .riv file: give its spec a different resourceId and that file is loaded separately.
 // Specs with the same resourceId but a different artboard still share the one loaded file.
 // riveFontsResult can be null if the app doesn't use any fonts, otherwise it should be the result of rememberYearInReviewRiveFonts().
+// deferDecoding makes Rive decode each artboard only when it's first used, for screens that show only few artboards.
 @Composable
 fun rememberYearInReviewRiveFiles(
     riveWorker: RiveWorker?,
     resourceIds: List<Int>,
-    riveFontsResult: Result<Unit>? = null
+    riveFontsResult: Result<Unit>? = null,
+    deferDecoding: Boolean = false
 ): Map<Int, Result<RiveFile>> {
     return resourceIds.distinct().associateWith { resourceId ->
         key(resourceId) {
@@ -204,7 +206,8 @@ fun rememberYearInReviewRiveFiles(
                 (riveFontsResult ?: Result.Success(Unit)).andThen {
                     rememberRiveFile(
                         source = RiveFileSource.RawRes.from(resourceId),
-                        riveWorker = riveWorker
+                        riveWorker = riveWorker,
+                        deferDecoding = deferDecoding
                     )
                 }
             }

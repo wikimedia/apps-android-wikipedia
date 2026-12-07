@@ -2786,7 +2786,7 @@
   <string name="semantic_search_entry_point_card_message">درون مقاله‌ها جستجو کنید و مستقیم به بخش مرتبط بروید</string>
   <string name="semantic_search_entry_point_card_text_button">همین حالا امتحان کنید</string>
   <string name="semantic_search_info_dialog_title">این قابلیت چیست؟</string>
-  <string name="semantic_search_info_dialog_message">پاسخ پرسش‌هایتان را در مقاله‌های ویکی‌پدیا پیدا کنید و مستقیم به بخش مرتبط بروید.\n\nاین بخش‌ها از مقاله‌هایی گرفته شده‌اند که انسان‌ها پژوهیده، نوشته و ویرایش کرده‌اند و هرکدام به منابع ارجاع‌داده‌شده‌ای متکی‌اند که می‌توانید بررسی کنید.</string>
+  <string name="semantic_search_info_dialog_message" fuzzy="true">پاسخ پرسش‌هایتان را در مقاله‌های ویکی‌پدیا پیدا کنید و مستقیم به بخش مرتبط بروید.\n\nاین بخش‌ها از مقاله‌هایی گرفته شده‌اند که انسان‌ها پژوهیده، نوشته و ویرایش کرده‌اند و هرکدام به منابع ارجاع‌داده‌شده‌ای متکی‌اند که می‌توانید بررسی کنید.</string>
   <string name="semantic_search_info_dialog_button_text">اطلاعات بیشتر</string>
   <string name="semantic_search_info_btn_content_description">دکمهٔ نماد اطلاعات جستجوی معنایی</string>
   <string name="semantic_search_close_btn_content_description">دکمهٔ نماد غیرفعال‌کردن و بستن جستجوی معنایی</string>
@@ -2813,7 +2813,6 @@
   <string name="semantic_search_feedback_dialog_close_button_content_description">بستن بازخورد جستجوی معنایی</string>
   <string name="preference_heading_semantic_search">جستجو</string>
   <string name="preference_title_semantic_search_within_articles">جستجو درون مقاله‌ها</string>
-  <string name="preference_summary_semantic_search_jump_to_passage">رفتن مستقیم به بخش مرتبط</string>
   <string name="semantic_search_snackbar_message">بخش پنهان شد. می‌توانید از تنظیمات دوباره آن را نمایش دهید</string>
   <string name="semantic_search_snackbar_action_label">تغییر</string>
   <string name="notifications_experiment_discover_interests_title">چون به %s علاقه دارید</string>
