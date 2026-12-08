@@ -28,7 +28,7 @@ class WebViewDownloadHandler(private val webView: WebView) : DownloadListener {
             downloadReceiver.download(activity, url, contentDisposition, mimeType)
             Toast.makeText(activity, R.string.gallery_save_progress, Toast.LENGTH_SHORT).show()
         }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU ||
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q ||
             ContextCompat.checkSelfPermission(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) {
             startDownload()
             return
