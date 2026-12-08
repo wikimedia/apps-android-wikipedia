@@ -386,6 +386,26 @@ class InterleaveSearchRepositoryTest {
         return restService
     }
 
+    @Test
+    fun testLexicalResultsDoNotLinkToMatchedSection() {
+        val lexicalResult = searchResult("Paris", SearchResult.SearchResultType.FULL_TEXT, pageId = 2).let {
+            it.copy(pageTitle = it.pageTitle.copy(fragment = "History"), sectionTitle = "History")
+        }
+        val semanticResult = searchResult("Gustave Eiffel", SearchResult.SearchResultType.SEMANTIC, pageId = 3).let {
+            it.copy(pageTitle = it.pageTitle.copy(fragment = "Design"), sectionTitle = "Design")
+        }
+        val repository = InterleaveSearchRepository(
+            lexicalRepository = FakeSearchRepository { StandardSearchResults(listOf(lexicalResult), continuation = null) },
+            semanticRepository = FakeSearchRepository { StandardSearchResults(listOf(semanticResult), continuation = null) },
+            newSeed = { SEMANTIC_FIRST_SEED }
+        )
+
+        val results = search(repository, continuation = null, isPrefixSearch = false).results.associateBy { it.pageId }
+        assertNull(results.getValue(2).pageTitle.fragment)
+        assertEquals("Paris", results.getValue(2).pageTitle.text)
+        assertEquals("Design", results.getValue(3).pageTitle.fragment)
+    }
+
     private fun mockCoreRestService(): CoreRestService {
         val coreRestService = mockk<CoreRestService>()
         mockkObject(ServiceFactory)

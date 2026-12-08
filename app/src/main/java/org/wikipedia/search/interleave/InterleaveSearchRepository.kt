@@ -84,7 +84,7 @@ class InterleaveSearchRepository(
         val lexicalResults = lexicalSearch.getOrNull()
         val semanticResults = semanticSearchResult?.getOrNull()
         val interleaveResult = SearchResultsInterleaver.merge(
-            lexicalResults?.results.orEmpty(),
+            lexicalResults?.results.orEmpty().map { it.copy(pageTitle = it.pageTitle.copy(fragment = null)) }, // remove section title for treatment
             semanticResults?.results.orEmpty(),
             listLength,
             newSeed()

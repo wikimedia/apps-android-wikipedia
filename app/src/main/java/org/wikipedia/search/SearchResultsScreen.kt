@@ -301,7 +301,7 @@ private fun LazyListScope.searchResultItems(
                     searchResult = remember(result, attribution, leadText) {
                         val resultWithLead = if (needsLeadText && leadText != null) result.copy(leadText = leadText) else result
                         attribution?.trustAndRelevance?.let {
-                            resultWithLead.copy(editCounts = it.contributorCounts?.totalUnique, referenceCounts = it.referenceCount)
+                            resultWithLead.copy(editCounts = it.contributorCounts?.totalUnique, referenceCounts = it.referenceCount, lastUpdated = it.lastUpdated)
                         } ?: resultWithLead
                     },
                     isAttributionLoading = attribution == null,
