@@ -35,7 +35,6 @@ object InterleaveSearchAnalytics {
         }
     }
 
-    // Without the result state and the image, so that the search IDs fit; the research events have them.
     // When it is still too long, the search IDs are dropped rather than emptied, since the impression of the same list carries them.
     fun resultActionContext(
         listInfo: InterleaveListInfo,
@@ -46,8 +45,6 @@ object InterleaveSearchAnalytics {
         val actionContext = buildMap {
             put("position", position)
             put("list_id", listInfo.listId)
-            put("interleave_state", listInfo.interleaveState.logValue)
-            put("team", result.team())
             put("type", result.type.name)
             putAll(extraActionContext)
             putSearchIds(listInfo)

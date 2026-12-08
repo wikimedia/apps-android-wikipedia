@@ -71,8 +71,6 @@ class InterleaveSearchAnalyticsTest {
             mapOf(
                 "position" to 2,
                 "list_id" to "list-1",
-                "interleave_state" to "full",
-                "team" to "lexical",
                 "type" to "PREFIX",
                 "search_id_pre" to "pre",
                 "search_id_ful" to "",
@@ -87,8 +85,9 @@ class InterleaveSearchAnalyticsTest {
         val actionContext = InterleaveSearchAnalytics.resultActionContext(listInfo, semanticResult, position = 1, mapOf("score" to 1))
 
         assertEquals(1, actionContext["score"])
-        assertEquals("semantic", actionContext["team"])
         assertEquals("SEMANTIC", actionContext["type"])
+        assertFalse(actionContext.containsKey("team"))
+        assertFalse(actionContext.containsKey("interleave_state"))
     }
 
     @Test
