@@ -22,7 +22,6 @@ import org.wikipedia.feed.wikigames.OnThisDayGameAction
 import org.wikipedia.games.db.DailyGameHistory
 import org.wikipedia.games.onthisday.OnThisDayGameActivity
 import org.wikipedia.games.onthisday.OnThisDayGameArchiveCalendarHelper
-import org.wikipedia.settings.Prefs
 import org.wikipedia.util.FeedbackUtil
 import org.wikipedia.util.UriUtil
 
@@ -63,6 +62,7 @@ class GamesHubFragment : Fragment() {
                     val activity = requireActivity()
                     val languageList = WikipediaApp.instance.languageState.appLanguageCodes
                     val transition = rememberInfiniteTransition()
+                    val webGame = viewModel.webGame.collectAsState().value
                     BaseTheme {
                         GamesHubScreen(
                             viewModel = viewModel,
@@ -80,11 +80,7 @@ class GamesHubFragment : Fragment() {
                                     )
                                 )
                             },
-                            webGame = if (WebGamesAvailability.isEnabled) {
-                                Prefs.webGamesGameOverride
-                            } else {
-                                null
-                            },
+                            webGame = webGame,
                             onPlayWebGame = { webGame ->
                                 startActivity(WebGameWebViewActivity.newIntent(activity, webGame))
                             },

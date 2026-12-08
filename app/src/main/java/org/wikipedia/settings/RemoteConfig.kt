@@ -24,8 +24,8 @@ object RemoteConfig {
         }
 
     fun updateConfig(config: RemoteConfigImpl) {
-        Prefs.remoteConfigJson = JsonUtil.encodeToString(config).orEmpty()
         curConfig = null
+        Prefs.remoteConfigJson = JsonUtil.encodeToString(config).orEmpty()
     }
 
     @Suppress("unused")
