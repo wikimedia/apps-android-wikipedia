@@ -109,12 +109,14 @@ class WebGameWebViewActivity : BaseActivity() {
                         .fillMaxSize()
                         .background(androidx.compose.ui.graphics.Color(gameBackgroundColor))
                 ) {
-                    key(webViewGeneration.intValue) {
-                        AndroidView(
-                            modifier = Modifier.fillMaxSize(),
-                            factory = { context -> createWebView(context) },
-                            onRelease = { it.destroy() }
-                        )
+                    if (loadState.value != LoadState.FAILED) {
+                        key(webViewGeneration.intValue) {
+                            AndroidView(
+                                modifier = Modifier.fillMaxSize(),
+                                factory = { context -> createWebView(context) },
+                                onRelease = { releaseWebView(it) }
+                            )
+                        }
                     }
 
                     if (loadState.value == LoadState.FAILED) {
@@ -180,12 +182,12 @@ class WebGameWebViewActivity : BaseActivity() {
 
                 override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
                     if (request.isForMainFrame) {
-                        loadState.value = LoadState.FAILED
+                        failLoad(view)
                     }
                 }
 
                 override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
-                    loadState.value = LoadState.FAILED
+                    failLoad(view)
                     return true
                 }
             }
@@ -209,6 +211,20 @@ class WebGameWebViewActivity : BaseActivity() {
 
         view.loadUrl(webGameUri.toString())
         return view
+    }
+
+    private fun failLoad(view: WebView) {
+        if (webView !== view) return
+        webView = null
+        loadState.value = LoadState.FAILED
+    }
+
+    private fun releaseWebView(view: WebView) {
+        WebViewCompat.removeWebMessageListener(view, BRIDGE_NAME)
+        view.destroy()
+        if (webView === view) {
+            webView = null
+        }
     }
 
     private val gameBackgroundColor: Int
