@@ -28,7 +28,11 @@ class SearchResultLongPressHandler(
         onMenuItemClick(LongPressMenuItem.SHARE)
     }
 
+    override fun onCopyLinkRequest() {
+        onMenuItemClick(LongPressMenuItem.COPY_LINK)
+    }
+
     enum class LongPressMenuItem {
-        OPEN, OPEN_IN_NEW_TAB, SAVE, SHARE
+        OPEN, OPEN_IN_NEW_TAB, SAVE, SHARE, COPY_LINK
     }
 }

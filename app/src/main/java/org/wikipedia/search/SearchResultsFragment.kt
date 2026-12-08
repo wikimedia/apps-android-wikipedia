@@ -206,6 +206,7 @@ class SearchResultsFragment : Fragment() {
             LongPressMenuItem.OPEN_IN_NEW_TAB -> submitExperimentResultClick(result, index, "feature_menu_new_tab")
             LongPressMenuItem.SAVE -> submitSaveMenuClick(result)
             LongPressMenuItem.SHARE -> submitFeatureMenuClick("article_share")
+            LongPressMenuItem.COPY_LINK -> submitFeatureMenuClick("article_copy_link")
         }
     }
 
