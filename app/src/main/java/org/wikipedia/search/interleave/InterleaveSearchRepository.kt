@@ -7,6 +7,7 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withTimeoutOrNull
 import org.wikipedia.Constants
 import org.wikipedia.dataclient.ServiceFactory
+import org.wikipedia.dataclient.mwapi.MwException
 import org.wikipedia.dataclient.okhttp.HttpStatusException
 import org.wikipedia.dataclient.restbase.Attribution
 import org.wikipedia.search.SearchRepository
@@ -114,8 +115,13 @@ class InterleaveSearchRepository(
             return SemanticSearchFailure.TIMEOUT
         }
         val error = semanticSearchResult.exceptionOrNull() ?: return null
-        // UnsuccessfulResponseInterceptor turns every error response into an HttpStatusException.
-        return if ((error as? HttpStatusException)?.code == HTTP_TOO_MANY_REQUESTS) SemanticSearchFailure.RATE_LIMITED else SemanticSearchFailure.ERROR
+        return if (isRateLimited(error)) SemanticSearchFailure.RATE_LIMITED else SemanticSearchFailure.ERROR
+    }
+
+    // The edge returns an HTTP 429, while MediaWiki usually answers HTTP 200 with a "ratelimited" error body.
+    private fun isRateLimited(error: Throwable): Boolean {
+        return (error as? HttpStatusException)?.code == HTTP_TOO_MANY_REQUESTS ||
+                (error as? MwException)?.error?.key == MW_ERROR_RATE_LIMITED
     }
 
     private fun interleaveStateOf(hasLexicalResults: Boolean, hasSemanticResults: Boolean, semanticFailure: SemanticSearchFailure?): InterleaveState {
@@ -198,5 +204,6 @@ class InterleaveSearchRepository(
 
     companion object {
         private const val HTTP_TOO_MANY_REQUESTS = 429
+        private const val MW_ERROR_RATE_LIMITED = "ratelimited"
     }
 }

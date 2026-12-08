@@ -23,6 +23,8 @@ import org.wikipedia.dataclient.CoreRestService
 import org.wikipedia.dataclient.RestService
 import org.wikipedia.dataclient.ServiceFactory
 import org.wikipedia.dataclient.WikiSite
+import org.wikipedia.dataclient.mwapi.MwException
+import org.wikipedia.dataclient.mwapi.MwServiceError
 import org.wikipedia.dataclient.okhttp.HttpStatusException
 import org.wikipedia.dataclient.page.PageSummary
 import org.wikipedia.dataclient.restbase.Attribution
@@ -266,6 +268,19 @@ class InterleaveSearchRepositoryTest {
         val repository = InterleaveSearchRepository(
             lexicalRepository = FakeSearchRepository { StandardSearchResults(searchResults(SearchResult.SearchResultType.PREFIX, pageIds = 1..3), continuation = null) },
             semanticRepository = FakeSearchRepository { throw HttpStatusException(429, url = "", message = null) }
+        )
+
+        val firstPage = search(repository, continuation = null, isPrefixSearch = true)
+
+        assertEquals(InterleaveState.LEXICAL_ONLY_RATE_LIMITED, firstPage.interleaveState)
+        assertEquals(SemanticSearchFailure.RATE_LIMITED, firstPage.interleaveListInfo?.semanticFailure)
+    }
+
+    @Test
+    fun testRateLimitedErrorBodyFromSemanticSearchIsTold() {
+        val repository = InterleaveSearchRepository(
+            lexicalRepository = FakeSearchRepository { StandardSearchResults(searchResults(SearchResult.SearchResultType.PREFIX, pageIds = 1..3), continuation = null) },
+            semanticRepository = FakeSearchRepository { throw MwException(MwServiceError(code = "ratelimited")) }
         )
 
         val firstPage = search(repository, continuation = null, isPrefixSearch = true)
