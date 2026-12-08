@@ -251,13 +251,15 @@ class SearchResultsViewModel : ViewModel() {
     }
 
     // Sent for both groups on the first keystroke, before the debounce, so both apps count exposure at the same point.
+    // It carries the wiki of the search language, which can differ from the app's primary language.
     private fun maybeSendInterleaveSearchExposure() {
+        val languageCode = _languageCode.value
         if (isInterleaveSearchExposureSent || _searchTerm.value.isNullOrBlank() || invokeSource == Constants.InvokeSource.PLACES ||
-            !Prefs.isInterleaveSearchEnabled || !interleaveSearchAbTest.isInterleaveSearchEligible(_languageCode.value)) {
+            !Prefs.isInterleaveSearchEnabled || !interleaveSearchAbTest.isInterleaveSearchEligible(languageCode)) {
             return
         }
         isInterleaveSearchExposureSent = true
-        interleaveSearchAbTest.maybeSendExposureEvent()
+        interleaveSearchAbTest.maybeSendExposureEvent(WikiSite.forLanguageCode(languageCode).dbName())
     }
 
     fun loadAttribution(result: SearchResult) {
