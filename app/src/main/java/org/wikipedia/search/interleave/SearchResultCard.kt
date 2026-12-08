@@ -37,6 +37,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.painter.BrushPainter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -47,8 +48,11 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import coil3.compose.AsyncImage
 import org.wikipedia.R
@@ -162,8 +166,8 @@ fun SearchResultCard(
                     ) {
                         Icon(
                             modifier = Modifier
-                                .padding(top = 1.dp)
-                                .size(14.dp),
+                                .padding(top = 1.sp.toIconDp())
+                                .size(14.sp.toIconDp()),
                             painter = painterResource(R.drawable.ic_subdirectory_arrow_right_black_24dp),
                             tint = WikipediaTheme.colors.primaryColor,
                             contentDescription = null
@@ -301,6 +305,10 @@ private fun SearchResultAttributionRow(
     }
 }
 
+// An icon next to a line of text is sized in sp, so that it grows with the device font size, as the text does.
+@Composable
+private fun TextUnit.toIconDp(): Dp = with(LocalDensity.current) { toDp() }
+
 @Composable
 private fun SearchResultAttributionItem(@DrawableRes iconRes: Int, text: String, contentDescription: String? = null) {
     Row(
@@ -310,8 +318,8 @@ private fun SearchResultAttributionItem(@DrawableRes iconRes: Int, text: String,
         Icon(
             painter = painterResource(iconRes),
             modifier = Modifier
-                .padding(1.dp)
-                .size(16.dp),
+                .padding(1.sp.toIconDp())
+                .size(16.sp.toIconDp()),
             contentDescription = null,
             tint = WikipediaTheme.colors.secondaryColor
         )
