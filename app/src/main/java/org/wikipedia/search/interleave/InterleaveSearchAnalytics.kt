@@ -36,7 +36,7 @@ object InterleaveSearchAnalytics {
     }
 
     // Without the result state and the image, so that the search IDs fit; the research events have them.
-    // When it is still too long, the search IDs are dropped, since the impression of the same list carries them.
+    // When it is still too long, the search IDs are dropped rather than emptied, since the impression of the same list carries them.
     fun resultActionContext(
         listInfo: InterleaveListInfo,
         result: SearchResult,
@@ -158,11 +158,11 @@ object InterleaveSearchAnalytics {
         }
     }
 
-    // A request with no search ID has no key, which keeps the action_context short.
+    // A request with no search ID, such as one of an empty list, is sent as an empty string, since the action_context cannot hold a null.
     private fun MutableMap<String, Any>.putSearchIds(listInfo: InterleaveListInfo) {
-        listInfo.xSearchIdPrefix?.takeIf { it.isNotEmpty() }?.let { put("search_id_pre", it) }
-        listInfo.xSearchIdFullText?.takeIf { it.isNotEmpty() }?.let { put("search_id_ful", it) }
-        listInfo.xSearchIdSemantic?.takeIf { it.isNotEmpty() }?.let { put("search_id_sem", it) }
+        put("search_id_pre", listInfo.xSearchIdPrefix.orEmpty())
+        put("search_id_ful", listInfo.xSearchIdFullText.orEmpty())
+        put("search_id_sem", listInfo.xSearchIdSemantic.orEmpty())
     }
 
     private fun SearchResult.team() = searchType.name.lowercase()

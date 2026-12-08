@@ -40,7 +40,25 @@ class InterleaveSearchAnalyticsTest {
         val actionContext = InterleaveSearchAnalytics.listActionContext(listInfo)
 
         assertEquals(
-            mapOf("list_id" to "list-1", "interleave_state" to "full", "search_id_pre" to "pre", "search_id_sem" to "sem"),
+            mapOf("list_id" to "list-1", "interleave_state" to "full", "search_id_pre" to "pre", "search_id_ful" to "", "search_id_sem" to "sem"),
+            actionContext
+        )
+    }
+
+    @Test
+    fun testListActionContextOfAnEmptyListHasEmptySearchIds() {
+        val emptyListInfo = listInfo.copy(
+            interleaveState = InterleaveState.NONE,
+            interleaveResult = SearchResultsInterleaver.merge(emptyList<SearchResult>(), emptyList(), listLength = 10, seed = SEMANTIC_FIRST_SEED) { it.pageId.toLong() },
+            xSearchIdPrefix = null,
+            xSearchIdFullText = null,
+            xSearchIdSemantic = null
+        )
+
+        val actionContext = InterleaveSearchAnalytics.listActionContext(emptyListInfo)
+
+        assertEquals(
+            mapOf("list_id" to "list-1", "interleave_state" to "none", "search_id_pre" to "", "search_id_ful" to "", "search_id_sem" to ""),
             actionContext
         )
     }
@@ -57,6 +75,7 @@ class InterleaveSearchAnalyticsTest {
                 "team" to "lexical",
                 "type" to "PREFIX",
                 "search_id_pre" to "pre",
+                "search_id_ful" to "",
                 "search_id_sem" to "sem"
             ),
             actionContext
