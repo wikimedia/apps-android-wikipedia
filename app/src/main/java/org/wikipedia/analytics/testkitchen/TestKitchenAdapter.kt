@@ -85,8 +85,8 @@ object TestKitchenAdapter : ClientDataCallback, EventSender {
         return ExperimentImpl(abTest.name, abTest.getGroupName(), subjectId = Prefs.appInstallId, isLoggable = { abTest.shouldInstrument() })
     }
 
-    fun submitExperimentExposure(abTest: ABTest) {
-        client.submitExperimentExposure(getExperiment(abTest))
+    fun submitExperimentExposure(abTest: ABTest, dbName: String? = null) {
+        client.submitExperimentExposure(getExperiment(abTest), dbName?.let { MediawikiData(it) })
     }
 
     fun getPageData(fragment: PageFragment?): PageData? {
