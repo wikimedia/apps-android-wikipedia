@@ -2564,5 +2564,4 @@
   <string name="semantic_search_results_feedback_thumb_down_content_description">Tummen ner</string>
   <string name="semantic_search_results_feedback_submitted_message">Tack för din återkoppling</string>
   <string name="preference_heading_semantic_search">Sök</string>
-  <string name="semantic_search_snackbar_action_label">Modifiera</string>
 </resources>

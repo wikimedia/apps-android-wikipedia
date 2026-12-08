@@ -2789,8 +2789,6 @@
   <string name="semantic_search_results_feedback_submitted_message">Köszönjük a visszajelzésedet</string>
   <string name="preference_heading_semantic_search">Keresés</string>
   <string name="preference_title_semantic_search_within_articles">Keresés a szócikkekben</string>
-  <string name="semantic_search_snackbar_message">A modul elrejtve. A Beállításokban újra láthatóvá teheted.</string>
-  <string name="semantic_search_snackbar_action_label">Beállítások módosítása</string>
   <string name="semantic_search_trail_lead">Bevezető</string>
   <string name="semantic_search_relevance_question">Releváns ez a találat?</string>
   <string name="semantic_search_learn_more_button_text">Tudj meg többet</string>

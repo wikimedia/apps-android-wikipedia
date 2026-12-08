@@ -2814,8 +2814,6 @@
   <string name="semantic_search_results_feedback_submitted_message">Bedankt voor uw terugkoppeling</string>
   <string name="preference_heading_semantic_search">Zoeken</string>
   <string name="preference_title_semantic_search_within_articles">Zoeken binnen artikelen</string>
-  <string name="semantic_search_snackbar_message">Module verborgen. U kunt die via Instellingen weer zichtbaar maken</string>
-  <string name="semantic_search_snackbar_action_label">Wijzigen</string>
   <string name="notifications_experiment_discover_interests_title">Omdat u geïnteresseerd bent in %s</string>
   <string name="notifications_experiment_discover_saved_or_history_title">Omdat u gelezen hebt over %s</string>
   <string name="notifications_experiment_discover_message">We hebben een nieuwe leeslijst voor u samengesteld op basis van dit en andere interesses.</string>

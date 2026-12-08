@@ -2780,8 +2780,6 @@
   <string name="preference_heading_semantic_search">پلټل</string>
   <string name="preference_title_semantic_search_within_articles">د ليکنونه دننه يې وپلټئ</string>
   <string name="preference_summary_semantic_search_passages_from_articles">ځينې پايلې په خپل ځان کې د ليکنو هغه برخې لري چې د خلکو له‌خوا څېړل شوې، ليکل شوې او سمې شوې دي.</string>
-  <string name="semantic_search_snackbar_message">چلنوال پټ شوی. تاسو کولی شئ دا د اوڼنو له لارې بيا ښکاره کړئ</string>
-  <string name="semantic_search_snackbar_action_label">بدلول</string>
   <string name="semantic_search_trail_lead">سريزه</string>
   <string name="semantic_search_relevance_question">ايا دا لټون سره تړاو لري؟</string>
   <string name="semantic_search_learn_more_button_text">نور مالومات</string>

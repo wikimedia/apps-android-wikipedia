@@ -2778,8 +2778,6 @@
   <string name="preference_heading_semantic_search">Пребарување</string>
   <string name="preference_title_semantic_search_within_articles">Пребарување во статии</string>
   <string name="preference_summary_semantic_search_passages_from_articles">Некои исходни ставки имаат пасуси од статии што луѓето ги истражиле, напишале и уредиле.</string>
-  <string name="semantic_search_snackbar_message">Модулот е скриен. Можете да го направите повторно видлив во Поставките</string>
-  <string name="semantic_search_snackbar_action_label">Измени</string>
   <string name="semantic_search_trail_lead">Вовед</string>
   <string name="semantic_search_relevance_question">Дали исходов е релевантен?</string>
   <string name="semantic_search_learn_more_button_text">Дознајте повеќе</string>

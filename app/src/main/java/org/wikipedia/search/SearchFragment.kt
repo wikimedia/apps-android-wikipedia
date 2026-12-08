@@ -252,10 +252,6 @@ class SearchFragment : Fragment(), SearchResultCallback, RecentSearchesFragment.
         ExclusiveBottomSheetPresenter.show(childFragmentManager, SemanticSearchInfoDialog.newInstance(searchLanguageCode))
     }
 
-    override fun onSemanticSearchIdLoaded(searchId: String) {
-        searchResultsFragment.setSemanticSearchId(searchId)
-    }
-
     private fun onSearchContainerClick() {
         // Give the root container view an empty click handler, so that click events won't
         // get passed down to any underlying views (e.g. a PageFragment on top of which

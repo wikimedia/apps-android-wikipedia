@@ -17,5 +17,4 @@ interface SearchResultCallback {
 
     fun setSearchText(text: String)
     fun showSemanticSearchInfoDialog()
-    fun onSemanticSearchIdLoaded(searchId: String)
 }

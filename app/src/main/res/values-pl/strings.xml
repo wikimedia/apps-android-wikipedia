@@ -3070,8 +3070,6 @@
   <string name="semantic_search_results_feedback_submitted_message">Dziękujemy za Twoją opinię!</string>
   <string name="preference_heading_semantic_search">Szukaj</string>
   <string name="preference_title_semantic_search_within_articles">Przeszukiwanie treści artykułów</string>
-  <string name="semantic_search_snackbar_message">Ukryto moduł. Przywrócisz go w dowolnym momencie w ustawieniach.</string>
-  <string name="semantic_search_snackbar_action_label">Zmień</string>
   <string name="semantic_search_trail_lead">Wstęp</string>
   <string name="semantic_search_relevance_question">Czy ten wynik jest trafny?</string>
   <string name="semantic_search_learn_more_button_text">Dowiedz się więcej</string>
