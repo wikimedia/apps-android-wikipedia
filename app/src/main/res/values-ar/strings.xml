@@ -2558,7 +2558,7 @@
     <item quantity="many">%d المراجع</item>
     <item quantity="other">%d المراجع</item>
   </plurals>
-  <string name="semantic_search_results_last_updated_label">آخر تحديث%s</string>
+  <string name="semantic_search_results_last_updated_label">آخر تحديث %s</string>
   <string name="semantic_search_results_feedback_thumb_up_content_description">ممتاز</string>
   <string name="semantic_search_results_feedback_thumb_down_content_description">اعترض</string>
   <string name="semantic_search_results_feedback_submitted_message">شكراً على ملاحظاتك</string>
