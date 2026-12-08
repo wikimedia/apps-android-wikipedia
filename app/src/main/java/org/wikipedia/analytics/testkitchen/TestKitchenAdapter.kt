@@ -85,9 +85,8 @@ object TestKitchenAdapter : ClientDataCallback, EventSender {
         return ExperimentImpl(abTest.name, abTest.getGroupName(), subjectId = Prefs.appInstallId, isLoggable = { abTest.shouldInstrument() })
     }
 
-    // Without a database, the event carries the wiki of the app's primary language.
-    fun submitExperimentExposure(abTest: ABTest, mediawikiDatabase: String? = null) {
-        client.submitExperimentExposure(getExperiment(abTest), mediawikiDatabase?.let { MediawikiData(it) })
+    fun submitExperimentExposure(abTest: ABTest, dbName: String? = null) {
+        client.submitExperimentExposure(getExperiment(abTest), dbName?.let { MediawikiData(it) })
     }
 
     fun getPageData(fragment: PageFragment?): PageData? {
