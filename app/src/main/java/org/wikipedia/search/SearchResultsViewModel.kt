@@ -298,11 +298,6 @@ class SearchResultsViewModel : ViewModel() {
         return true
     }
 
-    fun disableSemanticSearch() {
-        // TODO: validate this in other ticket or remove before releasing to production
-        Prefs.isInterleaveSearchEnabled = false
-    }
-
     class SearchResultsPagingSource(
         private val searchTerm: String?,
         private val languageCode: String?,

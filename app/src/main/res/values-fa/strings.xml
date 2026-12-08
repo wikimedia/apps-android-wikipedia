@@ -2808,8 +2808,6 @@
   <string name="semantic_search_results_feedback_submitted_message">از بازخوردتان سپاسگزاریم</string>
   <string name="preference_heading_semantic_search">جستجو</string>
   <string name="preference_title_semantic_search_within_articles">جستجو درون مقاله‌ها</string>
-  <string name="semantic_search_snackbar_message">بخش پنهان شد. می‌توانید از تنظیمات دوباره آن را نمایش دهید</string>
-  <string name="semantic_search_snackbar_action_label">تغییر</string>
   <string name="notifications_experiment_discover_interests_title">چون به %s علاقه دارید</string>
   <string name="notifications_experiment_discover_saved_or_history_title">چون دربارهٔ %s خوانده‌اید</string>
   <string name="notifications_experiment_discover_message">بر پایهٔ این علاقه و علاقه‌های دیگرتان فهرست مطالعهٔ تازه‌ای برای شما ساخته‌ایم.</string>

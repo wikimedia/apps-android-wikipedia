@@ -1,13 +1,11 @@
 package org.wikipedia.bridge
 
-import android.content.ContextWrapper
 import android.graphics.Color
 import android.view.View
 import android.view.ViewGroup
 import android.webkit.WebChromeClient.CustomViewCallback
 import android.webkit.WebView
 import android.widget.FrameLayout
-import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.addCallback
 import androidx.compose.runtime.mutableStateOf
@@ -20,6 +18,7 @@ import kotlinx.serialization.json.JsonPrimitive
 import org.wikipedia.commons.FilePageActivity
 import org.wikipedia.compose.theme.BaseTheme
 import org.wikipedia.dataclient.WikiSite
+import org.wikipedia.extensions.hostActivity
 import org.wikipedia.json.JsonUtil
 import org.wikipedia.page.PageTitle
 import org.wikipedia.util.StringUtil
@@ -37,19 +36,14 @@ class WebViewFullscreenHandler(
     private val webView: WebView,
     private val wikiSite: () -> WikiSite?
 ) {
-    private var fullscreenContainer: ViewGroup? = null
+    var fullscreenContainer: ViewGroup? = null
     private var fullscreenViewCallback: CustomViewCallback? = null
     private var exitFullscreenOnBack: OnBackPressedCallback? = null
     private var scrollYBeforeFullscreen = 0
     private val mediaFileTitle = mutableStateOf<PageTitle?>(null)
 
-    private val activity
-        get() = generateSequence(webView.context) { (it as? ContextWrapper)?.baseContext }
-            .filterIsInstance<ComponentActivity>()
-            .firstOrNull()
-
     fun show(view: View, callback: CustomViewCallback) {
-        val activity = activity
+        val activity = webView.hostActivity
         if (fullscreenContainer != null || activity == null) {
             callback.onCustomViewHidden()
             return
@@ -91,7 +85,7 @@ class WebViewFullscreenHandler(
         exitFullscreenOnBack?.remove()
         exitFullscreenOnBack = null
         (container.parent as? ViewGroup)?.removeView(container)
-        activity?.let {
+        webView.hostActivity?.let {
             WindowCompat.getInsetsController(it.window, it.window.decorView).show(WindowInsetsCompat.Type.systemBars())
         }
         restoreScrollAfterFullscreen()
@@ -104,7 +98,7 @@ class WebViewFullscreenHandler(
     }
 
     private fun goToFilePage(fileTitle: PageTitle) {
-        val activity = activity ?: return
+        val activity = webView.hostActivity ?: return
         exit()
         bridge.execute(JavaScriptActionHandler.pauseAllMedia())
         activity.startActivity(FilePageActivity.newIntent(activity, fileTitle))

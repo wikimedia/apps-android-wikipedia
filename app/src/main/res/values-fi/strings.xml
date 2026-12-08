@@ -2705,8 +2705,6 @@
   <string name="semantic_search_results_feedback_submitted_message">Kiitos palautteesta</string>
   <string name="preference_heading_semantic_search">Hae</string>
   <string name="preference_title_semantic_search_within_articles">Etsi artikkeleista</string>
-  <string name="semantic_search_snackbar_message">Moduuli piilotettu. Voit tuoda sen takaisin näkyviin asetuksista.</string>
-  <string name="semantic_search_snackbar_action_label">Muokkaa</string>
   <string name="notifications_experiment_discover_interests_title">Koska olet kiinnostunut aiheesta %s</string>
   <string name="notifications_experiment_discover_saved_or_history_title">Koska luit aiheesta %s</string>
   <string name="notifications_experiment_discover_message">Olemme luoneet sinulle uuden lukulistan tämän ja muiden kiinnostuksen kohteidesi perusteella.</string>

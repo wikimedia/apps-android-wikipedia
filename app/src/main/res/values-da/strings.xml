@@ -2789,8 +2789,6 @@
   <string name="preference_heading_semantic_search">Søg</string>
   <string name="preference_title_semantic_search_within_articles">Søg i artikler</string>
   <string name="preference_summary_semantic_search_passages_from_articles">Nogle af resultaterne omfatter afsnit fra artikler, som folk har undersøgt, skrevet og redigeret.</string>
-  <string name="semantic_search_snackbar_message">Modul skjult. Du kan gøre det synligt igen via Indstillinger</string>
-  <string name="semantic_search_snackbar_action_label">Ændr</string>
   <string name="semantic_search_trail_lead">Intro</string>
   <string name="semantic_search_relevance_question">Er dette resultat relevant?</string>
   <string name="semantic_search_learn_more_button_text">Lær mere</string>

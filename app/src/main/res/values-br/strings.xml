@@ -3162,6 +3162,4 @@
   <string name="semantic_search_results_feedback_submitted_message">Trugarez deoch evit ho evezhiadennoù</string>
   <string name="preference_heading_semantic_search">Klask</string>
   <string name="preference_title_semantic_search_within_articles">Klask e pennadoù</string>
-  <string name="semantic_search_snackbar_message">Modulenn guzhet. He lakaat war wel en-dro a c\'hallit dre Dibarzhioù.</string>
-  <string name="semantic_search_snackbar_action_label">Kemmañ</string>
 </resources>

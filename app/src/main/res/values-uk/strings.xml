@@ -3061,8 +3061,6 @@
   <string name="preference_heading_semantic_search">Пошук</string>
   <string name="preference_title_semantic_search_within_articles">Пошук у статтях</string>
   <string name="preference_summary_semantic_search_passages_from_articles">Деякі результати включають абзаци зі статей, які люди досліджували, писали і редагували.</string>
-  <string name="semantic_search_snackbar_message">Модуль приховано. Ви можете зробити його знову видимим у налаштуваннях.</string>
-  <string name="semantic_search_snackbar_action_label">Змінити</string>
   <string name="semantic_search_trail_lead">Вступ</string>
   <string name="semantic_search_relevance_question">Чи цей результат релевантний?</string>
   <string name="semantic_search_learn_more_button_text">Дізнатися більше</string>

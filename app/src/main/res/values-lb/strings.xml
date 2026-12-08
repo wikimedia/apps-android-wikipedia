@@ -2713,8 +2713,6 @@
   <string name="preference_heading_semantic_search">Sich</string>
   <string name="preference_title_semantic_search_within_articles">An Artikele sichen</string>
   <string name="preference_summary_semantic_search_passages_from_articles">Verschidde Resultater enthale Passagen, déi aus Artikele stamen, déi vu Mënsche recherchéiert, geschriwwen a geännert goufen.</string>
-  <string name="semantic_search_snackbar_message">Modul verstoppt. Dir kënnt et an den Astellungen erëm siichtbar maachen</string>
-  <string name="semantic_search_snackbar_action_label">Änneren</string>
   <string name="semantic_search_trail_lead">Aleedung</string>
   <string name="semantic_search_relevance_question">As dat heite Resultat relevant?</string>
   <string name="semantic_search_learn_more_button_text">Méi gewuer ginn</string>
