@@ -40,6 +40,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -59,8 +60,10 @@ import org.wikipedia.extensions.getString
 import org.wikipedia.page.PageTitle
 import org.wikipedia.search.SearchResult
 import org.wikipedia.theme.Theme
+import org.wikipedia.util.DateUtil
 import org.wikipedia.util.DeviceUtil
 import org.wikipedia.views.imageservice.ImageService
+import java.util.Date
 
 private const val HEADER_MAX_LINES = 2
 private const val EXCERPT_MAX_LINES = 8
@@ -83,7 +86,8 @@ fun SearchResultCard(
     val excerpt = remember(searchResult) { searchResult.cardExcerpt() }
     val contributorCount = searchResult.cardContributorCount()
     val referenceCount = searchResult.cardReferenceCount()
-    val isAttributionVisible = contributorCount != null || referenceCount != null
+    val lastUpdated = searchResult.cardLastUpdated()
+    val isAttributionVisible = contributorCount != null || referenceCount != null || lastUpdated != null
 
     Column(
         modifier = modifier
@@ -234,13 +238,15 @@ fun SearchResultCard(
                     .clearAndSetSemantics {},
                 languageCode = languageCode,
                 contributorCount = 0,
-                referenceCount = null
+                referenceCount = null,
+                lastUpdated = null
             )
         } else if (isAttributionVisible) {
             SearchResultAttributionRow(
                 languageCode = languageCode,
                 contributorCount = contributorCount,
-                referenceCount = referenceCount
+                referenceCount = referenceCount,
+                lastUpdated = lastUpdated
             )
         }
 
@@ -260,7 +266,8 @@ private fun SearchResultAttributionRow(
     modifier: Modifier = Modifier,
     languageCode: String,
     contributorCount: Int?,
-    referenceCount: Int?
+    referenceCount: Int?,
+    lastUpdated: Date?
 ) {
     val resources = LocalContext.current.getResources(languageCode)
     FlowRow(
@@ -274,7 +281,18 @@ private fun SearchResultAttributionRow(
                 text = resources.getQuantityString(R.plurals.semantic_search_result_contributors, it, it)
             )
         }
-        referenceCount?.let {
+        // The second figure: the last update on the wikis that show it instead of the reference count, otherwise the references.
+        lastUpdated?.let {
+            val locale = resources.configuration.locales[0]
+            val numericDate = remember(it, locale) { DateUtil.getMonthWithYearString(it, locale) }
+            val spelledOutDate = remember(it, locale) { DateUtil.getMonthNameWithYearString(it, locale) }
+            SearchResultAttributionItem(
+                iconRes = R.drawable.ic_schedule_24dp,
+                text = resources.getString(R.string.semantic_search_results_last_updated_label, numericDate),
+                // Spelled out, so a screen reader does not read the numeric month and year as a fraction or a sum.
+                contentDescription = resources.getString(R.string.semantic_search_results_last_updated_label, spelledOutDate)
+            )
+        } ?: referenceCount?.let {
             SearchResultAttributionItem(
                 iconRes = R.drawable.ic_references_24dp,
                 text = resources.getQuantityString(R.plurals.semantic_search_result_references, it, it)
@@ -284,8 +302,11 @@ private fun SearchResultAttributionRow(
 }
 
 @Composable
-private fun SearchResultAttributionItem(@DrawableRes iconRes: Int, text: String) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
+private fun SearchResultAttributionItem(@DrawableRes iconRes: Int, text: String, contentDescription: String? = null) {
+    Row(
+        modifier = contentDescription?.let { description -> Modifier.clearAndSetSemantics { this.contentDescription = description } } ?: Modifier,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
         Icon(
             painter = painterResource(iconRes),
             modifier = Modifier
@@ -374,7 +395,8 @@ private fun previewResult(
     thumbUrl: String? = "https://example",
     editCounts: Int? = 2348,
     referenceCounts: Int? = 35,
-    redirectFrom: String? = null
+    redirectFrom: String? = null,
+    lastUpdated: String? = null
 ): SearchResult {
     val pageTitle = PageTitle(title, WikiSite.preview(languageCode)).apply {
         this.description = description
@@ -389,7 +411,8 @@ private fun previewResult(
         sectionTitle = sectionTitle,
         editCounts = editCounts,
         referenceCounts = referenceCounts,
-        leadText = text.takeIf { !isSemantic }
+        leadText = text.takeIf { !isSemantic },
+        lastUpdated = lastUpdated
     )
 }
 
@@ -467,7 +490,7 @@ private fun SearchResultCardEdgeCasesPreview() {
     )
 }
 
-// Right-to-left layout. Arabic has no reference counts yet, so only contributors are shown.
+// Right-to-left layout. Arabic has no reference counts yet, so the last update is shown in their place.
 @Preview(showBackground = true, widthDp = 360)
 @Composable
 private fun SearchResultCardRedirectPreview() {
@@ -513,7 +536,8 @@ private fun SearchResultCardRtlPreview() {
                 description = "نقل المعلومات بين طرفين أو أكثر عبر وسيط",
                 sectionTitle = "التعريفات والمفاهيم الأساسية في دراسات الاتصال الحديثة",
                 text = "الاتصال هو عملية نقل المعلومات والأفكار والمشاعر بين الأفراد أو الجماعات من خلال وسائل مختلفة مثل الكلام والكتابة والإشارات.",
-                referenceCounts = 12
+                referenceCounts = 12,
+                lastUpdated = "2026-10-05T12:00:00Z"
             )
         )
     )
