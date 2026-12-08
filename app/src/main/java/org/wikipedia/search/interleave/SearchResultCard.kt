@@ -2,6 +2,7 @@ package org.wikipedia.search.interleave
 
 import android.view.View
 import androidx.annotation.DrawableRes
+import androidx.annotation.PluralsRes
 import androidx.compose.animation.core.InfiniteTransition
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.foundation.background
@@ -36,6 +37,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.painter.BrushPainter
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
@@ -271,7 +273,11 @@ private fun SearchResultAttributionRow(
     referenceCount: Int?,
     lastUpdated: Date?
 ) {
+    // Words and plural rules come from the wiki's language. Digits and the date style follow the device
     val resources = LocalContext.current.getResources(languageCode)
+    val deviceLocale = LocalConfiguration.current.locales[0]
+    fun quantityString(@PluralsRes id: Int, count: Int) =
+        String.format(deviceLocale, resources.getQuantityText(id, count).toString(), count)
     FlowRow(
         modifier = modifier,
         horizontalArrangement = Arrangement.spacedBy(16.dp),
@@ -280,14 +286,13 @@ private fun SearchResultAttributionRow(
         contributorCount?.let {
             SearchResultAttributionItem(
                 iconRes = R.drawable.ic_group_24dp,
-                text = resources.getQuantityString(R.plurals.semantic_search_result_contributors, it, it)
+                text = quantityString(R.plurals.semantic_search_result_contributors, it)
             )
         }
         // The second figure: the last update on the wikis that show it instead of the reference count, otherwise the references.
         lastUpdated?.let {
-            val locale = resources.configuration.locales[0]
-            val numericDate = remember(it, locale) { DateUtil.getMonthWithYearString(it, locale) }
-            val spelledOutDate = remember(it, locale) { DateUtil.getMonthNameWithYearString(it, locale) }
+            val numericDate = remember(it, deviceLocale) { DateUtil.getMonthWithYearString(it, deviceLocale) }
+            val spelledOutDate = remember(it, deviceLocale) { DateUtil.getMonthNameWithYearString(it, deviceLocale) }
             SearchResultAttributionItem(
                 iconRes = R.drawable.ic_schedule_24dp,
                 text = resources.getString(R.string.semantic_search_results_last_updated_label, numericDate),
@@ -297,7 +302,7 @@ private fun SearchResultAttributionRow(
         } ?: referenceCount?.let {
             SearchResultAttributionItem(
                 iconRes = R.drawable.ic_references_24dp,
-                text = resources.getQuantityString(R.plurals.semantic_search_result_references, it, it)
+                text = quantityString(R.plurals.semantic_search_result_references, it)
             )
         }
     }
