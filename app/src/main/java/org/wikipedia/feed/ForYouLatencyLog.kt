@@ -62,6 +62,7 @@ object ForYouLatencyLog {
         private var queuedAtStart = 0
         private val hops = mutableListOf<String>()
         private var redirectedTo: String? = null
+        private var cdnStatus: String? = null
 
         override fun callStart(call: Call) {
             callStart = now()
@@ -109,7 +110,8 @@ object ForYouLatencyLog {
         }
 
         override fun responseHeadersEnd(call: Call, response: Response) {
-            hops += "${response.code} in $hopServerMillis ms"
+            cdnStatus = response.header("x-cache-status") ?: "unknown"
+            hops += "${response.code} in $hopServerMillis ms, cdn $cdnStatus"
         }
 
         override fun followUpDecision(call: Call, networkResponse: Response, nextRequest: okhttp3.Request?) {
@@ -128,12 +130,16 @@ object ForYouLatencyLog {
             val isImage = url.host.startsWith("upload.")
             val label = if (isImage) url.pathSegments.lastOrNull().orEmpty().take(40) else describe(url)
             val connection = if (connectMillis >= 0) "new connection $connectMillis ms" else "reused connection"
-            val redirects = if (hops.size > 1) " (${hops.size} hops: ${hops.joinToString(" → ")}, ended at ${redirectedTo.orEmpty()})" else ""
+            val serverDetail = when {
+                hops.size > 1 -> " (${hops.size} hops: ${hops.joinToString(" → ")}, ended at ${redirectedTo.orEmpty()})"
+                cdnStatus != null -> " (cdn $cdnStatus)"
+                else -> ""
+            }
             log(
                 "[${if (isImage) "image" else "http"}] ${url.host.substringBefore('.')} $label | " +
                     "started +${callStart - runStartMillis}, total ${end - callStart} ms | " +
                     "queued $queueMillis ms" + (if (queueMillis > 0) " (running $runningAtStart, waiting $queuedAtStart)" else "") +
-                    " | $connection | server $serverMillis ms$redirects | $cache | $outcome"
+                    " | $connection | server $serverMillis ms$serverDetail | $cache | $outcome"
             )
         }
 
