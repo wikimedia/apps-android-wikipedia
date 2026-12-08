@@ -9,6 +9,8 @@ import android.content.IntentFilter
 import android.net.Uri
 import android.os.Environment
 import android.provider.MediaStore
+import android.webkit.MimeTypeMap
+import android.webkit.URLUtil
 import androidx.core.content.ContextCompat
 import androidx.core.content.contentValuesOf
 import androidx.core.content.getSystemService
@@ -59,6 +61,20 @@ class MediaDownloadReceiver : BroadcastReceiver() {
             targetDirectoryType = Environment.DIRECTORY_DOWNLOADS
         }
         performDownloadRequest(context, fileUrl.toUri(), targetDirectoryType, saveFilename, mediaInfo.mime)
+    }
+
+    fun download(context: Context, url: String, contentDisposition: String?, mimeType: String?) {
+        val resolvedMimeType = mimeType?.takeIf { it.isNotEmpty() }
+            ?: MimeTypeMap.getSingleton().getMimeTypeFromExtension(MimeTypeMap.getFileExtensionFromUrl(url))
+        val targetDirectoryType = when {
+            resolvedMimeType == null -> Environment.DIRECTORY_DOWNLOADS
+            FileUtil.isVideo(resolvedMimeType) -> Environment.DIRECTORY_MOVIES
+            FileUtil.isAudio(resolvedMimeType) -> Environment.DIRECTORY_MUSIC
+            FileUtil.isImage(resolvedMimeType) -> Environment.DIRECTORY_PICTURES
+            else -> Environment.DIRECTORY_DOWNLOADS
+        }
+        val fileName = FileUtil.sanitizeFileName(URLUtil.guessFileName(url, contentDisposition, resolvedMimeType))
+        performDownloadRequest(context, url.toUri(), targetDirectoryType, fileName, resolvedMimeType)
     }
 
     private fun performDownloadRequest(context: Context, uri: Uri, targetDirectoryType: String,
