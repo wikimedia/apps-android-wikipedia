@@ -54,7 +54,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import coil3.compose.AsyncImage
 import org.wikipedia.R
-import org.wikipedia.compose.extensions.withWikiLanguage
 import org.wikipedia.compose.theme.BaseTheme
 import org.wikipedia.compose.theme.WikipediaTheme
 import org.wikipedia.dataclient.WikiSite
@@ -129,7 +128,7 @@ fun SearchResultCard(
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = remember(searchResult) { searchResult.cardTitle() },
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold).withWikiLanguage(languageCode),
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
                     color = WikipediaTheme.colors.primaryColor,
                     maxLines = HEADER_MAX_LINES,
                     overflow = TextOverflow.Ellipsis
@@ -141,7 +140,7 @@ fun SearchResultCard(
                         modifier = Modifier.padding(top = 2.dp),
                         // Isolated, so that a redirect in the other script keeps its punctuation, e.g. "C++" on the Arabic wiki.
                         text = context.getString(languageCode, R.string.search_redirect_from, "\u2068$redirectFrom\u2069"),
-                        style = MaterialTheme.typography.bodyMedium.withWikiLanguage(languageCode),
+                        style = MaterialTheme.typography.bodyMedium,
                         color = WikipediaTheme.colors.secondaryColor,
                         maxLines = HEADER_MAX_LINES,
                         overflow = TextOverflow.Ellipsis
@@ -151,7 +150,7 @@ fun SearchResultCard(
                         Text(
                             modifier = Modifier.padding(top = 2.dp),
                             text = it,
-                            style = MaterialTheme.typography.bodyMedium.withWikiLanguage(languageCode),
+                            style = MaterialTheme.typography.bodyMedium,
                             color = WikipediaTheme.colors.secondaryColor,
                             maxLines = HEADER_MAX_LINES,
                             overflow = TextOverflow.Ellipsis
@@ -176,7 +175,7 @@ fun SearchResultCard(
                         Text(
                             text = remember(searchResult) { searchResult.cardTrail() }
                                 ?: context.getString(languageCode, R.string.semantic_search_trail_lead),
-                            style = MaterialTheme.typography.bodySmall.withWikiLanguage(languageCode),
+                            style = MaterialTheme.typography.bodySmall,
                             color = WikipediaTheme.colors.primaryColor,
                             maxLines = HEADER_MAX_LINES,
                             overflow = TextOverflow.Ellipsis
@@ -213,7 +212,7 @@ fun SearchResultCard(
             )
             Text(
                 text = excerpt,
-                style = MaterialTheme.typography.bodyMedium.withWikiLanguage(languageCode),
+                style = MaterialTheme.typography.bodyMedium,
                 color = WikipediaTheme.colors.primaryColor,
                 maxLines = EXCERPT_MAX_LINES,
                 overflow = TextOverflow.Ellipsis
