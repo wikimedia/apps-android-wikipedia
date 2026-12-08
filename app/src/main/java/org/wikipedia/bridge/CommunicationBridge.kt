@@ -30,7 +30,7 @@ import org.wikipedia.util.log.L
  * Messages FROM the WebView are received by leveraging @JavascriptInterface methods.
  */
 @SuppressLint("AddJavascriptInterface", "SetJavaScriptEnabled")
-class CommunicationBridge constructor(private val communicationBridgeListener: CommunicationBridgeListener) {
+class CommunicationBridge(private val communicationBridgeListener: CommunicationBridgeListener) {
     private val eventListeners = HashMap<String, MutableList<JSEventListener>>()
     private var isMetadataReady = false
     private var isPcsReady = false
@@ -55,6 +55,7 @@ class CommunicationBridge constructor(private val communicationBridgeListener: C
         communicationBridgeListener.webView.settings.allowUniversalAccessFromFileURLs = true
         communicationBridgeListener.webView.settings.mediaPlaybackRequiresUserGesture = false
         communicationBridgeListener.webView.webChromeClient = CommunicatingChrome()
+        communicationBridgeListener.webView.setDownloadListener(WebViewDownloadHandler(communicationBridgeListener.webView))
         communicationBridgeListener.webView.addJavascriptInterface(PcsClientJavascriptInterface(), "pcsClient")
     }
 
@@ -96,6 +97,7 @@ class CommunicationBridge constructor(private val communicationBridgeListener: C
         incomingMessageHandler = null
         fullscreenHandler.exit()
         communicationBridgeListener.webView.webViewClient = WebViewClient()
+        communicationBridgeListener.webView.setDownloadListener(null)
         communicationBridgeListener.webView.removeJavascriptInterface("pcsClient")
         // Explicitly load a blank page into the WebView, to stop playback of any media.
         loadBlankPage()
