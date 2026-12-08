@@ -60,13 +60,20 @@ fun ReadingListRow(
     isSelected: Boolean = false,
     onSelectionChange: () -> Unit = {},
     onClick: () -> Unit = {},
+    onLongClick: () -> Unit = {},
     onMenuAction: (ReadingListMenuAction) -> Unit = {}
 ) {
     var menuExpanded by remember { mutableStateOf(false) }
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .combinedClickable(onClick = onClick, onLongClick = { menuExpanded = true })
+            .combinedClickable(
+                onClick = onClick,
+                onLongClick = {
+                    onLongClick()
+                    menuExpanded = true
+                }
+            )
             .padding(horizontal = 16.dp, vertical = 16.dp)
     ) {
         if (isSelectionMode) {
