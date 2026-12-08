@@ -313,7 +313,7 @@ class ReadingListsFragment : Fragment(), SortReadingListsDialog.Callback, Readin
             actionMode = mode
             viewModel.setSearchActive(true)
             if (isAdded) {
-                (requireParentFragment() as MainFragment).setBottomNavVisible(false)
+                (requireParentFragment() as MainFragment).setNavigationVisible(false)
             }
             return super.onCreateActionMode(mode, menu)
         }
@@ -328,7 +328,7 @@ class ReadingListsFragment : Fragment(), SortReadingListsDialog.Callback, Readin
             viewModel.setSearchActive(false)
             viewModel.setSearchQuery(null)
             if (isAdded) {
-                (requireParentFragment() as MainFragment).setBottomNavVisible(true)
+                (requireParentFragment() as MainFragment).setNavigationVisible(true)
             }
         }
 
