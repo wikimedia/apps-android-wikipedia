@@ -54,7 +54,7 @@ object InterleaveSearchAnalytics {
 
     // Measured the way InstrumentImpl encodes it, keeping room for the time_spent_ms that the funnel adds.
     fun serializedLength(actionContext: Map<String, Any>): Int {
-        val encoded = Json.encodeToString(actionContext.mapValues { (_, value) -> value.toString() } + (TIME_SPENT_KEY to TIME_SPENT_PLACEHOLDER))
+        val encoded = Json.encodeToString(actionContext.mapValues { [_, value] -> value.toString() } + (TIME_SPENT_KEY to TIME_SPENT_PLACEHOLDER))
         return encoded.codePointCount(0, encoded.length)
     }
 
