@@ -87,6 +87,7 @@ class SearchResultsViewModel : ViewModel() {
     private var isInterleaveSearchExposureSent = false
     private var searchStartMillis = 0L
     private var timeToDisplayMillis = 0L
+    private var listShownMillis = 0L
     private var interleaveListInfo: InterleaveListInfo? = null
 
     private val _attributions = MutableStateFlow<Map<SearchResultKey, Attribution>>(emptyMap())
@@ -147,7 +148,8 @@ class SearchResultsViewModel : ViewModel() {
                         lastXSearchIdFullText = result.xSearchIdFullText.orEmpty()
                         result.xSearchIdSemantic?.let { lastXSearchIdSemantic = it }
                         interleaveListInfo = result.interleaveListInfo
-                        timeToDisplayMillis = System.currentTimeMillis() - searchStartMillis
+                        listShownMillis = System.currentTimeMillis()
+                        timeToDisplayMillis = listShownMillis - searchStartMillis
                         _firstPageResultsForLogging.tryEmit(result)
                     }
                 )
@@ -210,9 +212,9 @@ class SearchResultsViewModel : ViewModel() {
         return interleaveListInfo?.let { InterleaveSearchAnalytics.listActionContext(it) } ?: getStandardEventActionContext()
     }
 
-    fun getExperimentResultActionContext(result: SearchResult, position: Int): Map<String, Any> {
-        return interleaveListInfo?.let { InterleaveSearchAnalytics.resultActionContext(it, withLoadedLeadText(result), position) }
-            ?: (getStandardEventActionContext() + ("position" to position) + ("type" to result.type.name))
+    fun getExperimentResultActionContext(result: SearchResult, position: Int, extraActionContext: Map<String, Any> = emptyMap()): Map<String, Any> {
+        return interleaveListInfo?.let { InterleaveSearchAnalytics.resultActionContext(it, result, position, extraActionContext) }
+            ?: (getStandardEventActionContext() + ("position" to position) + ("type" to result.type.name) + extraActionContext)
     }
 
     fun submitResearchResultsEvent(sessionToken: String) {
@@ -233,6 +235,7 @@ class SearchResultsViewModel : ViewModel() {
             listInfo = listInfo,
             result = withLoadedLeadText(result),
             position = position,
+            millisSinceRender = System.currentTimeMillis() - listShownMillis,
             invokeSource = invokeSource,
             sessionToken = sessionToken,
             primaryLanguage = WikipediaApp.instance.languageState.appLanguageCode

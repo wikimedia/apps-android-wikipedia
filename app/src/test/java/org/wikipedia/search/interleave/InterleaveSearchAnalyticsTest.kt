@@ -6,6 +6,7 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -35,28 +36,75 @@ class InterleaveSearchAnalyticsTest {
     )
 
     @Test
-    fun testListActionContextHasOneStateForEveryResultInOrder() {
+    fun testListActionContextLeavesTheResultDataToTheResearchEvent() {
         val actionContext = InterleaveSearchAnalytics.listActionContext(listInfo)
 
-        assertEquals("list-1", actionContext["list_id"])
-        assertEquals("full", actionContext["interleave_state"])
-        assertEquals("sem_snippet_section,lex_intro", actionContext["result_state"])
-        assertEquals("false,true", actionContext["img"])
-        assertEquals("pre", actionContext["search_id_pre"])
-        assertEquals("", actionContext["search_id_ful"])
-        assertEquals("sem", actionContext["search_id_sem"])
+        assertEquals(
+            mapOf("list_id" to "list-1", "interleave_state" to "full", "search_id_pre" to "pre", "search_id_sem" to "sem"),
+            actionContext
+        )
     }
 
     @Test
     fun testResultActionContext() {
         val actionContext = InterleaveSearchAnalytics.resultActionContext(listInfo, lexicalResult, position = 2)
 
-        assertEquals(2, actionContext["position"])
-        assertEquals("lexical", actionContext["team"])
-        assertEquals("lex_intro", actionContext["result_state"])
-        assertEquals(true, actionContext["img"])
-        assertEquals("PREFIX", actionContext["type"])
+        assertEquals(
+            mapOf(
+                "position" to 2,
+                "list_id" to "list-1",
+                "interleave_state" to "full",
+                "team" to "lexical",
+                "type" to "PREFIX",
+                "search_id_pre" to "pre",
+                "search_id_sem" to "sem"
+            ),
+            actionContext
+        )
+    }
+
+    @Test
+    fun testResultActionContextHasTheExtraValues() {
+        val actionContext = InterleaveSearchAnalytics.resultActionContext(listInfo, semanticResult, position = 1, mapOf("score" to 1))
+
+        assertEquals(1, actionContext["score"])
+        assertEquals("semantic", actionContext["team"])
+        assertEquals("SEMANTIC", actionContext["type"])
+    }
+
+    @Test
+    fun testResultActionContextWithRealisticSearchIdsFitsTheLimit() {
+        val searchId = "e4bvbz9ulr9ujwkkalq7xfyjg"
+        val longListInfo = listInfo.copy(
+            listId = "0f8fad5b-d9cb-469f-a165-70867728950e",
+            interleaveState = InterleaveState.LEXICAL_ONLY_RATE_LIMITED,
+            xSearchIdPrefix = searchId,
+            xSearchIdFullText = searchId,
+            xSearchIdSemantic = searchId
+        )
+
+        val actionContext = InterleaveSearchAnalytics.resultActionContext(longListInfo, semanticResult, position = 10, mapOf("score" to 1))
+
+        assertTrue(InterleaveSearchAnalytics.serializedLength(actionContext) <= InterleaveSearchAnalytics.ACTION_CONTEXT_MAX_LENGTH)
+    }
+
+    @Test
+    fun testResultActionContextDropsTheSearchIdsWhenTooLong() {
+        val searchId = "x".repeat(60)
+        val longListInfo = listInfo.copy(xSearchIdPrefix = searchId, xSearchIdFullText = searchId, xSearchIdSemantic = searchId)
+
+        val actionContext = InterleaveSearchAnalytics.resultActionContext(longListInfo, semanticResult, position = 1, mapOf("score" to 0))
+
+        assertFalse(actionContext.keys.any { it.startsWith("search_id_") })
         assertEquals("list-1", actionContext["list_id"])
+        assertEquals(0, actionContext["score"])
+        assertTrue(InterleaveSearchAnalytics.serializedLength(actionContext) <= InterleaveSearchAnalytics.ACTION_CONTEXT_MAX_LENGTH)
+    }
+
+    @Test
+    fun testSerializedLengthCountsTheTimeSpentOfTheFunnel() {
+        // {"a":"1","time_spent_ms":"9999999999"}
+        assertEquals(38, InterleaveSearchAnalytics.serializedLength(mapOf("a" to 1)))
     }
 
     @Test
@@ -95,8 +143,8 @@ class InterleaveSearchAnalyticsTest {
 
     @Test
     fun testResearchClickEvent() {
-        val event = InterleaveSearchAnalytics.researchClickEvent(listInfo, semanticResult, position = 1, Constants.InvokeSource.NAV_MENU,
-            sessionToken = "token", primaryLanguage = "en")
+        val event = InterleaveSearchAnalytics.researchClickEvent(listInfo, semanticResult, position = 1, millisSinceRender = 1500,
+            Constants.InvokeSource.NAV_MENU, sessionToken = "token", primaryLanguage = "en")
 
         val json = encode(event)
         assertEquals("click", json.string("action"))
@@ -111,6 +159,7 @@ class InterleaveSearchAnalyticsTest {
         assertEquals("1", actionData.string("team_rank"))
         assertEquals("sem_snippet_section", actionData.string("result_state"))
         assertEquals("false", actionData.string("img"))
+        assertEquals("1500", actionData.string("ms_since_render"))
     }
 
     @Test

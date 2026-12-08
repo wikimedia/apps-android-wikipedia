@@ -232,7 +232,7 @@ class SearchResultsFragment : Fragment() {
             requireActivity().instrument?.submitInteraction("click",
                 actionSubtype = "search_feedback",
                 elementId = "feedback_submit",
-                actionContext = viewModel.getExperimentResultActionContext(result, position) + ("score" to if (isRelevant) 1 else 0)
+                actionContext = viewModel.getExperimentResultActionContext(result, position, mapOf("score" to if (isRelevant) 1 else 0))
             )
         }
     }
