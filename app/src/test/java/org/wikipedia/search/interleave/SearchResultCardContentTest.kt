@@ -11,6 +11,7 @@ import org.robolectric.RobolectricTestRunner
 import org.wikipedia.dataclient.WikiSite
 import org.wikipedia.page.PageTitle
 import org.wikipedia.search.SearchResult
+import java.time.Instant
 
 @RunWith(RobolectricTestRunner::class)
 class SearchResultCardContentTest {
@@ -28,27 +29,29 @@ class SearchResultCardContentTest {
     }
 
     @Test
-    fun testLexicalExcerptIsSearchSnippetBeforeLead() {
+    fun testLexicalExcerptIsLeadEvenWithSearchSnippet() {
         val result = result(SearchResult.SearchResultType.FULL_TEXT, snippet = "The <span class=\"searchmatch\">match</span>.", leadText = "The lead.")
-        assertEquals("The match.", result.cardExcerpt())
+        assertEquals("The lead.", result.cardExcerpt())
+        assertEquals("The lead.", result(SearchResult.SearchResultType.PREFIX, snippet = "A match", leadText = "The lead.").cardExcerpt())
     }
 
     @Test
-    fun testBlankSnippetFallsBackToLead() {
-        assertEquals("The lead.", result(SearchResult.SearchResultType.FULL_TEXT, snippet = " ", leadText = "The lead.").cardExcerpt())
-        assertEquals("The lead.", result(SearchResult.SearchResultType.PREFIX, leadText = "The lead.").cardExcerpt())
+    fun testLexicalExcerptIgnoresSnippetUntilLeadLoads() {
+        assertEquals("", result(SearchResult.SearchResultType.FULL_TEXT, snippet = "A match").cardExcerpt())
     }
 
     @Test
-    fun testLexicalResultWithoutSnippetNeedsLead() {
+    fun testLexicalResultWithoutLoadedLeadNeedsLead() {
         assertTrue(result(SearchResult.SearchResultType.PREFIX).needsLeadText)
         assertTrue(result(SearchResult.SearchResultType.FULL_TEXT, snippet = "").needsLeadText)
+        assertTrue(result(SearchResult.SearchResultType.FULL_TEXT, snippet = "A match").needsLeadText)
+        assertTrue(result(SearchResult.SearchResultType.PREFIX, snippet = "A match").needsLeadText)
     }
 
     @Test
-    fun testResultWithSnippetOrLoadedLeadNeedsNoLead() {
-        assertFalse(result(SearchResult.SearchResultType.FULL_TEXT, snippet = "A match").needsLeadText)
+    fun testResultWithLoadedLeadOrNonLexicalNeedsNoLead() {
         assertFalse(result(SearchResult.SearchResultType.PREFIX, leadText = "").needsLeadText)
+        assertFalse(result(SearchResult.SearchResultType.FULL_TEXT, snippet = "A match", leadText = "The lead.").needsLeadText)
         assertFalse(result(SearchResult.SearchResultType.SEMANTIC).needsLeadText)
         assertFalse(result(SearchResult.SearchResultType.HISTORY).needsLeadText)
     }
@@ -86,9 +89,9 @@ class SearchResultCardContentTest {
     }
 
     @Test
-    fun testFullTextTrailIsMatchedSection() {
-        assertEquals("Tour Eiffel", result(SearchResult.SearchResultType.FULL_TEXT, sectionTitle = "Tour Eiffel").cardTrail())
-        assertNull(result(SearchResult.SearchResultType.PREFIX).cardTrail())
+    fun testLexicalTrailIsAlwaysLead() {
+        assertNull(result(SearchResult.SearchResultType.FULL_TEXT, sectionTitle = "Tour Eiffel").cardTrail())
+        assertNull(result(SearchResult.SearchResultType.PREFIX, sectionTitle = "Tour Eiffel").cardTrail())
     }
 
     @Test
@@ -105,10 +108,24 @@ class SearchResultCardContentTest {
     }
 
     @Test
-    fun testWikiWithoutReferenceCountsHidesThem() {
-        val result = result(SearchResult.SearchResultType.SEMANTIC, languageCode = "ar", editCounts = 10, referenceCounts = 5)
+    fun testArabicShowsLastUpdatedInPlaceOfReferences() {
+        val result = result(SearchResult.SearchResultType.SEMANTIC, languageCode = "ar", editCounts = 10, referenceCounts = 5, lastUpdated = LAST_UPDATED)
         assertEquals(10, result.cardContributorCount())
         assertNull(result.cardReferenceCount())
+        assertEquals(Instant.parse(LAST_UPDATED), result.cardLastUpdated()?.toInstant())
+    }
+
+    @Test
+    fun testOtherWikisShowReferencesAndNotLastUpdated() {
+        val result = result(SearchResult.SearchResultType.SEMANTIC, languageCode = "ja", referenceCounts = 5, lastUpdated = LAST_UPDATED)
+        assertEquals(5, result.cardReferenceCount())
+        assertNull(result.cardLastUpdated())
+    }
+
+    @Test
+    fun testMissingOrUnreadableLastUpdatedIsHidden() {
+        assertNull(result(SearchResult.SearchResultType.SEMANTIC, languageCode = "ar", lastUpdated = null).cardLastUpdated())
+        assertNull(result(SearchResult.SearchResultType.SEMANTIC, languageCode = "ar", lastUpdated = "not a date").cardLastUpdated())
     }
 
     @Test
@@ -127,7 +144,8 @@ class SearchResultCardContentTest {
         thumbUrl: String? = null,
         editCounts: Int? = null,
         referenceCounts: Int? = null,
-        redirectFrom: String? = null
+        redirectFrom: String? = null,
+        lastUpdated: String? = null
     ): SearchResult {
         val pageTitle = PageTitle("Test", WikiSite.forLanguageCode(languageCode)).apply {
             displayText?.let { this.displayText = it }
@@ -142,7 +160,12 @@ class SearchResultCardContentTest {
             sectionTitle = sectionTitle,
             editCounts = editCounts,
             referenceCounts = referenceCounts,
+            lastUpdated = lastUpdated,
             leadText = leadText
         )
+    }
+
+    companion object {
+        private const val LAST_UPDATED = "2026-11-21T01:36:38Z"
     }
 }

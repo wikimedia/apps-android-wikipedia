@@ -35,18 +35,35 @@ class SearchResultsInterleaverTest {
     }
 
     @Test
+    fun testFirstCoinFlipSetsTheOrderForTheWholeList() {
+        val lexical = (1L..10L).toList()
+        val semantic = (101L..110L).toList()
+        val listLength = 9
+
+        for (seed in 0uL until 1000uL) {
+            val result = SearchResultsInterleaver.merge(lexical, semantic, listLength, seed) { it }
+            val firstSearchType = result.coinFlips.single()
+            val secondSearchType = SearchType.entries.single { it != firstSearchType }
+            result.slots.forEachIndexed { position, slot ->
+                val expectedSearchType = if (position % 2 == 0) firstSearchType else secondSearchType
+                assertEquals("seed_$seed/position_$position", expectedSearchType, slot.searchType)
+            }
+        }
+    }
+
+    @Test
     fun testEachRetrieverPicksFirstAboutHalfTheTime() {
         val lexical = (1L..10L).toList()
         val semantic = (101L..110L).toList()
         val listLength = 10
         val lexicalCountByPosition = IntArray(listLength)
-        var lexicalFirstFlips = 0
-        var totalFlips = 0
+        var lexicalFirstMerges = 0
 
         for (seed in 0uL until SIMULATION_RUNS.toULong()) {
             val result = SearchResultsInterleaver.merge(lexical, semantic, listLength, seed) { it }
-            lexicalFirstFlips += result.coinFlips.count { it == SearchType.LEXICAL }
-            totalFlips += result.coinFlips.size
+            if (result.coinFlips.single() == SearchType.LEXICAL) {
+                lexicalFirstMerges++
+            }
             result.slots.forEachIndexed { position, slot ->
                 if (slot.searchType == SearchType.LEXICAL) {
                     lexicalCountByPosition[position]++
@@ -54,7 +71,7 @@ class SearchResultsInterleaverTest {
             }
         }
 
-        assertShareIsBalanced("lexical-first share", lexicalFirstFlips.toDouble() / totalFlips)
+        assertShareIsBalanced("lexical-first share", lexicalFirstMerges.toDouble() / SIMULATION_RUNS)
         lexicalCountByPosition.forEachIndexed { position, count ->
             assertShareIsBalanced("lexical share at position $position", count.toDouble() / SIMULATION_RUNS)
         }

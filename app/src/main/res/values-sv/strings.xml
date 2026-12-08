@@ -1933,7 +1933,14 @@
   <string name="yir_article_count_empty_headline">Du har miljontals artiklar att upptäcka</string>
   <string name="yir_article_count_empty_supporting">Vänta bara tills du får reda på allt som finns att lära sig på Wikipedia.</string>
   <string name="yir_days_visited_headline">Dagar du besökte Wikipedia i %1$d :</string>
+  <plurals name="yir_reread_articles_visits_count">
+    <item quantity="one">%1$d besök</item>
+    <item quantity="other">%1$d besök</item>
+  </plurals>
+  <string name="yir_saved_articles_empty_headline">Du har 0 artiklar sparade</string>
+  <string name="yir_saved_articles_empty_supporting">Du har för närvarande 0 sparade artiklar. Leta efter bokmärkesikonen på en artikel så att du kan läsa senare.</string>
   <string name="yir_community_recap_action">Utforska nu</string>
+  <string name="yir_feature_card_created_with">Skapad med Wikipedia-appen</string>
   <string name="year_in_review_learn_more">Läs mer</string>
   <string name="year_in_review_get_started">Kom igång</string>
   <string name="year_in_review_topbar_w_icon">Wikipedias W-ikon</string>

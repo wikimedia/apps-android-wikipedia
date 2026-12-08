@@ -26,6 +26,8 @@ object SearchResultsInterleaver {
         val semanticPicker = SearchTypePicker(SearchType.SEMANTIC, semantic, pageId)
         val slots = mutableListOf<InterleaveSlot<T>>()
         val coinFlips = mutableListOf<SearchType>()
+        // One coin flip decides which retriever picks first, and that order is kept for every round after it.
+        var pickerOrder: Pair<SearchTypePicker<T>, SearchTypePicker<T>>? = null
 
         fun pick(picker: SearchTypePicker<T>, otherPicker: SearchTypePicker<T>) {
             val index = picker.nextIndex(placedPageIds) ?: return
@@ -40,8 +42,11 @@ object SearchResultsInterleaver {
             val semanticHasNext = semanticPicker.nextIndex(placedPageIds) != null
             when {
                 lexicalHasNext && semanticHasNext -> {
-                    val (firstPicker, secondPicker) = if (random.nextCoin() == 0) lexicalPicker to semanticPicker else semanticPicker to lexicalPicker
-                    coinFlips.add(firstPicker.searchType)
+                    val (firstPicker, secondPicker) = pickerOrder ?: run {
+                        val order = if (random.nextCoin() == 0) lexicalPicker to semanticPicker else semanticPicker to lexicalPicker
+                        coinFlips.add(order.first.searchType)
+                        order.also { pickerOrder = it }
+                    }
                     pick(firstPicker, secondPicker)
                     if (slots.size < listLength) {
                         pick(secondPicker, firstPicker)
