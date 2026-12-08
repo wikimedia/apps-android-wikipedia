@@ -891,7 +891,7 @@ class ReadingListFragment : Fragment(), MenuProvider, ReadingListItemActionsDial
                 view.setTitleEllipsis()
                 view.setDescriptionMaxLines(2)
                 view.setDescriptionEllipsis()
-                view.setUpChipGroup(ReadingListBehaviorsUtil.getListsContainPage(page))
+                view.setUpChipGroup(ReadingListBehaviorsUtil.getListsContainPage(page).filterNot { it.isDefault })
             } else {
                 view.hideChipGroup()
             }

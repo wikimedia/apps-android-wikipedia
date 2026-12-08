@@ -107,12 +107,13 @@ fun ReadingListPageRow(
                 )
             }
 
-            if (containingLists.isNotEmpty()) {
+            val customLists = containingLists.filterNot { it.isDefault }
+            if (customLists.isNotEmpty()) {
                 FlowRow(
                     modifier = Modifier.padding(top = 8.dp),
                     horizontalArrangement = spacedBy(8.dp)
                 ) {
-                    containingLists.forEach { list ->
+                    customLists.forEach { list ->
                         ListChip(
                             title = list.title,
                             onClick = {
