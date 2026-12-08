@@ -7,16 +7,17 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -92,193 +93,192 @@ fun SearchResultCard(
     val lastUpdated = searchResult.cardLastUpdated()
     val isAttributionVisible = contributorCount != null || referenceCount != null || lastUpdated != null
 
-    // The Box only exists to overlay the developer source label; the card's own layout is the Column below.
-    Box(modifier = modifier.fillMaxWidth()) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(WikipediaTheme.colors.backgroundColor)
-                .then(
-                    if (onItemClick != null || onItemLongClick != null) {
-                        Modifier.combinedClickable(
-                            onClick = { onItemClick?.invoke() },
-                            onLongClick = onItemLongClick?.let { callback ->
-                                {
-                                    anchorView?.let {
-                                        DeviceUtil.hideSoftKeyboard(it)
-                                        callback(it)
-                                    }
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(WikipediaTheme.colors.backgroundColor)
+            .then(
+                if (onItemClick != null || onItemLongClick != null) {
+                    Modifier.combinedClickable(
+                        onClick = { onItemClick?.invoke() },
+                        onLongClick = onItemLongClick?.let { callback ->
+                            {
+                                anchorView?.let {
+                                    DeviceUtil.hideSoftKeyboard(it)
+                                    callback(it)
                                 }
                             }
-                        )
-                    } else {
-                        Modifier
-                    }
-                )
-                .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = if (onRelevanceClick != null) 4.dp else 16.dp)
-        ) {
-            // Invisible anchor for the long-press menu
-            AndroidView(
-                factory = { ctx -> View(ctx).apply { anchorView = this } },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .size(0.dp)
+                        }
+                    )
+                } else {
+                    Modifier
+                }
             )
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(16.dp)
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
+            .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = if (onRelevanceClick != null) 4.dp else 16.dp)
+    ) {
+        // Invisible anchor for the long-press menu
+        AndroidView(
+            factory = { ctx -> View(ctx).apply { anchorView = this } },
+            modifier = Modifier
+                .fillMaxWidth()
+                .size(0.dp)
+        )
+        sourceLabel?.let {
+            SearchResultSourceLabel(
+                modifier = Modifier.align(Alignment.End),
+                searchType = it
+            )
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = remember(searchResult) { searchResult.cardTitle() },
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+                    color = WikipediaTheme.colors.primaryColor,
+                    maxLines = HEADER_MAX_LINES,
+                    overflow = TextOverflow.Ellipsis
+                )
+                // A redirect replaces the short description, as in the standard search row.
+                val redirectFrom = searchResult.cardRedirectFrom()
+                if (redirectFrom != null) {
                     Text(
-                        text = remember(searchResult) { searchResult.cardTitle() },
-                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
-                        color = WikipediaTheme.colors.primaryColor,
+                        modifier = Modifier.padding(top = 2.dp),
+                        text = context.getString(languageCode, R.string.search_redirect_from, redirectFrom),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = WikipediaTheme.colors.secondaryColor,
                         maxLines = HEADER_MAX_LINES,
                         overflow = TextOverflow.Ellipsis
                     )
-                    // A redirect replaces the short description, as in the standard search row.
-                    val redirectFrom = searchResult.cardRedirectFrom()
-                    if (redirectFrom != null) {
+                } else {
+                    searchResult.cardDescription()?.let {
                         Text(
                             modifier = Modifier.padding(top = 2.dp),
-                            text = context.getString(languageCode, R.string.search_redirect_from, redirectFrom),
+                            text = it,
                             style = MaterialTheme.typography.bodyMedium,
                             color = WikipediaTheme.colors.secondaryColor,
                             maxLines = HEADER_MAX_LINES,
                             overflow = TextOverflow.Ellipsis
                         )
-                    } else {
-                        searchResult.cardDescription()?.let {
-                            Text(
-                                modifier = Modifier.padding(top = 2.dp),
-                                text = it,
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = WikipediaTheme.colors.secondaryColor,
-                                maxLines = HEADER_MAX_LINES,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        }
-                    }
-                    // An article with no lead has no excerpt, so it shows no trail either, like the lexical list.
-                    if (excerpt.isNotEmpty()) {
-                        Row(
-                            modifier = Modifier.padding(top = 4.dp),
-                            verticalAlignment = Alignment.Top
-                        ) {
-                            Icon(
-                                modifier = Modifier
-                                    .padding(top = 1.dp)
-                                    .size(14.dp),
-                                painter = painterResource(R.drawable.ic_subdirectory_arrow_right_black_24dp),
-                                tint = WikipediaTheme.colors.primaryColor,
-                                contentDescription = null
-                            )
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Text(
-                                text = remember(searchResult) { searchResult.cardTrail() }
-                                    ?: context.getString(languageCode, R.string.semantic_search_trail_lead),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = WikipediaTheme.colors.primaryColor,
-                                maxLines = HEADER_MAX_LINES,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        }
                     }
                 }
-                searchResult.cardThumbUrl()?.let { url ->
-                    AsyncImage(
-                        model = ImageService.getRequest(context, url = url),
-                        placeholder = BrushPainter(SolidColor(WikipediaTheme.colors.borderColor)),
-                        error = BrushPainter(SolidColor(WikipediaTheme.colors.borderColor)),
-                        contentScale = ContentScale.Crop,
-                        contentDescription = null,
-                        modifier = Modifier
-                            .size(56.dp)
-                            .clip(RoundedCornerShape(8.dp))
-                    )
+                // An article with no lead has no excerpt, so it shows no trail either, like the lexical list.
+                if (excerpt.isNotEmpty()) {
+                    Row(
+                        modifier = Modifier.padding(top = 4.dp),
+                        verticalAlignment = Alignment.Top
+                    ) {
+                        Icon(
+                            modifier = Modifier
+                                .padding(top = 1.dp)
+                                .size(14.dp),
+                            painter = painterResource(R.drawable.ic_subdirectory_arrow_right_black_24dp),
+                            tint = WikipediaTheme.colors.primaryColor,
+                            contentDescription = null
+                        )
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text(
+                            text = remember(searchResult) { searchResult.cardTrail() }
+                                ?: context.getString(languageCode, R.string.semantic_search_trail_lead),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = WikipediaTheme.colors.primaryColor,
+                            maxLines = HEADER_MAX_LINES,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
                 }
             }
-
-            if (isExcerptLoading) {
-                HorizontalDivider(
-                    modifier = Modifier.padding(vertical = 8.dp),
-                    color = WikipediaTheme.colors.borderColor,
-                    thickness = 1.dp
-                )
-                SearchResultExcerptSkeleton(transition = shimmerTransition)
-            } else if (excerpt.isNotEmpty()) {
-                HorizontalDivider(
-                    modifier = Modifier.padding(vertical = 8.dp),
-                    color = WikipediaTheme.colors.borderColor,
-                    thickness = 1.dp
-                )
-                Text(
-                    text = excerpt,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = WikipediaTheme.colors.primaryColor,
-                    maxLines = EXCERPT_MAX_LINES,
-                    overflow = TextOverflow.Ellipsis
-                )
-                Text(
-                    modifier = Modifier.padding(top = 4.dp),
-                    text = context.getString(languageCode, R.string.semantic_search_results_read_in_article_label),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = WikipediaTheme.colors.secondaryColor
-                )
-            }
-
-            if (isAttributionLoading || isAttributionVisible) {
-                HorizontalDivider(
-                    modifier = Modifier.padding(top = 8.dp, bottom = 4.dp),
-                    color = WikipediaTheme.colors.borderColor,
-                    thickness = 1.dp
-                )
-            }
-
-            if (isAttributionLoading) {
-                // Keep the row's space while counts load, so the card doesn't grow when they arrive.
-                SearchResultAttributionRow(
+            searchResult.cardThumbUrl()?.let { url ->
+                AsyncImage(
+                    model = ImageService.getRequest(context, url = url),
+                    placeholder = BrushPainter(SolidColor(WikipediaTheme.colors.borderColor)),
+                    error = BrushPainter(SolidColor(WikipediaTheme.colors.borderColor)),
+                    contentScale = ContentScale.Crop,
+                    contentDescription = null,
                     modifier = Modifier
-                        .alpha(0f)
-                        .clearAndSetSemantics {},
-                    languageCode = languageCode,
-                    contributorCount = 0,
-                    referenceCount = null,
-                    lastUpdated = null
-                )
-            } else if (isAttributionVisible) {
-                SearchResultAttributionRow(
-                    languageCode = languageCode,
-                    contributorCount = contributorCount,
-                    referenceCount = referenceCount,
-                    lastUpdated = lastUpdated
-                )
-            }
-
-            if (onRelevanceClick != null) {
-                SearchResultRelevanceRow(
-                    modifier = Modifier.padding(top = 8.dp),
-                    languageCode = languageCode,
-                    relevance = relevance,
-                    onRelevanceClick = onRelevanceClick
+                        .size(56.dp)
+                        .clip(RoundedCornerShape(8.dp))
                 )
             }
         }
-        sourceLabel?.let {
-            SearchResultSourceLabel(
-                modifier = Modifier.align(Alignment.TopEnd),
-                searchType = it
+
+        if (isExcerptLoading) {
+            HorizontalDivider(
+                modifier = Modifier.padding(vertical = 8.dp),
+                color = WikipediaTheme.colors.borderColor,
+                thickness = 1.dp
+            )
+            SearchResultExcerptSkeleton(transition = shimmerTransition)
+        } else if (excerpt.isNotEmpty()) {
+            HorizontalDivider(
+                modifier = Modifier.padding(vertical = 8.dp),
+                color = WikipediaTheme.colors.borderColor,
+                thickness = 1.dp
+            )
+            Text(
+                text = excerpt,
+                style = MaterialTheme.typography.bodyMedium,
+                color = WikipediaTheme.colors.primaryColor,
+                maxLines = EXCERPT_MAX_LINES,
+                overflow = TextOverflow.Ellipsis
+            )
+            Text(
+                modifier = Modifier.padding(top = 4.dp),
+                text = context.getString(languageCode, R.string.semantic_search_results_read_in_article_label),
+                style = MaterialTheme.typography.labelMedium,
+                color = WikipediaTheme.colors.secondaryColor
+            )
+        }
+
+        if (isAttributionLoading || isAttributionVisible) {
+            HorizontalDivider(
+                modifier = Modifier.padding(top = 8.dp, bottom = 4.dp),
+                color = WikipediaTheme.colors.borderColor,
+                thickness = 1.dp
+            )
+        }
+
+        if (isAttributionLoading) {
+            // Keep the row's space while counts load, so the card doesn't grow when they arrive.
+            SearchResultAttributionRow(
+                modifier = Modifier
+                    .alpha(0f)
+                    .clearAndSetSemantics {},
+                languageCode = languageCode,
+                contributorCount = 0,
+                referenceCount = null,
+                lastUpdated = null
+            )
+        } else if (isAttributionVisible) {
+            SearchResultAttributionRow(
+                languageCode = languageCode,
+                contributorCount = contributorCount,
+                referenceCount = referenceCount,
+                lastUpdated = lastUpdated
+            )
+        }
+
+        if (onRelevanceClick != null) {
+            SearchResultRelevanceRow(
+                modifier = Modifier.padding(top = 8.dp),
+                languageCode = languageCode,
+                relevance = relevance,
+                onRelevanceClick = onRelevanceClick
             )
         }
     }
 }
 
-// Developer-only tag in the card's top padding. Drawn over the card, so it never moves the content or takes taps.
+// Developer-only tag. It takes no height in the card and is drawn up into the top padding, so the card's layout doesn't change.
 @Composable
 private fun SearchResultSourceLabel(modifier: Modifier = Modifier, searchType: SearchType) {
     Text(
         modifier = modifier
-            .padding(top = 2.dp, end = 6.dp)
+            .height(0.dp)
+            .wrapContentHeight(align = Alignment.Bottom, unbounded = true)
+            .padding(bottom = 2.dp)
             .clearAndSetSemantics {},
         text = searchType.label,
         style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp, lineHeight = 12.sp),
