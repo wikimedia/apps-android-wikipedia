@@ -1,11 +1,13 @@
 package org.wikipedia.extensions
 
+import android.content.ContextWrapper
 import android.graphics.Bitmap
 import android.graphics.drawable.BitmapDrawable
 import android.os.Build
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
+import androidx.activity.ComponentActivity
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.graphics.drawable.toDrawable
 import androidx.core.text.layoutDirection
@@ -49,3 +51,8 @@ fun View.ensureSoftwareBitmaps() {
         }
     }
 }
+
+val View.hostActivity: ComponentActivity?
+    get() = generateSequence(context) { (it as? ContextWrapper)?.baseContext }
+        .filterIsInstance<ComponentActivity>()
+        .firstOrNull()
