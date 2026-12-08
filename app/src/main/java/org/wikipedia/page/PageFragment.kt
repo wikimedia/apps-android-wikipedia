@@ -791,6 +791,7 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
                 return@addListener
             }
             bridge.onPcsReady()
+            bridge.execute(JavaScriptActionHandler.enableMediaCaptions())
             articleInteractionEvent?.logLoaded()
             callback()?.onPageLoadComplete()
 
