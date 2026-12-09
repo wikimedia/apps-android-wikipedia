@@ -6,17 +6,18 @@ import org.wikipedia.readinglist.LongPressMenu
 class SearchResultLongPressHandler(
     private val callback: SearchResultCallback?,
     private val lastPositionRequested: Int,
+    private val highlightText: String? = null,
     private val onMenuItemClick: (LongPressMenuItem) -> Unit = {}
 ) :
     LongPressMenu.Callback {
     override fun onOpenLink(entry: HistoryEntry) {
         onMenuItemClick(LongPressMenuItem.OPEN)
-        callback?.navigateToTitle(entry.title, false, lastPositionRequested)
+        callback?.navigateToTitle(entry.title, false, lastPositionRequested, highlightText = highlightText)
     }
 
     override fun onOpenInNewTab(entry: HistoryEntry) {
         onMenuItemClick(LongPressMenuItem.OPEN_IN_NEW_TAB)
-        callback?.navigateToTitle(entry.title, true, lastPositionRequested)
+        callback?.navigateToTitle(entry.title, true, lastPositionRequested, highlightText = highlightText)
     }
 
     override fun onSaveRequest(entry: HistoryEntry) {

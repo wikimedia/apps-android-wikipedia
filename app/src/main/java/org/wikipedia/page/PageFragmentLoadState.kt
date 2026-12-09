@@ -53,14 +53,14 @@ class PageFragmentLoadState(private var model: PageViewModel,
         pageLoad()
     }
 
-    fun loadFromBackStack() {
+    fun loadFromBackStack(highlightText: String? = null) {
         if (currentTab.backStack.isEmpty()) {
             return
         }
         val item = currentTab.backStack[currentTab.backStackPosition]
         // display the page based on the backstack item, stage the scrollY position based on
         // the backstack item.
-        fragment.loadPage(item.title, item.historyEntry, false, item.scrollY)
+        fragment.loadPage(item.title, item.historyEntry, false, item.scrollY, highlightText = highlightText)
         L.d("Loaded page " + item.title.displayText + " from backstack")
     }
 

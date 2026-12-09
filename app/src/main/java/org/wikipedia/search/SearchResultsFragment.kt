@@ -98,8 +98,7 @@ class SearchResultsFragment : Fragment() {
                                 inNewTab = inNewTab,
                                 position = position,
                                 location = location,
-                                highlightText = if (result.type == SearchResult.SearchResultType.SEMANTIC)
-                                    StringUtil.extractStringFromStyle("searchmatch", result.snippet) else null
+                                highlightText = getHighlightText(result)
                             )
                         },
                         onItemLongClick = { view, searchResult, position ->
@@ -107,7 +106,7 @@ class SearchResultsFragment : Fragment() {
                                 HistoryEntry(searchResult.pageTitle, HistoryEntry.SOURCE_SEARCH)
                             LongPressMenu(
                                 view,
-                                callback = SearchResultLongPressHandler(callback(), position) { menuItem ->
+                                callback = SearchResultLongPressHandler(callback(), position, getHighlightText(searchResult)) { menuItem ->
                                     submitLongPressMenuEvent(menuItem, searchResult, position)
                                 }
                             ).show(entry)
@@ -199,6 +198,12 @@ class SearchResultsFragment : Fragment() {
             )
             viewModel.submitResearchClickEvent(result, position, searchSessionToken)
         }
+    }
+
+    // Semantic results open scrolled to the matched passage, however the result is opened.
+    private fun getHighlightText(result: SearchResult): String? {
+        return if (result.type == SearchResult.SearchResultType.SEMANTIC)
+            StringUtil.extractStringFromStyle("searchmatch", result.snippet) else null
     }
 
     private fun submitLongPressMenuEvent(menuItem: LongPressMenuItem, result: SearchResult, index: Int) {
