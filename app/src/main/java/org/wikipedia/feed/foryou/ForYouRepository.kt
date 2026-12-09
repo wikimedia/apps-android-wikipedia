@@ -1,6 +1,9 @@
 package org.wikipedia.feed.foryou
 
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.channelFlow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.wikipedia.Constants
 import org.wikipedia.WikipediaApp
@@ -24,41 +27,54 @@ import org.wikipedia.readinglist.database.ReadingListPage
 import org.wikipedia.staticdata.MainPageNameData
 import org.wikipedia.topics.ArticleTopics
 import org.wikipedia.util.StringUtil
+import org.wikipedia.util.log.L
 import java.time.LocalDate
 import java.time.ZoneId
+import kotlin.coroutines.cancellation.CancellationException
 
 /**
- * All database and network access for the For you feed.
+ * All database and network access for the For you feed. Decides which slots a user gets and
+ * loads every slot on its own, so no slot waits for another.
  */
-interface ForYouRepository {
+class ForYouRepository {
 
     /**
-     * Reads what the user has from the database and returns the modules they get, as slots to load.
-     * The list order is only the order the calls start in: the screen shows modules in the order they arrive.
+     * Loads the whole feed with every slot on its own, so no slot waits for another. Emits Loading
+     * for every slot, then each slot's result as soon as it arrives. A slot that fails becomes
+     * Failed without affecting the others.
      */
-    suspend fun getSlots(wikiSite: WikiSite): List<ForYouSlot>
+    fun loadFeed(wikiSite: WikiSite): Flow<ForYouSlotState> = channelFlow {
+        val slots = getSlots(wikiSite)
+        slots.forEach { send(ForYouSlotState.Loading(it)) }
+        slots.forEach { slot ->
+            launch { send(loadSlot(slot, wikiSite)) }
+        }
+    }
 
     /**
-     * Loads one slot and turns the response into a finished module, ready to show or save.
-     * Returns null when there is nothing to show. ForYouUiState hides hidden cards and decides
-     * how many cards to show, so a module can return more cards than the screen shows.
+     * Loads one slot, also on its own when the user taps Retry on its error card.
      */
-    suspend fun load(slot: ForYouSlot, wikiSite: WikiSite): ForYouModule?
-}
+    suspend fun loadSlot(slot: ForYouSlot, wikiSite: WikiSite): ForYouSlotState {
+        return try {
+            val module = loadModule(slot, wikiSite)
+            if (module == null || module.cards.isEmpty()) ForYouSlotState.Empty(slot) else ForYouSlotState.Ready(slot, module)
+        } catch (e: CancellationException) {
+            // The load was cancelled, for example by a refresh, so stop instead of marking the slot Failed.
+            throw e
+        } catch (e: Exception) {
+            L.e(e)
+            ForYouSlotState.Failed(slot, e)
+        }
+    }
 
-class ForYouRepositoryImpl : ForYouRepository {
-
-    override suspend fun getSlots(wikiSite: WikiSite): List<ForYouSlot> = withContext(Dispatchers.IO) {
+    /**
+     * Reads what the user has from the database and decides which slots they get. Experiments are
+     * added only for their test group, and each one is its own slot, so it cannot slow down the others.
+     */
+    private suspend fun getSlots(wikiSite: WikiSite): List<ForYouSlot> = withContext(Dispatchers.IO) {
         val languageCode = wikiSite.languageCode
         val topicDao = AppDatabase.instance.topicInterestDao()
-        val interestTopics = topicDao.getAllRandom().distinctBy { it.topicId }.take(MAX_INTERESTS)
-        val interestArticles = AppDatabase.instance.articleInterestDao().getAllRandom(languageCode).take(MAX_INTERESTS)
         val seedTitles = getRandomSeedEntries(languageCode).map { it.title }
-        val becauseYouReadSeed = seedTitles.getOrNull(0)
-        val continueReadingSeed = seedTitles.getOrNull(1)
-        val recentlySavedPages = AppDatabase.instance.readingListPageDao()
-            .getMostRecentSavedPagesByLang(languageCode, MAX_RECENTLY_SAVED_PAGES)
-            .map { ReadingListPage.toPageTitle(it) }
 
         val readAloudTest = ReadAloudLeadSectionABTest()
         val canShowReadAloud = readAloudTest.isTestActive() && ReadAloudArticlesRepository.isSupported(wikiSite)
@@ -68,14 +84,22 @@ class ForYouRepositoryImpl : ForYouRepository {
             readAloudTest.maybeSendExposureEvent()
         }
 
-        // Start order, not screen order.
-        // fast modules start first and the slower topic searches last
+        val interestTopics = topicDao.getAllRandom().distinctBy { it.topicId }.take(MAX_INTERESTS)
+        val interestArticles = AppDatabase.instance.articleInterestDao().getAllRandom(languageCode).take(MAX_INTERESTS)
+        val becauseYouReadSeed = seedTitles.getOrNull(0)
+        val continueReadingSeed = seedTitles.getOrNull(1)
+        val recentlySavedPages = AppDatabase.instance.readingListPageDao()
+            .getMostRecentSavedPagesByLang(languageCode, MAX_RECENTLY_SAVED_PAGES)
+            .map { ReadingListPage.toPageTitle(it) }
+
+        // Start order, not screen order: OkHttp runs at most 5 calls per host at once, so the
+        // usually fast modules start first and the slower topic searches last.
         buildList {
             if (continueReadingSeed != null || recentlySavedPages.isNotEmpty()) {
                 add(ForYouSlot.ContinueReading(continueReadingSeed, recentlySavedPages))
             }
             becauseYouReadSeed?.let { add(ForYouSlot.BecauseYouRead(it)) }
-            // Experiment: only for the Read aloud test group, and it needs a topic to pick articles from.
+            // Experiment: it needs a topic to pick articles from.
             if (canShowReadAloud && readAloudTest.isTestGroupUser()) {
                 interestTopics.firstOrNull()?.let { add(ForYouSlot.ReadAloud(it.topicId)) }
             }
@@ -85,7 +109,11 @@ class ForYouRepositoryImpl : ForYouRepository {
         }
     }
 
-    override suspend fun load(slot: ForYouSlot, wikiSite: WikiSite): ForYouModule? = withContext(Dispatchers.IO) {
+    /**
+     * Loads one slot and turns the response into a finished module, ready to show or save.
+     * Returns null when there is nothing to show.
+     */
+    private suspend fun loadModule(slot: ForYouSlot, wikiSite: WikiSite): ForYouModule? = withContext(Dispatchers.IO) {
         when (slot) {
             is ForYouSlot.Topic -> loadTopic(slot, wikiSite)
             is ForYouSlot.ArticleInterest -> loadArticleInterest(slot, wikiSite)
@@ -97,7 +125,6 @@ class ForYouRepositoryImpl : ForYouRepository {
     }
 
     // The new feed keys modules by their place in the list, so every module's index is 0.
-
     private suspend fun loadTopic(slot: ForYouSlot.Topic, wikiSite: WikiSite): ForYouModule {
         val topic = InterestTopic(slot.topicId)
         val queryTopicId = ArticleTopics.all.find { it.topicId == slot.topicId }?.queryTopicId ?: slot.topicId

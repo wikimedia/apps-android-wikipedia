@@ -21,7 +21,7 @@ import org.wikipedia.util.log.L
  * below, and draws only what uiState says.
  */
 class ForYouViewModel(
-    private val loader: ForYouFeedLoader = ForYouFeedLoader()
+    private val repository: ForYouRepository = ForYouRepository()
 ) : ViewModel() {
 
     private val slots = MutableStateFlow(ForYouSlots())
@@ -60,7 +60,7 @@ class ForYouViewModel(
         loadError.value = null
         slots.value = ForYouSlots()
         jobs += viewModelScope.launch {
-            loader.load(wikiSite)
+            repository.loadFeed(wikiSite)
                 .catch { error ->
                     L.e(error)
                     loadError.value = error
@@ -76,7 +76,7 @@ class ForYouViewModel(
         val wikiSite = loadedWikiSite ?: return
         slots.update { it.withResult(ForYouSlotState.Loading(slot)) }
         jobs += viewModelScope.launch {
-            val result = loader.loadSlot(slot, wikiSite)
+            val result = repository.loadSlot(slot, wikiSite)
             slots.update { it.withResult(result) }
         }
     }
