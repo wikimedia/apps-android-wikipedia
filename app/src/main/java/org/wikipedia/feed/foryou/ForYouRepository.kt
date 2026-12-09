@@ -3,6 +3,7 @@ package org.wikipedia.feed.foryou
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.channelFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.wikipedia.Constants
@@ -38,6 +39,8 @@ import kotlin.coroutines.cancellation.CancellationException
  */
 class ForYouRepository {
 
+    private val savedFeedStore = WikipediaApp.instance.forYouSavedFeedDataStore
+
     /**
      * Loads the whole feed with every slot on its own, so no slot waits for another. Emits Loading
      * for every slot, then each slot's result as soon as it arrives. A slot that fails becomes
@@ -66,6 +69,42 @@ class ForYouRepository {
             ForYouSlotState.Failed(slot, e)
         }
     }
+
+    /** Today's saved feed for this language, or null when there is none. */
+    suspend fun getSavedFeed(wikiSite: WikiSite): ForYouSavedLanguageFeed? {
+        val saved = savedFeedStore.data.first()
+        return if (saved.date == today()) saved.languages[wikiSite.languageCode] else null
+    }
+
+    /**
+     * Saves the feed as the user sees it: all of today's slots, and the finished ones (Ready and Empty)
+     * in screen order. Failed and still-loading slots aren't saved as results, so they load again on reopen.
+     */
+    suspend fun saveFeed(wikiSite: WikiSite, slots: ForYouSlots) {
+        val languageFeed = ForYouSavedLanguageFeed(
+            slots = slots.shown.map { it.slot } + slots.waiting,
+            results = slots.shown.mapNotNull { state ->
+                when (state) {
+                    // A few spare cards are kept, so a card the user hides is still replaced by the next one.
+                    is ForYouSlotState.Ready -> ForYouSavedResult(state.slot.key, state.module.withCards(state.module.cards.take(MAX_SAVED_CARDS_PER_MODULE)))
+                    is ForYouSlotState.Empty -> ForYouSavedResult(state.slot.key, null)
+                    else -> null
+                }
+            }
+        )
+        savedFeedStore.updateData { saved ->
+            val today = today()
+            val otherLanguages = if (saved.date == today) saved.languages else emptyMap()
+            ForYouSavedFeed(date = today, languages = otherLanguages + (wikiSite.languageCode to languageFeed))
+        }
+    }
+
+    /** Forgets every saved feed, for pull to refresh and edited interests. */
+    suspend fun clearSavedFeed() {
+        savedFeedStore.updateData { ForYouSavedFeed() }
+    }
+
+    private fun today() = LocalDate.now().toString()
 
     /**
      * Reads what the user has from the database and decides which slots they get. Experiments are
@@ -238,6 +277,7 @@ class ForYouRepository {
 
     companion object {
         private const val MAX_INTERESTS = 5
+        private const val MAX_SAVED_CARDS_PER_MODULE = 8
         private const val MAX_RECENTLY_SAVED_PAGES = 2
         private const val MORE_LIKE_RESULT_COUNT = 10
         private const val BECAUSE_YOU_READ_MAX_AGE_SECONDS = 86400
