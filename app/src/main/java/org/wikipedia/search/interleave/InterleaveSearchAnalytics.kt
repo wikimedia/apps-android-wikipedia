@@ -140,10 +140,11 @@ object InterleaveSearchAnalytics {
         researchSnippetOf(result, resultState)?.let { put("snippet", it.takeCodePoints(SNIPPET_MAX_LENGTH)) }
     }
 
-    // The passage the card shows: the semantic snippet or the page summary extract. The description is never sent as a snippet.
+    // The text the card shows: the semantic passage, the page summary extract, or the description when there is no extract.
     private fun researchSnippetOf(result: SearchResult, resultState: String): String? {
         val text = when (resultState) {
-            "lex_description_only", "lex_none", "lex_loading" -> null
+            "lex_description_only" -> result.cardDescription()
+            "lex_none", "lex_loading" -> null
             else -> result.cardExcerpt()
         }
         return text?.takeIf { it.isNotEmpty() }

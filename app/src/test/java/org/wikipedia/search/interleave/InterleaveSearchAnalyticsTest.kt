@@ -177,14 +177,14 @@ class InterleaveSearchAnalyticsTest {
     }
 
     @Test
-    fun testResearchSnippetIsOmittedWhenOnlyTheDescriptionIsShown() {
+    fun testResearchSnippetFallsBackToTheDescription() {
         val descriptionOnly = searchResult("Paris", SearchResult.SearchResultType.FULL_TEXT, pageId = 1, leadText = "", description = "Capitale de la France")
         val nothingShown = searchResult("Lyon", SearchResult.SearchResultType.PREFIX, pageId = 3, leadText = "")
 
         val rows = resultsOf(researchResultsEvent(listInfoOf(descriptionOnly, nothingShown)))
         val descriptionRow = rows.first { it.string("page_id") == "1" }
         assertEquals("lex_description_only", descriptionRow.string("result_state"))
-        assertFalse(descriptionRow.containsKey("snippet"))
+        assertEquals("Capitale de la France", descriptionRow.string("snippet"))
         assertEquals("", descriptionRow.string("search_id_ful"))
         val emptyRow = rows.first { it.string("page_id") == "3" }
         assertEquals("lex_none", emptyRow.string("result_state"))
