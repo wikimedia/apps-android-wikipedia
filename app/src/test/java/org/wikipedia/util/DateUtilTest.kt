@@ -30,6 +30,19 @@ class DateUtilTest {
         assertFalse(DateUtil.getMonthNameWithYearString(date, Locale.forLanguageTag("ar")).contains("November"))
     }
 
+    @Test
+    fun testMonthWithYearUsesDigitsOfGivenLocale() {
+        val date = DateUtil.iso8601DateParse("2026-11-15T12:00:00Z")
+
+        val english = DateUtil.getMonthWithYearString(date, Locale.forLanguageTag("en-US"))
+        assertTrue(english, english.contains("11") && english.contains("2026"))
+
+        // Eastern Arabic digits: ١١ and ٢٠٢٦, with no Western digits left in the string.
+        val arabic = DateUtil.getMonthWithYearString(date, Locale.forLanguageTag("ar-EG"))
+        assertTrue(arabic, arabic.contains("١١") && arabic.contains("٢٠٢٦"))
+        assertFalse(arabic, arabic.any { it in '0'..'9' })
+    }
+
     companion object {
         private const val HTTP_DATE_HEADER = "Thu, 25 May 2017 21:13:47 GMT"
     }
