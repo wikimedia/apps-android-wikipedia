@@ -143,7 +143,7 @@ class InterleaveSearchAnalyticsTest {
         assertEquals("list-1", actionData.string("list_id"))
         assertEquals("tour", actionData.string("query"))
         assertEquals("false", actionData.string("query_trunc"))
-        assertEquals("S", actionData.string("coin_flips"))
+        assertEquals("SL", actionData.string("coin_flips"))
 
         val results = resultsOf(event)
         assertEquals(
@@ -160,6 +160,15 @@ class InterleaveSearchAnalyticsTest {
             ),
             results[1].mapValues { it.value.jsonPrimitive.content }
         )
+    }
+
+    @Test
+    fun testResearchCoinFlipsLogTheTeamOfEverySlot() {
+        val lexicalResults = (11..14).map { searchResult("Lexical $it", SearchResult.SearchResultType.PREFIX, pageId = it, leadText = "") }
+
+        val actionData = actionDataOf(researchResultsEvent(listInfoOf(*lexicalResults.toTypedArray())))
+
+        assertEquals("SLLLL", actionData.string("coin_flips"))
     }
 
     @Test

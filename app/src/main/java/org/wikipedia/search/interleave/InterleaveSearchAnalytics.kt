@@ -71,7 +71,7 @@ object InterleaveSearchAnalytics {
         val actionData = buildJsonObject {
             put("list_id", listInfo.listId)
             putQuery(listInfo.searchTerm)
-            put("coin_flips", interleaveResult.coinFlipsLog)
+            put("coin_flips", slotTeamsLog(interleaveResult))
             putJsonArray("results") {
                 interleaveResult.slots.forEach { slot ->
                     addJsonObject { putResultData(listInfo, withLoadedLeadText(slot.item)) }
@@ -159,6 +159,11 @@ object InterleaveSearchAnalytics {
             SearchResult.SearchResultType.SEMANTIC -> put("search_id_sem", listInfo.xSearchIdSemantic.orEmpty())
             else -> {}
         }
+    }
+
+    // The merge flips its coin only once, so coin_flips logs the team of every slot in display order instead, such as "LSLSLL".
+    private fun slotTeamsLog(interleaveResult: InterleaveResult<SearchResult>): String {
+        return interleaveResult.slots.joinToString("") { it.searchType.logCode.toString() }
     }
 
     private fun String.takeCodePoints(maxLength: Int): String {
