@@ -55,6 +55,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import coil3.compose.AsyncImage
 import org.wikipedia.R
+import org.wikipedia.compose.extensions.toIconDp
 import org.wikipedia.compose.theme.BaseTheme
 import org.wikipedia.compose.theme.WikipediaTheme
 import org.wikipedia.dataclient.WikiSite
@@ -174,8 +175,8 @@ fun SearchResultCard(
                     ) {
                         Icon(
                             modifier = Modifier
-                                .padding(top = 1.dp)
-                                .size(14.dp),
+                                .padding(top = 1.sp.toIconDp())
+                                .size(14.sp.toIconDp()),
                             painter = painterResource(R.drawable.ic_subdirectory_arrow_right_black_24dp),
                             tint = WikipediaTheme.colors.primaryColor,
                             contentDescription = null
@@ -337,8 +338,8 @@ private fun SearchResultAttributionItem(@DrawableRes iconRes: Int, text: String,
         Icon(
             painter = painterResource(iconRes),
             modifier = Modifier
-                .padding(1.dp)
-                .size(16.dp),
+                .padding(1.sp.toIconDp())
+                .size(16.sp.toIconDp()),
             contentDescription = null,
             tint = WikipediaTheme.colors.secondaryColor
         )

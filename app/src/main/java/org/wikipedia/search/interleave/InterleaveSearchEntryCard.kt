@@ -22,7 +22,9 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import org.wikipedia.R
+import org.wikipedia.compose.extensions.toIconDp
 import org.wikipedia.compose.theme.BaseTheme
 import org.wikipedia.compose.theme.WikipediaTheme
 import org.wikipedia.extensions.getString
@@ -53,7 +55,7 @@ fun InterleaveSearchEntryCard(
                     .padding(horizontal = 8.dp, vertical = 4.dp)
             ) {
                 Icon(
-                    modifier = Modifier,
+                    modifier = Modifier.size(24.sp.toIconDp()),
                     painter = painterResource(R.drawable.ic_experiment_24dp),
                     tint = WikipediaTheme.colors.secondaryColor,
                     contentDescription = null
@@ -72,6 +74,7 @@ fun InterleaveSearchEntryCard(
                 onClick = { onInfoButtonClick() }
             ) {
                 Icon(
+                    modifier = Modifier.size(24.sp.toIconDp()),
                     painter = painterResource(R.drawable.ic_info_outline_black_24dp),
                     tint = WikipediaTheme.colors.placeholderColor,
                     contentDescription = context.getString(languageCode, R.string.semantic_search_info_btn_content_description)
