@@ -18,8 +18,9 @@ object InterleaveSearchAnalytics {
     private const val SEARCH_TYPE_INTERLEAVED = "interleaved"
     private const val ACTION_RESULTS = "results"
     private const val ACTION_CLICK = "click"
+    private const val ACTION_LEXICAL_EXTRACT_LOADED = "lexical_extract_loaded"
     const val QUERY_MAX_LENGTH = 256
-    private const val SNIPPET_MAX_LENGTH = 100
+    private const val CARD_TEXT_MAX_LENGTH = 500
 
     // The server drops a TestKitchen event whose action_context is longer than the schema allows.
     const val ACTION_CONTEXT_MAX_LENGTH = 320
@@ -116,6 +117,30 @@ object InterleaveSearchAnalytics {
         )
     }
 
+    // Sent when the page summary of a lexical result arrives, which is often after the results event of its list.
+    fun researchLexicalExtractLoadedEvent(
+        listInfo: InterleaveListInfo,
+        result: SearchResult,
+        invokeSource: Constants.InvokeSource,
+        sessionToken: String,
+        primaryLanguage: String
+    ): SearchResearchEvent {
+        val actionData = buildJsonObject {
+            put("list_id", listInfo.listId)
+            put("page_id", result.pageId)
+            put("extract", result.cardExcerpt().takeCodePoints(CARD_TEXT_MAX_LENGTH))
+        }
+        return SearchResearchEvent(
+            action = ACTION_LEXICAL_EXTRACT_LOADED,
+            action_data = actionData.toString(),
+            source = researchSourceOf(invokeSource),
+            session_token = sessionToken,
+            wiki_id = listInfo.languageCode,
+            primary_language = primaryLanguage,
+            search_type = SEARCH_TYPE_INTERLEAVED
+        )
+    }
+
     // The ios_search schema only accepts these sources.
     fun researchSourceOf(invokeSource: Constants.InvokeSource): String {
         return when (invokeSource) {
@@ -133,21 +158,16 @@ object InterleaveSearchAnalytics {
         putSearchIdOf(listInfo, result)
         put("team", result.team())
         millisSinceRender?.let { put("ms_since_render", it) }
-        val resultState = result.cardResultState()
-        put("result_state", resultState)
+        put("result_state", result.cardResultState())
         put("img", result.hasImage())
         put("interleave_state", listInfo.interleaveState.logValue)
-        researchSnippetOf(result, resultState)?.let { put("snippet", it.takeCodePoints(SNIPPET_MAX_LENGTH)) }
+        putCardText(result)
     }
 
-    // The text the card shows: the semantic passage, the page summary extract, or the description when there is no extract.
-    private fun researchSnippetOf(result: SearchResult, resultState: String): String? {
-        val text = when (resultState) {
-            "lex_description_only" -> result.cardDescription()
-            "lex_none", "lex_loading" -> null
-            else -> result.cardExcerpt()
-        }
-        return text?.takeIf { it.isNotEmpty() }
+    // A semantic result sends its matched passage as the snippet, and a lexical result sends its page summary as the extract.
+    private fun JsonObjectBuilder.putCardText(result: SearchResult) {
+        val text = result.cardExcerpt().takeIf { it.isNotEmpty() } ?: return
+        put(if (result.searchType == SearchType.SEMANTIC) "snippet" else "extract", text.takeCodePoints(CARD_TEXT_MAX_LENGTH))
     }
 
     // Each result carries the search ID of the request that it came from.

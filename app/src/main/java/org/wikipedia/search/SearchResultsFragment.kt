@@ -71,6 +71,15 @@ class SearchResultsFragment : Fragment() {
                 }
             }
         }
+        viewLifecycleOwner.lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.CREATED) {
+                viewModel.lexicalExtractsLoaded.collect { loadedExtract ->
+                    interleaveSearchAbTest.runIfEligible {
+                        viewModel.submitResearchLexicalExtractLoadedEvent(loadedExtract, searchSessionToken)
+                    }
+                }
+            }
+        }
 
         return ComposeView(requireActivity()).apply {
             composeView = this
