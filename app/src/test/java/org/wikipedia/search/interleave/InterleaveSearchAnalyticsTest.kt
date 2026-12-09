@@ -139,11 +139,12 @@ class InterleaveSearchAnalyticsTest {
         assertEquals("120", json.string("time_to_display_results"))
 
         val actionData = actionDataOf(event)
-        assertEquals(setOf("list_id", "query", "query_trunc", "coin_flips", "results"), actionData.keys)
+        assertEquals(setOf("list_id", "query", "query_trunc", "coin_flips", "seed", "results"), actionData.keys)
         assertEquals("list-1", actionData.string("list_id"))
         assertEquals("tour", actionData.string("query"))
         assertEquals("false", actionData.string("query_trunc"))
         assertEquals("S", actionData.string("coin_flips"))
+        assertEquals("0", actionData.string("seed"))
 
         val results = resultsOf(event)
         assertEquals(
