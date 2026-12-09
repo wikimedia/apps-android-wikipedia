@@ -7,6 +7,9 @@ enum class SearchType(val logCode: Char) {
     SEMANTIC('S')
 }
 
+val SearchResult.interleaveSearchType get() =
+    if (type == SearchResult.SearchResultType.SEMANTIC) SearchType.SEMANTIC else SearchType.LEXICAL
+
 // Set in developer settings, so QA can reproduce every outcome of the interleaved search.
 // The names are stored as preference values, so they must match preference_values_interleave_search_forced_state.
 enum class InterleaveSearchForcedState {

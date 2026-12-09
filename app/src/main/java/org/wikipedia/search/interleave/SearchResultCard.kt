@@ -12,10 +12,12 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -49,9 +51,11 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import coil3.compose.AsyncImage
 import org.wikipedia.R
+import org.wikipedia.compose.extensions.toIconDp
 import org.wikipedia.compose.theme.BaseTheme
 import org.wikipedia.compose.theme.WikipediaTheme
 import org.wikipedia.dataclient.WikiSite
@@ -75,6 +79,7 @@ fun SearchResultCard(
     isAttributionLoading: Boolean = false,
     isExcerptLoading: Boolean = false,
     shimmerTransition: InfiniteTransition = rememberInfiniteTransition(label = "searchResultCardShimmer"),
+    sourceLabel: SearchType? = null,
     relevance: Boolean? = null,
     onRelevanceClick: ((Boolean) -> Unit)? = null,
     onItemLongClick: ((View) -> Unit)? = null,
@@ -119,6 +124,14 @@ fun SearchResultCard(
                 .fillMaxWidth()
                 .size(0.dp)
         )
+        sourceLabel?.let {
+            Spacer(modifier = Modifier.height(2.dp))
+            SearchResultSourceLabel(
+                modifier = Modifier.align(Alignment.End),
+                searchType = it
+            )
+            Spacer(modifier = Modifier.height(2.dp))
+        }
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(16.dp)
@@ -162,8 +175,8 @@ fun SearchResultCard(
                     ) {
                         Icon(
                             modifier = Modifier
-                                .padding(top = 1.dp)
-                                .size(14.dp),
+                                .padding(top = 1.sp.toIconDp())
+                                .size(14.sp.toIconDp()),
                             painter = painterResource(R.drawable.ic_subdirectory_arrow_right_black_24dp),
                             tint = WikipediaTheme.colors.primaryColor,
                             contentDescription = null
@@ -261,6 +274,21 @@ fun SearchResultCard(
     }
 }
 
+// Developer-only tag. It takes no height in the card and is drawn up into the top padding, so the card's layout doesn't change.
+@Composable
+private fun SearchResultSourceLabel(modifier: Modifier = Modifier, searchType: SearchType) {
+    Text(
+        modifier = modifier
+            .height(0.dp)
+            .wrapContentHeight(align = Alignment.Bottom, unbounded = true)
+            .padding(bottom = 2.dp)
+            .clearAndSetSemantics {},
+        text = searchType.name,
+        style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp, lineHeight = 12.sp),
+        color = WikipediaTheme.colors.placeholderColor
+    )
+}
+
 @Composable
 private fun SearchResultAttributionRow(
     modifier: Modifier = Modifier,
@@ -310,8 +338,8 @@ private fun SearchResultAttributionItem(@DrawableRes iconRes: Int, text: String,
         Icon(
             painter = painterResource(iconRes),
             modifier = Modifier
-                .padding(1.dp)
-                .size(16.dp),
+                .padding(1.sp.toIconDp())
+                .size(16.sp.toIconDp()),
             contentDescription = null,
             tint = WikipediaTheme.colors.secondaryColor
         )
@@ -437,6 +465,7 @@ private fun SearchResultCardPreviewList(
                         searchResult = it,
                         isAttributionLoading = it in attributionLoading,
                         isExcerptLoading = it in excerptLoading,
+                        sourceLabel = it.interleaveSearchType,
                         onRelevanceClick = {},
                         onItemClick = {}
                     )

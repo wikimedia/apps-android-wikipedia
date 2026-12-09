@@ -1076,4 +1076,8 @@ object Prefs {
         get() = InterleaveSearchForcedState.entries.find { it.name == PrefsIoUtil.getString(R.string.preference_key_interleave_search_forced_state, null) }
             ?: InterleaveSearchForcedState.NONE
         set(value) = PrefsIoUtil.setString(R.string.preference_key_interleave_search_forced_state, value.name)
+
+    var isInterleaveSearchSourceLabelEnabled
+        get() = PrefsIoUtil.getBoolean(R.string.preference_key_interleave_search_show_source_label, false)
+        set(value) = PrefsIoUtil.setBoolean(R.string.preference_key_interleave_search_show_source_label, value)
 }
