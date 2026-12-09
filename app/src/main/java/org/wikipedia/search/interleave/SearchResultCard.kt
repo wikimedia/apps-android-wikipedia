@@ -138,8 +138,7 @@ fun SearchResultCard(
                 if (redirectFrom != null) {
                     Text(
                         modifier = Modifier.padding(top = 2.dp),
-                        // Isolated, so that a redirect in the other script keeps its punctuation, e.g. "C++" on the Arabic wiki.
-                        text = context.getString(languageCode, R.string.search_redirect_from, "\u2068$redirectFrom\u2069"),
+                        text = context.getString(languageCode, R.string.search_redirect_from, redirectFrom),
                         style = MaterialTheme.typography.bodyMedium,
                         color = WikipediaTheme.colors.secondaryColor,
                         maxLines = HEADER_MAX_LINES,
