@@ -40,7 +40,7 @@ class InterleaveSearchAnalyticsTest {
         val actionContext = InterleaveSearchAnalytics.listActionContext(listInfo)
 
         assertEquals(
-            mapOf("list_id" to "list-1", "interleave_state" to "full", "search_id_pre" to "pre", "search_id_ful" to "", "search_id_sem" to "sem"),
+            mapOf("list_id" to "list-1", "search_id_pre" to "pre", "search_id_ful" to "", "search_id_sem" to "sem"),
             actionContext
         )
     }
@@ -58,7 +58,7 @@ class InterleaveSearchAnalyticsTest {
         val actionContext = InterleaveSearchAnalytics.listActionContext(emptyListInfo)
 
         assertEquals(
-            mapOf("list_id" to "list-1", "interleave_state" to "none", "search_id_pre" to "", "search_id_ful" to "", "search_id_sem" to ""),
+            mapOf("list_id" to "list-1", "search_id_pre" to "", "search_id_ful" to "", "search_id_sem" to ""),
             actionContext
         )
     }
@@ -177,14 +177,14 @@ class InterleaveSearchAnalyticsTest {
     }
 
     @Test
-    fun testResearchSnippetFallsBackToTheDescription() {
+    fun testResearchSnippetIsOmittedWhenOnlyTheDescriptionIsShown() {
         val descriptionOnly = searchResult("Paris", SearchResult.SearchResultType.FULL_TEXT, pageId = 1, leadText = "", description = "Capitale de la France")
         val nothingShown = searchResult("Lyon", SearchResult.SearchResultType.PREFIX, pageId = 3, leadText = "")
 
         val rows = resultsOf(researchResultsEvent(listInfoOf(descriptionOnly, nothingShown)))
         val descriptionRow = rows.first { it.string("page_id") == "1" }
         assertEquals("lex_description_only", descriptionRow.string("result_state"))
-        assertEquals("Capitale de la France", descriptionRow.string("snippet"))
+        assertFalse(descriptionRow.containsKey("snippet"))
         assertEquals("", descriptionRow.string("search_id_ful"))
         val emptyRow = rows.first { it.string("page_id") == "3" }
         assertEquals("lex_none", emptyRow.string("result_state"))

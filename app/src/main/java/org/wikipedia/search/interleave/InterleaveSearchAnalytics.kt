@@ -31,7 +31,6 @@ object InterleaveSearchAnalytics {
     fun listActionContext(listInfo: InterleaveListInfo): Map<String, Any> {
         return buildMap {
             put("list_id", listInfo.listId)
-            put("interleave_state", listInfo.interleaveState.logValue)
             putSearchIds(listInfo)
         }
     }
@@ -141,11 +140,10 @@ object InterleaveSearchAnalytics {
         researchSnippetOf(result, resultState)?.let { put("snippet", it.takeCodePoints(SNIPPET_MAX_LENGTH)) }
     }
 
-    // The text the card shows: the semantic passage, the page summary extract, or the description when there is no extract.
+    // The passage the card shows: the semantic snippet or the page summary extract. The description is never sent as a snippet.
     private fun researchSnippetOf(result: SearchResult, resultState: String): String? {
         val text = when (resultState) {
-            "lex_description_only" -> result.cardDescription()
-            "lex_none", "lex_loading" -> null
+            "lex_description_only", "lex_none", "lex_loading" -> null
             else -> result.cardExcerpt()
         }
         return text?.takeIf { it.isNotEmpty() }
