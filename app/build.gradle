@@ -243,13 +243,6 @@ dependencies {
     implementation libs.androidx.glance.preview
     implementation libs.androidx.glance.appwidget.preview
 
-    // For language detection during editing
-    prodImplementation libs.com.google.mlkit.language.id
-    betaImplementation libs.com.google.mlkit.language.id
-    alphaImplementation libs.com.google.mlkit.language.id
-    devImplementation libs.com.google.mlkit.language.id
-    customImplementation libs.com.google.mlkit.language.id
-
     // For receiving push notifications for logged-in users.
     prodImplementation libs.com.google.firebase.firebase.messaging
     betaImplementation libs.com.google.firebase.firebase.messaging
