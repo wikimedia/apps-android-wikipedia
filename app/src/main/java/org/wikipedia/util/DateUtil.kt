@@ -13,6 +13,7 @@ import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
+import java.time.format.DecimalStyle
 import java.time.format.FormatStyle
 import java.time.temporal.TemporalAccessor
 import java.util.Calendar
@@ -136,6 +137,7 @@ object DateUtil {
 
     private fun getDateStringWithSkeletonPattern(date: Date, pattern: String, locale: Locale): String {
         return DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, pattern), locale)
+            .withDecimalStyle(DecimalStyle.of(locale))
             .format(date.toInstant().atZone(ZoneId.systemDefault()))
     }
 
