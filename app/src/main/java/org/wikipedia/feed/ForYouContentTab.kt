@@ -243,7 +243,7 @@ fun ForYouContentTab(
     }
 }
 
-private fun LazyListScope.forYouModuleItem(
+internal fun LazyListScope.forYouModuleItem(
     module: ForYouModule,
     index: Int,
     topInset: Int,

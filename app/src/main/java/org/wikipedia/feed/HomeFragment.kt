@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -36,6 +37,8 @@ import org.wikipedia.compose.theme.BaseTheme
 import org.wikipedia.database.AppDatabase
 import org.wikipedia.dataclient.WikiSite
 import org.wikipedia.feed.didyouknow.DidYouKnowActivity
+import org.wikipedia.feed.foryou.ForYouUiState
+import org.wikipedia.feed.foryou.ForYouViewModel
 import org.wikipedia.feed.model.Card
 import org.wikipedia.feed.model.DidYouKnowCard
 import org.wikipedia.feed.model.DiscoverCard
@@ -91,6 +94,7 @@ import java.time.LocalDate
 
 class HomeFragment : Fragment(), LinkPreviewDialog.LoadPageCallback {
     private val viewModel: HomeViewModel by viewModels()
+    private val forYouViewModel: ForYouViewModel by viewModels()
     private val pageOverflowMenuViewModel: PageOverflowMenuViewModel by viewModels()
     private val cardImpressions = mutableSetOf<String>()
     private val instrument = TestKitchenAdapter.client.getInstrument("apps-home-feed")
@@ -110,7 +114,7 @@ class HomeFragment : Fragment(), LinkPreviewDialog.LoadPageCallback {
     private val customizeInterestsLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         if (it.resultCode == RESULT_INTERESTS_UPDATED) {
             Prefs.homeForYouModulesToday = ""
-            viewModel.refreshForYouContent()
+            forYouViewModel.load(viewModel.wikiSite.value)
         }
     }
 
@@ -143,10 +147,16 @@ class HomeFragment : Fragment(), LinkPreviewDialog.LoadPageCallback {
                 val wikiSite by viewModel.wikiSite.collectAsState()
                 val tabsState by viewModel.tabsState.collectAsState()
                 val notificationState by viewModel.unreadCount.collectAsState()
-                val forYouContentState by viewModel.forYouState.collectAsState()
+                val forYouUiState by forYouViewModel.uiState.collectAsState()
                 val communityContentState by viewModel.communityState.collectAsState()
                 var swipeToExplorePromptShown by remember { mutableStateOf(Prefs.isHomeSwipeToExplorePromptShown) }
                 var showReadAloudSurveyDialog by remember { mutableStateOf(false) }
+
+                LaunchedEffect(selectedTab, wikiSite) {
+                    if (selectedTab == HomeTab.FOR_YOU) {
+                        forYouViewModel.ensureLoaded(wikiSite)
+                    }
+                }
 
                 BaseTheme(currentTheme = if (selectedTab == HomeTab.FOR_YOU) Theme.BLACK else WikipediaApp.instance.currentTheme) {
                     HomeScreen(
@@ -154,7 +164,7 @@ class HomeFragment : Fragment(), LinkPreviewDialog.LoadPageCallback {
                         languageState = WikipediaApp.instance.languageState,
                         selectedTab = selectedTab,
                         communityContentState = communityContentState,
-                        forYouContentState = forYouContentState,
+                        forYouUiState = forYouUiState,
                         overflowMenuState = pageOverflowMenuViewModel.pageOverflowMenuState,
                         savedInReadingListTitles = viewModel.savedInReadingListTitles.collectAsState().value,
                         resolveForYouSavedState = { title ->
@@ -171,7 +181,7 @@ class HomeFragment : Fragment(), LinkPreviewDialog.LoadPageCallback {
                         }
                     )
 
-                    if (selectedTab == HomeTab.FOR_YOU && !swipeToExplorePromptShown && forYouContentState.modules.isNotEmpty()) {
+                    if (selectedTab == HomeTab.FOR_YOU && !swipeToExplorePromptShown && forYouUiState is ForYouUiState.Content) {
                         val dismissSwipePrompt = {
                             swipeToExplorePromptShown = true
                             Prefs.isHomeSwipeToExplorePromptShown = true
@@ -261,11 +271,13 @@ class HomeFragment : Fragment(), LinkPreviewDialog.LoadPageCallback {
                 if (action.tab == HomeTab.COMMUNITY) {
                     viewModel.refreshCommunityContent()
                 } else {
-                    viewModel.refreshForYouContent()
+                    forYouViewModel.load(wikiSite)
                 }
             }
             HomeAction.LoadMoreCommunityContent -> viewModel.loadCommunityContent()
-            HomeAction.LoadMoreForYouContent -> viewModel.loadForYouContent()
+            HomeAction.LoadMoreForYouContent -> forYouViewModel.load(wikiSite)
+            HomeAction.RetryForYouFeed -> forYouViewModel.retryFailed()
+            is HomeAction.RetryForYouModule -> forYouViewModel.retry(action.slot)
             is HomeAction.HideCommunityCard -> {
                 val card = action.card
                 instrument.submitInteraction("click", actionSource = card.javaClass.simpleName, actionSubtype = "feed_overflow", elementId = "card_hide")

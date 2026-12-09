@@ -481,13 +481,8 @@ class HomeViewModel : ViewModel() {
                     loadCommunityContent()
                 }
             }
-            HomeTab.FOR_YOU -> {
-                if (_forYouState.value.wikiSite != site) {
-                    refreshForYouContent()
-                } else if (_forYouState.value.modules.isEmpty() && !_forYouState.value.isInitialLoading) {
-                    loadForYouContent()
-                }
-            }
+            // ForYouViewModel loads the For you tab.
+            HomeTab.FOR_YOU -> Unit
         }
     }
 
