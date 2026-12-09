@@ -18,7 +18,6 @@ import org.wikipedia.Constants
 import org.wikipedia.R
 import org.wikipedia.WikipediaApp
 import org.wikipedia.activity.FragmentUtil.getCallback
-import org.wikipedia.analytics.testkitchen.TestKitchenAdapter
 import org.wikipedia.compose.theme.BaseTheme
 import org.wikipedia.database.AppDatabase
 import org.wikipedia.dataclient.WikiSite
@@ -68,10 +67,6 @@ class SearchResultsFragment : Fragment() {
         viewLifecycleOwner.lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.CREATED) {
                 viewModel.firstPageResultsForLogging.collect {
-                    requireActivity().instrument?.submitInteraction(
-                        "show_search_result",
-                        actionContext = viewModel.getStandardEventActionContext()
-                    )
                     submitExperimentResultsImpression()
                 }
             }
@@ -85,11 +80,6 @@ class SearchResultsFragment : Fragment() {
                         viewModel = viewModel,
                         modifier = Modifier.fillMaxSize(),
                         onNavigateToTitle = { result, inNewTab, position, location ->
-
-                            requireActivity().instrument?.submitInteraction("search_result_click",
-                                pageData = TestKitchenAdapter.getPageData(result.pageTitle),
-                                actionContext = viewModel.getStandardEventActionContext(result)
-                            )
 
                             submitExperimentResultClick(result, position)
 
