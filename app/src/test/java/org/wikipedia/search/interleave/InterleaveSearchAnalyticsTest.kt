@@ -127,8 +127,7 @@ class InterleaveSearchAnalyticsTest {
 
     @Test
     fun testResearchResultsEventListsTheResultsInOrder() {
-        val event = InterleaveSearchAnalytics.researchResultsEvent(listInfo, arm = "treatment", Constants.InvokeSource.TOOLBAR,
-            sessionToken = "token", primaryLanguage = "en", timeToDisplayMillis = 120)
+        val event = researchResultsEvent(listInfo)
 
         val json = encode(event)
         assertEquals("results", json.string("action"))
@@ -139,24 +138,97 @@ class InterleaveSearchAnalyticsTest {
         assertEquals("2", json.string("number_of_results"))
         assertEquals("120", json.string("time_to_display_results"))
 
-        val actionData = JsonUtil.json.parseToJsonElement(json.string("action_data")).jsonObject
+        val actionData = actionDataOf(event)
+        assertEquals(setOf("list_id", "query", "query_trunc", "coin_flips", "results"), actionData.keys)
         assertEquals("list-1", actionData.string("list_id"))
         assertEquals("tour", actionData.string("query"))
-        assertEquals("treatment", actionData.string("arm"))
-        assertEquals("1", actionData.string("merge_version"))
-        assertEquals("1", actionData.string("lexical_version"))
-        assertEquals("10", actionData.string("list_length"))
+        assertEquals("false", actionData.string("query_trunc"))
         assertEquals("S", actionData.string("coin_flips"))
-        assertEquals(SEMANTIC_FIRST_SEED.toString(), actionData.string("seed"))
-        assertFalse(actionData.containsKey("semantic_failure"))
 
-        val results = actionData.getValue("results").jsonArray.map { it.jsonObject }
-        assertEquals(listOf("1", "2"), results.map { it.string("position") })
-        assertEquals(listOf("2", "1"), results.map { it.string("page_id") })
-        assertEquals(listOf("semantic", "lexical"), results.map { it.string("team") })
-        assertEquals("Histoire", results[0].string("section"))
-        assertEquals("La tour", results[0].string("snippet"))
-        assertFalse(results[1].containsKey("snippet"))
+        val results = resultsOf(event)
+        assertEquals(
+            mapOf(
+                "page_id" to "2", "search_id_sem" to "sem", "team" to "semantic", "result_state" to "sem_snippet_section",
+                "img" to "false", "interleave_state" to "full", "snippet" to "La tour"
+            ),
+            results[0].mapValues { it.value.jsonPrimitive.content }
+        )
+        assertEquals(
+            mapOf(
+                "page_id" to "1", "search_id_pre" to "pre", "team" to "lexical", "result_state" to "lex_intro",
+                "img" to "true", "interleave_state" to "full", "snippet" to "Paris est la capitale."
+            ),
+            results[1].mapValues { it.value.jsonPrimitive.content }
+        )
+    }
+
+    @Test
+    fun testResearchResultsEventReadsTheLoadedLeadOfLexicalResults() {
+        val loadingListInfo = listInfoOf(lexicalResult.copy(leadText = null))
+
+        val loadingRow = resultsOf(researchResultsEvent(loadingListInfo))[1]
+        assertEquals("lex_loading", loadingRow.string("result_state"))
+        assertFalse(loadingRow.containsKey("snippet"))
+
+        val loadedEvent = researchResultsEvent(loadingListInfo) { it.copy(leadText = it.leadText ?: "<p>Paris est la <b>capitale</b>.</p>") }
+        val loadedRow = resultsOf(loadedEvent)[1]
+        assertEquals("lex_intro", loadedRow.string("result_state"))
+        assertEquals("Paris est la capitale.", loadedRow.string("snippet"))
+    }
+
+    @Test
+    fun testResearchSnippetFallsBackToTheDescription() {
+        val descriptionOnly = searchResult("Paris", SearchResult.SearchResultType.FULL_TEXT, pageId = 1, leadText = "", description = "Capitale de la France")
+        val nothingShown = searchResult("Lyon", SearchResult.SearchResultType.PREFIX, pageId = 3, leadText = "")
+
+        val rows = resultsOf(researchResultsEvent(listInfoOf(descriptionOnly, nothingShown)))
+        val descriptionRow = rows.first { it.string("page_id") == "1" }
+        assertEquals("lex_description_only", descriptionRow.string("result_state"))
+        assertEquals("Capitale de la France", descriptionRow.string("snippet"))
+        assertEquals("", descriptionRow.string("search_id_ful"))
+        val emptyRow = rows.first { it.string("page_id") == "3" }
+        assertEquals("lex_none", emptyRow.string("result_state"))
+        assertFalse(emptyRow.containsKey("snippet"))
+    }
+
+    @Test
+    fun testResearchSnippetIsCutTo100CodePoints() {
+        val longLead = "\uD83D\uDE00".repeat(150)
+        val row = resultsOf(researchResultsEvent(listInfoOf(lexicalResult.copy(leadText = longLead))))[1]
+
+        val snippet = row.string("snippet")
+        assertEquals(100, snippet.codePointCount(0, snippet.length))
+        assertEquals("\uD83D\uDE00".repeat(100), snippet)
+    }
+
+    @Test
+    fun testResearchEventsTruncateALongQuery() {
+        val longQuery = "a".repeat(InterleaveSearchAnalytics.QUERY_MAX_LENGTH + 1)
+        val longQueryListInfo = listInfo.copy(searchTerm = longQuery)
+
+        val resultsEvent = researchResultsEvent(longQueryListInfo)
+        val clickEvent = InterleaveSearchAnalytics.researchClickEvent(longQueryListInfo, semanticResult, position = 1, millisSinceRender = 1500,
+            Constants.InvokeSource.NAV_MENU, sessionToken = "token", primaryLanguage = "en")
+
+        listOf(resultsEvent, clickEvent).map { actionDataOf(it) }.forEach { actionData ->
+            assertEquals(longQuery.take(InterleaveSearchAnalytics.QUERY_MAX_LENGTH), actionData.string("query"))
+            assertEquals("true", actionData.string("query_trunc"))
+        }
+    }
+
+    @Test
+    fun testResearchClickEventOfALexicalResult() {
+        val loadedClick = actionDataOf(InterleaveSearchAnalytics.researchClickEvent(listInfo, lexicalResult, position = 2, millisSinceRender = 800,
+            Constants.InvokeSource.NAV_MENU, sessionToken = "token", primaryLanguage = "en"))
+        assertEquals("pre", loadedClick.string("search_id_pre"))
+        assertEquals("lex_intro", loadedClick.string("result_state"))
+        assertEquals("Paris est la capitale.", loadedClick.string("snippet"))
+        assertEquals("800", loadedClick.string("ms_since_render"))
+
+        val loadingClick = actionDataOf(InterleaveSearchAnalytics.researchClickEvent(listInfo, lexicalResult.copy(leadText = null), position = 2,
+            millisSinceRender = 800, Constants.InvokeSource.NAV_MENU, sessionToken = "token", primaryLanguage = "en"))
+        assertEquals("lex_loading", loadingClick.string("result_state"))
+        assertFalse(loadingClick.containsKey("snippet"))
     }
 
     @Test
@@ -170,14 +242,14 @@ class InterleaveSearchAnalyticsTest {
         assertEquals("1", json.string("position"))
         assertFalse(json.containsKey("number_of_results"))
 
-        val actionData = JsonUtil.json.parseToJsonElement(json.string("action_data")).jsonObject
-        assertEquals("list-1", actionData.string("list_id"))
-        assertEquals("2", actionData.string("page_id"))
-        assertEquals("semantic", actionData.string("team"))
-        assertEquals("1", actionData.string("team_rank"))
-        assertEquals("sem_snippet_section", actionData.string("result_state"))
-        assertEquals("false", actionData.string("img"))
-        assertEquals("1500", actionData.string("ms_since_render"))
+        assertEquals(
+            mapOf(
+                "list_id" to "list-1", "query" to "tour", "query_trunc" to "false", "page_id" to "2", "search_id_sem" to "sem",
+                "team" to "semantic", "ms_since_render" to "1500", "result_state" to "sem_snippet_section", "img" to "false",
+                "interleave_state" to "full", "snippet" to "La tour"
+            ),
+            actionDataOf(event).mapValues { it.value.jsonPrimitive.content }
+        )
     }
 
     @Test
@@ -191,6 +263,24 @@ class InterleaveSearchAnalyticsTest {
         return JsonUtil.json.parseToJsonElement(JsonUtil.encodeToString(event)!!).jsonObject
     }
 
+    private fun actionDataOf(event: Event): JsonObject {
+        return JsonUtil.json.parseToJsonElement(encode(event).string("action_data")).jsonObject
+    }
+
+    private fun researchResultsEvent(
+        listInfo: InterleaveListInfo,
+        withLoadedLeadText: (SearchResult) -> SearchResult = { it }
+    ) = InterleaveSearchAnalytics.researchResultsEvent(listInfo, Constants.InvokeSource.TOOLBAR, sessionToken = "token",
+        primaryLanguage = "en", timeToDisplayMillis = 120, withLoadedLeadText = withLoadedLeadText)
+
+    private fun listInfoOf(vararg lexicalResults: SearchResult): InterleaveListInfo {
+        return listInfo.copy(
+            interleaveResult = SearchResultsInterleaver.merge(lexicalResults.toList(), listOf(semanticResult), listLength = 10, seed = SEMANTIC_FIRST_SEED) { it.pageId.toLong() }
+        )
+    }
+
+    private fun resultsOf(event: Event) = actionDataOf(event).getValue("results").jsonArray.map { it.jsonObject }
+
     private fun JsonObject.string(key: String) = getValue(key).jsonPrimitive.content
 
     private fun searchResult(
@@ -200,9 +290,13 @@ class InterleaveSearchAnalyticsTest {
         snippet: String? = null,
         sectionTitle: String? = null,
         leadText: String? = null,
-        thumbUrl: String? = null
+        thumbUrl: String? = null,
+        description: String? = null
     ): SearchResult {
-        val pageTitle = PageTitle(title, wikiSite).apply { this.thumbUrl = thumbUrl }
+        val pageTitle = PageTitle(title, wikiSite).apply {
+            this.thumbUrl = thumbUrl
+            this.description = description
+        }
         return SearchResult(pageTitle, redirectFrom = null, type = type, snippet = snippet, sectionTitle = sectionTitle, pageId = pageId, leadText = leadText)
     }
 

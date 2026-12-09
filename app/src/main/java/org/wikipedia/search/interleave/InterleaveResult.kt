@@ -57,10 +57,6 @@ data class InterleaveListInfo(
     fun displayPositionOf(pageId: Int): Int? {
         return interleaveResult.slots.indexOfFirst { it.item.pageId == pageId }.takeIf { it >= 0 }?.plus(1)
     }
-
-    fun slotOf(pageId: Int): InterleaveSlot<SearchResult>? {
-        return interleaveResult.slots.firstOrNull { it.item.pageId == pageId }
-    }
 }
 
 data class InterleaveSlot<T>(

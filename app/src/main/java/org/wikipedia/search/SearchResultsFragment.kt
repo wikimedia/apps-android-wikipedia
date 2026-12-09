@@ -29,6 +29,7 @@ import org.wikipedia.history.HistoryEntry
 import org.wikipedia.readinglist.LongPressMenu
 import org.wikipedia.search.SearchResultLongPressHandler.LongPressMenuItem
 import org.wikipedia.search.interleave.InterleaveSearchAbTest
+import org.wikipedia.search.interleave.InterleaveSearchAnalytics.QUERY_MAX_LENGTH
 import org.wikipedia.util.FeedbackUtil
 import org.wikipedia.util.StringUtil
 
@@ -252,9 +253,5 @@ class SearchResultsFragment : Fragment() {
     override fun onDestroyView() {
         super.onDestroyView()
         composeView = null
-    }
-
-    companion object {
-        private const val QUERY_MAX_LENGTH = 256
     }
 }

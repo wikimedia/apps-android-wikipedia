@@ -221,11 +221,11 @@ class SearchResultsViewModel : ViewModel() {
         val listInfo = interleaveListInfo ?: return
         EventPlatformClient.submit(InterleaveSearchAnalytics.researchResultsEvent(
             listInfo = listInfo,
-            arm = interleaveSearchAbTest.getGroupName(),
             invokeSource = invokeSource,
             sessionToken = sessionToken,
             primaryLanguage = WikipediaApp.instance.languageState.appLanguageCode,
-            timeToDisplayMillis = timeToDisplayMillis
+            timeToDisplayMillis = timeToDisplayMillis,
+            withLoadedLeadText = ::withLoadedLeadText
         ))
     }
 
@@ -242,7 +242,7 @@ class SearchResultsViewModel : ViewModel() {
         ))
     }
 
-    // The card shows a lead that loaded after the list, so its display format is read from the loaded lead.
+    // The card shows a lead that loaded after the list, so its display format and snippet are read from the loaded lead.
     private fun withLoadedLeadText(result: SearchResult): SearchResult {
         if (!result.needsLeadText) {
             return result

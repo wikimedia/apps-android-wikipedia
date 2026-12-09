@@ -142,7 +142,6 @@ class SearchResultCardContentTest {
     @Test
     fun testLexicalResultState() {
         assertEquals("lex_intro", result(SearchResult.SearchResultType.PREFIX, leadText = "The lead.", description = "A city").cardResultState())
-        assertEquals("lex_intro", result(SearchResult.SearchResultType.FULL_TEXT, snippet = "A match").cardResultState())
         assertEquals("lex_description_only", result(SearchResult.SearchResultType.PREFIX, leadText = "", description = "A city").cardResultState())
         assertEquals("lex_none", result(SearchResult.SearchResultType.PREFIX, leadText = "").cardResultState())
         // A redirect replaces the description on the card.
@@ -150,8 +149,9 @@ class SearchResultCardContentTest {
     }
 
     @Test
-    fun testLexicalResultWithLeadStillLoadingCountsAsIntro() {
-        assertEquals("lex_intro", result(SearchResult.SearchResultType.PREFIX).cardResultState())
+    fun testLexicalResultWithLeadStillLoadingIsLoading() {
+        assertEquals("lex_loading", result(SearchResult.SearchResultType.PREFIX).cardResultState())
+        assertEquals("lex_loading", result(SearchResult.SearchResultType.FULL_TEXT, snippet = "A match").cardResultState())
     }
 
     private fun result(

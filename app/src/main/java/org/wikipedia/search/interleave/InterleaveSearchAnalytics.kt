@@ -9,7 +9,6 @@ import kotlinx.serialization.json.putJsonArray
 import org.wikipedia.Constants
 import org.wikipedia.analytics.eventplatform.SearchResearchEvent
 import org.wikipedia.search.SearchResult
-import org.wikipedia.search.StandardSearchRepository
 
 /**
  * Builds the events of the interleaved search experiment (T441464): the action contexts of the
@@ -19,6 +18,8 @@ object InterleaveSearchAnalytics {
     private const val SEARCH_TYPE_INTERLEAVED = "interleaved"
     private const val ACTION_RESULTS = "results"
     private const val ACTION_CLICK = "click"
+    const val QUERY_MAX_LENGTH = 256
+    private const val SNIPPET_MAX_LENGTH = 100
 
     // The server drops a TestKitchen event whose action_context is longer than the schema allows.
     const val ACTION_CONTEXT_MAX_LENGTH = 320
@@ -60,33 +61,20 @@ object InterleaveSearchAnalytics {
 
     fun researchResultsEvent(
         listInfo: InterleaveListInfo,
-        arm: String,
         invokeSource: Constants.InvokeSource,
         sessionToken: String,
         primaryLanguage: String,
-        timeToDisplayMillis: Long
+        timeToDisplayMillis: Long,
+        withLoadedLeadText: (SearchResult) -> SearchResult = { it }
     ): SearchResearchEvent {
         val interleaveResult = listInfo.interleaveResult
         val actionData = buildJsonObject {
             put("list_id", listInfo.listId)
-            put("query", listInfo.searchTerm)
-            put("interleave_state", listInfo.interleaveState.logValue)
-            listInfo.semanticFailure?.let { put("semantic_failure", it.logValue) }
-            put("arm", arm)
-            put("merge_version", interleaveResult.mergeVersion.toString())
-            put("lexical_version", StandardSearchRepository.LEXICAL_VERSION.toString())
-            put("list_length", listInfo.listLength.toString())
-            put("seed", interleaveResult.seedLog)
+            putQuery(listInfo.searchTerm)
             put("coin_flips", interleaveResult.coinFlipsLog)
-            put("search_id_pre", listInfo.xSearchIdPrefix.orEmpty())
-            put("search_id_ful", listInfo.xSearchIdFullText.orEmpty())
-            put("search_id_sem", listInfo.xSearchIdSemantic.orEmpty())
             putJsonArray("results") {
-                interleaveResult.slots.forEachIndexed { index, slot ->
-                    addJsonObject {
-                        put("position", index + 1)
-                        putResultData(slot.item, slot.rank)
-                    }
+                interleaveResult.slots.forEach { slot ->
+                    addJsonObject { putResultData(listInfo, withLoadedLeadText(slot.item)) }
                 }
             }
         }
@@ -114,10 +102,8 @@ object InterleaveSearchAnalytics {
     ): SearchResearchEvent {
         val actionData = buildJsonObject {
             put("list_id", listInfo.listId)
-            put("query", listInfo.searchTerm)
-            put("interleave_state", listInfo.interleaveState.logValue)
-            putResultData(result, listInfo.slotOf(result.pageId)?.rank)
-            put("ms_since_render", millisSinceRender)
+            putQuery(listInfo.searchTerm)
+            putResultData(listInfo, result, millisSinceRender)
         }
         return SearchResearchEvent(
             action = ACTION_CLICK,
@@ -142,17 +128,46 @@ object InterleaveSearchAnalytics {
         }
     }
 
-    // The team rank is the result's rank in the list of its own team, counted from 1.
-    private fun JsonObjectBuilder.putResultData(result: SearchResult, teamRank: Int?) {
+    // Only the click sets millisSinceRender, which counts from the moment that time_to_display_results ends.
+    private fun JsonObjectBuilder.putResultData(listInfo: InterleaveListInfo, result: SearchResult, millisSinceRender: Long? = null) {
         put("page_id", result.pageId)
+        putSearchIdOf(listInfo, result)
         put("team", result.team())
-        teamRank?.let { put("team_rank", it) }
-        put("result_state", result.cardResultState())
+        millisSinceRender?.let { put("ms_since_render", it) }
+        val resultState = result.cardResultState()
+        put("result_state", resultState)
         put("img", result.hasImage())
-        if (result.searchType == SearchType.SEMANTIC) {
-            result.cardTrail()?.let { put("section", it) }
-            put("snippet", result.cardExcerpt())
+        put("interleave_state", listInfo.interleaveState.logValue)
+        researchSnippetOf(result, resultState)?.let { put("snippet", it.takeCodePoints(SNIPPET_MAX_LENGTH)) }
+    }
+
+    // The text the card shows: the semantic passage, the page summary extract, or the description when there is no extract.
+    private fun researchSnippetOf(result: SearchResult, resultState: String): String? {
+        val text = when (resultState) {
+            "lex_description_only" -> result.cardDescription()
+            "lex_none", "lex_loading" -> null
+            else -> result.cardExcerpt()
         }
+        return text?.takeIf { it.isNotEmpty() }
+    }
+
+    // Each result carries the search ID of the request that it came from.
+    private fun JsonObjectBuilder.putSearchIdOf(listInfo: InterleaveListInfo, result: SearchResult) {
+        when (result.type) {
+            SearchResult.SearchResultType.PREFIX -> put("search_id_pre", listInfo.xSearchIdPrefix.orEmpty())
+            SearchResult.SearchResultType.FULL_TEXT -> put("search_id_ful", listInfo.xSearchIdFullText.orEmpty())
+            SearchResult.SearchResultType.SEMANTIC -> put("search_id_sem", listInfo.xSearchIdSemantic.orEmpty())
+            else -> {}
+        }
+    }
+
+    private fun String.takeCodePoints(maxLength: Int): String {
+        return if (codePointCount(0, length) <= maxLength) this else substring(0, offsetByCodePoints(0, maxLength))
+    }
+
+    private fun JsonObjectBuilder.putQuery(searchTerm: String) {
+        put("query", searchTerm.take(QUERY_MAX_LENGTH))
+        put("query_trunc", searchTerm.length > QUERY_MAX_LENGTH)
     }
 
     // A request with no search ID, such as one of an empty list, is sent as an empty string, since the action_context cannot hold a null.

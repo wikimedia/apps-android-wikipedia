@@ -53,14 +53,15 @@ internal val SearchResult.searchType get() = if (type == SearchResult.SearchResu
 
 /**
  * The display format that the card shows, as the result_state of the instrumentation spec (T441464).
- * A lead that is still loading counts as shown, since the card shows it once it arrives.
+ * A lexical card whose page summary has not arrived yet is "lex_loading", since its final format is not known.
  */
 internal fun SearchResult.cardResultState(): String {
     if (searchType == SearchType.SEMANTIC) {
         return if (cardTrail() != null) "sem_snippet_section" else "sem_snippet_only"
     }
     return when {
-        needsLeadText || cardExcerpt().isNotEmpty() -> "lex_intro"
+        needsLeadText -> "lex_loading"
+        cardExcerpt().isNotEmpty() -> "lex_intro"
         cardRedirectFrom() == null && cardDescription() != null -> "lex_description_only"
         else -> "lex_none"
     }
