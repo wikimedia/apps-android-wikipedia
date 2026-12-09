@@ -12,10 +12,12 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -49,6 +51,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import coil3.compose.AsyncImage
 import org.wikipedia.R
@@ -75,6 +78,7 @@ fun SearchResultCard(
     isAttributionLoading: Boolean = false,
     isExcerptLoading: Boolean = false,
     shimmerTransition: InfiniteTransition = rememberInfiniteTransition(label = "searchResultCardShimmer"),
+    sourceLabel: SearchType? = null,
     relevance: Boolean? = null,
     onRelevanceClick: ((Boolean) -> Unit)? = null,
     onItemLongClick: ((View) -> Unit)? = null,
@@ -119,6 +123,12 @@ fun SearchResultCard(
                 .fillMaxWidth()
                 .size(0.dp)
         )
+        sourceLabel?.let {
+            SearchResultSourceLabel(
+                modifier = Modifier.align(Alignment.End),
+                searchType = it
+            )
+        }
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(16.dp)
@@ -259,6 +269,21 @@ fun SearchResultCard(
             )
         }
     }
+}
+
+// Developer-only tag. It takes no height in the card and is drawn up into the top padding, so the card's layout doesn't change.
+@Composable
+private fun SearchResultSourceLabel(modifier: Modifier = Modifier, searchType: SearchType) {
+    Text(
+        modifier = modifier
+            .height(0.dp)
+            .wrapContentHeight(align = Alignment.Bottom, unbounded = true)
+            .padding(bottom = 2.dp)
+            .clearAndSetSemantics {},
+        text = searchType.label,
+        style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp, lineHeight = 12.sp),
+        color = WikipediaTheme.colors.placeholderColor
+    )
 }
 
 @Composable
@@ -437,6 +462,7 @@ private fun SearchResultCardPreviewList(
                         searchResult = it,
                         isAttributionLoading = it in attributionLoading,
                         isExcerptLoading = it in excerptLoading,
+                        sourceLabel = it.interleaveSearchType,
                         onRelevanceClick = {},
                         onItemClick = {}
                     )

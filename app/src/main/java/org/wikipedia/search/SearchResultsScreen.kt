@@ -72,8 +72,10 @@ import org.wikipedia.search.interleave.InterleaveSearchNoResults
 import org.wikipedia.search.interleave.SearchResultCard
 import org.wikipedia.search.interleave.SearchResultCardSkeleton
 import org.wikipedia.search.interleave.SearchResultKey
+import org.wikipedia.search.interleave.interleaveSearchType
 import org.wikipedia.search.interleave.needsLeadText
 import org.wikipedia.search.interleave.searchResultKey
+import org.wikipedia.settings.Prefs
 import org.wikipedia.util.DeviceUtil
 import org.wikipedia.util.L10nUtil
 import org.wikipedia.views.imageservice.ImageService
@@ -107,6 +109,8 @@ fun SearchResultsScreen(
     val searchTerm = viewModel.searchTerm.collectAsState()
     val isInterleaveSearchEnabledState = viewModel.isInterleaveSearchEnabled.collectAsState()
     val isInterleaveSearchEnabled = isInterleaveSearchEnabledState.value && viewModel.invokeSource != Constants.InvokeSource.PLACES
+    // Developer setting: tags each interleaved card with the search that produced it. Read when the screen opens.
+    val isSourceLabelEnabled = remember { Prefs.isInterleaveSearchSourceLabelEnabled }
     val loadState = searchResults.loadState
     val attributions = viewModel.attributions.collectAsState()
     val leadTexts = viewModel.leadTexts.collectAsState()
@@ -243,6 +247,7 @@ fun SearchResultsScreen(
                         searchResultsPage = searchResults,
                         searchTerm = searchTerm.value,
                         isInterleaveSearchEnabled = isInterleaveSearchEnabled,
+                        isSourceLabelEnabled = isSourceLabelEnabled,
                         attributions = attributions,
                         onAttributionNeeded = viewModel::loadAttribution,
                         leadTexts = leadTexts,
@@ -263,6 +268,7 @@ private fun LazyListScope.searchResultItems(
     searchResultsPage: LazyPagingItems<SearchResult>,
     searchTerm: String?,
     isInterleaveSearchEnabled: Boolean,
+    isSourceLabelEnabled: Boolean,
     attributions: State<Map<SearchResultKey, Attribution>>,
     relevanceRatings: State<Map<Int, Boolean>>,
     onAttributionNeeded: (SearchResult) -> Unit,
@@ -306,6 +312,7 @@ private fun LazyListScope.searchResultItems(
                     },
                     isAttributionLoading = attribution == null,
                     isExcerptLoading = needsLeadText && leadText == null,
+                    sourceLabel = if (isSourceLabelEnabled) result.interleaveSearchType else null,
                     shimmerTransition = shimmerTransition,
                     relevance = relevanceRatings.value[result.pageId],
                     onRelevanceClick = { isRelevant ->
