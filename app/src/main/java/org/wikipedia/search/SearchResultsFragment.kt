@@ -66,8 +66,8 @@ class SearchResultsFragment : Fragment() {
         }
         viewLifecycleOwner.lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.CREATED) {
-                viewModel.firstPageResultsForLogging.collect {
-                    submitExperimentResultsImpression()
+                viewModel.firstPageResultsForLogging.collect { loadedList ->
+                    submitExperimentResultsImpression(loadedList)
                 }
             }
         }
@@ -178,13 +178,13 @@ class SearchResultsFragment : Fragment() {
     }
 
     // The experiment events describe the interleaved list when it is shown, and the standard list otherwise.
-    private fun submitExperimentResultsImpression() {
+    private fun submitExperimentResultsImpression(loadedList: SearchResultsViewModel.LoadedResultsList) {
         interleaveSearchAbTest.runIfEligible {
             requireActivity().instrument?.submitInteraction("impression",
                 elementId = "search_result",
-                actionContext = viewModel.getExperimentResultsActionContext()
+                actionContext = loadedList.resultsActionContext
             )
-            viewModel.submitResearchResultsEvent(searchSessionToken)
+            viewModel.submitResearchResultsEvent(loadedList, searchSessionToken)
         }
     }
 

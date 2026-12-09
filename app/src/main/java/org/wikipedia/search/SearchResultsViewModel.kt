@@ -13,6 +13,7 @@ import androidx.paging.cachedIn
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -24,6 +25,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -70,8 +72,9 @@ class SearchResultsViewModel : ViewModel() {
     private val _searchTermForLogging = MutableSharedFlow<String?>()
     var searchTermForLogging = _searchTermForLogging.asSharedFlow()
     // Emits once for every list loaded, so a list that is loaded again is logged again.
-    private val _firstPageResultsForLogging = MutableSharedFlow<StandardSearchResults>(extraBufferCapacity = 1)
-    val firstPageResultsForLogging = _firstPageResultsForLogging.asSharedFlow()
+    // Queued until read, so a list that loads while the view is being recreated is still logged.
+    private val _firstPageResultsForLogging = Channel<LoadedResultsList>(Channel.UNLIMITED)
+    val firstPageResultsForLogging = _firstPageResultsForLogging.receiveAsFlow()
 
     private var _languageCode = MutableStateFlow(WikipediaApp.instance.languageState.appLanguageCode)
     var languageCode = _languageCode.asStateFlow()
@@ -96,8 +99,10 @@ class SearchResultsViewModel : ViewModel() {
     private val _leadTexts = MutableStateFlow<Map<SearchResultKey, String>>(emptyMap())
     val leadTexts = _leadTexts.asStateFlow()
     private val requestedLeadTexts = mutableSetOf<SearchResultKey>()
-    private val _lexicalExtractsLoaded = MutableSharedFlow<LoadedLexicalExtract>(extraBufferCapacity = 1)
-    val lexicalExtractsLoaded = _lexicalExtractsLoaded.asSharedFlow()
+    // Every list that showed the result while its page summary was loading, as each logged it as still loading.
+    private val listsAwaitingLeadText = mutableMapOf<SearchResultKey, MutableSet<InterleaveListInfo>>()
+    private val _lexicalExtractsLoaded = Channel<LoadedLexicalExtract>(Channel.UNLIMITED)
+    val lexicalExtractsLoaded = _lexicalExtractsLoaded.receiveAsFlow()
     private val _relevanceRatings = MutableStateFlow<Map<Int, Boolean>>(emptyMap())
     val relevanceRatings = _relevanceRatings.asStateFlow()
 
@@ -152,7 +157,11 @@ class SearchResultsViewModel : ViewModel() {
                         interleaveListInfo = result.interleaveListInfo
                         listShownMillis = System.currentTimeMillis()
                         timeToDisplayMillis = listShownMillis - searchStartMillis
-                        _firstPageResultsForLogging.tryEmit(result)
+                        _firstPageResultsForLogging.trySend(LoadedResultsList(
+                            listInfo = interleaveListInfo,
+                            resultsActionContext = getExperimentResultsActionContext(),
+                            timeToDisplayMillis = timeToDisplayMillis
+                        ))
                     }
                 )
             }.flow
@@ -210,7 +219,7 @@ class SearchResultsViewModel : ViewModel() {
         return interleaveListInfo?.displayPositionOf(result.pageId) ?: ((index ?: 0) + 1)
     }
 
-    fun getExperimentResultsActionContext(): Map<String, Any> {
+    private fun getExperimentResultsActionContext(): Map<String, Any> {
         return interleaveListInfo?.let { InterleaveSearchAnalytics.listActionContext(it) } ?: getStandardEventActionContext()
     }
 
@@ -219,14 +228,14 @@ class SearchResultsViewModel : ViewModel() {
             ?: (getStandardEventActionContext() + ("position" to position) + ("type" to result.type.name) + extraActionContext)
     }
 
-    fun submitResearchResultsEvent(sessionToken: String) {
-        val listInfo = interleaveListInfo ?: return
+    fun submitResearchResultsEvent(loadedList: LoadedResultsList, sessionToken: String) {
+        val listInfo = loadedList.listInfo ?: return
         EventPlatformClient.submit(InterleaveSearchAnalytics.researchResultsEvent(
             listInfo = listInfo,
             invokeSource = invokeSource,
             sessionToken = sessionToken,
             primaryLanguage = WikipediaApp.instance.languageState.appLanguageCode,
-            timeToDisplayMillis = timeToDisplayMillis,
+            timeToDisplayMillis = loadedList.timeToDisplayMillis,
             withLoadedLeadText = ::withLoadedLeadText
         ))
     }
@@ -280,18 +289,25 @@ class SearchResultsViewModel : ViewModel() {
 
     fun loadLeadText(result: SearchResult) {
         val key = result.searchResultKey
+        val listInfo = interleaveListInfo
+        listsAwaitingLeadText[key]?.let { awaitingLists ->
+            listInfo?.let { awaitingLists.add(it) }
+            return
+        }
         if (!requestedLeadTexts.add(key)) {
             return
         }
-        val listInfo = interleaveListInfo
+        val awaitingLists = listOfNotNull(listInfo).toMutableSet()
+        listsAwaitingLeadText[key] = awaitingLists
         viewModelScope.launch {
             val leadText = interleaveSearchRepository.getLeadText(result)
+            listsAwaitingLeadText.remove(key)
             if (leadText == null) {
                 requestedLeadTexts.remove(key)
             }
             _leadTexts.update { it + (key to leadText.orEmpty()) }
-            if (leadText != null && listInfo != null) {
-                _lexicalExtractsLoaded.emit(LoadedLexicalExtract(listInfo, result.copy(leadText = leadText)))
+            if (leadText != null) {
+                awaitingLists.forEach { _lexicalExtractsLoaded.trySend(LoadedLexicalExtract(it, result.copy(leadText = leadText))) }
             }
         }
     }
@@ -306,8 +322,11 @@ class SearchResultsViewModel : ViewModel() {
         ))
     }
 
-    // The list that the result was shown in when its page summary was requested.
+    // A list that showed the result while its page summary was loading.
     class LoadedLexicalExtract(val listInfo: InterleaveListInfo, val result: SearchResult)
+
+    // A list as it was when it loaded, so its events describe it even when they are read later.
+    class LoadedResultsList(val listInfo: InterleaveListInfo?, val resultsActionContext: Map<String, Any>, val timeToDisplayMillis: Long)
 
     fun rateResult(pageId: Int, isRelevant: Boolean): Boolean {
         if (_relevanceRatings.value.containsKey(pageId)) {
