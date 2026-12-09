@@ -2,12 +2,11 @@ package org.wikipedia.search.interleave
 
 import org.wikipedia.search.SearchResult
 
-enum class SearchType(val logCode: Char, val label: String) {
-    LEXICAL('L', "Lexical"),
-    SEMANTIC('S', "Semantic")
+enum class SearchType(val logCode: Char) {
+    LEXICAL('L'),
+    SEMANTIC('S')
 }
 
-// The search that produced an interleaved result: semantic results keep their own type, everything else came from lexical search.
 val SearchResult.interleaveSearchType get() =
     if (type == SearchResult.SearchResultType.SEMANTIC) SearchType.SEMANTIC else SearchType.LEXICAL
 

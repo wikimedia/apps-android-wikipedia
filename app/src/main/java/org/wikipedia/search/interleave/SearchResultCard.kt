@@ -124,10 +124,12 @@ fun SearchResultCard(
                 .size(0.dp)
         )
         sourceLabel?.let {
+            Spacer(modifier = Modifier.height(2.dp))
             SearchResultSourceLabel(
                 modifier = Modifier.align(Alignment.End),
                 searchType = it
             )
+            Spacer(modifier = Modifier.height(2.dp))
         }
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -280,7 +282,7 @@ private fun SearchResultSourceLabel(modifier: Modifier = Modifier, searchType: S
             .wrapContentHeight(align = Alignment.Bottom, unbounded = true)
             .padding(bottom = 2.dp)
             .clearAndSetSemantics {},
-        text = searchType.label,
+        text = searchType.name,
         style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp, lineHeight = 12.sp),
         color = WikipediaTheme.colors.placeholderColor
     )
