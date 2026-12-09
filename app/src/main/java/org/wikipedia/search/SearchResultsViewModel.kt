@@ -96,6 +96,8 @@ class SearchResultsViewModel : ViewModel() {
     private val _leadTexts = MutableStateFlow<Map<SearchResultKey, String>>(emptyMap())
     val leadTexts = _leadTexts.asStateFlow()
     private val requestedLeadTexts = mutableSetOf<SearchResultKey>()
+    private val _lexicalExtractsLoaded = MutableSharedFlow<LoadedLexicalExtract>(extraBufferCapacity = 1)
+    val lexicalExtractsLoaded = _lexicalExtractsLoaded.asSharedFlow()
     private val _relevanceRatings = MutableStateFlow<Map<Int, Boolean>>(emptyMap())
     val relevanceRatings = _relevanceRatings.asStateFlow()
 
@@ -281,14 +283,31 @@ class SearchResultsViewModel : ViewModel() {
         if (!requestedLeadTexts.add(key)) {
             return
         }
+        val listInfo = interleaveListInfo
         viewModelScope.launch {
             val leadText = interleaveSearchRepository.getLeadText(result)
             if (leadText == null) {
                 requestedLeadTexts.remove(key)
             }
             _leadTexts.update { it + (key to leadText.orEmpty()) }
+            if (leadText != null && listInfo != null) {
+                _lexicalExtractsLoaded.emit(LoadedLexicalExtract(listInfo, result.copy(leadText = leadText)))
+            }
         }
     }
+
+    fun submitResearchLexicalExtractLoadedEvent(loadedExtract: LoadedLexicalExtract, sessionToken: String) {
+        EventPlatformClient.submit(InterleaveSearchAnalytics.researchLexicalExtractLoadedEvent(
+            listInfo = loadedExtract.listInfo,
+            result = loadedExtract.result,
+            invokeSource = invokeSource,
+            sessionToken = sessionToken,
+            primaryLanguage = WikipediaApp.instance.languageState.appLanguageCode
+        ))
+    }
+
+    // The list that the result was shown in when its page summary was requested.
+    class LoadedLexicalExtract(val listInfo: InterleaveListInfo, val result: SearchResult)
 
     fun rateResult(pageId: Int, isRelevant: Boolean): Boolean {
         if (_relevanceRatings.value.containsKey(pageId)) {

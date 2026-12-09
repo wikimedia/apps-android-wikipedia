@@ -9,7 +9,7 @@ import kotlinx.serialization.Serializable
  */
 @Suppress("unused")
 @Serializable
-@SerialName("/analytics/mobile_apps/ios_search/2.3.1")
+@SerialName("/analytics/mobile_apps/ios_search/2.3.2")
 class SearchResearchEvent(
     private val action: String,
     private val action_data: String,

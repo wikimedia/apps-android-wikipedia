@@ -40,7 +40,7 @@ class InterleaveSearchAnalyticsTest {
         val actionContext = InterleaveSearchAnalytics.listActionContext(listInfo)
 
         assertEquals(
-            mapOf("list_id" to "list-1", "interleave_state" to "full", "search_id_pre" to "pre", "search_id_ful" to "", "search_id_sem" to "sem"),
+            mapOf("list_id" to "list-1", "search_id_pre" to "pre", "search_id_ful" to "", "search_id_sem" to "sem"),
             actionContext
         )
     }
@@ -58,7 +58,7 @@ class InterleaveSearchAnalyticsTest {
         val actionContext = InterleaveSearchAnalytics.listActionContext(emptyListInfo)
 
         assertEquals(
-            mapOf("list_id" to "list-1", "interleave_state" to "none", "search_id_pre" to "", "search_id_ful" to "", "search_id_sem" to ""),
+            mapOf("list_id" to "list-1", "search_id_pre" to "", "search_id_ful" to "", "search_id_sem" to ""),
             actionContext
         )
     }
@@ -139,11 +139,12 @@ class InterleaveSearchAnalyticsTest {
         assertEquals("120", json.string("time_to_display_results"))
 
         val actionData = actionDataOf(event)
-        assertEquals(setOf("list_id", "query", "query_trunc", "coin_flips", "results"), actionData.keys)
+        assertEquals(setOf("list_id", "query", "query_trunc", "coin_flips", "seed", "results"), actionData.keys)
         assertEquals("list-1", actionData.string("list_id"))
         assertEquals("tour", actionData.string("query"))
         assertEquals("false", actionData.string("query_trunc"))
-        assertEquals("SL", actionData.string("coin_flips"))
+        assertEquals("S", actionData.string("coin_flips"))
+        assertEquals("0", actionData.string("seed"))
 
         val results = resultsOf(event)
         assertEquals(
@@ -156,19 +157,10 @@ class InterleaveSearchAnalyticsTest {
         assertEquals(
             mapOf(
                 "page_id" to "1", "search_id_pre" to "pre", "team" to "lexical", "result_state" to "lex_intro",
-                "img" to "true", "interleave_state" to "full", "snippet" to "Paris est la capitale."
+                "img" to "true", "interleave_state" to "full", "extract" to "Paris est la capitale."
             ),
             results[1].mapValues { it.value.jsonPrimitive.content }
         )
-    }
-
-    @Test
-    fun testResearchCoinFlipsLogTheTeamOfEverySlot() {
-        val lexicalResults = (11..14).map { searchResult("Lexical $it", SearchResult.SearchResultType.PREFIX, pageId = it, leadText = "") }
-
-        val actionData = actionDataOf(researchResultsEvent(listInfoOf(*lexicalResults.toTypedArray())))
-
-        assertEquals("SLLLL", actionData.string("coin_flips"))
     }
 
     @Test
@@ -177,37 +169,44 @@ class InterleaveSearchAnalyticsTest {
 
         val loadingRow = resultsOf(researchResultsEvent(loadingListInfo))[1]
         assertEquals("lex_loading", loadingRow.string("result_state"))
-        assertFalse(loadingRow.containsKey("snippet"))
+        assertFalse(loadingRow.containsKey("extract"))
 
         val loadedEvent = researchResultsEvent(loadingListInfo) { it.copy(leadText = it.leadText ?: "<p>Paris est la <b>capitale</b>.</p>") }
         val loadedRow = resultsOf(loadedEvent)[1]
         assertEquals("lex_intro", loadedRow.string("result_state"))
-        assertEquals("Paris est la capitale.", loadedRow.string("snippet"))
+        assertEquals("Paris est la capitale.", loadedRow.string("extract"))
     }
 
     @Test
-    fun testResearchSnippetFallsBackToTheDescription() {
+    fun testResearchLexicalRowWithoutAnExtractSendsNoCardText() {
         val descriptionOnly = searchResult("Paris", SearchResult.SearchResultType.FULL_TEXT, pageId = 1, leadText = "", description = "Capitale de la France")
         val nothingShown = searchResult("Lyon", SearchResult.SearchResultType.PREFIX, pageId = 3, leadText = "")
 
         val rows = resultsOf(researchResultsEvent(listInfoOf(descriptionOnly, nothingShown)))
         val descriptionRow = rows.first { it.string("page_id") == "1" }
         assertEquals("lex_description_only", descriptionRow.string("result_state"))
-        assertEquals("Capitale de la France", descriptionRow.string("snippet"))
+        assertFalse(descriptionRow.containsKey("extract"))
+        assertFalse(descriptionRow.containsKey("snippet"))
         assertEquals("", descriptionRow.string("search_id_ful"))
         val emptyRow = rows.first { it.string("page_id") == "3" }
         assertEquals("lex_none", emptyRow.string("result_state"))
+        assertFalse(emptyRow.containsKey("extract"))
         assertFalse(emptyRow.containsKey("snippet"))
     }
 
     @Test
-    fun testResearchSnippetIsCutTo100CodePoints() {
-        val longLead = "\uD83D\uDE00".repeat(150)
-        val row = resultsOf(researchResultsEvent(listInfoOf(lexicalResult.copy(leadText = longLead))))[1]
+    fun testResearchCardTextIsCutTo500CodePoints() {
+        val longText = "\uD83D\uDE00".repeat(600)
+        val longSemanticResult = semanticResult.copy(snippet = longText)
+        val rows = resultsOf(researchResultsEvent(listInfo.copy(
+            interleaveResult = SearchResultsInterleaver.merge(listOf(lexicalResult.copy(leadText = longText)), listOf(longSemanticResult),
+                listLength = 10, seed = SEMANTIC_FIRST_SEED) { it.pageId.toLong() }
+        )))
 
-        val snippet = row.string("snippet")
-        assertEquals(100, snippet.codePointCount(0, snippet.length))
-        assertEquals("\uD83D\uDE00".repeat(100), snippet)
+        assertEquals("\uD83D\uDE00".repeat(500), rows[0].string("snippet"))
+        assertFalse(rows[0].containsKey("extract"))
+        assertEquals("\uD83D\uDE00".repeat(500), rows[1].string("extract"))
+        assertFalse(rows[1].containsKey("snippet"))
     }
 
     @Test
@@ -231,13 +230,34 @@ class InterleaveSearchAnalyticsTest {
             Constants.InvokeSource.NAV_MENU, sessionToken = "token", primaryLanguage = "en"))
         assertEquals("pre", loadedClick.string("search_id_pre"))
         assertEquals("lex_intro", loadedClick.string("result_state"))
-        assertEquals("Paris est la capitale.", loadedClick.string("snippet"))
+        assertEquals("Paris est la capitale.", loadedClick.string("extract"))
+        assertFalse(loadedClick.containsKey("snippet"))
         assertEquals("800", loadedClick.string("ms_since_render"))
 
         val loadingClick = actionDataOf(InterleaveSearchAnalytics.researchClickEvent(listInfo, lexicalResult.copy(leadText = null), position = 2,
             millisSinceRender = 800, Constants.InvokeSource.NAV_MENU, sessionToken = "token", primaryLanguage = "en"))
         assertEquals("lex_loading", loadingClick.string("result_state"))
-        assertFalse(loadingClick.containsKey("snippet"))
+        assertFalse(loadingClick.containsKey("extract"))
+    }
+
+    @Test
+    fun testResearchLexicalExtractLoadedEvent() {
+        val longLead = "<p>Paris est la <b>capitale</b>." + "a".repeat(600) + "</p>"
+        val event = InterleaveSearchAnalytics.researchLexicalExtractLoadedEvent(listInfo, lexicalResult.copy(leadText = longLead),
+            Constants.InvokeSource.NAV_MENU, sessionToken = "token", primaryLanguage = "en")
+
+        val json = encode(event)
+        assertEquals("lexical_extract_loaded", json.string("action"))
+        assertEquals("search_tab", json.string("source"))
+        assertEquals("token", json.string("session_token"))
+        assertEquals("interleaved", json.string("search_type"))
+        assertFalse(json.containsKey("position"))
+
+        val actionData = actionDataOf(event)
+        assertEquals(setOf("list_id", "page_id", "extract"), actionData.keys)
+        assertEquals("list-1", actionData.string("list_id"))
+        assertEquals("1", actionData.string("page_id"))
+        assertEquals(("Paris est la capitale." + "a".repeat(600)).take(500), actionData.string("extract"))
     }
 
     @Test
