@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.flow.updateAndGet
 import kotlinx.coroutines.launch
 import org.wikipedia.dataclient.WikiSite
 import org.wikipedia.settings.SettingsRepository
@@ -48,36 +48,47 @@ class ForYouViewModel(
     /** Loads the feed the first time the tab opens, and again when the feed language changes. */
     fun ensureLoaded(wikiSite: WikiSite) {
         if (wikiSite != loadedWikiSite) {
-            load(wikiSite)
+            startLoad(wikiSite)
         }
     }
 
-    /** Starts a fresh load, for opening the tab and pull to refresh. */
-    fun load(wikiSite: WikiSite) {
+    fun startLoad(wikiSite: WikiSite, useSavedFeed: Boolean = true) {
         loadedWikiSite = wikiSite
         jobs.forEach { it.cancel() }
         jobs.clear()
         loadError.value = null
         slots.value = ForYouSlots()
         jobs += viewModelScope.launch {
-            repository.loadFeed(wikiSite)
+            val savedSlots = if (useSavedFeed) repository.getSavedSlots(wikiSite) else null
+            if (!useSavedFeed) {
+                repository.clearSavedFeed()
+            }
+            // The saved modules go on screen at once, in their saved order.
+            savedSlots?.let { slots.value = it }
+            repository.loadFeed(wikiSite, savedSlots?.waiting)
                 .catch { error ->
                     L.e(error)
                     loadError.value = error
                 }
-                .collect { result ->
-                    slots.update { it.withResult(result) }
-                }
+                .collect { result -> showResult(wikiSite, result) }
         }
     }
 
     /** Retry on a module's error card: loads only that module again, in its place. */
     fun retry(slot: ForYouSlot) {
         val wikiSite = loadedWikiSite ?: return
-        slots.update { it.withResult(ForYouSlotState.Loading(slot)) }
+        showResult(wikiSite, ForYouSlotState.Loading(slot))
         jobs += viewModelScope.launch {
-            val result = repository.loadSlot(slot, wikiSite)
-            slots.update { it.withResult(result) }
+            showResult(wikiSite, repository.loadSlot(slot, wikiSite))
+        }
+    }
+
+    /** Puts a slot's result on screen and, once the slot has finished, saves the feed as the user now sees it. */
+    private fun showResult(wikiSite: WikiSite, result: ForYouSlotState) {
+        val updated = slots.updateAndGet { it.withResult(result) }
+        if (result !is ForYouSlotState.Loading) {
+            // Saved in the background, so writing to disk never holds back the next module.
+            jobs += viewModelScope.launch { repository.saveFeed(wikiSite, updated) }
         }
     }
 
@@ -86,7 +97,7 @@ class ForYouViewModel(
         val wikiSite = loadedWikiSite ?: return
         val failedSlots = slots.value.failedSlots
         if (loadError.value != null || failedSlots.isEmpty()) {
-            load(wikiSite)
+            startLoad(wikiSite)
         } else {
             failedSlots.forEach { retry(it) }
         }

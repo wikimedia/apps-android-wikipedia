@@ -25,10 +25,12 @@ import org.wikipedia.feed.readaloud.ReadAloudLeadSectionABTest
 import org.wikipedia.history.HistoryEntry
 import org.wikipedia.page.PageTitle
 import org.wikipedia.readinglist.database.ReadingListPage
+import org.wikipedia.settings.SettingsRepository
 import org.wikipedia.staticdata.MainPageNameData
 import org.wikipedia.topics.ArticleTopics
 import org.wikipedia.util.StringUtil
 import org.wikipedia.util.log.L
+import java.io.IOException
 import java.time.LocalDate
 import java.time.ZoneId
 import kotlin.coroutines.cancellation.CancellationException
@@ -42,12 +44,14 @@ class ForYouRepository {
     private val savedFeedStore = WikipediaApp.instance.forYouSavedFeedDataStore
 
     /**
-     * Loads the whole feed with every slot on its own, so no slot waits for another. Emits Loading
-     * for every slot, then each slot's result as soon as it arrives. A slot that fails becomes
-     * Failed without affecting the others.
+     * Loads the feed with every slot on its own, so no slot waits for another. Emits Loading for
+     * every slot, then each slot's result as soon as it arrives. A slot that fails becomes Failed
+     * without affecting the others.
+     *
+     * @param slotsToLoad the slots a saved feed is still missing, or null to decide today's slots now.
      */
-    fun loadFeed(wikiSite: WikiSite): Flow<ForYouSlotState> = channelFlow {
-        val slots = getSlots(wikiSite)
+    fun loadFeed(wikiSite: WikiSite, slotsToLoad: List<ForYouSlot>? = null): Flow<ForYouSlotState> = channelFlow {
+        val slots = slotsToLoad ?: getSlots(wikiSite)
         slots.forEach { send(ForYouSlotState.Loading(it)) }
         slots.forEach { slot ->
             launch { send(loadSlot(slot, wikiSite)) }
@@ -55,12 +59,15 @@ class ForYouRepository {
     }
 
     /**
-     * Loads one slot, also on its own when the user taps Retry on its error card.
+     * Loads one slot, also on its own when the user taps Retry on its error card. Hidden cards are
+     * dropped first and at most MAX_CARDS_PER_MODULE are kept, so what is shown is also what is saved.
      */
     suspend fun loadSlot(slot: ForYouSlot, wikiSite: WikiSite): ForYouSlotState {
         return try {
             val module = loadModule(slot, wikiSite)
-            if (module == null || module.cards.isEmpty()) ForYouSlotState.Empty(slot) else ForYouSlotState.Ready(slot, module)
+            val hiddenCards = SettingsRepository.hiddenCards.first()
+            val cards = module?.cards.orEmpty().filterNot { hiddenCards.contains(it.hideKey) }.take(MAX_CARDS_PER_MODULE)
+            if (module == null || cards.isEmpty()) ForYouSlotState.Empty(slot) else ForYouSlotState.Ready(slot, module.withCards(cards))
         } catch (e: CancellationException) {
             // The load was cancelled, for example by a refresh, so stop instead of marking the slot Failed.
             throw e
@@ -70,10 +77,25 @@ class ForYouRepository {
         }
     }
 
-    /** Today's saved feed for this language, or null when there is none. */
-    suspend fun getSavedFeed(wikiSite: WikiSite): ForYouSavedLanguageFeed? {
-        val saved = savedFeedStore.data.first()
-        return if (saved.date == today()) saved.languages[wikiSite.languageCode] else null
+    /**
+     * Today's saved feed for this language, as the user last saw it: finished slots shown in their
+     * saved order, and the slots that failed or never finished waiting to load again.
+     * Null when there is no saved feed for today.
+     */
+    suspend fun getSavedSlots(wikiSite: WikiSite): ForYouSlots? {
+        val saved = try {
+            savedFeedStore.data.first()
+        } catch (e: IOException) {
+            L.e(e)
+            return null
+        }
+        val feed = (if (saved.date == today()) saved.modulesPerLanguage[wikiSite.languageCode] else null) ?: return null
+        val shown = feed.results.mapNotNull { result ->
+            val slot = feed.slots.find { it.key == result.slotKey } ?: return@mapNotNull null
+            if (result.module == null) ForYouSlotState.Empty(slot) else ForYouSlotState.Ready(slot, result.module)
+        }
+        val finishedKeys = feed.results.map { it.slotKey }.toSet()
+        return ForYouSlots(shown = shown, waiting = feed.slots.filterNot { finishedKeys.contains(it.key) })
     }
 
     /**
@@ -85,23 +107,31 @@ class ForYouRepository {
             slots = slots.shown.map { it.slot } + slots.waiting,
             results = slots.shown.mapNotNull { state ->
                 when (state) {
-                    // A few spare cards are kept, so a card the user hides is still replaced by the next one.
-                    is ForYouSlotState.Ready -> ForYouSavedResult(state.slot.key, state.module.withCards(state.module.cards.take(MAX_SAVED_CARDS_PER_MODULE)))
+                    is ForYouSlotState.Ready -> ForYouSavedResult(state.slot.key, state.module)
                     is ForYouSlotState.Empty -> ForYouSavedResult(state.slot.key, null)
                     else -> null
                 }
             }
         )
-        savedFeedStore.updateData { saved ->
-            val today = today()
-            val otherLanguages = if (saved.date == today) saved.languages else emptyMap()
-            ForYouSavedFeed(date = today, languages = otherLanguages + (wikiSite.languageCode to languageFeed))
+        // The saved feed only makes the next open faster, so a storage error is logged and nothing else changes.
+        try {
+            savedFeedStore.updateData { saved ->
+                val today = today()
+                val modulesPerLanguage = if (saved.date == today) saved.modulesPerLanguage else emptyMap()
+                ForYouSavedFeed(date = today, modulesPerLanguage = modulesPerLanguage + (wikiSite.languageCode to languageFeed))
+            }
+        } catch (e: IOException) {
+            L.e(e)
         }
     }
 
     /** Forgets every saved feed, for pull to refresh and edited interests. */
     suspend fun clearSavedFeed() {
-        savedFeedStore.updateData { ForYouSavedFeed() }
+        try {
+            savedFeedStore.updateData { ForYouSavedFeed() }
+        } catch (e: IOException) {
+            L.e(e)
+        }
     }
 
     private fun today() = LocalDate.now().toString()
@@ -131,7 +161,7 @@ class ForYouRepository {
             .getMostRecentSavedPagesByLang(languageCode, MAX_RECENTLY_SAVED_PAGES)
             .map { ReadingListPage.toPageTitle(it) }
 
-        // Start order, not screen order: OkHttp runs at most 5 calls per host at once, so the
+        // Start order, not screen order
         // usually fast modules start first and the slower topic searches last.
         buildList {
             if (continueReadingSeed != null || recentlySavedPages.isNotEmpty()) {
@@ -277,7 +307,7 @@ class ForYouRepository {
 
     companion object {
         private const val MAX_INTERESTS = 5
-        private const val MAX_SAVED_CARDS_PER_MODULE = 8
+        private const val MAX_CARDS_PER_MODULE = 4
         private const val MAX_RECENTLY_SAVED_PAGES = 2
         private const val MORE_LIKE_RESULT_COUNT = 10
         private const val BECAUSE_YOU_READ_MAX_AGE_SECONDS = 86400

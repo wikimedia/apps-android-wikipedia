@@ -19,7 +19,7 @@ import java.io.OutputStream
 data class ForYouSavedFeed(
     /** The day it was saved, for example "2026-12-09". A feed from another day is ignored. */
     val date: String = "",
-    val languages: Map<String, ForYouSavedLanguageFeed> = emptyMap()
+    val modulesPerLanguage: Map<String, ForYouSavedLanguageFeed> = emptyMap()
 )
 
 @Serializable

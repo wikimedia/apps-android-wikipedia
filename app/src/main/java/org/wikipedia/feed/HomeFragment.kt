@@ -114,7 +114,7 @@ class HomeFragment : Fragment(), LinkPreviewDialog.LoadPageCallback {
     private val customizeInterestsLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         if (it.resultCode == RESULT_INTERESTS_UPDATED) {
             Prefs.homeForYouModulesToday = ""
-            forYouViewModel.load(viewModel.wikiSite.value)
+            forYouViewModel.startLoad(viewModel.wikiSite.value, useSavedFeed = false)
         }
     }
 
@@ -271,11 +271,11 @@ class HomeFragment : Fragment(), LinkPreviewDialog.LoadPageCallback {
                 if (action.tab == HomeTab.COMMUNITY) {
                     viewModel.refreshCommunityContent()
                 } else {
-                    forYouViewModel.load(wikiSite)
+                    forYouViewModel.startLoad(wikiSite, useSavedFeed = false)
                 }
             }
             HomeAction.LoadMoreCommunityContent -> viewModel.loadCommunityContent()
-            HomeAction.LoadMoreForYouContent -> forYouViewModel.load(wikiSite)
+            HomeAction.LoadMoreForYouContent -> forYouViewModel.startLoad(wikiSite)
             HomeAction.RetryForYouFeed -> forYouViewModel.retryFailed()
             is HomeAction.RetryForYouModule -> forYouViewModel.retry(action.slot)
             is HomeAction.HideCommunityCard -> {

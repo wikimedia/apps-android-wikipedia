@@ -60,21 +60,18 @@ sealed interface ForYouUiState {
         }
 
         /**
-         * Removes hidden cards and keeps at most MAX_CARDS_PER_MODULE, so a hidden card is replaced by
-         * the next one. A module whose cards are all hidden counts as Empty.
+         * Removes the cards hidden since the module loaded. A module whose cards are all hidden counts as Empty.
          */
         private fun ForYouSlotState.withoutHiddenCards(hiddenCards: Set<String>): ForYouSlotState {
             if (this !is ForYouSlotState.Ready) {
                 return this
             }
-            val visibleCards = module.cards.filterNot { hiddenCards.contains(it.hideKey) }.take(MAX_CARDS_PER_MODULE)
+            val visibleCards = module.cards.filterNot { hiddenCards.contains(it.hideKey) }
             return when (visibleCards.size) {
                 0 -> ForYouSlotState.Empty(slot)
                 module.cards.size -> this
                 else -> copy(module = module.withCards(visibleCards))
             }
         }
-
-        const val MAX_CARDS_PER_MODULE = 4
     }
 }

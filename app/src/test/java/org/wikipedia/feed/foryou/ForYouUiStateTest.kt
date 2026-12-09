@@ -91,16 +91,10 @@ class ForYouUiStateTest {
     }
 
     @Test
-    fun `shows at most four cards per module`() {
-        val state = from(listOf(ready(art, cardCount = 6)))
-        assertEquals(listOf("art 1", "art 2", "art 3", "art 4"), state.cardTitles())
-    }
-
-    @Test
-    fun `a hidden card is replaced by the next one`() {
-        val artState = ready(art, cardCount = 6)
+    fun `a card hidden after loading is removed from its module`() {
+        val artState = ready(art, cardCount = 4)
         val state = from(listOf(artState), hiddenCards = setOf(artState.module.cards.first().hideKey))
-        assertEquals(listOf("art 2", "art 3", "art 4", "art 5"), state.cardTitles())
+        assertEquals(listOf("art 2", "art 3", "art 4"), state.cardTitles())
     }
 
     private fun from(
