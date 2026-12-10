@@ -506,12 +506,12 @@
   <string name="article_menu_bar_save_button">خوندي کول</string>
   <string name="article_menu_bar_language_button">ژبه</string>
   <string name="article_menu_bar_search_button">پلټل</string>
-  <string name="article_menu_bar_theme_button">شاليد</string>
+  <string name="article_menu_bar_theme_button">پوښۍ</string>
   <string name="article_menu_bar_contents_button">منځپانگې</string>
   <string name="article_header_edit_hint">سمول…</string>
   <string name="article_header_edit_description">ليکنې څرگنداوی سمول</string>
   <string name="article_header_edit_lead_section">پېژندون سمول</string>
-  <string name="color_theme_select">شاليد</string>
+  <string name="color_theme_select">پوښۍ</string>
   <string name="color_theme_light">روښانه</string>
   <string name="color_theme_dark">تياره</string>
   <string name="color_theme_black">تور</string>

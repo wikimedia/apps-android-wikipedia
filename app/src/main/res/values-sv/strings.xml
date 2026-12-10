@@ -390,6 +390,7 @@
   <string name="read_more_section">Läs mer</string>
   <string name="about_article_section">Om denna artikel</string>
   <string name="menu_gallery_visit_image_page">Gå till bildsida</string>
+  <string name="menu_fullscreen_media_visit_file_page">Gå till filsidan</string>
   <string name="gallery_error_draw_failed">Kunde inte rita bilden.</string>
   <string name="license_title">Licens för %s</string>
   <string name="gallery_menu_share">Dela</string>
@@ -1933,16 +1934,51 @@
   <string name="yir_article_count_empty_headline">Du har miljontals artiklar att upptäcka</string>
   <string name="yir_article_count_empty_supporting">Vänta bara tills du får reda på allt som finns att lära sig på Wikipedia.</string>
   <string name="yir_days_visited_headline">Dagar du besökte Wikipedia i %1$d :</string>
+  <string name="yir_guess_article_choose_action">Välj %s</string>
   <plurals name="yir_reread_articles_visits_count">
     <item quantity="one">%1$d besök</item>
     <item quantity="other">%1$d besök</item>
   </plurals>
+  <plurals name="yir_article_view_count">
+    <item quantity="one">%1$s visning</item>
+    <item quantity="other">%1$s visningar</item>
+  </plurals>
   <string name="yir_saved_articles_empty_headline">Du har 0 artiklar sparade</string>
   <string name="yir_saved_articles_empty_supporting">Du har för närvarande 0 sparade artiklar. Leta efter bokmärkesikonen på en artikel så att du kan läsa senare.</string>
+  <string name="yir_edits_headline">Redigeringar du har gjort:</string>
+  <string name="yir_contributor_thanks_headline">Tack!</string>
+  <string name="yir_non_contributor_headline">Du spelar roll.</string>
+  <string name="yir_community_articles_headline">Artiklar på Wikipedia:</string>
+  <string name="yir_community_saved_articles_headline">Artiklar som sparades under %1$d:</string>
+  <string name="yir_community_global_reach_title">Wikipedias globala räckvidd:</string>
+  <string name="yir_community_global_reach_subtitle">En av de tio mest besökta webbplatserna i världen</string>
+  <string name="yir_community_global_reach_headline">Wikipedias globala räckvidd: en av de tio mest besökta webbplatserna i världen</string>
+  <string name="yir_community_global_reach_supporting">Wikipedia är ryggraden i internets kunskap. Från studenter till chatbotar och alla lär sig därifrån.</string>
+  <string name="yir_community_contribute_headline">Du spelar roll.</string>
+  <string name="yir_store_discount_headline">Ett litet tack</string>
+  <plurals name="yir_store_discount_supporting">
+    <item quantity="one">Eftersom du hjälper till att hålla kunskap gratis ger vi dig %1$d% % rabatt i Wikipedia-butiken. Ingen kod behövs, då den tillämpas i kassan.</item>
+    <item quantity="other">Eftersom du hjälper till att hålla kunskap gratis ger vi dig %1$d% % rabatt i Wikipedia-butiken. Ingen kod behövs, då den tillämpas i kassan.</item>
+  </plurals>
+  <string name="yir_store_discount_action">Besök butiken</string>
+  <string name="yir_games_headline">Redo för en ny utmaning?</string>
+  <string name="yir_games_action">Börja spela</string>
+  <string name="yir_customize_home_headline">Anpassa ditt hem</string>
+  <string name="yir_customize_home_action">Anpassa intressen</string>
+  <string name="yir_community_recap_headline">Vår årsöversikt</string>
   <string name="yir_community_recap_action">Utforska nu</string>
+  <string name="yir_quiz_headline">Vilken Wikipedia är du?</string>
+  <string name="yir_quiz_action">Gör frågesporten</string>
+  <string name="yir_open_tabs_headline">Gå igenom dina öppna flikar igen</string>
+  <string name="yir_feature_card_articles_read">Antal lästa artiklar:</string>
+  <string name="yir_feature_card_minutes_read">Totalt antal lästa minuter:</string>
   <string name="yir_feature_card_created_with">Skapad med Wikipedia-appen</string>
   <string name="year_in_review_learn_more">Läs mer</string>
+  <string name="year_in_review_about_your_insights">Om dina insikter</string>
+  <string name="year_in_review_share_feedback">Dela återkoppling</string>
+  <string name="year_in_review_feedback_email_subject">Återkoppling om årsöversikten</string>
   <string name="year_in_review_get_started">Kom igång</string>
+  <string name="year_in_review_announcement_explore">Utforska</string>
   <string name="year_in_review_topbar_w_icon">Wikipedias W-ikon</string>
   <string name="year_in_review_navigate_left">Navigera åt vänster</string>
   <string name="year_in_review_close">Stäng</string>
@@ -1954,6 +1990,11 @@
   <string name="year_in_review_get_started_headline">Utforska ditt årsöversikt för Wikipedia</string>
   <string name="year_in_review_get_started_bodytext">Få insikter om vilka artiklar du läser i Wikipedia-appen och vilka redigeringar du har gjort.</string>
   <string name="year_in_review_get_started_info">Din läshistorik skyddas. Läsinsikter beräknas med hjälp av lokalt lagrad data på din enhet.</string>
+  <string name="year_in_review_get_started_later_activity">Du kan komma åt din årsöversikt senare i Aktivitet.</string>
+  <string name="year_in_review_entry_card_title_collective">Vår årsöversikt är här</string>
+  <string name="year_in_review_entry_card_title_personalized">Din årsöversikt är här</string>
+  <string name="year_in_review_entry_card_subtitle">Återupptäck ditt år på Wikipedia.</string>
+  <string name="year_in_review_entry_card_subtitle_collective">Återupptäck året på Wikipedia.</string>
   <string name="year_in_review_survey_title">Hjälp till att förbättra årsöversikten</string>
   <string name="year_in_review_survey_subtitle">Är du nöjd med denna funktion?</string>
   <string name="year_in_review_reading_list_survey_title">Hjälp till att förbättra läslistan till årsöversikten för %d.</string>
@@ -1982,6 +2023,8 @@
   <string name="year_in_review_slide_geo_body">Landet som ligger närmast många artiklar du har läst verkar vara: %1$s, baserat på artiklar som &lt;b&gt;%2$s&lt;/b&gt; och &lt;b&gt;%3$s.&lt;/b&gt;</string>
   <string name="year_in_review_login_dialog_title">Logga in för att kunna anpassa?</string>
   <string name="year_in_review_login_dialog_body">Logga in för att få tillgång till personliga insikter. Du kan fortfarande se gemensamma insikter utan att logga in.</string>
+  <string name="year_in_review_login_dialog_title_nodata">Wikipedia är bäst med ett konto</string>
+  <string name="year_in_review_login_dialog_title_data">Din årsöversikt är bäst med ett konto</string>
   <string name="year_in_review_login_dialog_positive">Logga in / skapa konto på Wikipedia</string>
   <string name="year_in_review_login_dialog_negative">Fortsätt utan att logga in</string>
   <plurals name="year_in_review_slide_top_articles_headline">
@@ -2181,6 +2224,8 @@
   </plurals>
   <string name="year_in_review_highlights_share_button_title">Dela höjdpunkterna</string>
   <string name="year_in_review_highlights_logo_description">Wikipedias logotyp</string>
+  <string name="year_in_review_swipe_tutorial_title">Svep för att utforska</string>
+  <string name="year_in_review_swipe_tutorial_message">Svep uppåt för att navigera genom årsöversikten.</string>
   <string name="recommended_reading_list_title">Upptäck</string>
   <string name="recommended_reading_list_onboarding_card_title">Upptäck artiklar utvalda för just dig</string>
   <string name="recommended_reading_list_onboarding_card_message">Veckans läslista med Wikipediaartiklar som är utvald för dig.</string>
@@ -2555,6 +2600,8 @@
     <item quantity="other">Dessa artiklar kommer att tas bort från alla associerade läslistor.</item>
   </plurals>
   <string name="semantic_search_entry_point_card_text_button">Testa nu</string>
+  <string name="semantic_search_info_dialog_title">Vad är denna funktion?</string>
+  <string name="semantic_search_info_dialog_button_text">Läs mer</string>
   <string name="semantic_search_beta_label">Beta</string>
   <string name="semantic_search_no_results_message">Inga resultat för den här sökningen</string>
   <string name="semantic_search_results_close_button_content_description">Stäng de semantiska sökresultaten</string>
@@ -2564,4 +2611,13 @@
   <string name="semantic_search_results_feedback_thumb_down_content_description">Tummen ner</string>
   <string name="semantic_search_results_feedback_submitted_message">Tack för din återkoppling</string>
   <string name="preference_heading_semantic_search">Sök</string>
+  <string name="preference_title_semantic_search_within_articles">Sök i artiklar</string>
+  <string name="preference_summary_semantic_search_passages_from_articles">Vissa resultat inkluderar avsnitt från artiklar som folk har undersökt, skrivit och redigerat.</string>
+  <string name="semantic_search_relevance_question">Är detta resultat relevant?</string>
+  <string name="semantic_search_learn_more_button_text">Läs mer</string>
+  <string name="semantic_search_turn_feature_off_button_text">Inaktivera funktionen</string>
+  <string name="notifications_experiment_discover_interests_title">Eftersom du är intresserad av %s</string>
+  <string name="notifications_experiment_discover_saved_or_history_title">Eftersom du läste %s</string>
+  <string name="notifications_experiment_weekly_most_read_channel_title">Veckans mest lästa</string>
+  <string name="notifications_experiment_weekly_most_read_notification_title">Populärt denna vecka 📈</string>
 </resources>

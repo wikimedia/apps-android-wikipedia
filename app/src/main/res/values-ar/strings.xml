@@ -2534,7 +2534,7 @@
   <string name="semantic_search_entry_point_card_message">ابحث داخل المقالات وانتقل مباشرةً إلى المقطع ذي الصلة</string>
   <string name="semantic_search_entry_point_card_text_button">جرّبه الآن</string>
   <string name="semantic_search_info_dialog_title">ما هذه الميزة؟</string>
-  <string name="semantic_search_info_dialog_message" fuzzy="true">اعثر على إجابات لأسئلتك داخل مقالات ويكيبيديا، وانتقل مباشرةً إلى المقطع ذي الصلة.\n\nتُستخلص المقاطع من مقالات أعدّها أشخاص بالبحث والكتابة والتحرير، ويستند كل مقطع منها إلى مصادر مُستشهد بها يمكنك التحقق منها.</string>
+  <string name="semantic_search_info_dialog_message">تتضمن بعض النتائج مقتطفات من مقالات بحثها وكتبها وحررها أشخاص، وكل منها مدعوم بمصادر موثقة يمكنك التحقق منها. هذه تجربة لمساعدتنا في تحسين البحث.</string>
   <string name="semantic_search_info_dialog_button_text">المزيد من المعلومات</string>
   <string name="semantic_search_info_btn_content_description">تُستخلص هذه الأجزاء من مقالات بحثها أشخاص وكتبوها وحرروها، وكل مقال منها مدعوم بمصادر موثوقة يمكنك التحقق منها.</string>
   <string name="semantic_search_close_btn_content_description">زر تعطيل وإغلاق أيقونة البحث الدلالي</string>
