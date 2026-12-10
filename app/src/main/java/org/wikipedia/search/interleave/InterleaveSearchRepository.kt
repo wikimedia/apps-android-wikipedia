@@ -10,6 +10,7 @@ import org.wikipedia.dataclient.ServiceFactory
 import org.wikipedia.dataclient.mwapi.MwException
 import org.wikipedia.dataclient.okhttp.HttpStatusException
 import org.wikipedia.dataclient.restbase.Attribution
+import org.wikipedia.search.InterleaveSearchFailedException
 import org.wikipedia.search.SearchRepository
 import org.wikipedia.search.SearchResult
 import org.wikipedia.search.StandardSearchRepository
