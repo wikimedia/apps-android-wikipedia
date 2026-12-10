@@ -61,6 +61,7 @@ class SearchResultsPagingSourceTest {
             searchTerm = "eiffel",
             languageCode = wikiSite.languageCode,
             listLength = BATCH_SIZE,
+            generation = 0,
             interleaveState = InterleaveState.ERROR,
             semanticFailure = SemanticSearchFailure.ERROR,
             interleaveResult = SearchResultsInterleaver.merge(emptyList<SearchResult>(), emptyList(), BATCH_SIZE, seed = 0u) { it.pageId.toLong() },

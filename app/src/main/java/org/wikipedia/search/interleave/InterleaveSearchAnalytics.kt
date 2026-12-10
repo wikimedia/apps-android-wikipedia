@@ -73,10 +73,12 @@ object InterleaveSearchAnalytics {
             putQuery(listInfo.searchTerm)
             put("coin_flips", interleaveResult.coinFlipsLog)
             put("seed", interleaveResult.seedLog)
+            put("generation", listInfo.generation)
+            put("merge_version", interleaveResult.mergeVersion)
             put("interleave_state", listInfo.interleaveState.logValue)
             putJsonArray("results") {
                 interleaveResult.slots.forEach { slot ->
-                    addJsonObject { putResultData(listInfo, withLoadedLeadText(slot.item)) }
+                    addJsonObject { putResultData(listInfo, withLoadedLeadText(slot.item), includesSection = true) }
                 }
             }
         }
@@ -155,7 +157,12 @@ object InterleaveSearchAnalytics {
     }
 
     // Only the click sets millisSinceRender, which counts from the moment that time_to_display_results ends.
-    private fun JsonObjectBuilder.putResultData(listInfo: InterleaveListInfo, result: SearchResult, millisSinceRender: Long? = null) {
+    private fun JsonObjectBuilder.putResultData(
+        listInfo: InterleaveListInfo,
+        result: SearchResult,
+        millisSinceRender: Long? = null,
+        includesSection: Boolean = false
+    ) {
         put("page_id", result.pageId)
         putSearchIdOf(listInfo, result)
         put("team", result.team())
@@ -163,6 +170,9 @@ object InterleaveSearchAnalytics {
         put("result_state", result.cardResultState())
         put("img", result.hasImage())
         put("interleave_state", listInfo.interleaveState.logValue)
+        if (includesSection) {
+            result.cardTrail()?.let { put("section", it.takeCodePoints(CARD_TEXT_MAX_LENGTH)) }
+        }
         putCardText(result)
     }
 

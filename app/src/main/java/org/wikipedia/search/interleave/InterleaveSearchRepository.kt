@@ -94,6 +94,7 @@ class InterleaveSearchRepository(
             searchTerm = searchTerm,
             languageCode = languageCode,
             listLength = listLength,
+            generation = config.generation,
             interleaveState = interleaveStateOf(
                 lexicalFailed = lexicalError != null,
                 hasLexicalResults = !lexicalResults?.results.isNullOrEmpty(),

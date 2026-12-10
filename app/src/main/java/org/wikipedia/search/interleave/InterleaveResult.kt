@@ -51,6 +51,7 @@ data class InterleaveListInfo(
     val searchTerm: String,
     val languageCode: String,
     val listLength: Int,
+    val generation: Int,
     val interleaveState: InterleaveState,
     val semanticFailure: SemanticSearchFailure?,
     val interleaveResult: InterleaveResult<SearchResult>,

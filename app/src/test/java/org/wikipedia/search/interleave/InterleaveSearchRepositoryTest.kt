@@ -112,7 +112,7 @@ class InterleaveSearchRepositoryTest {
     }
 
     @Test
-    fun testListLengthComesFromRemoteConfig() {
+    fun testListLengthAndGenerationComeFromRemoteConfig() {
         val lexicalRepository = FakeSearchRepository {
             StandardSearchResults((1..3).map { searchResult("Lexical $it", SearchResult.SearchResultType.PREFIX, pageId = it) }, continuation = null)
         }
@@ -120,10 +120,12 @@ class InterleaveSearchRepositoryTest {
             StandardSearchResults((4..6).map { searchResult("Semantic $it", SearchResult.SearchResultType.SEMANTIC, pageId = it) }, continuation = null)
         }
         val repository = InterleaveSearchRepository(lexicalRepository, semanticRepository, newSeed = { SEMANTIC_FIRST_SEED },
-            semanticSearchConfig = { RemoteConfig.RemoteConfigSemanticSearch(listLength = 4) })
+            semanticSearchConfig = { RemoteConfig.RemoteConfigSemanticSearch(listLength = 4, generation = 2) })
 
         val firstPage = search(repository, continuation = null, isPrefixSearch = true)
         val nextPage = search(repository, continuation = firstPage.continuation, isPrefixSearch = false)
+
+        assertEquals(2, firstPage.interleaveListInfo?.generation)
 
         assertEquals(4, (firstPage.results + nextPage.results).size)
         assertNull(nextPage.continuation)

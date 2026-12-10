@@ -61,7 +61,7 @@ internal fun SearchResult.cardResultState(): String {
     }
     return when {
         needsLeadText -> "lex_loading"
-        cardExcerpt().isNotEmpty() -> "lex_intro"
+        cardExcerpt().isNotEmpty() -> "lex_extract"
         cardRedirectFrom() == null && cardDescription() != null -> "lex_description_only"
         else -> "lex_none"
     }
