@@ -25,6 +25,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.net.toUri
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -91,7 +92,7 @@ class WebGameWebViewActivity : BaseActivity() {
             return
         }
 
-        webGameUri = Uri.parse(webGame.baseUrl)
+        webGameUri = webGame.baseUrl.toUri()
             .buildUpon()
             .appendQueryParameter("embed", "1")
             .build()
@@ -337,7 +338,7 @@ class WebGameWebViewActivity : BaseActivity() {
     }
 
     private fun safeWebUri(value: String): Uri? {
-        val uri = runCatching { Uri.parse(value) }.getOrNull() ?: return null
+        val uri = runCatching { value.toUri() }.getOrNull() ?: return null
         return uri.takeIf { it.scheme == "http" || it.scheme == "https" }
     }
 

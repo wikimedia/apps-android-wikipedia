@@ -341,7 +341,7 @@ internal class DeveloperSettingsPreferenceLoader(fragment: PreferenceFragmentCom
 
         (findPreference(R.string.preference_key_web_games_game_override) as ListPreference).apply {
             val games = WebGame.entries
-            entries = (listOf(activity.getString(R.string.preferences_developer_web_games_game_override_none)) +
+            entries = (listOf("None") +
                 games.map { activity.getString(it.titleRes) }).toTypedArray()
             entryValues = (listOf("") + games.map { it.name }).toTypedArray()
         }

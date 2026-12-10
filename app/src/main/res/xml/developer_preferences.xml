@@ -61,18 +61,18 @@
 
     </PreferenceCategory>
 
-    <PreferenceCategory android:title="@string/preferences_developer_web_games_heading">
+    <PreferenceCategory android:title="Web games">
 
         <ListPreference
             android:key="@string/preference_key_web_games_game_override"
-            android:title="@string/preferences_developer_web_games_game_override"
+            android:title="Game override"
             android:defaultValue=""
             android:summary="%s" />
 
         <org.wikipedia.settings.EditTextAutoSummarizePreference
             style="@style/DataStringPreference"
-            android:key="@string/preference_key_web_games_enabled"
-            android:title="@string/preferences_developer_web_games_override"
+            android:key="@string/preference_key_web_games_enabled_override"
+            android:title="Games kill switch"
             android:dialogMessage="Kill switch for the web games.
             \nBlank follows the remote flag.
             \n1 forces the games on.
@@ -81,7 +81,7 @@
         <org.wikipedia.settings.EditTextAutoSummarizePreference
             style="@style/DataStringPreference"
             android:key="@string/preference_key_web_games_base_url"
-            android:title="@string/preferences_developer_web_game_base_url"
+            android:title="Games base URL"
             android:dialogMessage="Prod (default if blank): each game's own server
             \nWikiRun dev: http://host:5173
             \nWorld of Wikipedia dev: http://host:5174" />

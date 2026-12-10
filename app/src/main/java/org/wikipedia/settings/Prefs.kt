@@ -197,7 +197,6 @@ object Prefs {
     val mediaWikiBaseUriSupportsLangCode
         get() = PrefsIoUtil.getBoolean(R.string.preference_key_mediawiki_base_uri_supports_lang_code, true)
 
-    /** Developer override for the server a web game is loaded from. Blank uses each game's own. */
     val webGamesBaseUrl
         get() = PrefsIoUtil.getString(R.string.preference_key_web_games_base_url, "").orEmpty().trim()
 
@@ -205,14 +204,14 @@ object Prefs {
      * Developer override for the web games kill switch: "1" forces the games on, "0" forces them
      * off, and anything else follows the remote flag.
      */
-    var webGamesEnabled: Boolean?
-        get() = when (PrefsIoUtil.getString(R.string.preference_key_web_games_enabled, "").orEmpty().trim()) {
+    var webGamesEnabledOverride: Boolean?
+        get() = when (PrefsIoUtil.getString(R.string.preference_key_web_games_enabled_override, "").orEmpty().trim()) {
             "1" -> true
             "0" -> false
             else -> null
         }
         set(value) = PrefsIoUtil.setString(
-            R.string.preference_key_web_games_enabled,
+            R.string.preference_key_web_games_enabled_override,
             when (value) {
                 true -> "1"
                 false -> "0"
@@ -220,7 +219,6 @@ object Prefs {
             }
         )
 
-    /** Developer override for which web game the Games hub offers; null offers none. */
     var webGamesGameOverride: WebGame?
         get() = PrefsIoUtil.getString(R.string.preference_key_web_games_game_override, null)
             ?.let { WebGame.fromName(it) }

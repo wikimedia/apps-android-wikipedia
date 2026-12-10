@@ -1,6 +1,5 @@
 package org.wikipedia.games
 
-import android.net.Uri
 import androidx.annotation.StringRes
 import org.wikipedia.BuildConfig
 import org.wikipedia.R
@@ -33,24 +32,13 @@ enum class WebGame(
         darkBackgroundColor = 0xFF24221F.toInt()
     );
 
-    /**
-     * The URL the game is loaded from: the developer override when it is a usable web
-     * URL, otherwise this game's production server. Read on each launch, so changing the
-     * override needs no rebuild.
-     */
     val baseUrl: String
-        get() = Prefs.webGamesBaseUrl.takeIf { it.isUsableWebUrl() } ?: productionBaseUrl
+        get() = Prefs.webGamesBaseUrl.takeIf { it.isNotBlank() } ?: productionBaseUrl
 
-    /** The page color used behind the system bars, selected from the current app theme family. */
     fun backgroundColor(isDark: Boolean): Int =
         if (isDark) darkBackgroundColor else lightBackgroundColor
 
     companion object {
         fun fromName(name: String?): WebGame? = entries.firstOrNull { it.name == name }
-
-        private fun String.isUsableWebUrl(): Boolean {
-            val uri = Uri.parse(this)
-            return (uri.scheme == "http" || uri.scheme == "https") && !uri.host.isNullOrBlank()
-        }
     }
 }

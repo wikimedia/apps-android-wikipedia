@@ -51,11 +51,5 @@
     <string name="preference_developer_otd_reset_notification_state">Reset otd game notification state</string>
     <string name="preference_developer_semantic_search_heading">Semantic Search</string>
 
-    <string name="preferences_developer_web_games_heading">Web games</string>
-    <string name="preferences_developer_web_games_game_override">Game override</string>
-    <string name="preferences_developer_web_games_game_override_none">None</string>
-    <string name="preferences_developer_web_games_override">Games kill switch</string>
-    <string name="preferences_developer_web_game_base_url">Base URL override</string>
-
     <string name="preference_developer_notifications_experiment_heading">Notifications Experiment</string>
 </resources>

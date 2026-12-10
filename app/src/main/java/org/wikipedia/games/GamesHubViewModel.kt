@@ -33,7 +33,7 @@ class GamesHubViewModel : ViewModel() {
         viewModelScope.launch {
             Prefs.observeKeys(
                 R.string.preference_key_remote_config,
-                R.string.preference_key_web_games_enabled,
+                R.string.preference_key_web_games_enabled_override,
                 R.string.preference_key_web_games_game_override
             ).collect {
                 _webGame.value = currentWebGame()
