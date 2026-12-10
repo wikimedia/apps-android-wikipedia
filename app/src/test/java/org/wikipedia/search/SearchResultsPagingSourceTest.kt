@@ -12,7 +12,6 @@ import org.wikipedia.Constants
 import org.wikipedia.dataclient.WikiSite
 import org.wikipedia.page.PageTitle
 import org.wikipedia.search.interleave.InterleaveListInfo
-import org.wikipedia.search.interleave.InterleaveSearchFailedException
 import org.wikipedia.search.interleave.InterleaveState
 import org.wikipedia.search.interleave.SearchResultsInterleaver
 import org.wikipedia.search.interleave.SemanticSearchFailure

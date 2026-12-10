@@ -33,7 +33,6 @@ enum class InterleaveState(val logValue: String) {
     SEMANTIC_ONLY("semantic_only"),
     SEMANTIC_ONLY_ERROR("semantic_only_error"),
     NONE("none"),
-    // Both searches failed, so the list is empty and the reader sees the error.
     ERROR("error")
 }
 

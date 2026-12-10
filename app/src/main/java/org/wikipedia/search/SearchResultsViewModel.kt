@@ -40,7 +40,6 @@ import org.wikipedia.dataclient.restbase.Attribution
 import org.wikipedia.search.interleave.InterleaveListInfo
 import org.wikipedia.search.interleave.InterleaveSearchAbTest
 import org.wikipedia.search.interleave.InterleaveSearchAnalytics
-import org.wikipedia.search.interleave.InterleaveSearchFailedException
 import org.wikipedia.search.interleave.InterleaveSearchRepository
 import org.wikipedia.search.interleave.SearchResultKey
 import org.wikipedia.search.interleave.needsLeadText
@@ -164,7 +163,6 @@ class SearchResultsViewModel : ViewModel() {
             }.flow
         }.cachedIn(viewModelScope)
 
-    // Also called when both interleaved searches fail, so the empty list that the error replaces is logged too.
     private fun onFirstPageShown(listInfo: InterleaveListInfo?) {
         interleaveListInfo = listInfo
         listShownMillis = System.currentTimeMillis()
@@ -435,3 +433,8 @@ class SearchResultsViewModel : ViewModel() {
         }
     }
 }
+
+class InterleaveSearchFailedException(
+    val listInfo: InterleaveListInfo,
+    override val cause: Throwable
+) : Exception(cause.message, cause)

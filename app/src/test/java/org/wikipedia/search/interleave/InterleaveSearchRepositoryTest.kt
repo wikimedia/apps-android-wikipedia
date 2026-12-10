@@ -30,6 +30,7 @@ import org.wikipedia.dataclient.page.PageSummary
 import org.wikipedia.dataclient.restbase.Attribution
 import org.wikipedia.json.JsonUtil
 import org.wikipedia.page.PageTitle
+import org.wikipedia.search.InterleaveSearchFailedException
 import org.wikipedia.search.SearchRepository
 import org.wikipedia.search.SearchResult
 import org.wikipedia.search.StandardSearchResults
