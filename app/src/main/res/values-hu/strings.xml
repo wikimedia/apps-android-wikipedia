@@ -631,10 +631,6 @@
   <string name="reading_list_add_to_other_list">Hozzáadás egy másik olvasólistához</string>
   <string name="reading_list_move_to_other_list">Áthelyezés másik olvasólistába</string>
   <string name="reading_list_add_to_collection">Hozzáadás egy olvasólistához</string>
-  <plurals name="reading_list_in_collections">
-    <item quantity="one">1 olvasólistában</item>
-    <item quantity="other">%d olvasólistában</item>
-  </plurals>
   <string name="reading_list_move_from_to_other_list">Áthelyezés a(z) %s olvasólistából egy másik olvasólistába</string>
   <string name="reading_list_remove_from_list">Eltávolítás a következőről: %s</string>
   <string name="reading_list_remove_from_lists">Eltávolítás az olvasólistákról</string>

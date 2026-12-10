@@ -745,9 +745,16 @@ class ReadingListFragment : Fragment(), MenuProvider, ReadingListItemActionsDial
         ShareUtil.shareText(requireContext(), ReadingListPage.toPageTitle(page))
     }
 
-    override fun onManageCollections(pageId: Long) {
+    override fun onAddItemToOther(pageId: Long) {
         val page = getPageById(pageId) ?: return
-        SaveArticleSheetDialog.show(childFragmentManager, ReadingListPage.toPageTitle(page))
+        ExclusiveBottomSheetPresenter.show(childFragmentManager,
+                AddToReadingListDialog.newInstance(ReadingListPage.toPageTitle(page), InvokeSource.READING_LIST_ACTIVITY))
+    }
+
+    override fun onMoveItemToOther(pageId: Long) {
+        val page = getPageById(pageId) ?: return
+        ExclusiveBottomSheetPresenter.show(childFragmentManager,
+                MoveToReadingListDialog.newInstance(readingListId, ReadingListPage.toPageTitle(page), InvokeSource.READING_LIST_ACTIVITY))
     }
 
     override fun onSelectItem(pageId: Long) {
@@ -1094,15 +1101,10 @@ class ReadingListFragment : Fragment(), MenuProvider, ReadingListItemActionsDial
                     val pages = AppDatabase.instance.readingListPageDao().getAllPageOccurrences(ReadingListPage.toPageTitle(it))
                     val listsContainingPage = AppDatabase.instance.readingListDao().getListsFromPageOccurrences(pages)
                     val listsToRemoveFrom = if (currentSearchQuery.isNullOrEmpty()) listOf(readingList!!) else listsContainingPage
+                    val firstList = listsToRemoveFrom.firstOrNull() ?: return@launch
 
                     ExclusiveBottomSheetPresenter.show(childFragmentManager,
-                            ReadingListItemActionsDialog.newInstance(
-                                listsToRemoveFrom[0].title,
-                                listsToRemoveFrom.size,
-                                it.id,
-                                actionMode != null,
-                                listsContainingPage.count { list -> !list.isDefault }
-                            ))
+                            ReadingListItemActionsDialog.newInstance(firstList.title, listsToRemoveFrom.size, it.id, actionMode != null))
                 }
                 return true
             }
