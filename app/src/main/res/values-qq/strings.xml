@@ -2641,19 +2641,12 @@
     <item quantity="other">Text of the number of the references in the semantic search result. %d is replaced by the number of references.</item>
   </plurals>
   <string name="semantic_search_results_last_updated_label">Label that indicates the last update time. %s is replaced by the last update time.</string>
-  <string name="semantic_search_results_feedback_title">Question shown in the feedback area of the semantic search results, asking whether the user found what they were looking for.</string>
   <string name="semantic_search_results_feedback_thumb_up_content_description">Content description for the thumbs up button in the semantic search results feedback area, indicating that the user found what they were looking for.</string>
   <string name="semantic_search_results_feedback_thumb_down_content_description">Content description for the thumbs down button in the semantic search results feedback area, indicating that the user did not find what they were looking for.</string>
-  <string name="semantic_search_results_feedback_input_hint">Hint text for the optional text field in the semantic search results feedback area, where the user can give more details about their feedback.</string>
-  <string name="semantic_search_results_feedback_submit_button_text">Text for the button that submits the feedback in the semantic search results.</string>
   <string name="semantic_search_results_feedback_submitted_message">Message shown after the user submits feedback on the semantic search results.</string>
-  <string name="semantic_search_feedback_dialog_title">Title of the semantic search feedback dialog shown in the article screen.</string>
-  <string name="semantic_search_feedback_dialog_close_button_content_description">Content description for the button that closes the semantic search feedback dialog shown in the article screen.</string>
   <string name="preference_heading_semantic_search">Semantic Search settings screen preference heading</string>
   <string name="preference_title_semantic_search_within_articles">Semantic Search setting screen preference title</string>
   <string name="preference_summary_semantic_search_passages_from_articles">Semantic Search settings screen preference summary, shown under the \"Search within articles\" toggle.</string>
-  <string name="semantic_search_snackbar_message">Snackbar message for modifying semantic search settings after being disabled</string>
-  <string name="semantic_search_snackbar_action_label">Snackbar action label for modifying semantic search settings after being disabled</string>
   <string name="semantic_search_trail_lead">Label in a search result card showing that the text shown comes from the lead (introductory) section of the article, shown where the section name would otherwise appear.</string>
   <string name="semantic_search_relevance_question">Question shown at the bottom of a search result card, next to thumbs up and thumbs down buttons, asking the reader whether the result is relevant to their search.</string>
   <string name="semantic_search_learn_more_button_text">Label for a button in the semantic search info dialog that opens a page with more information about the semantic search feature.\n\n{{Identical|Learn more}}</string>

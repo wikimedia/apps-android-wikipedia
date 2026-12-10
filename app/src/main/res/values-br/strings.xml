@@ -3157,16 +3157,9 @@
     <item quantity="other">%d daveenn</item>
   </plurals>
   <string name="semantic_search_results_last_updated_label">Hizivadenn nevesañ %s</string>
-  <string name="semantic_search_results_feedback_title">Ha kavet hoc\'h eus ar pezh e oac\'h o klask ?</string>
   <string name="semantic_search_results_feedback_thumb_up_content_description">Kavet</string>
   <string name="semantic_search_results_feedback_thumb_down_content_description">Kazeg</string>
-  <string name="semantic_search_results_feedback_input_hint">Lavarit hiroc\'h dimp (diret)</string>
-  <string name="semantic_search_results_feedback_submit_button_text">Kas</string>
   <string name="semantic_search_results_feedback_submitted_message">Trugarez deoch evit ho evezhiadennoù</string>
-  <string name="semantic_search_feedback_dialog_title">Evezhiadennoù</string>
-  <string name="semantic_search_feedback_dialog_close_button_content_description">Serriñ evezhiadennoù ar c\'hlask steroniel</string>
   <string name="preference_heading_semantic_search">Klask</string>
   <string name="preference_title_semantic_search_within_articles">Klask e pennadoù</string>
-  <string name="semantic_search_snackbar_message">Modulenn guzhet. He lakaat war wel en-dro a c\'hallit dre Dibarzhioù.</string>
-  <string name="semantic_search_snackbar_action_label">Kemmañ</string>
 </resources>
