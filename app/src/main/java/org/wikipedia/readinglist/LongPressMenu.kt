@@ -33,6 +33,7 @@ class LongPressMenu(
         fun onOpenInPlaces(entry: HistoryEntry, location: Location) {}
         fun onSaveRequest(entry: HistoryEntry)
         fun onShareRequest() {}
+        fun onCopyLinkRequest() {}
     }
 
     private var isArticleSaved = false
@@ -110,6 +111,7 @@ class LongPressMenu(
                 R.id.menu_long_press_copy_page -> {
                     sendPlacesEvent("copy_link_click")
                     entry?.let {
+                        callback?.onCopyLinkRequest()
                         ClipboardUtil.setPlainText(getActivity(), text = it.title.uri)
                         FeedbackUtil.showMessage((getActivity()), R.string.address_copied)
                     }
