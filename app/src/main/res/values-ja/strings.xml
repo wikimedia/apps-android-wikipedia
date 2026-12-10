@@ -2723,19 +2723,12 @@
     <item quantity="other">%d 参考文献</item>
   </plurals>
   <string name="semantic_search_results_last_updated_label">最終更新 %s</string>
-  <string name="semantic_search_results_feedback_title">お探しのものは見つかりましたか？</string>
   <string name="semantic_search_results_feedback_thumb_up_content_description">いいぞ</string>
   <string name="semantic_search_results_feedback_thumb_down_content_description">難しいです</string>
-  <string name="semantic_search_results_feedback_input_hint">詳しく教えてください（任意）</string>
-  <string name="semantic_search_results_feedback_submit_button_text">送信</string>
   <string name="semantic_search_results_feedback_submitted_message">フィードバックありがとうございます</string>
-  <string name="semantic_search_feedback_dialog_title">フィードバック</string>
-  <string name="semantic_search_feedback_dialog_close_button_content_description">セマンティック検索のフィードバックを閉じる</string>
   <string name="preference_heading_semantic_search">検索</string>
   <string name="preference_title_semantic_search_within_articles">記事内を検索</string>
   <string name="preference_summary_semantic_search_passages_from_articles">一部の検索結果には、人々が調査、執筆、編集した記事の文章が含まれています。</string>
-  <string name="semantic_search_snackbar_message">モジュールが非表示になっています。設定から再度表示できます。</string>
-  <string name="semantic_search_snackbar_action_label">変更</string>
   <string name="semantic_search_trail_lead">リード</string>
   <string name="semantic_search_relevance_question">この結果は適切ですか？</string>
   <string name="semantic_search_learn_more_button_text">詳しく見る</string>

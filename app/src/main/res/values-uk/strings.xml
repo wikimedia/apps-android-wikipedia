@@ -3055,19 +3055,12 @@
     <item quantity="other">%d приміток</item>
   </plurals>
   <string name="semantic_search_results_last_updated_label">Останнє оновлення %s</string>
-  <string name="semantic_search_results_feedback_title">Вам вдалося знайти те, що ви шукали?</string>
   <string name="semantic_search_results_feedback_thumb_up_content_description">Палець вгору</string>
   <string name="semantic_search_results_feedback_thumb_down_content_description">Палець донизу</string>
-  <string name="semantic_search_results_feedback_input_hint">Розкажіть нам більше (необов\'язково)</string>
-  <string name="semantic_search_results_feedback_submit_button_text">Надіслати</string>
   <string name="semantic_search_results_feedback_submitted_message">Дякуємо за ваш відгук</string>
-  <string name="semantic_search_feedback_dialog_title">Зворотний зв\'язок</string>
-  <string name="semantic_search_feedback_dialog_close_button_content_description">Закрити відгук про семантичний пошук</string>
   <string name="preference_heading_semantic_search">Пошук</string>
   <string name="preference_title_semantic_search_within_articles">Пошук у статтях</string>
   <string name="preference_summary_semantic_search_passages_from_articles">Деякі результати включають абзаци зі статей, які люди досліджували, писали і редагували.</string>
-  <string name="semantic_search_snackbar_message">Модуль приховано. Ви можете зробити його знову видимим у налаштуваннях.</string>
-  <string name="semantic_search_snackbar_action_label">Змінити</string>
   <string name="semantic_search_trail_lead">Вступ</string>
   <string name="semantic_search_relevance_question">Чи цей результат релевантний?</string>
   <string name="semantic_search_learn_more_button_text">Дізнатися більше</string>
