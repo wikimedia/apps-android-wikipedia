@@ -10,7 +10,7 @@ import org.wikipedia.database.AppDatabase
 import org.wikipedia.dataclient.ServiceFactory
 import org.wikipedia.dataclient.WikiSite
 import org.wikipedia.dataclient.mwapi.MwQueryResponse
-import org.wikipedia.search.interleave.InterleaveState
+import org.wikipedia.search.interleave.InterleaveListInfo
 import org.wikipedia.util.StringUtil
 
 class StandardSearchRepository(
@@ -85,6 +85,9 @@ class StandardSearchRepository(
     }
 
     companion object {
+        // The version of the shared lexical list spec that this list follows; bump it with any change to the list.
+        const val LEXICAL_VERSION = 1
+
         fun mergeDuplicates(results: List<SearchResult>): List<SearchResult> {
             val snippetSources = results.filter { !it.snippet.isNullOrBlank() }.associateBy { it.pageId }
             return results.distinctBy { it.pageId }.map { result ->
@@ -111,5 +114,7 @@ data class StandardSearchResults(
     val xSearchIdSemantic: String? = null,
     // Tab, history and reading list matches, shown above the results and never merged with them.
     val localResults: List<SearchResult> = emptyList(),
-    val interleaveState: InterleaveState? = null
-)
+    val interleaveListInfo: InterleaveListInfo? = null
+) {
+    val interleaveState get() = interleaveListInfo?.interleaveState
+}

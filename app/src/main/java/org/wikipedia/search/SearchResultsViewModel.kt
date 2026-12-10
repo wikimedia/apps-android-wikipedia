@@ -13,6 +13,7 @@ import androidx.paging.cachedIn
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -24,19 +25,24 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.wikipedia.Constants
 import org.wikipedia.R
 import org.wikipedia.WikipediaApp
+import org.wikipedia.analytics.eventplatform.EventPlatformClient
 import org.wikipedia.dataclient.ServiceFactory
 import org.wikipedia.dataclient.WikiSite
 import org.wikipedia.dataclient.mwapi.MwQueryResponse
 import org.wikipedia.dataclient.restbase.Attribution
+import org.wikipedia.search.interleave.InterleaveListInfo
 import org.wikipedia.search.interleave.InterleaveSearchAbTest
+import org.wikipedia.search.interleave.InterleaveSearchAnalytics
 import org.wikipedia.search.interleave.InterleaveSearchRepository
 import org.wikipedia.search.interleave.SearchResultKey
+import org.wikipedia.search.interleave.needsLeadText
 import org.wikipedia.search.interleave.searchResultKey
 import org.wikipedia.settings.Prefs
 import org.wikipedia.settings.RemoteConfig
@@ -65,8 +71,10 @@ class SearchResultsViewModel : ViewModel() {
 
     private val _searchTermForLogging = MutableSharedFlow<String?>()
     var searchTermForLogging = _searchTermForLogging.asSharedFlow()
-    private val _lexicalResultsForLogging = MutableStateFlow<List<SearchResult>?>(null)
-    var lexicalResultsForLogging = _lexicalResultsForLogging.asStateFlow()
+    // Emits once for every list loaded, so a list that is loaded again is logged again.
+    // Queued until read, so a list that loads while the view is being recreated is still logged.
+    private val _firstPageResultsForLogging = Channel<LoadedResultsList>(Channel.UNLIMITED)
+    val firstPageResultsForLogging = _firstPageResultsForLogging.receiveAsFlow()
 
     private var _languageCode = MutableStateFlow(WikipediaApp.instance.languageState.appLanguageCode)
     var languageCode = _languageCode.asStateFlow()
@@ -80,6 +88,10 @@ class SearchResultsViewModel : ViewModel() {
     private var lastXSearchIdFullText = ""
     var lastXSearchIdSemantic = ""
     private var isInterleaveSearchExposureSent = false
+    private var searchStartMillis = 0L
+    private var timeToDisplayMillis = 0L
+    private var listShownMillis = 0L
+    private var interleaveListInfo: InterleaveListInfo? = null
 
     private val _attributions = MutableStateFlow<Map<SearchResultKey, Attribution>>(emptyMap())
     val attributions = _attributions.asStateFlow()
@@ -87,6 +99,10 @@ class SearchResultsViewModel : ViewModel() {
     private val _leadTexts = MutableStateFlow<Map<SearchResultKey, String>>(emptyMap())
     val leadTexts = _leadTexts.asStateFlow()
     private val requestedLeadTexts = mutableSetOf<SearchResultKey>()
+    // Every list that showed the result while its page summary was loading, as each logged it as still loading.
+    private val listsAwaitingLeadText = mutableMapOf<SearchResultKey, MutableSet<InterleaveListInfo>>()
+    private val _lexicalExtractsLoaded = Channel<LoadedLexicalExtract>(Channel.UNLIMITED)
+    val lexicalExtractsLoaded = _lexicalExtractsLoaded.receiveAsFlow()
     private val _relevanceRatings = MutableStateFlow<Map<Int, Boolean>>(emptyMap())
     val relevanceRatings = _relevanceRatings.asStateFlow()
 
@@ -117,10 +133,8 @@ class SearchResultsViewModel : ViewModel() {
             // A language change or refresh can re-emit the previous debounced term before the new one settles.
             if (term == _searchTerm.value) {
                 _searchTermForLogging.emit(term)
-                if (!term.isNullOrBlank()) {
-                    maybeSendInterleaveSearchExposure(lang)
-                }
             }
+            searchStartMillis = System.currentTimeMillis()
             // Left without an end of the list, so the empty state does not show while the first search term is still debounced.
             if (term.isNullOrBlank()) {
                 val notLoading = LoadState.NotLoading(endOfPaginationReached = false)
@@ -140,7 +154,14 @@ class SearchResultsViewModel : ViewModel() {
                         lastXSearchIdPrefix = result.xSearchIdPrefix.orEmpty()
                         lastXSearchIdFullText = result.xSearchIdFullText.orEmpty()
                         result.xSearchIdSemantic?.let { lastXSearchIdSemantic = it }
-                        _lexicalResultsForLogging.value = result.results
+                        interleaveListInfo = result.interleaveListInfo
+                        listShownMillis = System.currentTimeMillis()
+                        timeToDisplayMillis = listShownMillis - searchStartMillis
+                        _firstPageResultsForLogging.trySend(LoadedResultsList(
+                            listInfo = interleaveListInfo,
+                            resultsActionContext = getExperimentResultsActionContext(),
+                            timeToDisplayMillis = timeToDisplayMillis
+                        ))
                     }
                 )
             }.flow
@@ -161,6 +182,7 @@ class SearchResultsViewModel : ViewModel() {
             requestScrollToTop()
         }
         _searchTerm.value = term
+        maybeSendInterleaveSearchExposure()
     }
 
     fun updateLanguageCode(code: String) {
@@ -169,6 +191,7 @@ class SearchResultsViewModel : ViewModel() {
             requestScrollToTop()
         }
         _languageCode.value = code
+        maybeSendInterleaveSearchExposure()
     }
 
     fun refreshSearchResults() {
@@ -191,26 +214,63 @@ class SearchResultsViewModel : ViewModel() {
         }
     }
 
-    fun getSemanticEventActionContext(result: SearchResult? = null): Map<String, Any> {
-        return buildMap {
-            put("search_id_pre", lastXSearchIdPrefix)
-            put("search_id_ful", lastXSearchIdFullText)
-            put("search_id_sem", lastXSearchIdSemantic)
-            if (result != null) {
-                put("position", result.indexInApiCall)
-                put("type", result.type)
-            }
-        }
+    // For a result on screen; the index is where it was tapped, when that is known.
+    fun getExperimentPosition(result: SearchResult, index: Int? = null): Int {
+        return interleaveListInfo?.displayPositionOf(result.pageId) ?: ((index ?: 0) + 1)
     }
 
-    // Sent for both groups at the point where the semantic search entry card can appear.
-    private fun maybeSendInterleaveSearchExposure(languageCode: String) {
-        if (isInterleaveSearchExposureSent || invokeSource == Constants.InvokeSource.PLACES ||
+    private fun getExperimentResultsActionContext(): Map<String, Any> {
+        return interleaveListInfo?.let { InterleaveSearchAnalytics.listActionContext(it) } ?: getStandardEventActionContext()
+    }
+
+    fun getExperimentResultActionContext(result: SearchResult, position: Int, extraActionContext: Map<String, Any> = emptyMap()): Map<String, Any> {
+        return interleaveListInfo?.let { InterleaveSearchAnalytics.resultActionContext(it, result, position, extraActionContext) }
+            ?: (getStandardEventActionContext() + ("position" to position) + ("type" to result.type.name) + extraActionContext)
+    }
+
+    fun submitResearchResultsEvent(loadedList: LoadedResultsList, sessionToken: String) {
+        val listInfo = loadedList.listInfo ?: return
+        EventPlatformClient.submit(InterleaveSearchAnalytics.researchResultsEvent(
+            listInfo = listInfo,
+            invokeSource = invokeSource,
+            sessionToken = sessionToken,
+            primaryLanguage = WikipediaApp.instance.languageState.appLanguageCode,
+            timeToDisplayMillis = loadedList.timeToDisplayMillis,
+            withLoadedLeadText = ::withLoadedLeadText
+        ))
+    }
+
+    fun submitResearchClickEvent(result: SearchResult, position: Int, sessionToken: String) {
+        val listInfo = interleaveListInfo ?: return
+        EventPlatformClient.submit(InterleaveSearchAnalytics.researchClickEvent(
+            listInfo = listInfo,
+            result = withLoadedLeadText(result),
+            position = position,
+            millisSinceRender = System.currentTimeMillis() - listShownMillis,
+            invokeSource = invokeSource,
+            sessionToken = sessionToken,
+            primaryLanguage = WikipediaApp.instance.languageState.appLanguageCode
+        ))
+    }
+
+    // The card shows a lead that loaded after the list, so its display format and snippet are read from the loaded lead.
+    private fun withLoadedLeadText(result: SearchResult): SearchResult {
+        if (!result.needsLeadText) {
+            return result
+        }
+        return _leadTexts.value[result.searchResultKey]?.let { result.copy(leadText = it) } ?: result
+    }
+
+    // Sent for both groups on the first keystroke, before the debounce, so both apps count exposure at the same point.
+    // It carries the wiki of the search language, which can differ from the app's primary language.
+    private fun maybeSendInterleaveSearchExposure() {
+        val languageCode = _languageCode.value
+        if (isInterleaveSearchExposureSent || _searchTerm.value.isNullOrBlank() || invokeSource == Constants.InvokeSource.PLACES ||
             !Prefs.isInterleaveSearchEnabled || !interleaveSearchAbTest.isInterleaveSearchEligible(languageCode)) {
             return
         }
         isInterleaveSearchExposureSent = true
-        interleaveSearchAbTest.maybeSendExposureEvent()
+        interleaveSearchAbTest.maybeSendExposureEvent(WikiSite.forLanguageCode(languageCode).dbName())
     }
 
     fun loadAttribution(result: SearchResult) {
@@ -229,17 +289,44 @@ class SearchResultsViewModel : ViewModel() {
 
     fun loadLeadText(result: SearchResult) {
         val key = result.searchResultKey
+        val listInfo = interleaveListInfo
+        listsAwaitingLeadText[key]?.let { awaitingLists ->
+            listInfo?.let { awaitingLists.add(it) }
+            return
+        }
         if (!requestedLeadTexts.add(key)) {
             return
         }
+        val awaitingLists = listOfNotNull(listInfo).toMutableSet()
+        listsAwaitingLeadText[key] = awaitingLists
         viewModelScope.launch {
             val leadText = interleaveSearchRepository.getLeadText(result)
+            listsAwaitingLeadText.remove(key)
             if (leadText == null) {
                 requestedLeadTexts.remove(key)
             }
             _leadTexts.update { it + (key to leadText.orEmpty()) }
+            if (leadText != null) {
+                awaitingLists.forEach { _lexicalExtractsLoaded.trySend(LoadedLexicalExtract(it, result.copy(leadText = leadText))) }
+            }
         }
     }
+
+    fun submitResearchLexicalExtractLoadedEvent(loadedExtract: LoadedLexicalExtract, sessionToken: String) {
+        EventPlatformClient.submit(InterleaveSearchAnalytics.researchLexicalExtractLoadedEvent(
+            listInfo = loadedExtract.listInfo,
+            result = loadedExtract.result,
+            invokeSource = invokeSource,
+            sessionToken = sessionToken,
+            primaryLanguage = WikipediaApp.instance.languageState.appLanguageCode
+        ))
+    }
+
+    // A list that showed the result while its page summary was loading.
+    class LoadedLexicalExtract(val listInfo: InterleaveListInfo, val result: SearchResult)
+
+    // A list as it was when it loaded, so its events describe it even when they are read later.
+    class LoadedResultsList(val listInfo: InterleaveListInfo?, val resultsActionContext: Map<String, Any>, val timeToDisplayMillis: Long)
 
     fun rateResult(pageId: Int, isRelevant: Boolean): Boolean {
         if (_relevanceRatings.value.containsKey(pageId)) {
