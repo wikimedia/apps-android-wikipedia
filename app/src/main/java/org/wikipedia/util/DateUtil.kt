@@ -13,6 +13,7 @@ import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
+import java.time.format.DecimalStyle
 import java.time.format.FormatStyle
 import java.time.temporal.TemporalAccessor
 import java.util.Calendar
@@ -58,8 +59,12 @@ object DateUtil {
         return getDateStringWithSkeletonPattern(date, "MMMM d")
     }
 
-    fun getMonthWithYearString(date: Date): String {
-        return getDateStringWithSkeletonPattern(date, "MM/yyyy")
+    fun getMonthWithYearString(date: Date, locale: Locale): String {
+        return getDateStringWithSkeletonPattern(date, "MM/yyyy", locale)
+    }
+
+    fun getMonthNameWithYearString(date: Date, locale: Locale): String {
+        return getDateStringWithSkeletonPattern(date, "MMMM yyyy", locale)
     }
 
     fun getMonthOnlyDateStringFromTimeString(dateStr: String): String {
@@ -128,6 +133,12 @@ object DateUtil {
     private fun getDateStringWithSkeletonPattern(date: Date, pattern: String): String {
         return getCachedDateFormat(pattern, Locale.getDefault(), utc = false, skeleton = true)
             .format(date)
+    }
+
+    private fun getDateStringWithSkeletonPattern(date: Date, pattern: String, locale: Locale): String {
+        return DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, pattern), locale)
+            .withDecimalStyle(DecimalStyle.of(locale))
+            .format(date.toInstant().atZone(ZoneId.systemDefault()))
     }
 
     private fun getDateStringWithSkeletonPattern(temporalAccessor: TemporalAccessor, pattern: String): String {
