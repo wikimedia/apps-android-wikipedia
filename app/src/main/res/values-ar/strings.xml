@@ -26,6 +26,7 @@
 * Kassem789
 * Kassem7899
 * Kopmil
+* LPetty-WMF
 * MRidhaAJ
 * Maroen1990
 * Meno25
@@ -2533,7 +2534,7 @@
   <string name="semantic_search_entry_point_card_message">ابحث داخل المقالات وانتقل مباشرةً إلى المقطع ذي الصلة</string>
   <string name="semantic_search_entry_point_card_text_button">جرّبه الآن</string>
   <string name="semantic_search_info_dialog_title">ما هذه الميزة؟</string>
-  <string name="semantic_search_info_dialog_message">اعثر على إجابات لأسئلتك داخل مقالات ويكيبيديا، وانتقل مباشرةً إلى المقطع ذي الصلة.\n\nتُستخلص المقاطع من مقالات أعدّها أشخاص بالبحث والكتابة والتحرير، ويستند كل مقطع منها إلى مصادر مُستشهد بها يمكنك التحقق منها.</string>
+  <string name="semantic_search_info_dialog_message">تتضمن بعض النتائج مقتطفات من مقالات بحثها وكتبها وحررها أشخاص، وكل منها مدعوم بمصادر موثقة يمكنك التحقق منها. هذه تجربة لمساعدتنا في تحسين البحث.</string>
   <string name="semantic_search_info_dialog_button_text">المزيد من المعلومات</string>
   <string name="semantic_search_info_btn_content_description">تُستخلص هذه الأجزاء من مقالات بحثها أشخاص وكتبوها وحرروها، وكل مقال منها مدعوم بمصادر موثوقة يمكنك التحقق منها.</string>
   <string name="semantic_search_close_btn_content_description">زر تعطيل وإغلاق أيقونة البحث الدلالي</string>
@@ -2557,15 +2558,15 @@
     <item quantity="many">%d المراجع</item>
     <item quantity="other">%d المراجع</item>
   </plurals>
-  <string name="semantic_search_results_last_updated_label">آخر تحديث%s</string>
-  <string name="semantic_search_results_feedback_title">هل وجدت ما كنت تبحث عنه؟</string>
+  <string name="semantic_search_results_last_updated_label">آخر تحديث %s</string>
   <string name="semantic_search_results_feedback_thumb_up_content_description">ممتاز</string>
   <string name="semantic_search_results_feedback_thumb_down_content_description">اعترض</string>
-  <string name="semantic_search_results_feedback_input_hint">أخبرنا المزيد (اختياري)</string>
-  <string name="semantic_search_results_feedback_submit_button_text">إرسال</string>
   <string name="semantic_search_results_feedback_submitted_message">شكراً على ملاحظاتك</string>
-  <string name="semantic_search_feedback_dialog_title">ملاحظات</string>
-  <string name="semantic_search_feedback_dialog_close_button_content_description">إغلاق ملاحظات البحث الدلالي</string>
-  <string name="semantic_search_snackbar_message">الوحدة مخفية يمكنك إظهارها مرة أخرى من الإعدادات</string>
-  <string name="semantic_search_snackbar_action_label">تعديل</string>
+  <string name="preference_heading_semantic_search">البحث</string>
+  <string name="preference_title_semantic_search_within_articles">البحث داخل المقالات</string>
+  <string name="preference_summary_semantic_search_passages_from_articles">تتضمن بعض النتائج مقتطفات من مقالات بحث فيها أشخاص وكتبوها وحرروها.</string>
+  <string name="semantic_search_trail_lead">المقدمة</string>
+  <string name="semantic_search_relevance_question">هل هذه النتيجة ذات صلة؟</string>
+  <string name="semantic_search_learn_more_button_text">المزيد من المعلومات</string>
+  <string name="semantic_search_turn_feature_off_button_text">إيقاف الميزة</string>
 </resources>

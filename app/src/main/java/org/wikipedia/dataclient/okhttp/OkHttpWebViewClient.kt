@@ -68,12 +68,14 @@ abstract class OkHttpWebViewClient : WebViewClient() {
                 return null
             } else {
                 // noinspection ConstantConditions
-                WebResourceResponse(rsp.body!!.contentType()!!.type + "/" + rsp.body!!.contentType()!!.subtype,
-                    rsp.body!!.contentType()!!.charset(Charset.defaultCharset())!!.name(),
+                WebResourceResponse(
+                    rsp.body.contentType()!!.type + "/" + rsp.body.contentType()!!.subtype,
+                    rsp.body.contentType()!!.charset(Charset.defaultCharset())!!.name(),
                     rsp.code,
                     rsp.message.ifBlank { "Unknown error" },
-                    rsp.headers.toMap(),
-                    rsp.body?.byteStream())
+                    processHeaders(rsp.headers.toMap()),
+                    rsp.body.byteStream()
+                )
             }
         } catch (e: Exception) {
             val reasonCode = if (e.message.isNullOrEmpty()) "Unknown error" else UriUtil.encodeURL(e.message!!)
@@ -108,6 +110,19 @@ abstract class OkHttpWebViewClient : WebViewClient() {
         return OkHttpConnectionFactory.client.newCall(addHeaders(request, builder).build()).execute()
     }
 
+    // Captions for <video> elements are <track>s served by the MediaWiki API of the file's wiki
+    // (usually Commons), which the page's media-src policy doesn't include.
+    // TODO: move this to PCS + service configuration
+    private fun processHeaders(headers: Map<String, String>): Map<String, String> {
+        return headers.mapValues { (name, value) ->
+            if (name.equals("content-security-policy", ignoreCase = true)) {
+                value.replace(MEDIA_SRC_DIRECTIVE) { "${it.value} $MEDIA_CAPTION_SOURCES" }
+            } else {
+                value
+            }
+        }
+    }
+
     private fun addHeaders(request: WebResourceRequest, builder: Request.Builder): Request.Builder {
         model.title?.let { title ->
             // TODO: Find a common way to set this header between here and RetrofitFactory.
@@ -133,6 +148,8 @@ abstract class OkHttpWebViewClient : WebViewClient() {
 
     companion object {
         private const val HEADER_CONTENT_TYPE = "content-type"
+        private const val MEDIA_CAPTION_SOURCES = "https://commons.wikimedia.org https://*.wikipedia.org"
+        private val MEDIA_SRC_DIRECTIVE = Regex("""\bmedia-src\b[^;]*""")
         private val SUPPORTED_SCHEMES = listOf("http", "https")
     }
 }

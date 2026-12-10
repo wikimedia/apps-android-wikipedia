@@ -13,6 +13,7 @@ import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
+import java.time.format.DecimalStyle
 import java.time.format.FormatStyle
 import java.time.temporal.TemporalAccessor
 import java.util.Calendar
@@ -58,8 +59,12 @@ object DateUtil {
         return getDateStringWithSkeletonPattern(date, "MMMM d")
     }
 
-    fun getMonthWithYearString(date: Date): String {
-        return getDateStringWithSkeletonPattern(date, "MM/yyyy")
+    fun getMonthWithYearString(date: Date, locale: Locale): String {
+        return getDateStringWithSkeletonPattern(date, "MM/yyyy", locale)
+    }
+
+    fun getMonthNameWithYearString(date: Date, locale: Locale): String {
+        return getDateStringWithSkeletonPattern(date, "MMMM yyyy", locale)
     }
 
     fun getMonthOnlyDateStringFromTimeString(dateStr: String): String {
@@ -97,6 +102,11 @@ object DateUtil {
         return getDateStringWithSkeletonPattern(localDateTime, datePattern)
     }
 
+    fun getTimeString(context: Context, localDateTime: LocalDateTime, locale: Locale): String {
+        val timePattern = if (DateFormat.is24HourFormat(context)) "HH:mm" else "hh:mm a"
+        return DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, timePattern), locale).format(localDateTime)
+    }
+
     fun getShortDayWithTimeString(dateStr: String): String {
         return getDateStringWithSkeletonPattern(iso8601DateParse(dateStr), "MMM d HH:mm")
     }
@@ -123,6 +133,12 @@ object DateUtil {
     private fun getDateStringWithSkeletonPattern(date: Date, pattern: String): String {
         return getCachedDateFormat(pattern, Locale.getDefault(), utc = false, skeleton = true)
             .format(date)
+    }
+
+    private fun getDateStringWithSkeletonPattern(date: Date, pattern: String, locale: Locale): String {
+        return DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, pattern), locale)
+            .withDecimalStyle(DecimalStyle.of(locale))
+            .format(date.toInstant().atZone(ZoneId.systemDefault()))
     }
 
     private fun getDateStringWithSkeletonPattern(temporalAccessor: TemporalAccessor, pattern: String): String {
@@ -184,5 +200,9 @@ object DateUtil {
             -1 -> firstMatchLocaleInstance.format(RelativeDateTimeFormatter.Direction.NEXT, RelativeDateTimeFormatter.AbsoluteUnit.YEAR)
             else -> firstMatchLocaleInstance.format(diffInYears.toDouble(), RelativeDateTimeFormatter.Direction.LAST, RelativeDateTimeFormatter.RelativeUnit.YEARS)
         }
+    }
+
+    fun getWeekdayMonthDayDateString(date: LocalDate, locale: Locale): String {
+        return DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "EEEE, MMMM d"), locale).format(date)
     }
 }

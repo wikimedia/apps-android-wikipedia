@@ -418,7 +418,7 @@ class HistoryFragment : Fragment(), BackPressedHandler {
     private inner class HistorySearchCallback : SearchActionModeCallback() {
         override fun onCreateActionMode(mode: ActionMode, menu: Menu): Boolean {
             actionMode = mode
-            (requireParentFragment() as MainFragment).setBottomNavVisible(false)
+            (requireParentFragment() as MainFragment).setNavigationVisible(false)
             (binding.historyList.adapter as HistoryEntryItemAdapter).hideHeader()
             return super.onCreateActionMode(mode, menu)
         }
@@ -431,7 +431,7 @@ class HistoryFragment : Fragment(), BackPressedHandler {
             super.onDestroyActionMode(mode)
             viewModel.searchQuery = ""
             actionMode = null
-            (requireParentFragment() as MainFragment).setBottomNavVisible(true)
+            (requireParentFragment() as MainFragment).setNavigationVisible(true)
         }
 
         override fun getSearchHintString(): String {

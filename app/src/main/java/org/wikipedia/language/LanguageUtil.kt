@@ -36,7 +36,7 @@ object LanguageUtil {
             val ims = imm.enabledInputMethodList
             val langTagList = mutableListOf<String>()
             for (method in ims) {
-                val submethods = imm.getEnabledInputMethodSubtypeList(method, true) ?: emptyList()
+                val submethods = imm.getEnabledInputMethodSubtypeList(method, true)
                 for (submethod in submethods) {
                     if (submethod.mode == "keyboard") {
                         var langTag = submethod.languageTag.ifEmpty { submethod.locale }
@@ -85,6 +85,12 @@ object LanguageUtil {
             "zh" -> AppLanguageLookUpTable.chineseLocaleToWikiLanguageCode(locale)
             else -> locale.language
         }
+    }
+
+    fun wikiLanguageCodeToLocale(languageCode: String): Locale {
+        return Locale
+            .forLanguageTag(WikipediaApp.instance.languageState.getBcp47LanguageCode(languageCode))
+            .takeIf { it.language.isNotEmpty() } ?: Locale.getDefault()
     }
 
     fun startsWithArticle(text: String, language: String): Boolean {

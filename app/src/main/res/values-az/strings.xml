@@ -374,6 +374,7 @@
   <string name="read_more_section">Əlaqəli məqalələr</string>
   <string name="about_article_section">Bu məqalə haqqında</string>
   <string name="menu_gallery_visit_image_page">Şəklin səhifəsinə get</string>
+  <string name="menu_fullscreen_media_visit_file_page">Fayl səhifəsinə get</string>
   <string name="gallery_error_draw_failed">Şəkil göstərilə bilmədi.</string>
   <string name="license_title">%s üçün lisenziya</string>
   <string name="gallery_menu_share">Paylaş</string>
@@ -623,13 +624,13 @@
   <string name="reading_list_remove_from_lists">Siyahılardan sil</string>
   <string name="reading_list_select_item">Seç</string>
   <string name="reading_list_confirm_remove_article_from_offline">Oflayndan sil</string>
-  <string name="reading_list_confirm_remove_article_from_offline_title" fuzzy="true">Məqalə bir neçə kolleksiyada görünür</string>
-  <string name="reading_list_confirm_remove_article_from_offline_message" fuzzy="true">%s artıq bütün kolleksiyalar üçün oflayn olaraq əlçatan olmayacaq:</string>
-  <string name="reading_lists_sync_reminder_title" fuzzy="true">Kolleksiya sinxronizasiyası aktiv edilsin?</string>
-  <string name="reading_lists_sync_reminder_text" fuzzy="true">Kolleksiyalarda saxlanılan məqalələr indi Vikipediya hesabınızla sinxronlaşdırıla bilər. &lt;a href=\"https://www.mediawiki.org/wiki/Special:MyLanguage/Wikimedia_Apps/Android_FAQ#Synced_reading_lists\"&gt;Ətraflı məlumat əldə edin&lt;/a&gt;</string>
+  <string name="reading_list_confirm_remove_article_from_offline_title">Məqalə bir neçə siyahıda görünür</string>
+  <string name="reading_list_confirm_remove_article_from_offline_message">%s artıq bütün siyahılar üçün oflayn olaraq əlçatan olmayacaq:</string>
+  <string name="reading_lists_sync_reminder_title">Siyahı sinxronizasiyası aktiv edilsin?</string>
+  <string name="reading_lists_sync_reminder_text">Siyahılarda saxlanılan məqalələr indi Vikipediya hesabınızla sinxronlaşdırıla bilər. &lt;a href=\"https://www.mediawiki.org/wiki/Special:MyLanguage/Wikimedia_Apps/Android_FAQ#Synced_reading_lists\"&gt;Ətraflı məlumat əldə edin&lt;/a&gt;</string>
   <string name="reading_lists_sync_reminder_action">Sinxronizasiyanı aktivləşdir</string>
-  <string name="reading_list_login_reminder_title" fuzzy="true">Kolleksiyaları sinxronlaşdır</string>
-  <string name="reading_lists_login_reminder_text" fuzzy="true">Kolleksiyalar indi cihazlar arasında sinxronlaşdırıla bilər. Vikipediya hesabınıza daxil olun və kolleksiyalarınızın saxlanmasına icazə verin.</string>
+  <string name="reading_list_login_reminder_title">Siyahıları sinxronlaşdır</string>
+  <string name="reading_lists_login_reminder_text">Siyahılar indi cihazlar arasında sinxronlaşdırıla bilər. Vikipediya hesabınıza daxil olun və siyahıların saxlanmasına icazə verin.</string>
   <string name="reading_lists_login_button">Daxil ol / Vikipediyaya qoşul</string>
   <string name="reading_lists_ignore_button">İndi yox</string>
   <string name="reading_lists_confirm_remote_delete_yes">Bəli</string>
@@ -638,35 +639,35 @@
   <string name="reading_list_articles_added_to_named">%1$d məqalə %2$s siyahısına əlavə edildi</string>
   <string name="reading_list_articles_moved_to_named">%1$d məqalə %2$s siyahısına köçürüldü</string>
   <string name="reading_list_delete_confirm">%s siyahısını silmək istədiyinizə əminsiniz?</string>
-  <string name="reading_list_delete_lists_confirm_dialog_title" fuzzy="true">Seçilmiş kolleksiya(lar) silinsin?</string>
-  <plurals name="reading_list_delete_lists_confirm_dialog_message" fuzzy="true">
-    <item quantity="one">%d kolleksiyanı silmək istədiyinizə əminsiniz?</item>
-    <item quantity="other">%d kolleksiyanı silmək istədiyinizə əminsiniz?</item>
+  <string name="reading_list_delete_lists_confirm_dialog_title">Seçilmiş siyahı(lar) silinsin?</string>
+  <plurals name="reading_list_delete_lists_confirm_dialog_message">
+    <item quantity="one">%d siyahını silmək istədiyinizə əminsiniz?</item>
+    <item quantity="other">%d siyahını silmək istədiyinizə əminsiniz?</item>
   </plurals>
   <string name="reading_list_preference_login_to_enable_sync_dialog_title">Sinxronizasiyanı aktivləşdirmək üçün daxil olun</string>
-  <string name="reading_list_preference_login_to_enable_sync_dialog_text" fuzzy="true">Kolleksiyalarınızın hesabınızda saxlanmasına icazə vermək üçün daxil olun.</string>
+  <string name="reading_list_preference_login_to_enable_sync_dialog_text">Siyahılarınızın hesabınızda saxlanmasına icazə vermək üçün daxil olun.</string>
   <string name="reading_list_preference_login_to_enable_sync_dialog_cancel">İmtina</string>
   <string name="reading_list_preference_login_to_enable_sync_dialog_login">Daxil ol</string>
-  <string name="reading_list_turned_sync_off_dialog_title" fuzzy="true">Kolleksiya sinxronizasiyası söndürülüb</string>
-  <string name="reading_list_turned_sync_off_dialog_text" fuzzy="true">Kolleksiya sinxronizasiyası hesabınız üçün deaktivdir və daxil olduğunuz cihazlarda saxlanmış məqalələr artıq yedəklənmir. Parametrlərdə kolleksiya sinxronizasiyasını aktiv edin.</string>
+  <string name="reading_list_turned_sync_off_dialog_title">Siyahı sinxronizasiyası söndürülüb</string>
+  <string name="reading_list_turned_sync_off_dialog_text">Siyahı sinxronizasiyası hesabınız üçün deaktivdir və daxil olduğunuz cihazlarda saxlanmış məqalələr artıq yedəklənmir. Parametrlərdə siyahı sinxronizasiyasını aktiv edin.</string>
   <string name="reading_list_turned_sync_off_dialog_ok">OK</string>
   <string name="reading_list_turned_sync_off_dialog_settings">Nizamlamalar</string>
-  <string name="reading_list_prompt_turned_sync_on_dialog_title" fuzzy="true">Kolleksiya sinxronizasiyası aktiv edilsin?</string>
-  <string name="reading_list_prompt_turned_sync_on_dialog_text" fuzzy="true">Kolleksiyalarda saxlanılan məqalələr indi Vikipediya hesabınızla sinxronlaşdırıla bilər. &lt;a href=\"#faq\"&gt;Ətraflı məlumat əldə edin&lt;/a&gt;</string>
+  <string name="reading_list_prompt_turned_sync_on_dialog_title">Siyahı sinxronizasiyası aktiv edilsin?</string>
+  <string name="reading_list_prompt_turned_sync_on_dialog_text">Siyahılarda saxlanılan məqalələr indi Vikipediya hesabınızla sinxronlaşdırıla bilər. &lt;a href=\"#faq\"&gt;Ətraflı məlumat əldə edin&lt;/a&gt;</string>
   <string name="reading_list_prompt_turned_sync_on_dialog_do_not_show">Bunu mənə bir daha göstərmə</string>
   <string name="reading_list_prompt_turned_sync_on_dialog_enable_syncing">Sinxronizasiyanı aktivləşdir</string>
   <string name="reading_list_prompt_turned_sync_on_dialog_no_thanks">Yox, təşəkkür</string>
   <string name="default_reading_list_name">Saxlanıldı</string>
-  <string name="default_reading_list_description" fuzzy="true">Saxlanan məqalələriniz üçün kolleksiya</string>
-  <string name="no_user_lists_title" fuzzy="true">Məqalələri kolleksiyalar şəklində təşkil et</string>
-  <string name="no_user_lists_msg" fuzzy="true">Səyahət ediləcək yerlər, sevimli mövzular və sair üçün kolleksiyalar yaradın</string>
+  <string name="default_reading_list_description">Saxlanan məqalələriniz üçün siyahı</string>
+  <string name="no_user_lists_title">Məqalələri siyahılar şəklində yığ</string>
+  <string name="no_user_lists_msg">Səyahət ediləcək yerlər, sevimli mövzular və sair üçün siyahılar yaradın</string>
   <string name="reading_list_saved_list_rename">%1$s (istifadəçi yaratdı)</string>
-  <string name="split_reading_list_message" fuzzy="true">Hər kolleksiyada %d məqalə limiti var. Bu limitdən çox olan mövcud kolleksiyalar bir neçə kolleksiyaya bölünüb.</string>
-  <string name="reading_list_move_article_limit_message" fuzzy="true">Bu kolleksiyaya köçürmək mümkün deyil. Siz \"%1$s\" üçün %2$d olan məqalə limitinə çatdınız.</string>
-  <string name="reading_list_article_limit_message" fuzzy="true">Bu kolleksiyaya əlavə etmək mümkün deyil. Siz \"%1$s\" üçün %2$d olan məqalə limitinə çatdınız.</string>
-  <string name="reading_lists_limit_message" fuzzy="true">Başqa kolleksiya yaratmaq mümkün deyil. Hər hesab üçün 100 olan kolleksiya limitinə çatmısınız.</string>
-  <string name="reading_lists_menu_create_list" fuzzy="true">Yeni kolleksiya yarat</string>
-  <string name="reading_lists_menu_import_list" fuzzy="true">Kolleksiyanı idxal et</string>
+  <string name="split_reading_list_message">Hər siyahıda %d məqalə limiti var. Bu limitdən çox olan mövcud siyahılar bir neçə siyahıya bölünüb.</string>
+  <string name="reading_list_move_article_limit_message">Bu siyahıya köçürmək mümkün deyil. Siz \"%1$s\" üçün %2$d olan məqalə limitinə çatdınız.</string>
+  <string name="reading_list_article_limit_message">Bu siyahıya əlavə etmək mümkün deyil. Siz \"%1$s\" üçün %2$d olan məqalə limitinə çatdınız.</string>
+  <string name="reading_lists_limit_message">Başqa siyahı yaratmaq mümkün deyil. Hər hesab üçün 100 olan kolleksiya limitinə çatmısınız.</string>
+  <string name="reading_lists_menu_create_list">Yeni siyahı yarat</string>
+  <string name="reading_lists_menu_import_list">Siyahını idxal et</string>
   <string name="reading_lists_menu_sort_by">Çeşidlə</string>
   <string name="reading_lists_refresh_sync_option">Sinxronizasiyanı yenilə</string>
   <plurals name="reading_list_article_offline_message">
@@ -677,7 +678,7 @@
     <item quantity="one">Bu məqalə artıq oflayn mövcud olmayacaq.</item>
     <item quantity="other">Bu məqalələr artıq oflayn mövcud olmayacaq.</item>
   </plurals>
-  <string name="reading_list_toast_last_sync" fuzzy="true">Kolleksiyalar sinxronlaşdırıldı</string>
+  <string name="reading_list_toast_last_sync">Siyahılar sinxronlaşdırıldı</string>
   <string name="reading_list_menu_last_sync">Son sinxronizasiya: %s</string>
   <string name="reading_list_remove_list_dialog_ok_button_text">OK</string>
   <string name="reading_list_delete_dialog_ok_button_text">OK</string>
@@ -687,31 +688,31 @@
   <string name="reading_list_download_using_mobile_data_cancel_button_text">İmtina</string>
   <string name="reading_list_split_dialog_ok_button_text">OK</string>
   <string name="reading_list_delete_lists_dialog_delete_button_text">Sil</string>
-  <string name="reading_list_activity_title" fuzzy="true">Kolleksiya: %s</string>
-  <string name="reading_list_notification_title" fuzzy="true">Kolleksiya(lar) ixrac edildi</string>
-  <string name="reading_list_notification_text" fuzzy="true">%d kolleksiya endirmələr qovluğuna \'reading_lists export.json\' olaraq ixrac edilib</string>
-  <string name="reading_list_notification_detailed_text" fuzzy="true">Kolleksiyalar \'reading_lists_export.json\' faylı olaraq ixrac edilib</string>
+  <string name="reading_list_activity_title">Siyahı: %s</string>
+  <string name="reading_list_notification_title">Siyahı(lar) ixrac edildi</string>
+  <string name="reading_list_notification_text">%d siyahı endirmələr qovluğuna \'reading_lists export.json\' olaraq ixrac edilib</string>
+  <string name="reading_list_notification_detailed_text">Siyahılar \'reading_lists_export.json\' faylı olaraq ixrac edilib</string>
   <string name="reading_lists_action_menu_export_lists">İxrac</string>
   <string name="reading_lists_import_file_picker_title">İdxal etmək üçün faylı seçin</string>
-  <string name="reading_lists_import_failure_message" fuzzy="true">Kolleksiyaların idxalı alınmadı</string>
-  <string name="reading_lists_export_select_lists_message" fuzzy="true">İxrac ediləcək kolleksiyaları seçin</string>
-  <string name="reading_lists_export_completed_message" fuzzy="true">Kolleksiya(lar) ixrac edildi</string>
-  <plurals name="reading_list_export_failed_message" fuzzy="true">
-    <item quantity="one">Kolleksiyanın ixracı uğursuz oldu</item>
-    <item quantity="other">Kolleksiyaların ixracı uğursuz oldu</item>
+  <string name="reading_lists_import_failure_message">Siyahıların idxalı alınmadı</string>
+  <string name="reading_lists_export_select_lists_message">İxrac ediləcək siyahıları seç</string>
+  <string name="reading_lists_export_completed_message">Siyahı(lar) ixrac edildi</string>
+  <plurals name="reading_list_export_failed_message">
+    <item quantity="one">Siyahının ixracı uğursuz oldu</item>
+    <item quantity="other">Siyahının ixracı uğursuz oldu</item>
   </plurals>
-  <plurals name="reading_list_import_success_message" fuzzy="true">
-    <item quantity="one">Kolleksiya idxal edildi</item>
-    <item quantity="other">Kolleksiyalar idxal edildi</item>
+  <plurals name="reading_list_import_success_message">
+    <item quantity="one">Siyahı idxal edildi</item>
+    <item quantity="other">Siyahılar idxal edildi</item>
   </plurals>
-  <string name="reading_lists_preview_header_title" fuzzy="true">Paylaşılmış kolleksiya</string>
+  <string name="reading_lists_preview_header_title">Paylaşılmış siyahı</string>
   <string name="reading_lists_preview_save_button">Yadda saxla</string>
-  <string name="reading_lists_preview_save_dialog_title" fuzzy="true">Kolleksiyanı yadda saxla</string>
-  <string name="reading_lists_preview_save_dialog_text" fuzzy="true">Kolleksiyaya ad ver və yadda saxlamaq üçün məqalələri seç.</string>
+  <string name="reading_lists_preview_save_dialog_title">Siyahını yadda saxla</string>
+  <string name="reading_lists_preview_save_dialog_text">Siyahıya ad ver və yadda saxlamaq üçün məqalələri seç.</string>
   <string name="reading_lists_preview_save_dialog_title_hint">Başlıq</string>
   <string name="reading_lists_preview_save_dialog_cancel">İmtina</string>
   <string name="reading_lists_preview_save_dialog_save">Yadda saxla</string>
-  <string name="reading_lists_preview_saved_snackbar" fuzzy="true">Kolleksiya yadda saxlandı</string>
+  <string name="reading_lists_preview_saved_snackbar">Siyahı yadda saxlandı</string>
   <string name="reading_lists_preview_saved_snackbar_action">Bax</string>
   <string name="user_option_sync_label">Nizamlamalar</string>
   <string name="notification_reverted_title">Geri qaytarılmış redaktə</string>
@@ -720,8 +721,8 @@
   <string name="notification_syncing_pause_button">Dayandır</string>
   <string name="notification_syncing_resume_button">Davam et</string>
   <string name="notification_syncing_cancel_button">İmtina</string>
-  <string name="notification_syncing_reading_list_channel_title" fuzzy="true">Kolleksiyaların sinxronlaşdırılması</string>
-  <string name="notification_syncing_reading_list_channel_description" fuzzy="true">Kolleksiyaların sinxronlaşdırılması prosesi</string>
+  <string name="notification_syncing_reading_list_channel_title">Siyahıların sinxronlaşdırılması</string>
+  <string name="notification_syncing_reading_list_channel_description">Siyahıların sinxronlaşdırılması prosesi</string>
   <string name="notification_many_unread">%d oxunmamış bildirişiniz var</string>
   <plurals name="notification_channel_name">
     <item quantity="one">Məqalə yüklənir</item>
@@ -735,17 +736,17 @@
     <item quantity="one">%1$d məqalə qalıb</item>
     <item quantity="other">%1$d məqalə qalıb</item>
   </plurals>
-  <plurals name="notification_syncing_reading_list_channel_name" fuzzy="true">
-    <item quantity="one">Kolleksiyanın sinxronlaşdırılması</item>
-    <item quantity="other">Kolleksiyaların sinxronlaşdırılması</item>
+  <plurals name="notification_syncing_reading_list_channel_name">
+    <item quantity="one">Siyahının sinxronlaşdırılması</item>
+    <item quantity="other">Siyahıların sinxronlaşdırılması</item>
   </plurals>
-  <plurals name="notification_syncing_reading_list_title" fuzzy="true">
-    <item quantity="one">%1$d kolleksiya sinxronlaşdırılır…</item>
-    <item quantity="other">%1$d kolleksiya sinxronlaşdırılır…</item>
+  <plurals name="notification_syncing_reading_list_title">
+    <item quantity="one">%1$d siyahı sinxronlaşdırılır…</item>
+    <item quantity="other">%1$d siyahı sinxronlaşdırılır…</item>
   </plurals>
-  <plurals name="notification_syncing_reading_list_description" fuzzy="true">
-    <item quantity="one">%1$d kolleksiya qalıb</item>
-    <item quantity="other">%1$d kolleksiya qalıb</item>
+  <plurals name="notification_syncing_reading_list_description">
+    <item quantity="one">%1$d siyahı qalıb</item>
+    <item quantity="other">%1$d siyahı qalıb</item>
   </plurals>
   <string name="notification_echo_channel_description">Vikipediya bildirişləri</string>
   <string name="notifications_activity_title">Bildirişlər</string>
@@ -1285,8 +1286,8 @@
   <string name="onboarding_maybe_later">Bəlkə sonra</string>
   <string name="onboarding_explore_title">Kəşf etməyin yeni yolları</string>
   <string name="onboarding_explore_text">Daim yenilənən Əsas səhifə lenti ilə Vikipediyanın dərinliklərinə enin.&lt;br/&gt; Lenti maraqlarınıza &lt;b&gt;uyğunlaşdırın&lt;/b&gt; - istər &lt;b&gt;bu gün&lt;/b&gt; tarixdə baş vermiş hadisələr haqqında öyrənmək, istərsə də &lt;b&gt;Təsadüfi&lt;/b&gt; zər atmaq.</string>
-  <string name="onboarding_reading_list_sync_title" fuzzy="true">Kolleksiyaların sinxronizasiyası</string>
-  <string name="onboarding_reading_list_sync_text_v2" fuzzy="true">Siz hətta oflayn olsanız belə, daha sonra oxumaq istədiyiniz məqalələrdən kolleksiyalar yarada bilərsiniz.&lt;br/&gt; Kolleksiyalarınızı sinxronlaşdırmaq üçün Vikipediya hesabınıza daxil olun. &lt;a href=\"#login\"&gt;Vikipediyaya qoşulun&lt;/a&gt;</string>
+  <string name="onboarding_reading_list_sync_title">Siyahıların sinxronizasiyası</string>
+  <string name="onboarding_reading_list_sync_text_v2">Siz hətta oflayn olsanız belə, daha sonra oxumaq istədiyiniz məqalələrdən ibarət siyahılar yarada bilərsiniz.&lt;br/&gt; Siyahılarınızı sinxronlaşdırmaq üçün Vikipediya hesabınıza daxil olun. &lt;a href=\"#login\"&gt;Vikipediyaya qoşulun&lt;/a&gt;</string>
   <string name="onboarding_data_privacy_title">Data və Məxfilik</string>
   <string name="onboarding_data_privacy_text">Azad bilik hərəkatında iştirak etmək üçün şəxsi məlumatlarınızı təqdim etməməli olduğunuza inanırıq. Bu proqramda toplanan istifadə məlumatları anonimdir.&lt;br/&gt;&lt;br/&gt;&lt;a href=\"#privacy\"&gt;Məxfilik siyasətimiz&lt;/a&gt; və &lt;a href=\"#termsOfUse\"&gt;istifadə şərtlərimiz&lt;/a&gt; haqqında ətraflı məlumat əldə edin.</string>
   <string name="onboarding_analytics_switch_title">İstifadə məlumatlarını göndər</string>
@@ -1619,16 +1620,16 @@
   <string name="user_contrib_filter_activity_title">Töhfələri filtrlə</string>
   <string name="action_item_view_on_map">Xəritədə bax</string>
   <string name="action_item_view_on_map_unavailable">Bu səhifə üçün coğrafi koordinatlar mövcud deyil</string>
-  <string name="shareable_reading_lists_import_dialog_title" fuzzy="true">Paylaşılmış kolleksiyanı idxal et</string>
-  <string name="shareable_reading_lists_import_dialog_content" fuzzy="true">Sizinlə paylaşılan kolleksiyanı necə adlandırmaq istəyirsiniz?</string>
+  <string name="shareable_reading_lists_import_dialog_title">Paylaşılmış siyahını idxal et</string>
+  <string name="shareable_reading_lists_import_dialog_content">Sizinlə paylaşılan siyahını necə adlandırmaq istəyirsiniz?</string>
   <string name="shareable_reading_lists_new_indicator">*yeni*</string>
-  <string name="shareable_reading_lists_new_install_dialog_title" fuzzy="true">Sizinlə kolleksiya paylaşılıb</string>
-  <string name="shareable_reading_lists_new_install_dialog_content" fuzzy="true">Sizinlə kolleksiya paylaşıldığını gördük. Tətbiqdə bu kolleksiyaya baxmaq üçün orijinal mesaja qayıdın və linkə yenidən toxunun.</string>
+  <string name="shareable_reading_lists_new_install_dialog_title">Sizinlə siyahı paylaşılıb</string>
+  <string name="shareable_reading_lists_new_install_dialog_content">Sizinlə siyahı paylaşıldığını gördük. Tətbiqdə bu siyahıya baxmaq üçün orijinal mesaja qayıdın və linkə yenidən toxunun.</string>
   <string name="shareable_reading_lists_new_install_dialog_got_it">Başa düşdüm</string>
-  <string name="shareable_reading_lists_new_imported_snackbar" fuzzy="true">Kolleksiya idxal edildi</string>
+  <string name="shareable_reading_lists_new_imported_snackbar">Siyahı idxal edildi</string>
   <string name="reading_list_share_menu_label">Paylaş…</string>
-  <string name="reading_list_share_menu_tooltip" fuzzy="true">Bu kolleksiyanı başqaları ilə paylaş</string>
-  <string name="reading_list_share_message_v2" fuzzy="true">Salam! Mən Vikipediya kolleksiyamı sizinlə bölüşmək istəyirəm:</string>
+  <string name="reading_list_share_menu_tooltip">Bu siyahını başqaları ilə paylaş</string>
+  <string name="reading_list_share_message_v2">Salam! Mən Vikipediya siyahımı sizinlə bölüşmək istəyirəm:</string>
   <string name="talk_templates_empty_message">Başlamaq üçün öz mesajlarınızı yaradın və ya &lt;a href=\"#\"&gt;nümunə mesajlardan&lt;/a&gt; istifadə edin.</string>
   <string name="talk_templates_new_message_title">Yeni mesaj</string>
   <string name="talk_templates_new_message_subject_hint">Mövzu</string>

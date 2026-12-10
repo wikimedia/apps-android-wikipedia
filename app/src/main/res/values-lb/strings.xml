@@ -243,10 +243,11 @@
   <string name="preferences_heading_data_usage">Dateverbrauch</string>
   <string name="preferences_heading_experimental">Experimentell</string>
   <string name="preference_title_sync_reading_lists_from_account">Synchronisatioun vu Lieslëschten</string>
-  <string name="preference_title_download_reading_list_articles">Artikelen vun de Lieslëschten eroflueden</string>
+  <string name="preference_title_download_reading_list_articles">Artikelen op de Lieslëschten eroflueden</string>
   <string name="preference_summary_sync_reading_lists">Synchroniséiert Lieslëschten tëscht verschiddenen Apparater, andeems Dir se an Ärem Wikipedia-Benotzerkont späichert</string>
   <string name="preference_summary_sync_reading_lists_from_account">Synchroniséiert Lieslëschten tëscht verschiddenen Apparater, andeems Dir se an Ärem Wikipedia-Benotzerkont „%s“ späichert</string>
   <string name="preference_dialog_of_turning_off_reading_list_sync_title">Synchroniséiert Lieslëschte vum „%s“ erofhuelen?</string>
+  <string name="preference_dialog_of_turning_off_reading_list_sync_text">Doduerch ginn all déi bis elo synchroniséiert Lieslëschte komplett aus dem Fernspäicher geläscht. All synchroniséiert Lëschten aus Ärem Benotzerkont „%s“ ewechhuelen?</string>
   <string name="preference_title_auto_upload_crash_reports">Crash-Rapporte schécken</string>
   <string name="preference_summary_auto_upload_crash_reports">Erlaabt der App automatesch Rapporten iwwer Crashe  engem drëtte Service-Provider ze schécken esou datt mir Äre Crash nokucke kënnen an de Feeler méi séier a méi einfach flécke kënnen.</string>
   <string name="editing_error_spamblacklist">Linken op gespaart Domainen (%s) entdeckt. Huelt se wgl. ewech a probéiert nach eng Kéier.</string>
@@ -346,7 +347,7 @@
   <string name="table_infobox">Op ee Bléck</string>
   <string name="table_other">Méi Informatiounen</string>
   <string name="table_close">Zoumaachen</string>
-  <string name="widget_name_featured_page">Liesenswäert Säit op Wikipedia</string>
+  <string name="widget_name_featured_page">Säit vum Dag op Wikipedia</string>
   <string name="widget_title_featured_page">Säit vum Dag:</string>
   <string name="widget_name_search">Op Wikipedia sichen</string>
   <string name="widget_description_search">De schnellste Wee fir d\'Wikipedia ze duerchsichen</string>
@@ -364,6 +365,7 @@
   <string name="read_more_section">Liest méi</string>
   <string name="about_article_section">Iwwer dësen Artikel</string>
   <string name="menu_gallery_visit_image_page">Op d\'Säit vum Fichier goen</string>
+  <string name="menu_fullscreen_media_visit_file_page">Op d\'Fichierssäit goen</string>
   <string name="gallery_error_draw_failed">D\'Bild konnt net gezeechent ginn.</string>
   <string name="license_title">Lizenz fir %s</string>
   <string name="gallery_menu_share">Deelen</string>
@@ -627,7 +629,7 @@
     <item quantity="one">Sidd Dir sécher, datt Dir %d Lëscht läsche wëllt?</item>
     <item quantity="other">Sidd Dir sécher, datt Dir %d Lëschte läsche wëllt?</item>
   </plurals>
-  <string name="reading_list_preference_login_to_enable_sync_dialog_title">Loggt Iech a fir d\'Synchronisatioun z\'aktivéieren</string>
+  <string name="reading_list_preference_login_to_enable_sync_dialog_title">Loggt Iech an, fir d\'Synchronisatioun z\'aktivéieren</string>
   <string name="reading_list_preference_login_to_enable_sync_dialog_text">Loggt Iech an, fir datt Är Lieslëschten an Ärem Kont gespäichert kënne ginn.</string>
   <string name="reading_list_preference_login_to_enable_sync_dialog_cancel">Ofbriechen</string>
   <string name="reading_list_preference_login_to_enable_sync_dialog_login">Aloggen</string>
@@ -677,12 +679,12 @@
   <string name="reading_list_notification_detailed_text">Lieslëschte goufen als „reading_lists_export.json“ exportéiert</string>
   <string name="reading_lists_action_menu_export_lists">Exportéieren</string>
   <string name="reading_lists_import_file_picker_title">Wielt de Fichier fir z\'importéieren</string>
-  <string name="reading_lists_import_failure_message">Beim Importéiere vun de Lieslëschten ass eppes schif gaangen</string>
+  <string name="reading_lists_import_failure_message">Beim Importéiere vun de Lieslëschten ass eppes schifgaangen</string>
   <string name="reading_lists_export_select_lists_message">Lieslëscht(e) fir z\'exportéieren auswielen</string>
   <string name="reading_lists_export_completed_message">Lieslëscht(en) exportéiert</string>
   <plurals name="reading_list_export_failed_message">
-    <item quantity="one">Den Export vun der Lieslëscht ass schif gaangen</item>
-    <item quantity="other">Den Export vu de Lieslëschten ass schif gaangen</item>
+    <item quantity="one">Den Export vun der Lieslëscht ass schifgaangen</item>
+    <item quantity="other">Den Export vu de Lieslëschten ass schifgaangen</item>
   </plurals>
   <plurals name="reading_list_import_success_message">
     <item quantity="one">Lieslëscht importéiert</item>
@@ -840,7 +842,7 @@
   <string name="menu_feed_card_dismissed">Kaart verstoppt.</string>
   <string name="menu_feed_card_edit_card_languages">D\'Sprooche vun der Kaart änneren</string>
   <string name="menu_feed_overflow_label">Méi Optiounen</string>
-  <string name="feed_featured_image_share_subject">Qualitéitsbild vu Wikimedia Commons</string>
+  <string name="feed_featured_image_share_subject">Bild vum Dag vu Wikimedia Commons</string>
   <string name="feed">Entdecken</string>
   <string name="home">Startsäit</string>
   <string name="view_static_card_icon_content_description">Kaartesymbol</string>
@@ -853,7 +855,7 @@
   <string name="view_continue_reading_card_subtitle_read_date">%s gelies</string>
   <string name="view_announcement_card_negative_action">Nee, merci</string>
   <string name="view_offline_card_text">Et ka keen Inhalt geluede ginn, wann Dir offline sidd.</string>
-  <string name="view_featured_article_card_title">Exzellenten Artikel</string>
+  <string name="view_featured_article_card_title">Artikel vum Dag</string>
   <string name="view_static_card_save_button_label">Späicheren</string>
   <string name="feed_configure_activity_title">De Feed upassen</string>
   <string name="feed_configure_menu_reset">Standard-Ausgesinn restauréieren</string>
@@ -866,6 +868,7 @@
   <string name="feed_item_type_featured_article">Artikel vum Dag op Wikipedia</string>
   <string name="feed_item_type_trending">Meeschtgekuckt Artikele vum Dag</string>
   <string name="feed_item_type_featured_image">Bild vum Dag vu Wikimedia Commons</string>
+  <string name="feed_item_type_main_page">Haaptsäit vu Wikipedia mam Contenu vum Dag</string>
   <string name="feed_item_type_randomizer">Generéiert zoufälleg Artikele fir ze liesen</string>
   <string name="feed_item_type_suggested_edits">Virschléi fir Inhalt op Wikipedia derbäizesetzen</string>
   <string name="feed_item_type_places">Artikelen an der Géigend baséiert op dem aktuelle Standuert</string>
@@ -910,7 +913,7 @@
   <string name="description_edit_anon_limit">Merci fir Ären Interessi fir Artikelbeschreiwung z\'änneren! Fir méi Ännerungen ze maache loggt Iech wgl. mat Ärem Wikipedia-Benotzerkont an.</string>
   <string name="description_edit_license_notice">Mam Ännere vun der Artikelbeschreiwung, erklären ech mech mat de &lt;a href=\"%1$s\"&gt;Benotzungskonditiounen&lt;/a&gt; averstanen an ech sinn domat averstanen, datt meng Kontributioun ënnert der &lt;a href=\"%2$s\"&gt;Creative-Commons-CC0&lt;/a&gt;-Lizenz verëffentlecht gëtt an ech dat net widderruffe kann.</string>
   <string name="description_edit_helper_text_lowercase_warning">fänkt normalerweis mat engem klenge Buschtaf un</string>
-  <string name="description_edit_voice_input_description">Sprooch Input</string>
+  <string name="description_edit_voice_input_description">Sprooch-Input</string>
   <string name="description_edit_learn_more">Méi iwwer Artikelbeschreiwunge gewuer ginn</string>
   <string name="description_edit_image_caption_learn_more">Méi iwwer Bildbeschrëftunge gewuer ginn</string>
   <string name="description_too_short">Den Text ass ze kuerz.</string>
@@ -1134,6 +1137,7 @@
   <string name="image_recommendation_reject_subtitle">Den Ofleenungsgrond ass anonym a wäert zukünfteg Bildvirschléi besser maachen.</string>
   <string name="image_recommendation_reject_not_relevant">D\'Bild ass net relevant</string>
   <string name="image_recommendation_reject_no_info">Net genuch Informatioune fir ze decidéieren</string>
+  <string name="image_recommendation_reject_offensive">Bild ass verletzend</string>
   <string name="image_recommendation_reject_low_quality">Bild huet eng niddreg Qualitéit</string>
   <string name="image_recommendation_reject_dont_know">Ech kenne mech mat dësem Theema net aus</string>
   <string name="image_recommendation_reject_other">Anerer</string>
@@ -1302,6 +1306,7 @@
     <item quantity="one">Erausgesicht Sprooch ewechhuelen?</item>
     <item quantity="other">Erausgesicht Sproochen ewechhuelen?</item>
   </plurals>
+  <string name="wikipedia_languages_remove_dialog_content">Dir wäert de Contenu vum Start-Feed a vun de Schnellsichfilteren nëmme fir d\'Wikipedia-Sproochen ugewise kréien, déi Dir iwwereggelooss hutt.</string>
   <string name="wikipedia_languages_remove_warning_dialog_title">D\'Sprooche kënnen net all ewechgeholl ginn</string>
   <string name="wikipedia_languages_remove_warning_dialog_content">Loosst op d\'mannst eng Wikipedia-Sprooch iwwreg fir Inhalter ze sichen an ze liesen.</string>
   <string name="more_language_options">méi</string>
@@ -1334,6 +1339,7 @@
   <string name="wikitext_numbered_list">Nummeréiert Lëscht</string>
   <string name="wikitext_template">Schabloun</string>
   <string name="wikitext_reference">Referenz</string>
+  <string name="wikitext_preview_link">Linkvirschau</string>
   <string name="wikitext_mention_user">E Benotzer ernimmen</string>
   <string name="insert_media_title">Medien drasetzen</string>
   <string name="insert_media_search_description">Wielt e Fichier vu Wikimedia Commons</string>
@@ -1757,6 +1763,7 @@
   <string name="places_empty_message_snackbar">Et gëtt keng Artikelen an der Géigend. Probéiert d\'Kaart ze verklengeren oder ze verréckelen.</string>
   <string name="survey_dialog_title">Hëlleft eis dës Funktioun ze verbesseren</string>
   <string name="survey_dialog_message">Sidd Dir zefridde mat dëser Funktioun?</string>
+  <string name="home_feed_survey_title">Hëlleft mat, Är Startsäit ze verbesseren</string>
   <string name="home_feed_survey_message">Sidd Dir zefridde mam „Communautéit“- a mam „Fir Iech“-Feed?</string>
   <string name="survey_dialog_option_satisfied">Zefridden</string>
   <string name="survey_dialog_option_neutral">Neutral</string>
@@ -1860,14 +1867,14 @@
   <string name="yir_article_count_supporting">Dir waart dat ganzt Joer op Entdeckungstour. All Artikel huet Äert Wëssen erweidert.</string>
   <string name="yir_article_count_empty_headline">Et gëtt Millioune vun Artikelen z\'entdecken</string>
   <string name="yir_article_count_empty_supporting">Dir wäert staunen, wat et alles op der Wikipedia ze léiere gëtt.</string>
-  <string name="yir_days_visited_headline">Souvill Deeg waart Dir am Joer %1$d op Wikipedia:</string>
+  <string name="yir_days_visited_headline">Sou vill Deeg waart Dir am Joer %1$d op Wikipedia:</string>
   <plurals name="yir_days_visited_supporting">
     <item quantity="one">Är Aktivitéit hat hiren Héichpunkt am %1$s, wou Dir op %2$d Dag gelies hutt.</item>
     <item quantity="other">Är Aktivitéit hat hiren Héichpunkt am %1$s, wou Dir op %2$d Deeg gelies hutt.</item>
   </plurals>
-  <string name="yir_minutes_read_headline">Souvill Minutten hutt Dir mat Liese verbruecht:</string>
+  <string name="yir_minutes_read_headline">Sou vill Minutten hutt Dir mat Liese verbruecht:</string>
   <string name="yir_minutes_read_supporting">%1$s D\'Zäit vergeet wéi am Fluch, wann Dir Iech an engem Theema verléiert.</string>
-  <string name="yir_reading_streak_headline">Souvill Deeg hat Är längst Liesserie:</string>
+  <string name="yir_reading_streak_headline">Sou vill Deeg hat Är längst Liesserie:</string>
   <string name="yir_reading_streak_supporting">Vum %1$s–%2$s hat Dir Äre Rhythmus fonnt, fir all Dag ze liesen.</string>
   <string name="yir_reading_streak_empty_headline">0 Liesserien… bis elo</string>
   <plurals name="yir_reading_streak_empty_supporting">
@@ -1928,8 +1935,8 @@
   <string name="yir_places_empty_headline">Är Lektür huet Iech ronderëm déi ganz Welt gefouert</string>
   <string name="yir_places_empty_supporting">Am Joer %1$d sidd Dir queesch duerch d\'Wikipedia gereest. Kuckt Iech d\'Funktioun „Plazen“ un, fir Iddien ze kréien, wou et d\'nächst Kéier higoe kann.</string>
   <plurals name="yir_saved_articles_headline">
-    <item quantity="one">Sou vill Artikelen hutt Dir fir spéider gespäichert: %1$d</item>
-    <item quantity="other">Sou vill Artikelen hutt Dir fir spéider gespäichert: %1$d</item>
+    <item quantity="one">Artikel fir spéider gespäichert: %1$d</item>
+    <item quantity="other">Artikele fir spéider gespäichert: %1$d</item>
   </plurals>
   <plurals name="yir_article_view_count">
     <item quantity="one">%1$s Opruff</item>
@@ -1938,14 +1945,14 @@
   <string name="yir_saved_articles_empty_headline">Dir hutt 0 Artikele gespäichert</string>
   <string name="yir_saved_articles_empty_supporting">Dir hutt am Moment 0 Artikele gespäichert. Sicht nom Lieszeechesymbol, wann Dir op engem Artikel sidd, fir datt Dir wat och ëmmer… méi spéit noliese kënnt.</string>
   <string name="yir_edits_headline">Ännerungen, déi Dir gemaach gutt:</string>
-  <string name="yir_edits_supporting">Ob Dir op Wikipedia, Wikimedia Commons oder Wikidata Kontributioune maacht: Merci, datt Dir Wësse vun der Mënschheet fir jidderee méi accessibel maacht.</string>
+  <string name="yir_edits_supporting">Ob Dir op Wikipedia, Wikimedia Commons oder Wikidata Kontributioune maacht: Merci, datt Dir d\'Wësse vun der Mënschheet fir jidderee méi accessibel maacht.</string>
   <string name="yir_edits_empty_headline">Dir hutt bis elo 0 Ännerunge gemaach</string>
   <string name="yir_edits_empty_supporting">Dir hutt nach keng Ännerunge gemaach, mee et ass net schwéier, et ze léieren. Elo ass eng gutt Geleeënheet, fir Deel vun der Communautéit ze ginn, déi Wikipedia opbaut.</string>
   <string name="yir_edit_views_headline">Opriff vun Ären Ännerungen:</string>
-  <string name="yir_edit_views_supporting">Am Joer %1$d hu Lieser vun der ganzer Welt d\'Ännerunge gesinn, déi Dir gemaach hutt.</string>
-  <string name="yir_most_viewed_edited_articles_headline">D\'Artikelen, déi zanter Ärer Ännerung am dackste gekuckt goufen:</string>
+  <string name="yir_edit_views_supporting">Am Joer %1$d hu Lieser op der ganzer Welt d\'Ännerunge gesinn, déi Dir gemaach hutt.</string>
+  <string name="yir_most_viewed_edited_articles_headline">Meeschtgekuckten Artikelen zanter Ärer Ännerung:</string>
   <string name="yir_contributor_thanks_headline">Merci!</string>
-  <string name="yir_contributor_thanks_supporting">Är Kontributiounen als %1$s droen dozou bäi, datt Wikipedia fräi vu Reklammen, zouverléisseg a fir jiddereen disponibel bleift. Mir kënnen Iech guer net Merci genuch soe fir Är Ënnerstëtzung vun der Wikipedia!</string>
+  <string name="yir_contributor_thanks_supporting">Är Kontributiounen als %1$s droen dozou bäi, datt Wikipedia fräi vu Reklammen, zouverléisseg a fir jiddereen disponibel bleift. Mir kënnen Iech guer net Merci genuch soe fir Är Ënnerstëtzung vu Wikipedia!</string>
   <string name="yir_non_contributor_headline">Dir sidd wichteg.</string>
   <string name="yir_non_contributor_supporting">Wikipedia existéiert dank richtege Leit wéi Iech, déi bäidroen, wat se kënnen, fir s\'um Lafen ze halen. Wa Wikipedia Iech wichteg ass, consideréiert wgl. se mat engem Don oder mat Ännerungen z\'ënnerstëtzen.</string>
   <string name="yir_community_intro_headline">Eise Joresréckbléck ass do</string>
@@ -1975,19 +1982,28 @@
   <string name="yir_community_global_reach_supporting">Wikipedia ass d\'Réckgrat vum Wëssen am Internet. Vun Schüler bis Chatbot: Jidderee léiert vun der Wikipedia.</string>
   <string name="yir_community_contribute_headline">Dir sidd wichteg.</string>
   <string name="yir_community_contribute_supporting">Wikipedia existéiert dank richtege Mënsche wéi Iech, déi bäidroen, wat se kënnen, fir se um lafen ze halen. Wa Wikipedia Iech wichteg ass, consideréiert wgl. se z\'ënnerstëtzen, andeems Dir en Don maacht oder Ännerunge bäidrot.\n\nDir sidd schonn e Contributeur? Loggt Iech an oder maacht e Benotzerkont op, fir Äert Contributeur-Symbol ze gesinn.</string>
-  <string name="yir_closing_headline">Bis zum nächsten Antauchen</string>
+  <string name="yir_closing_headline">Bis beim nächsten Antauchen</string>
   <string name="yir_closing_supporting">Ob Dir elo fir een oder fir honnert Artikele laanscht komm sidd: Merci, datt Dir mat eis op der Wikipedia entdeckt, liest a virwëtzeg bleift.</string>
   <string name="yir_closing_share_action">Highlights deelen</string>
   <string name="yir_store_discount_headline">E klenge Merci</string>
+  <plurals name="yir_store_discount_supporting">
+    <item quantity="one">Well Dir hëlleft, fir Wësse fräi ze halen, gi mir Iech eng Remise vu(n) %1$d am Wikipedia-Shop. Et ass kee Code néideg a se gëtt zum Schluss beim Bezuelen applizéiert.</item>
+    <item quantity="other">Well Dir hëlleft, fir Wësse fräi ze halen, gi mir Iech eng Remise vu(n) %1$d am Wikipedia-Shop. Et ass kee Code néideg a se gëtt zum Schluss beim Bezuelen applizéiert.</item>
+  </plurals>
   <string name="yir_store_discount_action">An de Shop</string>
   <string name="yir_games_headline">Prett fir déi nächst Erausfuerderung?</string>
   <string name="yir_games_supporting">Stellt Äert Wikipedia-Gehier mat kuerze Spiller op d\'Prouf, inspiréiert vum Wësse vun der ganzer Welt.</string>
   <string name="yir_games_action">Ufänke mat Spillen</string>
+  <string name="yir_customize_home_headline">Riicht Är Startsäit an</string>
+  <string name="yir_customize_home_supporting">Wielt déi Theemen aus, déi Iech faszinéieren, an Dir kritt Recommandatiounen, déi op Är Interessen zougeschnidde sinn.</string>
   <string name="yir_customize_home_action">Interessen upassen</string>
   <string name="yir_community_recap_headline">Eise Joresréckbléck</string>
+  <string name="yir_community_recap_supporting">Entdeckt nach eng Kéier, wéi vill d\'Welt gelies, geännert an zesummen exploréiert huet.</string>
   <string name="yir_community_recap_action">Elo entdecken</string>
   <string name="yir_quiz_headline">Wat fir eng Wikipedia sidd Dir?</string>
+  <string name="yir_quiz_supporting">Vun der Modem-Ära bis haut: Eng Rees duerch d\'Geschicht vu Wikipedia.</string>
   <string name="yir_quiz_action">Maacht de Quiz</string>
+  <string name="yir_open_tabs_headline">Zeréck bei Är oppen Tabs</string>
   <string name="yir_share_text">Hei ass mäi Wikipedia-Joresréckbléck fir %1$d aus der Wikipedia-App: %2$s</string>
   <string name="yir_feature_card_title">Wikipedia-Joresréckbléck %1$d</string>
   <string name="yir_feature_card_articles_read">Artikele gelies:</string>
@@ -2132,21 +2148,47 @@
     <item quantity="one">Wikipedia gouf %,d Mol pro Minutt geännert</item>
     <item quantity="other">Wikipedia gouf %,d Mol pro Minutt geännert</item>
   </plurals>
+  <string name="year_in_review_slide_edited_per_minute_body">Artikele gi kollaborativ geschriwwen a mat zouverléissege Source verbessert. Jidderee vun eis huet Wëssen, dat en deele kann. &lt;a href=\"%s\"&gt;Gitt gewuer, wéi Dir matmaache kënnt.&lt;/a&gt;</string>
   <plurals name="year_in_review_slide_bytes_added_headline">
     <item quantity="one">%,d Byte derbäigesat</item>
     <item quantity="other">%,d Byte derbäigesat</item>
+  </plurals>
+  <plurals name="year_in_review_slide_bytes_added_body">
+    <item quantity="one">Am Joer %1$d hu Fräiwëlleger %2$,d\n Byte op der engleschsproocheger Wikipedia bäigedroen. D\'Zomm vun all hirer gemeinsamer Aarbecht féiert zu enger zouverléisseger Wëssensressource, déi op Fakte baséiert an ëmmer besser gëtt an déi se der Welt zur Verfügung stellen.  Jidderee vun eis huet Wëssen, dat en deele kann. &lt;a href=\"%3$s\"&gt;Gitt gewuer, wéi Dir matmaache kënnt.&lt;/a&gt;</item>
+    <item quantity="other">Am Joer %1$d hu Fräiwëlleger %2$,d\n Byte op der engleschsproocheger Wikipedia bäigedroen. D\'Zomm vun all hirer gemeinsamer Aarbecht féiert zu enger zouverléisseger Wëssensressource, déi op Fakte baséiert an ëmmer besser gëtt an déi se der Welt zur Verfügung stellen.  Jidderee vun eis huet Wëssen, dat en deele kann. &lt;a href=\"%3$s\"&gt;Gitt gewuer, wéi Dir matmaache kënnt.&lt;/a&gt;</item>
   </plurals>
   <plurals name="year_in_review_slide_edited_times_headline">
     <item quantity="one">Dir hutt %s Ännerung gemaach</item>
     <item quantity="other">Dir hutt %s Ännerunge gemaach</item>
   </plurals>
+  <plurals name="year_in_review_slide_edited_times_body">
+    <item quantity="one">Merci, datt Dir ee vun de fräiwëllegen Editeure sidd, déi e wichtege Bäitrag fir Wikimedia-Projete weltwäit maachen. Fräiwëlleger wéi Dir hunn %,d Ännerung op méi wéi 300 verschiddene Sproochversioune vu Wikipedia gemaach.</item>
+    <item quantity="other">Merci, datt Dir ee vun de fräiwëllegen Editeure sidd, déi e wichtege Bäitrag fir Wikimedia-Projete weltwäit maachen. Fräiwëlleger wéi Dir hu(nn) %,d Ännerungen op méi wéi 300 verschiddene Sproochversioune vu Wikipedia gemaach.</item>
+  </plurals>
   <plurals name="year_in_review_slide_app_edited_times_headline">
     <item quantity="one">Auteuren hunn %,d Ännerung mat den offizielle Wikipedia-Appe gemaach</item>
     <item quantity="other">Auteuren hu(nn) %,d Ännerunge mat den offizielle Wikipedia-Appe gemaach</item>
   </plurals>
+  <string name="year_in_review_slide_app_edited_times_body">D\'Häerz an d\'Séil vu Wikipedia sinn eis global Communautéit vu fräiwëllege Contributeuren, Donateuren a Milliarde vu Lieser wéi Iech – all vereent am Zil, fir onbegrenzten Zougang zu zouverléissegen Informatiounen z\'erméiglechen.</string>
+  <plurals name="year_in_review_slide_english_edited_times_headline">
+    <item quantity="one">Editeuren hunn dëst Joer %,d Ännerung gemaach.</item>
+    <item quantity="other">Editeuren hunn dëst Joer %,d Ännerunge gemaach.</item>
+  </plurals>
+  <plurals name="year_in_review_slide_english_edited_times_body_first">
+    <item quantity="one">Fräiwëlleger hunn %,d Ännerung op méi wéi 300 verschiddene Sproochversioune vu Wikipedia gemaach.</item>
+    <item quantity="other">Fräiwëlleger hu(nn) %,d Ännerungen op méi wéi 300 verschiddene Sproochversioune vu Wikipedia gemaach.</item>
+  </plurals>
+  <plurals name="year_in_review_slide_english_edited_times_body_second">
+    <item quantity="one">%,d Ännerung gouf op der engleschsproocheger Wikipedia gemaach. All Dag an all Stonn schaffe Fräiwëlleger drun, fir d\'Wikipedia besser ze maachen.</item>
+    <item quantity="other">%,d Ännerunge goufen op der engleschsproocheger Wikipedia gemaach. All Dag an all Stonn schaffe Fräiwëlleger drun, fir d\'Wikipedia besser ze maachen.</item>
+  </plurals>
   <plurals name="year_in_review_slide_saved_articles_headline">
     <item quantity="one">Dir hutt %,d Artikel gespäichert</item>
     <item quantity="other">Dir hutt %,d Artikele gespäichert</item>
+  </plurals>
+  <plurals name="year_in_review_slide_saved_articles_body">
+    <item quantity="one">Ënner deenen Artikele sinn &lt;b&gt;%1$s&lt;/b&gt;, &lt;b&gt;%2$s&lt;/b&gt; a(n) &lt;b&gt;%3$s&lt;/b&gt;. Jiddwer gespäicherten Artikel spigelt Är Interessen erëm an hëlleft Iech, eng personaliséiert Wëssensdatebank op Wikipedia opzebauen.&lt;br /&gt;&lt;br /&gt;Aktiv App-Benotzer haten dëst Joer %4$,d Artikel gespäichert.</item>
+    <item quantity="other">Ënner deenen Artikele sinn &lt;b&gt;%1$s&lt;/b&gt;, &lt;b&gt;%2$s&lt;/b&gt; a(n) &lt;b&gt;%3$s&lt;/b&gt;. Jiddwer gespäicherten Artikel spigelt Är Interessen erëm an hëlleft Iech, eng personaliséiert Wëssensdatebank op Wikipedia opzebauen.&lt;br /&gt;&lt;br /&gt;Aktiv App-Benotzer haten dëst Joer %4$,d Artikele gespäichert.</item>
   </plurals>
   <plurals name="year_in_review_slide_global_saved_articles_headline">
     <item quantity="one">App-Benotzer haten %,d Artikel gespäichert</item>
@@ -2167,19 +2209,65 @@
     <item quantity="one">Mir hunn %,d Stonn mat Liese verbruecht</item>
     <item quantity="other">Mir hu(nn) %,d Stonne mat Liese verbruecht</item>
   </plurals>
+  <plurals name="year_in_review_slide_english_reading_hours_body_first">
+    <item quantity="one">D\'Leit hu geschat %,d Stonn domat verbruecht</item>
+    <item quantity="other">D\'Leit hu geschat %,d Stonnen domat verbruecht</item>
+  </plurals>
+  <plurals name="year_in_review_slide_english_reading_hours_body_second">
+    <item quantity="one">– ronn %1$,d Joer! – fir d\'Wikipedia op Englesch am Joer %2$d ze liesen. D\'Wikipedia ass prett, wann et drëms geet, fir eppes iwwer eis Welt am Wandel ze léieren, eng Wett tëscht Kolleegen ze gewannen oder d\'Froe vun enger virwëtzege Kand ze beäntweren.</item>
+    <item quantity="other"> – ronn %1$,d Joer! – fir d\'Wikipedia op Englesch am Joer %2$d ze liesen. D\'Wikipedia ass prett, wann et drëms geet, fir eppes iwwer eis Welt am Wandel ze léieren, eng Wett tëscht Kolleegen ze gewannen oder d\'Froe vun enger virwëtzege Kand ze beäntweren.</item>
+  </plurals>
+  <plurals name="year_in_review_slide_available_languages_headline">
+    <item quantity="one">Wikipedia war op méi wéi %,d Sprooch disponibel</item>
+    <item quantity="other">Wikipedia war op méi wéi %,d Sproochen disponibel</item>
+  </plurals>
   <plurals name="year_in_review_slide_available_languages_body_first">
     <item quantity="one">Wikipedia hat %,d Artikel</item>
     <item quantity="other">Wikipedia hat %,d Artikelen</item>
+  </plurals>
+  <plurals name="year_in_review_slide_available_languages_body_second">
+    <item quantity="one">op méi wéi %,d aktiver Sprooch dëst Joer. Dir gehéiert zu de Millioune Mënschen, déi hiert Wëssen erweidert a villfälteg Theemen exploréiert hunn.</item>
+    <item quantity="other">op méi wéi %,d aktive Sproochen dëst Joer. Dir gehéiert zu de Millioune Mënschen, déi hiert Wëssen erweidert a villfälteg Theemen exploréiert hunn.</item>
+  </plurals>
+  <plurals name="year_in_review_slide_spent_minutes_reading_headline_first">
+    <item quantity="one">Dir hutt %,d Minutt domat verbruecht,</item>
+    <item quantity="other">Dir hutt %,d Minutten domat verbruecht,</item>
+  </plurals>
+  <plurals name="year_in_review_slide_spent_minutes_reading_headline_second">
+    <item quantity="one">fir %1$,d Artikel am Joer %2$d ze liesen</item>
+    <item quantity="other">fir %1$,d Artikelen am Joer %2$d ze liesen</item>
+  </plurals>
+  <plurals name="year_in_review_slide_spent_minutes_reading_body_top">
+    <item quantity="one">Mir schätzen, datt Dir domat zu den Top %1$s%% vun de Wikipedia-Lieser weltwäit gehéiert. Eng Persoun liest am Duerchschnëtt %2$,d Artikel am Joer.</item>
+    <item quantity="other">Mir schätzen, datt Dir domat zu den Top %1$s%% vun de Wikipedia-Lieser weltwäit gehéiert. Eng Persoun liest am Duerchschnëtt %2$,d Artikelen am Joer.</item>
   </plurals>
   <plurals name="year_in_review_slide_spent_minutes_reading_body_global_first">
     <item quantity="one">Wikipedia hat %,d Artikel</item>
     <item quantity="other">Wikipedia hat %,d Artikelen</item>
   </plurals>
+  <plurals name="year_in_review_slide_spent_minutes_reading_body_global_second">
+    <item quantity="one">op méi wéi %,d aktiver Sprooch dëst Joer. Dir gehéiert zu de Millioune Mënschen, déi hiert Wëssen erweidert a villfälteg Theemen exploréiert hunn.</item>
+    <item quantity="other">op méi wéi %,d aktive Sproochen dëst Joer. Dir gehéiert zu de Millioune Mënschen, déi hiert Wëssen erweidert a villfälteg Theemen exploréiert hunn.</item>
+  </plurals>
+  <plurals name="year_in_review_slide_spent_minutes_reading_body_english_first">
+    <item quantity="one">D\'Leit hu geschat %,d Stonn domat verbruecht</item>
+    <item quantity="other">D\'Leit hu geschat %,d Stonnen domat verbruecht</item>
+  </plurals>
+  <plurals name="year_in_review_slide_spent_minutes_reading_body_english_second">
+    <item quantity="one">– ronn %1$,d Joer! – fir d\'Wikipedia op Englesch am Joer %2$d ze liesen.</item>
+    <item quantity="other">– ronn %1$,d Joer! – fir d\'Wikipedia op Englesch am Joer %2$d ze liesen.</item>
+  </plurals>
+  <plurals name="year_in_review_slide_viewed_articles_times_headline">
+    <item quantity="one">App-Benotzer hunn %,d Mol e Wikipedia-Artikel opgeruff.</item>
+    <item quantity="other">App-Benotzer hu(nn) %,d Mol e Wikipedia-Artikel opgeruff.</item>
+  </plurals>
+  <string name="year_in_review_slide_viewed_articles_times_body">Fir Mënschen op der ganzer Welt ass Wikipedia déi éischt Ulafstell, wann et drëms geet, fir eng Äntwert op eng Fro ze fannen, fir Informatioune fir d\'Schoul oder d\'Aarbecht nozesichen oder fir nei Saachen ze léieren.</string>
   <string name="year_in_review_reading_list_dialog_title">Är Lieslëscht fir de Joresréckbléck %d uleeën?</string>
   <string name="year_in_review_reading_list_dialog_message">De Wikipedia-Joresréckbléck leet eng Lieslëscht u mat den Artikelen, op deenen Dir %1$d am meeschten Zäit verbruecht hutt. &lt;a href=\"%2$s\"&gt;Méi gewuer ginn&lt;/a&gt;</string>
   <string name="year_in_review_reading_list_dialog_positive_button_label">Uleeën</string>
   <string name="year_in_review_reading_list_dialog_negative_button_label">Nee, merci</string>
   <string name="year_in_review_reading_list_title">Joresréckbléck fir %d</string>
+  <string name="year_in_review_reading_list_description">Erstallt fir: %1$s. Artikelen, op deenen Dir %2$d am meeschten Zäit verbruecht hutt.</string>
   <string name="year_in_review_highlights_thank_you_message">Merci, datt Dir Äert Joer mat Wikipedia verbruecht hutt.</string>
   <string name="year_in_review_highlights_looking_forward_message">Mir freeën eis op d\'nächst Joer!</string>
   <plurals name="year_in_review_highlights_logged_out_en_most_read_title">
@@ -2230,6 +2318,9 @@
   </plurals>
   <string name="year_in_review_highlights_share_button_title">Highlights deelen</string>
   <string name="year_in_review_highlights_logo_description">Wikipedia-Logo</string>
+  <string name="year_in_review_swipe_tutorial_title">Wësche fir z\'entdecken</string>
+  <string name="year_in_review_swipe_tutorial_message">Wëscht no uewen, fir duerch de Joresréckbléck ze navigéieren.</string>
+  <string name="year_in_review_illustration_credit">Illustratioune fir de Joresréckbléck vum Sharon Park fir d\'Wikimedia Foundation</string>
   <string name="recommended_reading_list_title">Entdecken</string>
   <string name="recommended_reading_list_onboarding_card_title">Entdeckt Artikelen, déi just fir Iech erausgesicht goufen</string>
   <string name="recommended_reading_list_onboarding_card_message">Är wéchentlech Lieslëscht vu Wikipedia-Artikelen, déi speziell fir Iech zesummegestallt gouf.</string>
@@ -2457,7 +2548,7 @@
   <string name="explore_feed_onboarding_curiosity_description">Wielt Theemen aus, déi Iech interesséieren, a mir wäerten Äre Feed personaliséieren.\n\nMir sammele just ganz wéineg Donnéeën, déi anonymiséiert ginn.</string>
   <string name="explore_feed_deselect_all_button_label">Auswiel ophiewen</string>
   <string name="explore_feed_potd_subtitle">Deeglech Biller op Wikimedia Commons, erausgesicht vu fräiwëllege Participanten</string>
-  <string name="explore_feed_featured_article_subtitle">Exzellent Artikelen si mat där héchstqualitativer op der Wikipedia a ginn deeglech vun Editeuren erausgesicht</string>
+  <string name="explore_feed_featured_article_subtitle">Artikele vum Dag si mat där héchstqualitativer op der Wikipedia a ginn deeglech vun Editeuren erausgesicht</string>
   <string name="explore_feed_preference_selection_screen_title">Wat wëllt Dir fir d\'éischt gesinn?</string>
   <string name="explore_feed_preference_community_content_title">Contenu vun der Communautéit</string>
   <string name="explore_feed_preference_personalized_content_title">Personaliséierten Inhalt</string>
@@ -2517,7 +2608,7 @@
   <string name="home_feed_settings_feed_configuration_interest_title">Är Interessen</string>
   <string name="home_feed_settings_feed_configuration_interest_subtitle">Ännert d\'Theemen, déi Iech interesséieren</string>
   <string name="home_feed_settings_feed_configuration_location_title">Äre Standuert</string>
-  <string name="home_feed_settings_feed_configuration_location_subtitle">Aktualiséiert Äre Standuert ënner „Plazen“ fir Artikelen an der Géigend ze gesinn</string>
+  <string name="home_feed_settings_feed_configuration_location_subtitle">Aktualiséiert Äre Standuert ënner „Plazen“, fir Artikelen an der Géigend ze gesinn</string>
   <string name="home_feed_settings_feed_configuration_empty_interest_subtitle">D\'Lëscht vun Ären Interessen ass eidel. Setzt eppes derbäi, fir dat Dir Iech interesséiert.</string>
   <string name="home_feed_settings_feed_configuration_reading_history_title">Lieshistorique</string>
   <string name="home_feed_settings_feed_configuration_reading_history_subtitle">Gitt duerch d\'Artikelen, déi Dir viru Kuerzem gelies hutt</string>
@@ -2541,8 +2632,12 @@
   <string name="read_aloud_card_audio_date">Dësen Audio gouf mat engem &lt;a href=\"https://www.mediawiki.org/wiki/Readers/Listening_to_Wikipedia/Model\"&gt;„Text to speech“-Modell&lt;/a&gt; generéiert, op Basis vum Inhalt vum Artikel %s.</string>
   <string name="read_aloud_card_audio_attribution">Dësen Audio gouf mat engem &lt;a href=\"https://www.mediawiki.org/wiki/Readers/Listening_to_Wikipedia/Model\"&gt;„Text to speech“-Modell&lt;/a&gt; generéiert.</string>
   <string name="read_aloud_lead_section_tooltip_text">Nei Beta-Funktioun: Artikelaleedunge lauschteren ënner „Fir Iech“</string>
+  <string name="read_aloud_lead_section_survey_title">Wéi wéilt Dir Wikipedia lauschteren?</string>
   <string name="read_aloud_lead_section_survey_choice1">Artikelaleedungen</string>
+  <string name="read_aloud_lead_section_survey_choice2">E puer Abschnitter aus engem Artikel</string>
   <string name="read_aloud_lead_section_survey_choice3">Ganz Artikelen</string>
+  <string name="read_aloud_lead_section_survey_choice4">Eng Rei kuerz Auszich aus verschiddenen Artikelen iwwer d\'Theema</string>
+  <string name="read_aloud_lead_section_survey_choice5">Soss:</string>
   <string name="read_aloud_lead_section_beta_label">Beta</string>
   <string name="read_aloud_lead_section_report_subject">Problem mellen – Artikelaleedunge lauschteren</string>
   <string name="read_aloud_lead_section_report_body">Ech sinn op e Problem mat der Funktioun „Artikelaleedunge lauschteren“ gestouss:\n- [Beschreift de spezifesche Problem]\n\nD\'Verhalen, dat ech gär geséich:\n- [Beschreift déi proposéiert Léisung]</string>
@@ -2597,7 +2692,7 @@
   <string name="semantic_search_entry_point_card_message">Sicht innerhalb vun Artikelen a sprangt direkt op de relevanten Textpassage</string>
   <string name="semantic_search_entry_point_card_text_button">Elo probéieren</string>
   <string name="semantic_search_info_dialog_title">Wat ass dat fir eng Funktioun?</string>
-  <string name="semantic_search_info_dialog_message">Fannt d\'Äntwerten op Är Froen innerhalb vu Wikipedia-Artikelen a sprangt direkt op de relevanten Textpassage.\n\nD\'Testpassagë stamen aus Artikelen, déi vu Mënsche recherchéiert, geschriwwen a geännert goufen, alles op Basis vu zitéierte Sourcen, déi Dir iwwerpréiwe kënnt.</string>
+  <string name="semantic_search_info_dialog_message">Verschidde Resultater enthale Passagen, déi aus Artikele stamen, déi vu Mënsche recherchéiert, geschriwwen a geännert goufen, alles op Basis vun referenzéierte Sourcen, déi Dir iwwerpréiwe kënnt.\n\nDat hei ass en Experiment, fir eis ze hëllefen, d\'Sich ze verbesseren.</string>
   <string name="semantic_search_info_dialog_button_text">Méi gewuer ginn</string>
   <string name="semantic_search_beta_label">Beta</string>
   <string name="semantic_search_no_results_message">Keng Resultater fir dës Sich</string>
@@ -2612,20 +2707,21 @@
     <item quantity="other">%d Referenzen</item>
   </plurals>
   <string name="semantic_search_results_last_updated_label">Fir d\'lescht aktualiséiert %s</string>
-  <string name="semantic_search_results_feedback_title">Hutt Dir fonnt, wouno Dir gesicht hutt?</string>
   <string name="semantic_search_results_feedback_thumb_up_content_description">Daum no uewen</string>
   <string name="semantic_search_results_feedback_thumb_down_content_description">Daum no ënnen</string>
-  <string name="semantic_search_results_feedback_input_hint">Erzielt eis méi (fakultativ)</string>
-  <string name="semantic_search_results_feedback_submit_button_text">Ofschécken</string>
   <string name="semantic_search_results_feedback_submitted_message">Merci fir Äre Feedback</string>
-  <string name="semantic_search_feedback_dialog_title">Feedback</string>
-  <string name="semantic_search_feedback_dialog_close_button_content_description">Feedback fir d\'semantesch Sich zoumaachen</string>
   <string name="preference_heading_semantic_search">Sich</string>
   <string name="preference_title_semantic_search_within_articles">An Artikele sichen</string>
-  <string name="preference_summary_semantic_search_jump_to_passage">Direkt op de relevante Passage sprangen</string>
-  <string name="semantic_search_snackbar_message">Modul verstoppt. Dir kënnt et an den Astellungen erëm siichtbar maachen</string>
-  <string name="semantic_search_snackbar_action_label">Änneren</string>
+  <string name="preference_summary_semantic_search_passages_from_articles">Verschidde Resultater enthale Passagen, déi aus Artikele stamen, déi vu Mënsche recherchéiert, geschriwwen a geännert goufen.</string>
+  <string name="semantic_search_trail_lead">Aleedung</string>
+  <string name="semantic_search_relevance_question">As dat heite Resultat relevant?</string>
+  <string name="semantic_search_learn_more_button_text">Méi gewuer ginn</string>
+  <string name="semantic_search_turn_feature_off_button_text">Funktioun ausschalten</string>
   <string name="notifications_experiment_discover_interests_title">Well Dir Iech fir %s interesséiert</string>
   <string name="notifications_experiment_discover_saved_or_history_title">Well Dir iwwer %s gelies hutt</string>
   <string name="notifications_experiment_discover_message">Mir hunn op Basis vun dësem an aneren Interessen eng Lieslëscht fir Iech ugeluecht.</string>
+  <string name="notifications_experiment_weekly_most_read_channel_title">Am meeschte gelies dës Woch</string>
+  <string name="notifications_experiment_weekly_most_read_channel_description">Notifikatioune fir d\'Artikelen, déi dës Woch am meeschte gelies goufen</string>
+  <string name="notifications_experiment_weekly_most_read_notification_title">Dës Woch am Trend 📈</string>
+  <string name="notifications_experiment_weekly_most_read_notification_description">Nr. 1 %s. Fannt eraus, wat all déi aner Leit liesen.</string>
 </resources>
