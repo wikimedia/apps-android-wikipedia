@@ -18,24 +18,25 @@ import org.wikipedia.Constants
 import org.wikipedia.R
 import org.wikipedia.WikipediaApp
 import org.wikipedia.activity.FragmentUtil.getCallback
-import org.wikipedia.analytics.ABTest
-import org.wikipedia.analytics.testkitchen.TestKitchenAdapter
 import org.wikipedia.compose.theme.BaseTheme
+import org.wikipedia.database.AppDatabase
 import org.wikipedia.dataclient.WikiSite
 import org.wikipedia.extensions.getString
 import org.wikipedia.extensions.instrument
 import org.wikipedia.extensions.setLayoutDirectionByLang
 import org.wikipedia.history.HistoryEntry
 import org.wikipedia.readinglist.LongPressMenu
-import org.wikipedia.search.semantic.SemanticSearchAbTest
-import org.wikipedia.settings.SettingsActivity
+import org.wikipedia.search.SearchResultLongPressHandler.LongPressMenuItem
+import org.wikipedia.search.interleave.InterleaveSearchAbTest
+import org.wikipedia.search.interleave.InterleaveSearchAnalytics.QUERY_MAX_LENGTH
 import org.wikipedia.util.FeedbackUtil
+import org.wikipedia.util.StringUtil
 
 class SearchResultsFragment : Fragment() {
 
     private var composeView: ComposeView? = null
     private val viewModel: SearchResultsViewModel by viewModels()
-    private val semanticSearchAbTest = SemanticSearchAbTest()
+    private val interleaveSearchAbTest = InterleaveSearchAbTest()
     val isShowing get() = composeView?.visibility == View.VISIBLE
 
     override fun onCreateView(
@@ -48,14 +49,14 @@ class SearchResultsFragment : Fragment() {
             repeatOnLifecycle(Lifecycle.State.CREATED) {
                 viewModel.searchTermForLogging.collectLatest { query ->
                     if (!query.isNullOrEmpty()) {
-                        semanticSearchAbTest.runIfEligible {
+                        interleaveSearchAbTest.runIfEligible {
                             val isFromRecentSearch = viewModel.isFromRecentSearch
                             requireActivity().instrument?.submitInteraction("init",
                                 actionSubtype = if (isFromRecentSearch) "recent_search" else null,
                                 elementId = if (isFromRecentSearch) "search_result" else null,
                                 actionContext = mapOf(
-                                    "query" to query,
-                                    "query_trunc" to (query.length > 256)
+                                    "query" to query.take(QUERY_MAX_LENGTH),
+                                    "query_trunc" to (query.length > QUERY_MAX_LENGTH)
                                 )
                             )
                         }
@@ -65,13 +66,16 @@ class SearchResultsFragment : Fragment() {
         }
         viewLifecycleOwner.lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.CREATED) {
-                viewModel.lexicalResultsForLogging.collectLatest { data ->
-                    if (data != null) {
-                        requireActivity().instrument?.submitInteraction(
-                            "show_search_result",
-                            actionContext = viewModel.getStandardEventActionContext()
-                        )
-                        submitSemanticLexicalResultEvent("impression")
+                viewModel.firstPageResultsForLogging.collect { loadedList ->
+                    submitExperimentResultsImpression(loadedList)
+                }
+            }
+        }
+        viewLifecycleOwner.lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.CREATED) {
+                viewModel.lexicalExtractsLoaded.collect { loadedExtract ->
+                    interleaveSearchAbTest.runIfEligible {
+                        viewModel.submitResearchLexicalExtractLoadedEvent(loadedExtract, searchSessionToken)
                     }
                 }
             }
@@ -86,22 +90,34 @@ class SearchResultsFragment : Fragment() {
                         modifier = Modifier.fillMaxSize(),
                         onNavigateToTitle = { result, inNewTab, position, location ->
 
-                            requireActivity().instrument?.submitInteraction("search_result_click",
-                                pageData = TestKitchenAdapter.getPageData(result.pageTitle),
-                                actionContext = viewModel.getStandardEventActionContext(result)
+                            submitExperimentResultClick(result, position)
+
+                            callback()?.navigateToTitle(
+                                item = result.pageTitle,
+                                inNewTab = inNewTab,
+                                position = position,
+                                location = location,
+                                highlightText = getHighlightText(result)
                             )
-
-                            submitSemanticLexicalResultEvent("click", result)
-
-                            callback()?.navigateToTitle(result.pageTitle, inNewTab, position, location)
                         },
                         onItemLongClick = { view, searchResult, position ->
                             val entry =
                                 HistoryEntry(searchResult.pageTitle, HistoryEntry.SOURCE_SEARCH)
                             LongPressMenu(
                                 view,
-                                callback = SearchResultLongPressHandler(callback(), position)
+                                callback = SearchResultLongPressHandler(callback(), position, getHighlightText(searchResult)) { menuItem ->
+                                    submitLongPressMenuEvent(menuItem, searchResult, position)
+                                }
                             ).show(entry)
+                        },
+                        onRelevanceClick = { result, isRelevant ->
+                            if (viewModel.rateResult(result.pageId, isRelevant)) {
+                                submitFeedbackEvent(result, isRelevant)
+                                val message = requireContext().getString(result.pageTitle, R.string.semantic_search_results_feedback_submitted_message)
+                                FeedbackUtil.makeSnackbar(requireActivity(), message)
+                                    .apply { view.setLayoutDirectionByLang(result.pageTitle.wikiSite.languageCode) }
+                                    .show()
+                            }
                         },
                         onCloseSearch = { requireActivity().finish() },
                         onRetrySearch = {
@@ -117,43 +133,13 @@ class SearchResultsFragment : Fragment() {
                         onLoading = { enabled ->
                             callback()?.onSearchProgressBar(enabled)
                         },
-                        onSemanticSearchClick = { searchTerm, isFirstUse ->
-                            semanticSearchAbTest.runIfEligible {
-                                requireActivity().instrument?.submitInteraction("click",
-                                    elementId = "enter_semantic_search"
-                                )
-                                if (isFirstUse) {
-                                    requireActivity().instrument?.submitInteraction("click",
-                                        elementId = "try_now_button"
-                                    )
-                                }
-                            }
-                            searchTerm?.let {
-                                callback()?.showSemanticSearchResultsDialog(it)
-                            }
-                        },
                         onSemanticSearchInfoClick = {
-                            semanticSearchAbTest.runIfEligible {
+                            interleaveSearchAbTest.runIfEligible {
                                 requireActivity().instrument?.submitInteraction("click",
                                     elementId = "info_button"
                                 )
                             }
                             callback()?.showSemanticSearchInfoDialog()
-                        },
-                        onSemanticSearchCloseClick = {
-                            semanticSearchAbTest.runIfEligible {
-                                requireActivity().instrument?.submitInteraction("click",
-                                    elementId = "close_semantic_button"
-                                )
-                            }
-                            val messageText = requireContext().getString(searchLanguageCode, R.string.semantic_search_snackbar_message)
-                            val actionButtonText = requireContext().getString(searchLanguageCode, R.string.semantic_search_snackbar_action_label)
-                            FeedbackUtil.makeSnackbar(requireActivity(), messageText)
-                                .setAction(actionButtonText) {
-                                    startActivity(SettingsActivity.newIntent(requireContext()))
-                                }
-                                .apply { view.setLayoutDirectionByLang(searchLanguageCode) }
-                                .show()
                         }
                     )
                 }
@@ -167,6 +153,7 @@ class SearchResultsFragment : Fragment() {
 
     fun hide() {
         composeView?.visibility = View.GONE
+        viewModel.requestScrollToTop()
     }
 
     fun startSearch(term: String?, force: Boolean, isFromRecentSearch: Boolean) {
@@ -189,29 +176,78 @@ class SearchResultsFragment : Fragment() {
         return getCallback(this, SearchResultCallback::class.java)
     }
 
-    private fun submitSemanticLexicalResultEvent(action: String, result: SearchResult? = null) {
-        semanticSearchAbTest.runIfEligible {
-            val isTreatment = semanticSearchAbTest.group == ABTest.GROUP_2
-            requireActivity().instrument?.submitInteraction(action,
+    // The experiment events describe the interleaved list when it is shown, and the standard list otherwise.
+    private fun submitExperimentResultsImpression(loadedList: SearchResultsViewModel.LoadedResultsList) {
+        interleaveSearchAbTest.runIfEligible {
+            requireActivity().instrument?.submitInteraction("impression",
                 elementId = "search_result",
-                actionSubtype = "lexical_result",
-                actionContext = if (isTreatment) viewModel.getSemanticEventActionContext(result) else viewModel.getStandardEventActionContext(result)
+                actionContext = loadedList.resultsActionContext
+            )
+            viewModel.submitResearchResultsEvent(loadedList, searchSessionToken)
+        }
+    }
+
+    private fun submitExperimentResultClick(result: SearchResult, index: Int, actionSubtype: String? = null) {
+        interleaveSearchAbTest.runIfEligible {
+            val position = viewModel.getExperimentPosition(result, index)
+            requireActivity().instrument?.submitInteraction("click",
+                actionSubtype = actionSubtype,
+                elementId = "search_result",
+                actionContext = viewModel.getExperimentResultActionContext(result, position)
+            )
+            viewModel.submitResearchClickEvent(result, position, searchSessionToken)
+        }
+    }
+
+    // Semantic results open scrolled to the matched passage, however the result is opened.
+    private fun getHighlightText(result: SearchResult): String? {
+        return if (result.type == SearchResult.SearchResultType.SEMANTIC)
+            StringUtil.extractStringFromStyle("searchmatch", result.snippet) else null
+    }
+
+    private fun submitLongPressMenuEvent(menuItem: LongPressMenuItem, result: SearchResult, index: Int) {
+        when (menuItem) {
+            LongPressMenuItem.OPEN -> submitExperimentResultClick(result, index, "feature_menu_open")
+            LongPressMenuItem.OPEN_IN_NEW_TAB -> submitExperimentResultClick(result, index, "feature_menu_new_tab")
+            LongPressMenuItem.SAVE -> submitSaveMenuClick(result)
+            LongPressMenuItem.SHARE -> submitFeatureMenuClick("article_share")
+            LongPressMenuItem.COPY_LINK -> submitFeatureMenuClick("article_copy_link")
+        }
+    }
+
+    // The menu has one save entry, which reads "Saved" when the article is already in a reading list.
+    private fun submitSaveMenuClick(result: SearchResult) {
+        viewLifecycleOwner.lifecycleScope.launch {
+            val isArticleSaved = AppDatabase.instance.readingListPageDao().findPageInAnyList(result.pageTitle) != null
+            submitFeatureMenuClick(if (isArticleSaved) "article_unsave" else "article_save")
+        }
+    }
+
+    private fun submitFeatureMenuClick(elementId: String) {
+        interleaveSearchAbTest.runIfEligible {
+            requireActivity().instrument?.submitInteraction("click",
+                actionSubtype = "feature_menu",
+                elementId = elementId
             )
         }
     }
 
+    private fun submitFeedbackEvent(result: SearchResult, isRelevant: Boolean) {
+        interleaveSearchAbTest.runIfEligible {
+            val position = viewModel.getExperimentPosition(result)
+            requireActivity().instrument?.submitInteraction("click",
+                actionSubtype = "search_feedback",
+                elementId = "feedback_submit",
+                actionContext = viewModel.getExperimentResultActionContext(result, position, mapOf("score" to if (isRelevant) 1 else 0))
+            )
+        }
+    }
+
+    // Shared with the TestKitchen search funnel, so the research events can be joined to it.
+    private val searchSessionToken get() = requireActivity().instrument?.funnel?.token.orEmpty()
+
     fun setInvokeSource(invokeSource: Constants.InvokeSource) {
         viewModel.invokeSource = invokeSource
-    }
-
-    fun setSemanticSearchId(searchId: String) {
-        viewModel.lastXSearchIdSemantic = searchId
-    }
-
-    val isSemanticSearchFeedbackShown get() = viewModel.isSemanticSearchFeedbackShown
-
-    fun onSemanticSearchFeedbackShown() {
-        viewModel.isSemanticSearchFeedbackShown = true
     }
 
     private val searchLanguageCode

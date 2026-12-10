@@ -913,7 +913,7 @@
   <string name="description_edit_anon_limit">Merci fir Ären Interessi fir Artikelbeschreiwung z\'änneren! Fir méi Ännerungen ze maache loggt Iech wgl. mat Ärem Wikipedia-Benotzerkont an.</string>
   <string name="description_edit_license_notice">Mam Ännere vun der Artikelbeschreiwung, erklären ech mech mat de &lt;a href=\"%1$s\"&gt;Benotzungskonditiounen&lt;/a&gt; averstanen an ech sinn domat averstanen, datt meng Kontributioun ënnert der &lt;a href=\"%2$s\"&gt;Creative-Commons-CC0&lt;/a&gt;-Lizenz verëffentlecht gëtt an ech dat net widderruffe kann.</string>
   <string name="description_edit_helper_text_lowercase_warning">fänkt normalerweis mat engem klenge Buschtaf un</string>
-  <string name="description_edit_voice_input_description">Sprooch Input</string>
+  <string name="description_edit_voice_input_description">Sprooch-Input</string>
   <string name="description_edit_learn_more">Méi iwwer Artikelbeschreiwunge gewuer ginn</string>
   <string name="description_edit_image_caption_learn_more">Méi iwwer Bildbeschrëftunge gewuer ginn</string>
   <string name="description_too_short">Den Text ass ze kuerz.</string>
@@ -2608,7 +2608,7 @@
   <string name="home_feed_settings_feed_configuration_interest_title">Är Interessen</string>
   <string name="home_feed_settings_feed_configuration_interest_subtitle">Ännert d\'Theemen, déi Iech interesséieren</string>
   <string name="home_feed_settings_feed_configuration_location_title">Äre Standuert</string>
-  <string name="home_feed_settings_feed_configuration_location_subtitle">Aktualiséiert Äre Standuert ënner „Plazen“ fir Artikelen an der Géigend ze gesinn</string>
+  <string name="home_feed_settings_feed_configuration_location_subtitle">Aktualiséiert Äre Standuert ënner „Plazen“, fir Artikelen an der Géigend ze gesinn</string>
   <string name="home_feed_settings_feed_configuration_empty_interest_subtitle">D\'Lëscht vun Ären Interessen ass eidel. Setzt eppes derbäi, fir dat Dir Iech interesséiert.</string>
   <string name="home_feed_settings_feed_configuration_reading_history_title">Lieshistorique</string>
   <string name="home_feed_settings_feed_configuration_reading_history_subtitle">Gitt duerch d\'Artikelen, déi Dir viru Kuerzem gelies hutt</string>
@@ -2707,19 +2707,12 @@
     <item quantity="other">%d Referenzen</item>
   </plurals>
   <string name="semantic_search_results_last_updated_label">Fir d\'lescht aktualiséiert %s</string>
-  <string name="semantic_search_results_feedback_title">Hutt Dir fonnt, wouno Dir gesicht hutt?</string>
   <string name="semantic_search_results_feedback_thumb_up_content_description">Daum no uewen</string>
   <string name="semantic_search_results_feedback_thumb_down_content_description">Daum no ënnen</string>
-  <string name="semantic_search_results_feedback_input_hint">Erzielt eis méi (fakultativ)</string>
-  <string name="semantic_search_results_feedback_submit_button_text">Ofschécken</string>
   <string name="semantic_search_results_feedback_submitted_message">Merci fir Äre Feedback</string>
-  <string name="semantic_search_feedback_dialog_title">Feedback</string>
-  <string name="semantic_search_feedback_dialog_close_button_content_description">Feedback fir d\'semantesch Sich zoumaachen</string>
   <string name="preference_heading_semantic_search">Sich</string>
   <string name="preference_title_semantic_search_within_articles">An Artikele sichen</string>
   <string name="preference_summary_semantic_search_passages_from_articles">Verschidde Resultater enthale Passagen, déi aus Artikele stamen, déi vu Mënsche recherchéiert, geschriwwen a geännert goufen.</string>
-  <string name="semantic_search_snackbar_message">Modul verstoppt. Dir kënnt et an den Astellungen erëm siichtbar maachen</string>
-  <string name="semantic_search_snackbar_action_label">Änneren</string>
   <string name="semantic_search_trail_lead">Aleedung</string>
   <string name="semantic_search_relevance_question">As dat heite Resultat relevant?</string>
   <string name="semantic_search_learn_more_button_text">Méi gewuer ginn</string>

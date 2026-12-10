@@ -506,12 +506,12 @@
   <string name="article_menu_bar_save_button">خوندي کول</string>
   <string name="article_menu_bar_language_button">ژبه</string>
   <string name="article_menu_bar_search_button">پلټل</string>
-  <string name="article_menu_bar_theme_button">شاليد</string>
+  <string name="article_menu_bar_theme_button">پوښۍ</string>
   <string name="article_menu_bar_contents_button">منځپانگې</string>
   <string name="article_header_edit_hint">سمول…</string>
   <string name="article_header_edit_description">ليکنې څرگنداوی سمول</string>
   <string name="article_header_edit_lead_section">پېژندون سمول</string>
-  <string name="color_theme_select">شاليد</string>
+  <string name="color_theme_select">پوښۍ</string>
   <string name="color_theme_light">روښانه</string>
   <string name="color_theme_dark">تياره</string>
   <string name="color_theme_black">تور</string>
@@ -2774,19 +2774,12 @@
     <item quantity="other">%d سرچينې</item>
   </plurals>
   <string name="semantic_search_results_last_updated_label">وروستۍ هممهالېدنه %s</string>
-  <string name="semantic_search_results_feedback_title">هغه څه مو وموندل چې په لټه کې يې واست؟</string>
   <string name="semantic_search_results_feedback_thumb_up_content_description">ملاتړ گوته</string>
   <string name="semantic_search_results_feedback_thumb_down_content_description">نه ملاتړ گوته</string>
-  <string name="semantic_search_results_feedback_input_hint">نور راته وواياست (اختياري)</string>
-  <string name="semantic_search_results_feedback_submit_button_text">سپارل</string>
   <string name="semantic_search_results_feedback_submitted_message">له غبرگون مو مننه</string>
-  <string name="semantic_search_feedback_dialog_title">غبرگون</string>
-  <string name="semantic_search_feedback_dialog_close_button_content_description">د ماناپوهنيزه لټون غبرگون وتړئ</string>
   <string name="preference_heading_semantic_search">پلټل</string>
   <string name="preference_title_semantic_search_within_articles">د ليکنونه دننه يې وپلټئ</string>
   <string name="preference_summary_semantic_search_passages_from_articles">ځينې پايلې په خپل ځان کې د ليکنو هغه برخې لري چې د خلکو له‌خوا څېړل شوې، ليکل شوې او سمې شوې دي.</string>
-  <string name="semantic_search_snackbar_message">چلنوال پټ شوی. تاسو کولی شئ دا د اوڼنو له لارې بيا ښکاره کړئ</string>
-  <string name="semantic_search_snackbar_action_label">بدلول</string>
   <string name="semantic_search_trail_lead">سريزه</string>
   <string name="semantic_search_relevance_question">ايا دا لټون سره تړاو لري؟</string>
   <string name="semantic_search_learn_more_button_text">نور مالومات</string>
