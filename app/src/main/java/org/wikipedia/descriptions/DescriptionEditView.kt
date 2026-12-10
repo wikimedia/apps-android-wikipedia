@@ -31,6 +31,7 @@ import org.wikipedia.dataclient.liftwing.LanguagePrediction
 import org.wikipedia.dataclient.liftwing.LiftWingModelService
 import org.wikipedia.extensions.coroutineScope
 import org.wikipedia.extensions.setLayoutDirectionByLang
+import org.wikipedia.language.AppLanguageLookUpTable
 import org.wikipedia.language.LanguageUtil
 import org.wikipedia.page.PageTitle
 import org.wikipedia.settings.Prefs
@@ -124,7 +125,12 @@ class DescriptionEditView(context: Context, attrs: AttributeSet?) : LinearLayout
                 ).let { response ->
                     val threshold = 0.75f
                     if (response.score > threshold) {
-                        onLanguageDetectionSuccess(listOf(response.wikiCode))
+                        val languageCodes = if (response.wikiCode == AppLanguageLookUpTable.NORWEGIAN_LEGACY_LANGUAGE_CODE) {
+                            listOf(AppLanguageLookUpTable.NORWEGIAN_LEGACY_LANGUAGE_CODE, AppLanguageLookUpTable.NORWEGIAN_BOKMAL_LANGUAGE_CODE)
+                        } else {
+                            listOf(response.wikiCode)
+                        }
+                        onLanguageDetectionSuccess(languageCodes)
                     }
                 }
             }
