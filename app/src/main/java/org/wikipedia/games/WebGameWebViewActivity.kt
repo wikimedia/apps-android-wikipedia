@@ -16,15 +16,19 @@ import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.activity.OnBackPressedCallback
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.graphics.ColorUtils
 import androidx.core.net.toUri
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -106,10 +110,13 @@ class WebGameWebViewActivity : BaseActivity() {
 
         setContent {
             BaseTheme {
+                // The background fills the area behind the system bars, and the game itself
+                // is kept within the insets, since the page is not aware of them.
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
                         .background(androidx.compose.ui.graphics.Color(gameBackgroundColor))
+                        .safeDrawingPadding()
                 ) {
                     if (loadState.value != LoadState.FAILED) {
                         key(webViewGeneration.intValue) {
@@ -242,9 +249,17 @@ class WebGameWebViewActivity : BaseActivity() {
     private val gameBackgroundColor: Int
         get() = webGame.backgroundColor(WikipediaApp.instance.currentTheme.isDark)
 
+    /**
+     * Makes the system bars transparent over the game's background color, with icons that
+     * contrast with it. Where the OS can't draw dark icons, the bars take the game's dark color.
+     */
     private fun applyGameBackgroundColor() {
-        setStatusBarColor(gameBackgroundColor)
-        setNavigationBarColor(gameBackgroundColor)
+        val barStyle = if (ColorUtils.calculateLuminance(gameBackgroundColor) > 0.5) {
+            SystemBarStyle.light(android.graphics.Color.TRANSPARENT, webGame.darkBackgroundColor)
+        } else {
+            SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+        }
+        enableEdgeToEdge(statusBarStyle = barStyle, navigationBarStyle = barStyle)
     }
 
     /** Reports sign-in changes while the game is open, so it can unlock without a reload. */
