@@ -1,6 +1,7 @@
 package org.wikipedia.readinglist
 
 import android.content.Context
+import android.content.DialogInterface
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
@@ -684,18 +685,20 @@ class ReadingListFragment : Fragment(), MenuProvider, ReadingListItemActionsDial
         update()
     }
 
+    private fun peekSelectedPages(): List<ReadingListPage> {
+        return readingList?.let {
+            displayedLists.filterIsInstance<ReadingListPage>()
+                .filter { it.selected }
+        } ?: emptyList()
+    }
+
     /**
      * CAUTION: This returns the selected pages AND automatically marks them as unselected.
      * Make sure to call this getter once, and operate only on the returned list.
+     * Use [peekSelectedPages] to keep the selection intact.
      */
     private val selectedPages: List<ReadingListPage>
-        get() {
-            return readingList?.let {
-                displayedLists.filterIsInstance<ReadingListPage>()
-                    .filter { it.selected }
-                    .onEach { it.selected = false }
-            } ?: emptyList()
-        }
+        get() = peekSelectedPages().onEach { it.selected = false }
 
     private fun deleteSelectedPages() {
         readingList?.let {
@@ -704,22 +707,22 @@ class ReadingListFragment : Fragment(), MenuProvider, ReadingListItemActionsDial
     }
 
     private fun addSelectedPagesToList() {
-        val pages = selectedPages
+        val pages = peekSelectedPages()
         if (pages.isNotEmpty()) {
             val titles = pages.map { ReadingListPage.toPageTitle(it) }
             ExclusiveBottomSheetPresenter.show(childFragmentManager,
-                    AddToReadingListDialog.newInstance(titles, InvokeSource.READING_LIST_ACTIVITY))
-            update()
+                    AddToReadingListDialog.newInstance(titles, InvokeSource.READING_LIST_ACTIVITY,
+                        DialogInterface.OnDismissListener { finishActionMode() }))
         }
     }
 
     private fun moveSelectedPagesToList() {
-        val pages = selectedPages
+        val pages = peekSelectedPages()
         if (pages.isNotEmpty()) {
             val titles = pages.map { ReadingListPage.toPageTitle(it) }
             ExclusiveBottomSheetPresenter.show(childFragmentManager,
-                    MoveToReadingListDialog.newInstance(readingListId, titles, InvokeSource.READING_LIST_ACTIVITY))
-            update()
+                    MoveToReadingListDialog.newInstance(readingListId, titles, InvokeSource.READING_LIST_ACTIVITY,
+                        listener = DialogInterface.OnDismissListener { finishActionMode() }))
         }
     }
 
@@ -1201,12 +1204,10 @@ class ReadingListFragment : Fragment(), MenuProvider, ReadingListItemActionsDial
                 }
                 R.id.menu_add_to_another_list -> {
                     addSelectedPagesToList()
-                    finishActionMode()
                     return true
                 }
                 R.id.menu_move_to_another_list -> {
                     moveSelectedPagesToList()
-                    finishActionMode()
                     return true
                 }
                 else -> return false
