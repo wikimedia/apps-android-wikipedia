@@ -393,6 +393,7 @@ class LoginActivity : BaseActivity() {
         const val SOURCE_ACTIVITY_TAB = "activity_tab"
         const val SOURCE_YEAR_IN_REVIEW = "yir"
         const val SOURCE_ON_THIS_DAY_GAME_RESULT = "on_this_day_game_result"
+        const val SOURCE_WEB_GAMES = "web_games"
         const val SOURCE_READING_CHALLENGE = "widget_challenge"
         const val SOURCE_ENCOURAGE = "encourage"
 

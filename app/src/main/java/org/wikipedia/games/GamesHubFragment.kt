@@ -1,6 +1,5 @@
 package org.wikipedia.games
 
-import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -63,8 +62,8 @@ class GamesHubFragment : Fragment() {
                     val activity = requireActivity()
                     val languageList = WikipediaApp.instance.languageState.appLanguageCodes
                     val transition = rememberInfiniteTransition()
+                    val webGame = viewModel.webGame.collectAsState().value
                     BaseTheme {
-                        // TODO: Add WikiRun game
                         GamesHubScreen(
                             viewModel = viewModel,
                             onThisDayGameUiState = viewModel.onThisDayGameUiState.collectAsState().value,
@@ -81,8 +80,9 @@ class GamesHubFragment : Fragment() {
                                     )
                                 )
                             },
-                            onPlayWikiRun = {
-                                startActivity(Intent(activity, WikiRunActivity::class.java))
+                            webGame = webGame,
+                            onPlayWebGame = { webGame ->
+                                startActivity(WebGameWebViewActivity.newIntent(activity, webGame))
                             },
                             onShowArchive = {
                                 onThisDayGameArchiveCalendarHelper.show()

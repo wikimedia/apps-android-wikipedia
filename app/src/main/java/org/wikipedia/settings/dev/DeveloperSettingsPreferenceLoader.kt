@@ -22,6 +22,7 @@ import org.wikipedia.donate.donationreminder.DonationReminderAbTest
 import org.wikipedia.donate.donationreminder.DonationReminderConfig
 import org.wikipedia.feed.personalization.homepreference.HomePreferenceType
 import org.wikipedia.feed.readaloud.ReadAloudLeadSectionABTest
+import org.wikipedia.games.WebGame
 import org.wikipedia.games.onthisday.OnThisDayGameNotificationManager
 import org.wikipedia.games.onthisday.OnThisDayGameNotificationState
 import org.wikipedia.history.HistoryEntry
@@ -336,6 +337,13 @@ internal class DeveloperSettingsPreferenceLoader(fragment: PreferenceFragmentCom
                 }
                 true
             }
+        }
+
+        (findPreference(R.string.preference_key_web_games_game_override) as ListPreference).apply {
+            val games = WebGame.entries
+            entries = (listOf("None") +
+                games.map { activity.getString(it.titleRes) }).toTypedArray()
+            entryValues = (listOf("") + games.map { it.name }).toTypedArray()
         }
 
         addABTestPreferences()

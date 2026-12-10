@@ -1948,7 +1948,11 @@
 
     <!-- Games Hub -->
     <string name="games_hub_activity_title">Games</string>
-    <string name="wikirun_game_title">WikiRun</string>
+    <string name="games_hub_web_game_wikirun_game_title">WikiRun</string>
+    <string name="games_hub_web_game_world_of_wikipedia_game_title">World of Wikipedia</string>
+    <string name="games_hub_web_game_error_title">Something went wrong</string>
+    <string name="games_hub_web_game_error_message">The game could not load. Check your connection and try again.</string>
+    <string name="games_hub_web_game_error_close">Close</string>
     <string name="games_hub_activity_games_unavailable_message">No games available in this language yet! Games leverage content created by volunteer editors for each language\'s Wikipedia.</string>
     <string name="games_hub_activity_games_unavailable_message_learn_more_action">Learn more</string>
     <string name="games_hub_activity_overflow_view_game_stats">View game stats</string>

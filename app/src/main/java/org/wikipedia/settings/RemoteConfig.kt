@@ -59,7 +59,9 @@ object RemoteConfig {
         val readAloudLeadSectionEnabled: Boolean? = null,
         val notificationsExperimentEnabledv1: Boolean? = null,
         val notificationsExperimentLanguagesv1: List<String>? = null,
-        val yirMinAppVersion: Int? = null
+        val yirMinAppVersion: Int? = null,
+        val webGamesEnabled: Boolean? = null,
+        val webGamesMinVersionCode: Int? = null
     )
 
     @Suppress("unused")

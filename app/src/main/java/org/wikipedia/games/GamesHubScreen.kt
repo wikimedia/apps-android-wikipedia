@@ -66,7 +66,8 @@ fun GamesHubScreen(
     onThisDayGameUiState: UiState<List<OnThisDayCardGameState>>,
     onThisDayGameArchiveCalendarHelper: OnThisDayGameArchiveCalendarHelper,
     onPlay: (LocalDate, OnThisDayGameAction) -> Unit,
-    onPlayWikiRun: () -> Unit,
+    webGame: WebGame?,
+    onPlayWebGame: (WebGame) -> Unit,
     onShowArchive: () -> Unit,
     onShowDisabledMessage: (String) -> Unit,
     languageList: List<String>,
@@ -138,22 +139,24 @@ fun GamesHubScreen(
                         .fillMaxWidth()
                         .padding(vertical = 8.dp)
                 ) {
-                    item {
-                        FilledTonalButton(
-                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                            colors = ButtonDefaults.filledTonalButtonColors(
-                                containerColor = WikipediaTheme.colors.backgroundColor,
-                                contentColor = WikipediaTheme.colors.progressiveColor
-                            ),
-                            onClick = onPlayWikiRun
-                        ) {
-                            Text(
-                                text = stringResource(R.string.wikirun_game_title),
-                                style = MaterialTheme.typography.bodyLarge.copy(
-                                    fontWeight = FontWeight.Medium
+                    if (webGame != null) {
+                        item {
+                            FilledTonalButton(
+                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                                colors = ButtonDefaults.filledTonalButtonColors(
+                                    containerColor = WikipediaTheme.colors.backgroundColor,
+                                    contentColor = WikipediaTheme.colors.progressiveColor
                                 ),
-                                textAlign = TextAlign.Center
-                            )
+                                onClick = { onPlayWebGame(webGame) }
+                            ) {
+                                Text(
+                                    text = stringResource(webGame.titleRes),
+                                    style = MaterialTheme.typography.bodyLarge.copy(
+                                        fontWeight = FontWeight.Medium
+                                    ),
+                                    textAlign = TextAlign.Center
+                                )
+                            }
                         }
                     }
                     items(WikiGames.entries.size) { index ->
