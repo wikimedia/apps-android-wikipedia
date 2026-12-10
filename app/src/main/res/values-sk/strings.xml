@@ -3046,17 +3046,9 @@
     <item quantity="other">%d citácií</item>
   </plurals>
   <string name="semantic_search_results_last_updated_label">Naposledy aktualizované %s</string>
-  <string name="semantic_search_results_feedback_title">Našli ste, čo ste hľadali?</string>
   <string name="semantic_search_results_feedback_thumb_up_content_description">Palec hore</string>
   <string name="semantic_search_results_feedback_thumb_down_content_description">Palec dole</string>
-  <string name="semantic_search_results_feedback_input_hint">Povedzte nám viac (nepovinné)</string>
-  <string name="semantic_search_results_feedback_submit_button_text">Odoslať</string>
   <string name="semantic_search_results_feedback_submitted_message">Ďakujeme za spätnú väzbu</string>
-  <string name="semantic_search_feedback_dialog_title">Spätná väzba</string>
-  <string name="semantic_search_feedback_dialog_close_button_content_description">Zatvoriť spätnú väzbu k sémantickému vyhľadávaniu</string>
   <string name="preference_heading_semantic_search">Vyhľadávanie</string>
   <string name="preference_title_semantic_search_within_articles">Vyhľadávať v článkoch</string>
-  <string name="preference_summary_semantic_search_jump_to_passage">Prejsť priamo na relevantnú pasáž</string>
-  <string name="semantic_search_snackbar_message">Modul je skrytý. Znova ho môžete zobraziť v Nastaveniach</string>
-  <string name="semantic_search_snackbar_action_label">Upraviť</string>
 </resources>

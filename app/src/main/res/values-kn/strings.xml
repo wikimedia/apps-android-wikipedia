@@ -166,11 +166,11 @@
   <string name="reset_password_button">ಉಳಿಸಿ ಮತ್ತು ಲಾಗ್ ಇನ್ ಆಗಿ</string>
   <string name="preference_title_logout">ಲಾಗ್ ಔಟ್</string>
   <string name="toast_logout_complete">ನಿರ್ಗಮನ</string>
-  <string name="logout_dialog_cancel_button_text">ರದ್ದು ಮಾಡು</string>
+  <string name="logout_dialog_cancel_button_text">ರದ್ದುಮಾಡಿ</string>
   <string name="logged_out_in_background_title">ಲಾಗ್ ಔಟ್ ಆಯಿತು</string>
   <string name="logged_out_in_background_dialog">ನಿಮ್ಮನ್ನು ವಿಕಿಪೀಡಿಯದಿಂದ ಲಾಗ್ ಔಟ್ ಮಾಡಲಾಯಿತು. ಇನ್ನೊಮ್ಮೆ ಲಾಗ್ ಇನ್ ಆಗಲು ಬಯಸುವಿರಾ?</string>
   <string name="logged_out_in_background_login">ಲಾಗ್ ಇನ್</string>
-  <string name="logged_out_in_background_cancel">ರದ್ದು ಮಾಡು</string>
+  <string name="logged_out_in_background_cancel">ರದ್ದುಮಾಡಿ</string>
   <string name="account_vanish_request_title">ಖಾತೆ ಅಳಿಸಿ</string>
   <string name="account_vanish_request_confirm_title">ಖಾತೆ ಅಳಿಸುವಿಕೆಯ ಎಚ್ಚರಿಕೆ</string>
   <string name="account_vanish_request_confirm">ಅಳಿಸುವುದು &lt;b&gt;ಕೊನೆಯ ಉಪಾಯವಾಗಿದೆ&lt;/b&gt; ಮತ್ತು &lt;b&gt;ನೀವು ಸಂಪಾದನೆಯನ್ನು ಶಾಶ್ವತವಾಗಿ ನಿಲ್ಲಿಸಲು ಮತ್ತು ಸಾಧ್ಯವಾದಷ್ಟು ನಿಮ್ಮ ಹಿಂದಿನ ಸಂಪಾದನೆಗಳನ್ನು ಮರೆಮಾಡಲು ಬಯಸಿದಾಗ ಮಾತ್ರ ಬಳಸಬೇಕು&lt;/b&gt;. &lt;br/&gt;ವಿಕಿಪೀಡಿಯಾದಲ್ಲಿ ಖಾತೆಯನ್ನು ಅಳಿಸುವುದನ್ನು ನಿಮ್ಮ ಖಾತೆಯ ಹೆಸರನ್ನು ಬದಲಾಯಿಸುವ ಮೂಲಕ ಮಾಡಲಾಗುತ್ತದೆ,&lt;br/&gt; ಆದ್ದರಿಂದ ಖಾತೆಯನ್ನು ಅಳಿಸುವ ಪ್ರಕ್ರಿಯೆಯಲ್ಲಿ ನಿಮ್ಮ ಕೊಡುಗೆಗಳನ್ನು ಇತರರು ಗುರುತಿಸುವುದಿಲ್ಲ. &lt;b&gt;ಅಳಿಸುವಿಕೆಯು ಸಂಪೂರ್ಣ ಅನಾಮಧೇಯತೆಯನ್ನು ಖಾತರಿಪಡಿಸುವುದಿಲ್ಲ ಅಥವಾ ಯೋಜನೆಗಳಿಗೆ ಕೊಡುಗೆಗಳನ್ನು ತೆಗೆದುಹಾಕುವುದಿಲ್ಲ&lt;/b&gt; .</string>
@@ -353,7 +353,7 @@
   <string name="reading_lists_confirm_remote_delete_no">ಇಲ್ಲ</string>
   <string name="reading_list_articles_added_to_named">%1$d ಲೇಖನಗಳನ್ನು %2$s ಗೆ ಸೇರಿಸಲಾಯಿತು</string>
   <string name="reading_list_articles_moved_to_named">%1$d ಲೇಖನಗಳನ್ನು %2$s ಗೆ ಸ್ಥಳಾಂತರಿಸಲಾಯಿತು</string>
-  <string name="reading_list_preference_login_to_enable_sync_dialog_cancel">ರದ್ದು ಮಾಡು</string>
+  <string name="reading_list_preference_login_to_enable_sync_dialog_cancel">ರದ್ದುಮಾಡಿ</string>
   <string name="reading_list_preference_login_to_enable_sync_dialog_login">ಲಾಗ್ ಇನ್</string>
   <string name="reading_list_turned_sync_off_dialog_ok">ಸರಿ</string>
   <string name="reading_list_turned_sync_off_dialog_settings">ವ್ಯವಸ್ಥೆಗಳು</string>
@@ -363,13 +363,13 @@
   <string name="reading_lists_menu_sort_by">ಇದರಂತೆ ವಿಂಗಡಿಸು</string>
   <string name="reading_list_remove_list_dialog_ok_button_text">ಸರಿ</string>
   <string name="reading_list_delete_dialog_ok_button_text">ಸರಿ</string>
-  <string name="reading_list_remove_from_list_dialog_cancel_button_text">ರದ್ದು ಮಾಡು</string>
-  <string name="reading_list_delete_dialog_cancel_button_text">ರದ್ದು ಮಾಡು</string>
-  <string name="reading_list_remove_from_offline_cancel_button_text">ರದ್ದು ಮಾಡು</string>
-  <string name="reading_list_download_using_mobile_data_cancel_button_text">ರದ್ದು ಮಾಡು</string>
+  <string name="reading_list_remove_from_list_dialog_cancel_button_text">ರದ್ದುಮಾಡಿ</string>
+  <string name="reading_list_delete_dialog_cancel_button_text">ರದ್ದುಮಾಡಿ</string>
+  <string name="reading_list_remove_from_offline_cancel_button_text">ರದ್ದುಮಾಡಿ</string>
+  <string name="reading_list_download_using_mobile_data_cancel_button_text">ರದ್ದುಮಾಡಿ</string>
   <string name="reading_list_split_dialog_ok_button_text">ಸರಿ</string>
   <string name="user_option_sync_label">ಪ್ರಾಶಸ್ತ್ಯಗಳು</string>
-  <string name="notification_syncing_cancel_button">ರದ್ದು ಮಾಡು</string>
+  <string name="notification_syncing_cancel_button">ರದ್ದುಮಾಡಿ</string>
   <string name="notification_echo_channel_description">ವಿಕಿಪೀಡಿಯ ಅಧಿಸೂಚನೆಗಳು</string>
   <string name="notifications_activity_title">ಅಧಿಸೂಚನೆಗಳು</string>
   <string name="notifications_poll_enable_negative">ಈಗ ಅಲ್ಲ</string>
@@ -394,9 +394,9 @@
   <string name="view_continue_reading_card_subtitle_today">ಇಂದು</string>
   <string name="view_static_card_save_button_label">ಉಳಿಸಿ</string>
   <string name="customize_lang_selection_dialog_ok_button_text">ಸರಿ</string>
-  <string name="customize_lang_selection_dialog_cancel_button_text">ರದ್ದು ಮಾಡು</string>
+  <string name="customize_lang_selection_dialog_cancel_button_text">ರದ್ದುಮಾಡಿ</string>
   <string name="feed_lang_selection_dialog_ok_button_text">ಸರಿ</string>
-  <string name="feed_lang_selection_dialog_cancel_button_text">ರದ್ದು ಮಾಡು</string>
+  <string name="feed_lang_selection_dialog_cancel_button_text">ರದ್ದುಮಾಡಿ</string>
   <string name="tabs_activity_title">ಟ್ಯಾಬ್‌ಗಳು</string>
   <string name="description_edit_article_description_label">ಲೇಖನ</string>
   <string name="description_edit_save">ಪ್ರಕಟಿಸಿ</string>
@@ -521,6 +521,7 @@
   <string name="talk_new_topic">ಹೊಸ ವಿಷಯ</string>
   <string name="talk_page_empty">ಈ ಚರ್ಚೆ ಪುಟ ಖಾಲಿಯಾಗಿದೆ.</string>
   <string name="talk_add_reply">ಉತ್ತರಿಸಿ</string>
+  <string name="thank_dialog_negative_button_text">ರದ್ದುಮಾಡಿ</string>
   <string name="revision_undo_title">ಈ ಸಂಪಾದನೆಯನ್ನು ರದ್ದುಗೊಳಿಸಲು ನೀವು ಖಚಿತವಾಗಿ ಬಯಸುವಿರಾ?</string>
   <string name="revision_undo_message">ರದ್ದುಗೊಳಿಸುವುದು ಎಂದರೆ ಒಂದು ಅಥವಾ ಹೆಚ್ಚಿನ ಸಂಪಾದನೆಗಳ ಪರಿಣಾಮಗಳನ್ನು ಹಿಂತಿರುಗಿಸುವುದು.</string>
   <string name="revision_undo_summary_hint">ಸಾರಾಂಶ (ಐಚ್ಛಿಕ)</string>
@@ -530,4 +531,5 @@
   <string name="email_report_image_recommendations_subject">ಸಂಚಿಕೆ ವರದಿ - ಚಿತ್ರ ಶಿಫಾರಸುಗಳ ವೈಶಿಷ್ಟ್ಯ</string>
   <string name="email_report_patroller_tasks_subject">ಸಂಚಿಕೆ ವರದಿ- ಪೆಟ್ರೋಲ್ ವೈಶಿಷ್ಟ್ಯವನ್ನು ಸಂಪಾದಿಸಿ</string>
   <string name="donation_campaign_maybe_later_snackbar">ನಾಳೆ ಮತ್ತೊಮ್ಮೆ ನಿಮಗೆ ನೆನಪಿಸುತ್ತೇವೆ.</string>
+  <string name="semantic_search_learn_more_button_text">ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ</string>
 </resources>

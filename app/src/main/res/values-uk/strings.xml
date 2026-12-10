@@ -410,6 +410,7 @@
   <string name="read_more_section">Пов\'язані сторінки</string>
   <string name="about_article_section">Про цю статтю</string>
   <string name="menu_gallery_visit_image_page">Перейти на сторінку файлу</string>
+  <string name="menu_fullscreen_media_visit_file_page">Перейти на сторінку файлу</string>
   <string name="gallery_error_draw_failed">Не вдалось відтворити зображення.</string>
   <string name="license_title">Ліцензія для %s</string>
   <string name="gallery_menu_share">Поділитися</string>
@@ -2079,7 +2080,7 @@
   <string name="yir_minutes_read_headline">Загальна кількість хвилин, витрачених на читання:</string>
   <string name="yir_minutes_read_supporting">%1$s Час летить, коли ви падаєте у кролячу нору.</string>
   <string name="yir_reading_streak_headline">Дні вашої найдовшої серії читання:</string>
-  <string name="yir_reading_streak_supporting">З %1$s–%2$s ви справді поринули у щоденне читання.</string>
+  <string name="yir_reading_streak_supporting">%1$s–%2$s ви справді поринули у щоденне читання.</string>
   <string name="yir_reading_streak_empty_headline">0 серій читання… поки що</string>
   <plurals name="yir_reading_streak_empty_supporting">
     <item quantity="one">Це не серія, поки ви не робите це %1$d день поспіль. Чому б не спробувати зараз?</item>
@@ -2178,7 +2179,7 @@
   <string name="yir_edit_views_supporting">У %1$d читачі з усього світу побачили внесені вами зміни.</string>
   <string name="yir_most_viewed_edited_articles_headline">Статті, які переглядалися найчастіше з моменту вашого редагування:</string>
   <string name="yir_contributor_thanks_headline">Дякуємо!</string>
-  <string name="yir_contributor_thanks_supporting">Як %1$s, ви робите внесок, завдяки якому Вікіпедію залишається вільною від реклами, надійною та доступною для всіх. Ми безмежно вдячні вам за підтримку Вікіпедії!</string>
+  <string name="yir_contributor_thanks_supporting">Ваш внесок як %1$s допомагає зберігати Вікіпедію вільною від реклами, надійною та доступною для всіх. Ми безмежно вдячні вам за підтримку Вікіпедії!</string>
   <string name="yir_non_contributor_headline">Ви маєте значення.</string>
   <string name="yir_non_contributor_supporting">Вікіпедія існує завдяки таким людям, як ви, які роблять свій внесок у її процвітання. Якщо Вікіпедія цінна для вас, будь ласка, подумайте про її підтримку, зробивши пожертву або відредагувавши її.</string>
   <string name="yir_community_intro_headline">Наш огляд року вже тут</string>
@@ -3033,7 +3034,7 @@
   <string name="semantic_search_entry_point_card_message">Шукайте у статтях та одразу переходьте до відповідного абзацу</string>
   <string name="semantic_search_entry_point_card_text_button">Спробувати зараз</string>
   <string name="semantic_search_info_dialog_title">Що це за функція?</string>
-  <string name="semantic_search_info_dialog_message" fuzzy="true">Знаходьте відповіді на свої запитання у статтях Вікіпедії та одразу переходьте до відповідного уривку. \n\nУривки взяті зі статей, які люди досліджували, писали та редагували, кожен з яких підкріплений посиланнями на джерела, які ви можете перевірити.</string>
+  <string name="semantic_search_info_dialog_message">Деякі результати містять уривки взяті зі статей, які люди досліджували, писали та редагували, кожен з яких підкріплений посиланнями на джерела, які ви можете перевірити.\n\nЦе експеримент, який допоможе нам покращити пошук.</string>
   <string name="semantic_search_info_dialog_button_text">Дізнатися більше</string>
   <string name="semantic_search_info_btn_content_description">Кнопка значка інформації про семантичний пошук</string>
   <string name="semantic_search_close_btn_content_description">Кнопка вимкнення та закриття семантичного пошуку</string>
@@ -3054,19 +3055,16 @@
     <item quantity="other">%d приміток</item>
   </plurals>
   <string name="semantic_search_results_last_updated_label">Останнє оновлення %s</string>
-  <string name="semantic_search_results_feedback_title">Вам вдалося знайти те, що ви шукали?</string>
   <string name="semantic_search_results_feedback_thumb_up_content_description">Палець вгору</string>
   <string name="semantic_search_results_feedback_thumb_down_content_description">Палець донизу</string>
-  <string name="semantic_search_results_feedback_input_hint">Розкажіть нам більше (необов\'язково)</string>
-  <string name="semantic_search_results_feedback_submit_button_text">Надіслати</string>
   <string name="semantic_search_results_feedback_submitted_message">Дякуємо за ваш відгук</string>
-  <string name="semantic_search_feedback_dialog_title">Зворотний зв\'язок</string>
-  <string name="semantic_search_feedback_dialog_close_button_content_description">Закрити відгук про семантичний пошук</string>
   <string name="preference_heading_semantic_search">Пошук</string>
   <string name="preference_title_semantic_search_within_articles">Пошук у статтях</string>
-  <string name="preference_summary_semantic_search_jump_to_passage">Переходьте безпосередньо до відповідного уривку</string>
-  <string name="semantic_search_snackbar_message">Модуль приховано. Ви можете зробити його знову видимим у налаштуваннях.</string>
-  <string name="semantic_search_snackbar_action_label">Змінити</string>
+  <string name="preference_summary_semantic_search_passages_from_articles">Деякі результати включають абзаци зі статей, які люди досліджували, писали і редагували.</string>
+  <string name="semantic_search_trail_lead">Вступ</string>
+  <string name="semantic_search_relevance_question">Чи цей результат релевантний?</string>
+  <string name="semantic_search_learn_more_button_text">Дізнатися більше</string>
+  <string name="semantic_search_turn_feature_off_button_text">Вимкнути функцію</string>
   <string name="notifications_experiment_discover_interests_title">Оскільки вас цікавить %s</string>
   <string name="notifications_experiment_discover_saved_or_history_title">Оскільки ви читали: %s</string>
   <string name="notifications_experiment_discover_message">Ми створили для вас новий список читання на основі цього та інших інтересів.</string>

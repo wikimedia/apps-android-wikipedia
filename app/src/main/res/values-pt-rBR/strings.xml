@@ -2812,19 +2812,11 @@
     <item quantity="other">%d referências</item>
   </plurals>
   <string name="semantic_search_results_last_updated_label">Última atualização %s</string>
-  <string name="semantic_search_results_feedback_title">Encontrou o que estava procurando?</string>
   <string name="semantic_search_results_feedback_thumb_up_content_description">Curtir</string>
   <string name="semantic_search_results_feedback_thumb_down_content_description">Não curti</string>
-  <string name="semantic_search_results_feedback_input_hint">Conte-nos mais (opcional)</string>
-  <string name="semantic_search_results_feedback_submit_button_text">Enviar</string>
   <string name="semantic_search_results_feedback_submitted_message">Agradecemos os seus comentários</string>
-  <string name="semantic_search_feedback_dialog_title">Comentários</string>
-  <string name="semantic_search_feedback_dialog_close_button_content_description">Fechar os comentários sobre a pesquisa semântica</string>
   <string name="preference_heading_semantic_search">Pesquisar</string>
   <string name="preference_title_semantic_search_within_articles">Pesquisar nos artigos</string>
-  <string name="preference_summary_semantic_search_jump_to_passage">Ir direto para a passagem relevante</string>
-  <string name="semantic_search_snackbar_message">Módulo oculto. Você pode torná-lo visível novamente nas Configurações</string>
-  <string name="semantic_search_snackbar_action_label">Modificar</string>
   <string name="notifications_experiment_discover_interests_title">Porque você tem interesse em %s</string>
   <string name="notifications_experiment_discover_saved_or_history_title">Porque você leu sobre %s</string>
   <string name="notifications_experiment_discover_message">Criamos uma nova lista de leitura para você com base nesse e em outros interesses.</string>

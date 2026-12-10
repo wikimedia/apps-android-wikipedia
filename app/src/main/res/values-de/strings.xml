@@ -2819,19 +2819,11 @@
     <item quantity="other">%d Einzelnachweise</item>
   </plurals>
   <string name="semantic_search_results_last_updated_label">Zuletzt aktualisiert: %s</string>
-  <string name="semantic_search_results_feedback_title">Hast du gefunden, wonach du gesucht hast?</string>
   <string name="semantic_search_results_feedback_thumb_up_content_description">Daumen hoch</string>
   <string name="semantic_search_results_feedback_thumb_down_content_description">Daumen runter</string>
-  <string name="semantic_search_results_feedback_input_hint">Erzähl uns mehr (optional)</string>
-  <string name="semantic_search_results_feedback_submit_button_text">Absenden</string>
   <string name="semantic_search_results_feedback_submitted_message">Danke für dein Feedback</string>
-  <string name="semantic_search_feedback_dialog_title">Feedback</string>
-  <string name="semantic_search_feedback_dialog_close_button_content_description">Feedback zur Suche in Artikeln schließen</string>
   <string name="preference_heading_semantic_search">Suche</string>
   <string name="preference_title_semantic_search_within_articles">In Artikeln suchen</string>
-  <string name="preference_summary_semantic_search_jump_to_passage">Direkt zur passenden Textstelle springen</string>
-  <string name="semantic_search_snackbar_message">Modul ausgeblendet. Du kannst es in den Einstellungen wieder einblenden</string>
-  <string name="semantic_search_snackbar_action_label">Ändern</string>
   <string name="notifications_experiment_discover_interests_title">Weil du dich für %s interessierst</string>
   <string name="notifications_experiment_discover_saved_or_history_title">Weil du über %s gelesen hast</string>
   <string name="notifications_experiment_discover_message">Wir haben auf Grundlage dieses und weiterer Interessen eine neue Leseliste für dich erstellt.</string>
