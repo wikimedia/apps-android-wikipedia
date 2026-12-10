@@ -31,7 +31,10 @@ enum class InterleaveState(val logValue: String) {
     LEXICAL_ONLY_ERROR("lexical_only_error"),
     LEXICAL_ONLY_RATE_LIMITED("lexical_only_rate_limited"),
     SEMANTIC_ONLY("semantic_only"),
-    NONE("none")
+    SEMANTIC_ONLY_ERROR("semantic_only_error"),
+    NONE("none"),
+    // Both searches failed, so the list is empty and the reader sees the error.
+    ERROR("error")
 }
 
 enum class SemanticSearchFailure(val logValue: String, val lexicalOnlyState: InterleaveState) {

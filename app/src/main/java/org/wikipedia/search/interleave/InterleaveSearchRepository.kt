@@ -78,10 +78,6 @@ class InterleaveSearchRepository(
         val semanticSearchResult = semanticSearch.await()
 
         val lexicalError = lexicalSearch.exceptionOrNull()
-        if (lexicalError != null && semanticSearchResult?.isSuccess != true) {
-            throw lexicalError
-        }
-
         val lexicalResults = lexicalSearch.getOrNull()
         val semanticResults = semanticSearchResult?.getOrNull()
         val interleaveResult = SearchResultsInterleaver.merge(
@@ -92,12 +88,13 @@ class InterleaveSearchRepository(
         ) { it.pageId.toLong() }
         val semanticFailure = semanticFailureOf(semanticSearchResult)
 
-        InterleaveListInfo(
+        val listInfo = InterleaveListInfo(
             listId = UUID.randomUUID().toString(),
             searchTerm = searchTerm,
             languageCode = languageCode,
             listLength = listLength,
             interleaveState = interleaveStateOf(
+                lexicalFailed = lexicalError != null,
                 hasLexicalResults = !lexicalResults?.results.isNullOrEmpty(),
                 hasSemanticResults = !semanticResults?.results.isNullOrEmpty(),
                 semanticFailure = semanticFailure
@@ -108,6 +105,10 @@ class InterleaveSearchRepository(
             xSearchIdFullText = lexicalResults?.xSearchIdFullText,
             xSearchIdSemantic = semanticResults?.xSearchIdSemantic
         )
+        if (lexicalError != null && semanticFailure != null) {
+            throw InterleaveSearchFailedException(listInfo, lexicalError)
+        }
+        listInfo
     }
 
     private fun semanticFailureOf(semanticSearchResult: Result<StandardSearchResults>?): SemanticSearchFailure? {
@@ -124,8 +125,14 @@ class InterleaveSearchRepository(
                 (error as? MwException)?.error?.key == MW_ERROR_RATE_LIMITED
     }
 
-    private fun interleaveStateOf(hasLexicalResults: Boolean, hasSemanticResults: Boolean, semanticFailure: SemanticSearchFailure?): InterleaveState {
+    private fun interleaveStateOf(
+        lexicalFailed: Boolean,
+        hasLexicalResults: Boolean,
+        hasSemanticResults: Boolean,
+        semanticFailure: SemanticSearchFailure?
+    ): InterleaveState {
         return when {
+            lexicalFailed -> if (semanticFailure != null) InterleaveState.ERROR else InterleaveState.SEMANTIC_ONLY_ERROR
             semanticFailure != null -> if (hasLexicalResults) semanticFailure.lexicalOnlyState else InterleaveState.LEXICAL_ONLY_EMPTY
             !hasLexicalResults && !hasSemanticResults -> InterleaveState.NONE
             !hasLexicalResults -> InterleaveState.SEMANTIC_ONLY

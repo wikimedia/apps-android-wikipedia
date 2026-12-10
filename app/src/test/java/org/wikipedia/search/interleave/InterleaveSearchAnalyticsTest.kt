@@ -139,12 +139,13 @@ class InterleaveSearchAnalyticsTest {
         assertEquals("120", json.string("time_to_display_results"))
 
         val actionData = actionDataOf(event)
-        assertEquals(setOf("list_id", "query", "query_trunc", "coin_flips", "seed", "results"), actionData.keys)
+        assertEquals(setOf("list_id", "query", "query_trunc", "coin_flips", "seed", "interleave_state", "results"), actionData.keys)
         assertEquals("list-1", actionData.string("list_id"))
         assertEquals("tour", actionData.string("query"))
         assertEquals("false", actionData.string("query_trunc"))
         assertEquals("S", actionData.string("coin_flips"))
         assertEquals("0", actionData.string("seed"))
+        assertEquals("full", actionData.string("interleave_state"))
 
         val results = resultsOf(event)
         assertEquals(
@@ -161,6 +162,26 @@ class InterleaveSearchAnalyticsTest {
             ),
             results[1].mapValues { it.value.jsonPrimitive.content }
         )
+    }
+
+    @Test
+    fun testResearchResultsEventOfBothSearchesFailingHasAnEmptyErrorList() {
+        val errorListInfo = listInfo.copy(
+            interleaveState = InterleaveState.ERROR,
+            semanticFailure = SemanticSearchFailure.ERROR,
+            interleaveResult = SearchResultsInterleaver.merge(emptyList<SearchResult>(), emptyList(), listLength = 10, seed = SEMANTIC_FIRST_SEED) { it.pageId.toLong() },
+            xSearchIdPrefix = null,
+            xSearchIdFullText = null,
+            xSearchIdSemantic = null
+        )
+
+        val event = researchResultsEvent(errorListInfo)
+
+        assertEquals("0", encode(event).string("number_of_results"))
+        val actionData = actionDataOf(event)
+        assertEquals("error", actionData.string("interleave_state"))
+        assertEquals("", actionData.string("coin_flips"))
+        assertTrue(resultsOf(event).isEmpty())
     }
 
     @Test

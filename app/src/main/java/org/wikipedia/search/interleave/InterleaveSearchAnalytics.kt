@@ -73,6 +73,7 @@ object InterleaveSearchAnalytics {
             putQuery(listInfo.searchTerm)
             put("coin_flips", interleaveResult.coinFlipsLog)
             put("seed", interleaveResult.seedLog)
+            put("interleave_state", listInfo.interleaveState.logValue)
             putJsonArray("results") {
                 interleaveResult.slots.forEach { slot ->
                     addJsonObject { putResultData(listInfo, withLoadedLeadText(slot.item)) }
