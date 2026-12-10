@@ -292,6 +292,8 @@ class LoginActivity : BaseActivity() {
         if (uiPromptResult == null && captchaResult == null && hCaptchaToken == null) {
             loginClient.login(lifecycleScope, WikipediaApp.instance.wikiSite, username, password, cb = loginCallback)
         } else {
+            // Note about the "continuation" field:
+            // It should be set to true only when coming back from a 2FA workflow, NOT from captcha.
             loginClient.login(lifecycleScope, WikipediaApp.instance.wikiSite, username, password, token = firstStepToken,
                 captchaId = if (captchaResult != null) captchaHandler.captchaId() else null,
                 captchaWord = if (hCaptchaToken != null) hCaptchaToken else if (captchaResult != null) captchaHandler.captchaWord() else null,
