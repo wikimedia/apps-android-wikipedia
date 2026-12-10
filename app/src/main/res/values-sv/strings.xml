@@ -1957,8 +1957,8 @@
   <string name="yir_community_contribute_headline">Du spelar roll.</string>
   <string name="yir_store_discount_headline">Ett litet tack</string>
   <plurals name="yir_store_discount_supporting">
-    <item quantity="one">Eftersom du hjälper till att hålla kunskap gratis ger vi dig %1$d% % rabatt i Wikipedia-butiken. Ingen kod behövs, då den tillämpas i kassan.</item>
-    <item quantity="other">Eftersom du hjälper till att hålla kunskap gratis ger vi dig %1$d% % rabatt i Wikipedia-butiken. Ingen kod behövs, då den tillämpas i kassan.</item>
+    <item quantity="one">Eftersom du hjälper till att hålla kunskap gratis ger vi dig %1$d %% rabatt i Wikipedia-butiken. Ingen kod behövs, då den tillämpas i kassan.</item>
+    <item quantity="other">Eftersom du hjälper till att hålla kunskap gratis ger vi dig %1$d %% rabatt i Wikipedia-butiken. Ingen kod behövs, då den tillämpas i kassan.</item>
   </plurals>
   <string name="yir_store_discount_action">Besök butiken</string>
   <string name="yir_games_headline">Redo för en ny utmaning?</string>
