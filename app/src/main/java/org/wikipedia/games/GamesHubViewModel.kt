@@ -9,10 +9,12 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import org.wikipedia.R
 import org.wikipedia.WikipediaApp
 import org.wikipedia.dataclient.WikiSite
 import org.wikipedia.feed.wikigames.OnThisDayCardGameState
 import org.wikipedia.games.onthisday.OnThisDayGameProvider
+import org.wikipedia.settings.Prefs
 import org.wikipedia.util.UiState
 import java.time.LocalDate
 
@@ -20,13 +22,28 @@ class GamesHubViewModel : ViewModel() {
     private val _onThisDayGameUiState = MutableStateFlow<UiState<List<OnThisDayCardGameState>>>(UiState.Loading)
     val onThisDayGameUiState: StateFlow<UiState<List<OnThisDayCardGameState>>> = _onThisDayGameUiState.asStateFlow()
 
+    private val _webGame = MutableStateFlow(currentWebGame())
+    val webGame: StateFlow<WebGame?> = _webGame.asStateFlow()
+
     var selectedLanguage: String = WikipediaApp.instance.languageState.appLanguageCodes.first {
         WikiGames.WHICH_CAME_FIRST.isLangSupported(it)
     }
 
     init {
+        viewModelScope.launch {
+            Prefs.observeKeys(
+                R.string.preference_key_remote_config,
+                R.string.preference_key_web_games_enabled_override,
+                R.string.preference_key_web_games_game_override
+            ).collect {
+                _webGame.value = currentWebGame()
+            }
+        }
         loadOnThisDayGamesPreviews(selectedLanguage)
     }
+
+    private fun currentWebGame(): WebGame? =
+        if (WebGamesAvailability.isEnabled) Prefs.webGamesGameOverride else null
 
     fun loadOnThisDayGamesPreviews(langCode: String) {
         viewModelScope.launch(CoroutineExceptionHandler { _, throwable ->

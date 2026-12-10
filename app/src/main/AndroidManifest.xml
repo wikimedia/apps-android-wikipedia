@@ -369,6 +369,11 @@
             android:name=".games.GamesHubActivity"/>
 
         <activity
+            android:name=".games.WebGameWebViewActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
+
+        <activity
             android:name=".readinglist.recommended.RecommendedReadingListOnboardingActivity"/>
 
         <activity

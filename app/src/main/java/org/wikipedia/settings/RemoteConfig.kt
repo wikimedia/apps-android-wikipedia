@@ -63,7 +63,9 @@ object RemoteConfig {
         val notificationsExperimentLanguagesv1: List<String>? = null,
         val notificationsExperimentEnabledv2: Boolean? = null,
         val notificationsExperimentLanguagesv2: List<String>? = null,
-        val yirMinAppVersion: Int? = null
+        val yirMinAppVersion: Int? = null,
+        val webGamesEnabled: Boolean? = null,
+        val webGamesMinVersionCode: Int? = null
     )
 
     @Suppress("unused")
