@@ -2792,7 +2792,7 @@
   <string name="semantic_search_trail_lead">Intro</string>
   <string name="semantic_search_relevance_question">Er dette resultat relevant?</string>
   <string name="semantic_search_learn_more_button_text">Lær mere</string>
-  <string name="semantic_search_turn_feature_off_button_text">Sluk funktion</string>
+  <string name="semantic_search_turn_feature_off_button_text">Slå funktionen fra</string>
   <string name="notifications_experiment_discover_interests_title">Fordi du er interesseret i %s</string>
   <string name="notifications_experiment_discover_saved_or_history_title">Fordi du læste om %s</string>
   <string name="notifications_experiment_discover_message">Vi har lavet en ny læseliste til dig baseret på dette og andre interesser.</string>
