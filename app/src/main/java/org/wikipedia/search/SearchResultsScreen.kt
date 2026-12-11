@@ -367,7 +367,7 @@ fun SearchResultPageItem(
         !pageTitle.thumbUrl.isNullOrEmpty()
 
     val boldenTitle = remember(pageTitle.displayText, searchTerm) {
-        pageTitle.displayText.toAnnotatedStringWithBoldQuery(searchTerm)
+        pageTitle.displayText.toAnnotatedStringWithBoldQuery(searchTerm?.trim())
     }
 
     Box {
