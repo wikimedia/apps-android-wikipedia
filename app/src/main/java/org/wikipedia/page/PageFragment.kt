@@ -5,6 +5,7 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
+import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Bundle
 import android.view.ActionMode
@@ -403,6 +404,19 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
 
             override val linkHandler get() = this@PageFragment.linkHandler
 
+            override fun onPageStarted(view: WebView, url: String, favicon: Bitmap?) {
+                super.onPageStarted(view, url, favicon)
+                if (isAdded) {
+                    leadImagesHandler.onPageNavigationStarted()
+                }
+            }
+
+            override fun onPageCommitVisible(view: WebView, url: String) {
+                if (isAdded) {
+                    leadImagesHandler.onPageContentVisible()
+                }
+            }
+
             override fun onPageFinished(view: WebView, url: String) {
                 bridge.evaluateImmediate("(function() { return (typeof pcs !== 'undefined'); })();") { pcsExists ->
                     if (!isAdded) {
@@ -461,6 +475,7 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
         }
         updateProgressBar(false)
         webView.visibility = View.VISIBLE
+        leadImagesHandler.onPageContentVisible()
         bridge.evaluate(JavaScriptActionHandler.getRevision()) { value ->
             if (!isAdded || value == null || value == "null") {
                 return@evaluate
@@ -1078,6 +1093,7 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
         pageRefreshed = isRefresh
         references = null
         revision = 0
+        leadImagesHandler.onPageLoadStarted()
         pageFragmentLoadState.load(pushBackStack)
         scrollTriggerListener.stagedScrollY = stagedScrollY
     }
