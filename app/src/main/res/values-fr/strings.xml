@@ -2751,8 +2751,8 @@
   <string name="semantic_search_results_close_button_content_description">Fermer les résultats de recherche sémantique</string>
   <string name="semantic_search_results_read_in_article_label">Lire dans l’article</string>
   <plurals name="semantic_search_result_contributors">
-    <item quantity="one">%d le collaborateur</item>
-    <item quantity="other">%d le collaborateurs</item>
+    <item quantity="one">%d contributeur</item>
+    <item quantity="other">%d contributeurs</item>
   </plurals>
   <plurals name="semantic_search_result_references">
     <item quantity="one">%d référence</item>
