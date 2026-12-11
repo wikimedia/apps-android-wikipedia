@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -35,6 +36,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import org.wikipedia.R
+import org.wikipedia.compose.ComposeColors
 import org.wikipedia.compose.theme.BaseTheme
 import org.wikipedia.compose.theme.WikipediaTheme
 import org.wikipedia.dataclient.WikiSite
@@ -42,11 +44,23 @@ import org.wikipedia.extensions.getString
 import org.wikipedia.feed.ErrorState
 import org.wikipedia.feed.FeedEmptyState
 import org.wikipedia.feed.FeedEmptyStateView
-import org.wikipedia.feed.ForYouFeedMessageView
+import org.wikipedia.feed.ForYouModule
 import org.wikipedia.feed.HomeAction
 import org.wikipedia.feed.HomeTab
-import org.wikipedia.feed.forYouModuleItem
+import org.wikipedia.feed.becauseyouread.BecauseYouReadModule
+import org.wikipedia.feed.continuereading.ContinueReadingModule
+import org.wikipedia.feed.discover.DiscoverArticlesModule
+import org.wikipedia.feed.discover.DiscoverEnablePromptModule
+import org.wikipedia.feed.interests.BasedOnInterestModule
+import org.wikipedia.feed.model.Card
+import org.wikipedia.feed.model.DiscoverEnablePromptCard
 import org.wikipedia.feed.model.EmptyForYouCard
+import org.wikipedia.feed.model.PlacesOfInterestLocationPromptCard
+import org.wikipedia.feed.places.PlacesOfInterestArticlesModule
+import org.wikipedia.feed.places.PlacesOfInterestLocationPromptModule
+import org.wikipedia.feed.random.RandomModule
+import org.wikipedia.feed.readaloud.ReadAloudLeadSectionModule
+import org.wikipedia.feed.wikigames.GamesModule
 import org.wikipedia.page.PageTitle
 import org.wikipedia.settings.Prefs
 import org.wikipedia.theme.Theme
@@ -104,7 +118,7 @@ private fun ForYouModuleList(
         LaunchedEffect(listState, loopCopyIndex, isFinishedLoading) {
             if (isFinishedLoading) {
                 snapshotFlow { listState.firstVisibleItemIndex to listState.isScrollInProgress }
-                    .collect { (index, isScrolling) ->
+                    .collect { [index, isScrolling] ->
                         if (!isScrolling && index >= loopCopyIndex) {
                             listState.scrollToItem(0)
                         }
@@ -238,6 +252,218 @@ private fun Context.slotTitle(slot: Slot, languageCode: String): String? {
         // Places' cards each show their own distance and Games has no shared title, so these show the module's name.
         is Slot.Places -> getString(languageCode, slot.type.title)
         is Slot.Games -> getString(languageCode, slot.type.title)
+    }
+}
+
+private fun LazyListScope.forYouModuleItem(
+    module: ForYouModule,
+    index: Int,
+    topInset: Int,
+    viewPortHeight: Dp,
+    wikiSite: WikiSite,
+    resolveSavedState: suspend (PageTitle) -> Boolean,
+    onAction: (HomeAction) -> Unit,
+    onCardImpression: (card: Card, index: Int) -> Unit = { card, index -> onAction(HomeAction.CardImpression(card, index)) }
+) {
+    val key = "${module.javaClass.simpleName}-${module.age}-$index"
+    when (module) {
+        is ForYouModule.BasedOnInterest -> {
+            item(key = key) {
+                BasedOnInterestModule(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(viewPortHeight),
+                    wikiSite = wikiSite,
+                    module = module,
+                    resolveSavedState = resolveSavedState,
+                    onPageClick = { card, entry -> onAction(HomeAction.PageClick(card, entry)) },
+                    onPageShareClick = { card, entry -> onAction(HomeAction.PageShareClick(card, entry)) },
+                    onPageBookmarkClick = { card, entry -> onAction(HomeAction.PageBookmarkClick(card, entry)) },
+                    onHideCardClick = { module, card -> onAction(HomeAction.HideForYouCard(module, card)) },
+                    onHideModuleClick = { onAction(HomeAction.HideModule(module.moduleKey())) },
+                    onCardInView = { onCardImpression(it, index) },
+                    onCustomizeClick = { onAction(HomeAction.CustomizeClick(it)) }
+                )
+            }
+        }
+        is ForYouModule.ContinueReading -> {
+            item(key = key) {
+                ContinueReadingModule(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(viewPortHeight),
+                    wikiSite = wikiSite,
+                    module = module,
+                    resolveSavedState = resolveSavedState,
+                    onPageClick = { card, entry -> onAction(HomeAction.PageClick(card, entry)) },
+                    onPageShareClick = { card, entry -> onAction(HomeAction.PageShareClick(card, entry)) },
+                    onPageBookmarkClick = { card, entry -> onAction(HomeAction.PageBookmarkClick(card, entry)) },
+                    onHideCardClick = { module, card -> onAction(HomeAction.HideForYouCard(module, card)) },
+                    onHideModuleClick = { onAction(HomeAction.HideModule(module.moduleKey())) },
+                    onCardInView = { onCardImpression(it, index) },
+                    onCustomizeClick = { onAction(HomeAction.CustomizeClick(it)) }
+                )
+            }
+        }
+        is ForYouModule.BecauseYouRead -> {
+            item(key = key) {
+                BecauseYouReadModule(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(viewPortHeight),
+                    wikiSite = wikiSite,
+                    module = module,
+                    resolveSavedState = resolveSavedState,
+                    onPageClick = { card, entry -> onAction(HomeAction.PageClick(card, entry)) },
+                    onPageShareClick = { card, entry -> onAction(HomeAction.PageShareClick(card, entry)) },
+                    onPageBookmarkClick = { card, entry -> onAction(HomeAction.PageBookmarkClick(card, entry)) },
+                    onHideCardClick = { module, card -> onAction(HomeAction.HideForYouCard(module, card)) },
+                    onHideModuleClick = { onAction(HomeAction.HideModule(module.moduleKey())) },
+                    onCardInView = { onCardImpression(it, index) },
+                    onCustomizeClick = { onAction(HomeAction.CustomizeClick(it)) }
+                )
+            }
+        }
+        is ForYouModule.PlacesOfInterest -> {
+            item(key = key) {
+                when {
+                    !module.hasLocationPermission -> {
+                        onCardImpression(PlacesOfInterestLocationPromptCard(), index)
+                        PlacesOfInterestLocationPromptModule(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(viewPortHeight)
+                                .background(ComposeColors.Green800)
+                                .padding(horizontal = 16.dp)
+                                .padding(top = (topInset * 2 + 64).dp)
+                                .navigationBarsPadding(),
+                            wikiSite = wikiSite,
+                            onGoToPlacesClick = { onAction(HomeAction.PlacesTeaserClick) }
+                        )
+                    }
+                    else -> {
+                        PlacesOfInterestArticlesModule(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(viewPortHeight),
+                            wikiSite = wikiSite,
+                            module = module,
+                            resolveSavedState = resolveSavedState,
+                            onPageClick = { card, entry -> onAction(HomeAction.PageClick(card, entry)) },
+                            onPageShareClick = { card, entry -> onAction(HomeAction.PageShareClick(card, entry)) },
+                            onPageBookmarkClick = { card, entry -> onAction(HomeAction.PageBookmarkClick(card, entry)) },
+                            onHideCardClick = { module, card -> onAction(HomeAction.HideForYouCard(module, card)) },
+                            onHideModuleClick = { onAction(HomeAction.HideModule(module.moduleKey())) },
+                            onCardInView = { onCardImpression(it, index) },
+                            onCustomizeClick = { onAction(HomeAction.CustomizeClick(it)) }
+                        )
+                    }
+                }
+            }
+        }
+        is ForYouModule.Discover -> {
+            item(key = key) {
+                when {
+                    !module.isEnabled -> {
+                        onCardImpression(DiscoverEnablePromptCard(), index)
+                        DiscoverEnablePromptModule(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(viewPortHeight)
+                                .background(ComposeColors.Green800)
+                                .padding(horizontal = 16.dp)
+                                .padding(top = (topInset * 2 + 64).dp)
+                                .navigationBarsPadding(),
+                            wikiSite = wikiSite,
+                            onEnableDiscoverClick = { onAction(HomeAction.DiscoverTeaserClick) }
+                        )
+                    }
+                    else -> {
+                        DiscoverArticlesModule(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(viewPortHeight),
+                            topInset = topInset,
+                            wikiSite = wikiSite,
+                            module = module,
+                            resolveSavedState = resolveSavedState,
+                            updateFrequency = module.updateFrequency.displayStringRes,
+                            onPageClick = { card, entry -> onAction(HomeAction.PageClick(card, entry)) },
+                            onPageShareClick = { card, entry -> onAction(HomeAction.PageShareClick(card, entry)) },
+                            onPageBookmarkClick = { card, entry -> onAction(HomeAction.PageBookmarkClick(card, entry)) },
+                            onHideCardClick = { module, card -> onAction(HomeAction.HideForYouCard(module, card)) },
+                            onHideModuleClick = { onAction(HomeAction.HideModule(module.moduleKey())) },
+                            onCardInView = { onCardImpression(it, index) },
+                            onCustomizeClick = { onAction(HomeAction.CustomizeClick(it)) },
+                            onSeeAllRecommendationsClick = { onAction(HomeAction.SeeAllRecommendationsClick) }
+                        )
+                    }
+                }
+            }
+        }
+        is ForYouModule.Games -> {
+            item(key = key) {
+                GamesModule(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(viewPortHeight)
+                        .background(ComposeColors.Green800)
+                        .padding(top = (topInset * 2 + 64).dp)
+                        .navigationBarsPadding(),
+                    wikiSite = wikiSite,
+                    module = module,
+                    onGameActionClick = { onAction(HomeAction.GameActionClick(it)) },
+                    onGoToGamesHubClick = { onAction(HomeAction.GoToGamesHubClick) },
+                    onHideCardClick = { module, card -> onAction(HomeAction.HideForYouCard(module, card)) },
+                    onHideModuleClick = { onAction(HomeAction.HideModule(module.moduleKey())) },
+                    onCardInView = { onCardImpression(it, index) },
+                    onCustomizeInterestsClick = { onAction(HomeAction.CustomizeClick(it)) }
+                )
+            }
+        }
+        is ForYouModule.Random -> {
+            item(key = key) {
+                RandomModule(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(viewPortHeight),
+                    wikiSite = wikiSite,
+                    module = module,
+                    resolveSavedState = resolveSavedState,
+                    onPageClick = { card, entry -> onAction(HomeAction.PageClick(card, entry)) },
+                    onPageShareClick = { card, entry -> onAction(HomeAction.PageShareClick(card, entry)) },
+                    onPageBookmarkClick = { card, entry -> onAction(HomeAction.PageBookmarkClick(card, entry)) },
+                    onHideCardClick = { module, card -> onAction(HomeAction.HideForYouCard(module, card)) },
+                    onHideModuleClick = { onAction(HomeAction.HideModule(module.moduleKey())) },
+                    onCardInView = { onCardImpression(it, index) },
+                    onCustomizeClick = { onAction(HomeAction.CustomizeClick(it)) },
+                    onShuffleClick = { onAction(HomeAction.ShuffleClick) }
+                )
+            }
+        }
+        is ForYouModule.ReadAloudLeadSection -> {
+            item(key = key) {
+                ReadAloudLeadSectionModule(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(viewPortHeight),
+                    wikiSite = wikiSite,
+                    module = module,
+                    resolveSavedState = resolveSavedState,
+                    onPageClick = { card, entry -> onAction(HomeAction.PageClick(card, entry)) },
+                    onPageShareClick = { card, entry -> onAction(HomeAction.PageShareClick(card, entry)) },
+                    onPageBookmarkClick = { card, entry -> onAction(HomeAction.PageBookmarkClick(card, entry)) },
+                    onHideCardClick = { module, card -> onAction(HomeAction.HideForYouCard(module, card)) },
+                    onHideModuleClick = { onAction(HomeAction.HideModule(module.moduleKey())) },
+                    onCardInView = { onCardImpression(it, index) },
+                    onCustomizeClick = { onAction(HomeAction.CustomizeClick(it)) },
+                    onPlayClick = { onAction(HomeAction.ReadAloudPlayClick) },
+                    onShowSurvey = { onAction(HomeAction.ReadAloudShowSurvey) },
+                    onInfoClick = { onAction(HomeAction.ReadAloudShowInfo) },
+                    onReportIssueClick = { onAction(HomeAction.ReadAloudReportIssue) }
+                )
+            }
+        }
     }
 }
 
