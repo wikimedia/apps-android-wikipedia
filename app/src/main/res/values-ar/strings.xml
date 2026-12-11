@@ -2536,19 +2536,19 @@
   <string name="semantic_search_info_dialog_title">ما هذه الميزة؟</string>
   <string name="semantic_search_info_dialog_message">تتضمن بعض النتائج مقتطفات من مقالات بحثها وكتبها وحررها أشخاص، وكل منها مدعوم بمصادر موثقة يمكنك التحقق منها. هذه تجربة لمساعدتنا في تحسين البحث.</string>
   <string name="semantic_search_info_dialog_button_text">المزيد من المعلومات</string>
-  <string name="semantic_search_info_btn_content_description">تُستخلص هذه الأجزاء من مقالات بحثها أشخاص وكتبوها وحرروها، وكل مقال منها مدعوم بمصادر موثوقة يمكنك التحقق منها.</string>
+  <string name="semantic_search_info_btn_content_description">زر أيقونة معلومات البحث الدلالي</string>
   <string name="semantic_search_close_btn_content_description">زر تعطيل وإغلاق أيقونة البحث الدلالي</string>
   <string name="semantic_search_beta_label">النسخة التجريبية</string>
   <string name="semantic_search_no_results_message">لا توجد نتائج لهذا البحث</string>
   <string name="semantic_search_results_close_button_content_description">إغلاق نتائج البحث الدلالي</string>
   <string name="semantic_search_results_read_in_article_label">اقرأ في المقالة</string>
   <plurals name="semantic_search_result_contributors">
-    <item quantity="zero">%d المساهمون</item>
-    <item quantity="one">%d المساهمون</item>
-    <item quantity="two">%d المساهمون</item>
-    <item quantity="few">%d المساهمون</item>
-    <item quantity="many">%d المساهمون</item>
-    <item quantity="other">%d المساهمون</item>
+    <item quantity="zero">%d مساهمون</item>
+    <item quantity="one">%d مساهم</item>
+    <item quantity="two">%d مساهمون</item>
+    <item quantity="few">%d مساهمون</item>
+    <item quantity="many">%d مساهمون</item>
+    <item quantity="other">%d مساهمون</item>
   </plurals>
   <plurals name="semantic_search_result_references">
     <item quantity="zero">%d المراجع</item>
@@ -2559,8 +2559,8 @@
     <item quantity="other">%d المراجع</item>
   </plurals>
   <string name="semantic_search_results_last_updated_label">آخر تحديث %s</string>
-  <string name="semantic_search_results_feedback_thumb_up_content_description">ممتاز</string>
-  <string name="semantic_search_results_feedback_thumb_down_content_description">اعترض</string>
+  <string name="semantic_search_results_feedback_thumb_up_content_description">نعم</string>
+  <string name="semantic_search_results_feedback_thumb_down_content_description">لا</string>
   <string name="semantic_search_results_feedback_submitted_message">شكراً على ملاحظاتك</string>
   <string name="preference_heading_semantic_search">البحث</string>
   <string name="preference_title_semantic_search_within_articles">البحث داخل المقالات</string>
