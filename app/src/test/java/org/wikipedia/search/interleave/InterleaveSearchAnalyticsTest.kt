@@ -27,6 +27,7 @@ class InterleaveSearchAnalyticsTest {
         searchTerm = "tour",
         languageCode = "fr",
         listLength = 10,
+        generation = 3,
         interleaveState = InterleaveState.FULL,
         semanticFailure = null,
         interleaveResult = SearchResultsInterleaver.merge(listOf(lexicalResult), listOf(semanticResult), listLength = 10, seed = SEMANTIC_FIRST_SEED) { it.pageId.toLong() },
@@ -139,28 +140,51 @@ class InterleaveSearchAnalyticsTest {
         assertEquals("120", json.string("time_to_display_results"))
 
         val actionData = actionDataOf(event)
-        assertEquals(setOf("list_id", "query", "query_trunc", "coin_flips", "seed", "results"), actionData.keys)
+        assertEquals(setOf("list_id", "query", "query_trunc", "coin_flips", "seed", "generation", "merge_version", "interleave_state", "results"), actionData.keys)
         assertEquals("list-1", actionData.string("list_id"))
         assertEquals("tour", actionData.string("query"))
         assertEquals("false", actionData.string("query_trunc"))
         assertEquals("S", actionData.string("coin_flips"))
         assertEquals("0", actionData.string("seed"))
+        assertEquals("3", actionData.string("generation"))
+        assertEquals(SearchResultsInterleaver.MERGE_VERSION.toString(), actionData.string("merge_version"))
+        assertEquals("full", actionData.string("interleave_state"))
 
         val results = resultsOf(event)
         assertEquals(
             mapOf(
                 "page_id" to "2", "search_id_sem" to "sem", "team" to "semantic", "result_state" to "sem_snippet_section",
-                "img" to "false", "interleave_state" to "full", "snippet" to "La tour"
+                "img" to "false", "interleave_state" to "full", "section" to "Histoire", "snippet" to "La tour"
             ),
             results[0].mapValues { it.value.jsonPrimitive.content }
         )
         assertEquals(
             mapOf(
-                "page_id" to "1", "search_id_pre" to "pre", "team" to "lexical", "result_state" to "lex_intro",
+                "page_id" to "1", "search_id_pre" to "pre", "team" to "lexical", "result_state" to "lex_extract",
                 "img" to "true", "interleave_state" to "full", "extract" to "Paris est la capitale."
             ),
             results[1].mapValues { it.value.jsonPrimitive.content }
         )
+    }
+
+    @Test
+    fun testResearchResultsEventOfBothSearchesFailingHasAnEmptyErrorList() {
+        val errorListInfo = listInfo.copy(
+            interleaveState = InterleaveState.ERROR,
+            semanticFailure = SemanticSearchFailure.ERROR,
+            interleaveResult = SearchResultsInterleaver.merge(emptyList<SearchResult>(), emptyList(), listLength = 10, seed = SEMANTIC_FIRST_SEED) { it.pageId.toLong() },
+            xSearchIdPrefix = null,
+            xSearchIdFullText = null,
+            xSearchIdSemantic = null
+        )
+
+        val event = researchResultsEvent(errorListInfo)
+
+        assertEquals("0", encode(event).string("number_of_results"))
+        val actionData = actionDataOf(event)
+        assertEquals("error", actionData.string("interleave_state"))
+        assertEquals("", actionData.string("coin_flips"))
+        assertTrue(resultsOf(event).isEmpty())
     }
 
     @Test
@@ -173,7 +197,7 @@ class InterleaveSearchAnalyticsTest {
 
         val loadedEvent = researchResultsEvent(loadingListInfo) { it.copy(leadText = it.leadText ?: "<p>Paris est la <b>capitale</b>.</p>") }
         val loadedRow = resultsOf(loadedEvent)[1]
-        assertEquals("lex_intro", loadedRow.string("result_state"))
+        assertEquals("lex_extract", loadedRow.string("result_state"))
         assertEquals("Paris est la capitale.", loadedRow.string("extract"))
     }
 
@@ -229,7 +253,7 @@ class InterleaveSearchAnalyticsTest {
         val loadedClick = actionDataOf(InterleaveSearchAnalytics.researchClickEvent(listInfo, lexicalResult, position = 2, millisSinceRender = 800,
             Constants.InvokeSource.NAV_MENU, sessionToken = "token", primaryLanguage = "en"))
         assertEquals("pre", loadedClick.string("search_id_pre"))
-        assertEquals("lex_intro", loadedClick.string("result_state"))
+        assertEquals("lex_extract", loadedClick.string("result_state"))
         assertEquals("Paris est la capitale.", loadedClick.string("extract"))
         assertFalse(loadedClick.containsKey("snippet"))
         assertEquals("800", loadedClick.string("ms_since_render"))
