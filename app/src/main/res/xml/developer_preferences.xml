@@ -210,10 +210,6 @@
             android:title="dailyEventTask-lastrun" />
 
         <org.wikipedia.settings.SwitchPreferenceMultiLine
-            android:key="@string/preference_key_login_force_email_auth"
-            android:title="Force email authentication when logging in." />
-
-        <org.wikipedia.settings.SwitchPreferenceMultiLine
             android:key="@string/preference_key_hcaptcha_use_test_site_key"
             android:title="Use hCaptcha test site key"
             android:summary="Replaces the hCaptcha site key with one that always shows the challenge dialog. Please test this on testwiki anonymously" />
