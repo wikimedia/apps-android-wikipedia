@@ -1,0 +1,25 @@
+package org.wikipedia.feed.foryou
+
+import org.wikipedia.feed.ForYouModule
+
+/**
+ * The state of one module in the feed. Each module moves from Loading to these states below
+ * Ready, Empty or Failed, independently of the other modules.
+ */
+sealed interface ForYouModuleState {
+    val slot: Slot
+
+    /** Still loading: the feed shows a skeleton in its place. */
+    data class Loading(override val slot: Slot) : ForYouModuleState
+
+    data class Ready(override val slot: Slot, val module: ForYouModule) : ForYouModuleState
+
+    /** Loaded, but there was nothing to show. The feed leaves it out. */
+    data class Empty(override val slot: Slot) : ForYouModuleState
+
+    /**
+     * The call failed, for example offline or after OkHttp's own timeout. The feed shows an error card with
+     * Retry in its place, or one full-screen error once every module has failed.
+     */
+    data class Failed(override val slot: Slot, val error: Throwable) : ForYouModuleState
+}

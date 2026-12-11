@@ -47,6 +47,7 @@ import org.wikipedia.events.LoggedInEvent
 import org.wikipedia.events.LoggedOutEvent
 import org.wikipedia.events.LoggedOutInBackgroundEvent
 import org.wikipedia.feed.HomeFragment
+import org.wikipedia.feed.foryou.ForYouRepository
 import org.wikipedia.feed.image.FeaturedImage
 import org.wikipedia.feed.news.NewsActivity
 import org.wikipedia.feed.news.NewsItem
@@ -553,12 +554,12 @@ class MainFragment : Fragment(), BackPressedHandler, MenuProvider, HistoryFragme
         lifecycleScope.launch {
             if (ReadAloudLeadSectionABTest().shouldShowToolTip()) {
                 Prefs.readAloudLeadSectionTooltipShown = true
+                // For the purposes of this experiment, explicitly clear today's cache of For You content,
+                // so that the Audio content can be loaded when the user goes to For You.
+                ForYouRepository().clearSavedFeed()
                 binding.root.post {
                     if (isAdded) {
                         showNavTabTooltip(NavTab.HOME, getString(R.string.read_aloud_lead_section_tooltip_text), showDismissButton = true)
-                        // For the purposes of this experiment, explicitly clear today's cache of For You content,
-                        // so that the Audio content can be loaded when the user goes to For You.
-                        Prefs.homeForYouModulesToday = ""
                     }
                 }
             }

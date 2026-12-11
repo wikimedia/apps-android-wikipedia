@@ -1,6 +1,7 @@
 package org.wikipedia.feed
 
 import androidx.annotation.StringRes
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -49,6 +50,7 @@ import org.wikipedia.Constants
 import org.wikipedia.R
 import org.wikipedia.compose.components.FadeInAsyncImage
 import org.wikipedia.compose.components.HtmlText
+import org.wikipedia.compose.extensions.shimmerEffect
 import org.wikipedia.compose.theme.BaseTheme
 import org.wikipedia.compose.theme.WikipediaTheme
 import org.wikipedia.dataclient.WikiSite
@@ -104,6 +106,12 @@ fun ForYouCardContent(
                 modifier = Modifier.fillMaxSize().background(color)
             )
         } else {
+            // Shimmers until the image arrives, which can take a while on a slow connection.
+            var isImageLoading by remember(title.thumbUrl) { mutableStateOf(true) }
+            if (isImageLoading) {
+                val transition = rememberInfiniteTransition(label = "forYouCardImage")
+                Box(modifier = Modifier.fillMaxSize().shimmerEffect(transition = transition))
+            }
             FadeInAsyncImage(
                 model = title.thumbUrl?.let { ImageService.getRequest(context,
                     url = ImageUrlUtil.getUrlForPreferredSize(it, Constants.PREFERRED_CARD_THUMBNAIL_SIZE)) },
@@ -111,7 +119,8 @@ fun ForYouCardContent(
                 error = ColorPainter(Color.DarkGray),
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize()
+                modifier = Modifier.fillMaxSize(),
+                onLoadFinished = { isImageLoading = false }
             )
         }
 

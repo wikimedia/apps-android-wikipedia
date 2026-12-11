@@ -29,6 +29,7 @@ import coil3.compose.AsyncImage
  * @param error Painter to display on load failure.
  * @param fadeDurationMillis Duration of the fade-in animation.
  * @param loadTimeThresholdMillis Only fade in if load takes longer than this threshold.
+ * @param onLoadFinished Called when the image has loaded or failed to load.
  */
 @Composable
 fun FadeInAsyncImage(
@@ -40,6 +41,7 @@ fun FadeInAsyncImage(
     error: Painter? = null,
     fadeDurationMillis: Int = 500,
     loadTimeThresholdMillis: Int = 250,
+    onLoadFinished: () -> Unit = {},
 ) {
     var alpha by remember { mutableFloatStateOf(0f) }
     var loadStartMillis by remember { mutableLongStateOf(System.currentTimeMillis()) }
@@ -76,6 +78,10 @@ fun FadeInAsyncImage(
         onSuccess = {
             imageLoaded = true
             shouldFadeIn = System.currentTimeMillis() - loadStartMillis > loadTimeThresholdMillis
+            onLoadFinished()
+        },
+        onError = {
+            onLoadFinished()
         }
     )
 }

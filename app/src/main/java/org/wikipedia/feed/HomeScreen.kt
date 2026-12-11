@@ -56,6 +56,8 @@ import org.wikipedia.compose.theme.BaseTheme
 import org.wikipedia.compose.theme.WikipediaTheme
 import org.wikipedia.dataclient.WikiSite
 import org.wikipedia.extensions.getString
+import org.wikipedia.feed.foryou.ForYouFeedTab
+import org.wikipedia.feed.foryou.ForYouUiState
 import org.wikipedia.feed.model.Card
 import org.wikipedia.language.AppLanguageState
 import org.wikipedia.main.MainActivity
@@ -69,7 +71,7 @@ fun HomeScreen(
     languageState: AppLanguageState? = null,
     selectedTab: HomeTab,
     communityContentState: CommunityContentState,
-    forYouContentState: ForYouContentState,
+    forYouUiState: ForYouUiState,
     overflowMenuState: PageOverflowMenuViewModel.PageOverflowMenuState? = null,
     savedInReadingListTitles: Set<String> = emptySet(),
     resolveForYouSavedState: suspend (PageTitle) -> Boolean = { false },
@@ -82,7 +84,7 @@ fun HomeScreen(
         DimenUtil.roundedPxToDp((context.getStatusBarInsets()?.top ?: 0).toFloat())
     } else 64
     val pullToRefreshState = rememberPullToRefreshState()
-    val isRefreshing = pullToRefreshState.isAnimating && (communityContentState.isInitialLoading || forYouContentState.isInitialLoading)
+    val isRefreshing = pullToRefreshState.isAnimating && (communityContentState.isInitialLoading || forYouUiState is ForYouUiState.Loading)
 
     PullToRefreshBox(
         modifier = Modifier.fillMaxSize(),
@@ -141,9 +143,9 @@ fun HomeScreen(
                 }
 
                 HomeTab.FOR_YOU -> {
-                    ForYouContentTab(
+                    ForYouFeedTab(
+                        state = forYouUiState,
                         topInset = topInset,
-                        state = forYouContentState,
                         wikiSite = wikiSite,
                         resolveSavedState = resolveForYouSavedState,
                         onAction = onAction
@@ -451,7 +453,7 @@ private fun HomeScreenCommunityAllModulesOffPreview() {
             wikiSite = WikiSite.preview(),
             selectedTab = HomeTab.COMMUNITY,
             communityContentState = CommunityContentState(emptyState = FeedEmptyState.ALL_MODULES_HIDDEN, wikiSite = WikiSite.preview()),
-            forYouContentState = ForYouContentState(isInitialLoading = true, wikiSite = WikiSite.preview()),
+            forYouUiState = ForYouUiState.Loading,
             tabsState = TabsState(1, false),
             notificationBellState = NotificationBellState(unreadCount = 5, canShow = true)
         )
@@ -466,7 +468,7 @@ private fun HomeScreenForYouAllModulesOffPreview() {
             wikiSite = WikiSite.preview(),
             selectedTab = HomeTab.FOR_YOU,
             communityContentState = CommunityContentState(isInitialLoading = true, wikiSite = WikiSite.preview()),
-            forYouContentState = ForYouContentState(emptyState = FeedEmptyState.ALL_MODULES_HIDDEN, wikiSite = WikiSite.preview()),
+            forYouUiState = ForYouUiState.Empty(FeedEmptyState.ALL_MODULES_HIDDEN),
             tabsState = TabsState(1, false),
             notificationBellState = NotificationBellState(unreadCount = 5, canShow = true)
         )
@@ -481,7 +483,7 @@ fun HomeScreenCommunityPreview() {
             wikiSite = WikiSite.preview(),
             selectedTab = HomeTab.COMMUNITY,
             communityContentState = CommunityContentState(isInitialLoading = true, wikiSite = WikiSite.preview()),
-            forYouContentState = ForYouContentState(isInitialLoading = true, wikiSite = WikiSite.preview()),
+            forYouUiState = ForYouUiState.Loading,
             tabsState = TabsState(1, false),
             notificationBellState = NotificationBellState(unreadCount = 5, canShow = true)
         )
@@ -496,7 +498,7 @@ fun HomeScreenForYouPreview() {
             wikiSite = WikiSite.preview(),
             selectedTab = HomeTab.FOR_YOU,
             communityContentState = CommunityContentState(isInitialLoading = true, wikiSite = WikiSite.preview()),
-            forYouContentState = ForYouContentState(isInitialLoading = true, wikiSite = WikiSite.preview()),
+            forYouUiState = ForYouUiState.Loading,
             tabsState = TabsState(1, false),
             notificationBellState = NotificationBellState(unreadCount = 99, canShow = true)
         )
