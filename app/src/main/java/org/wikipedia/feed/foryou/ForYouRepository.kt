@@ -50,9 +50,9 @@ class ForYouRepository {
      *
      * @param slotsToLoad the slots a saved feed is still missing, or null to decide today's slots now.
      */
-    fun loadFeed(wikiSite: WikiSite, slotsToLoad: List<ForYouSlot>? = null): Flow<ForYouSlotState> = channelFlow {
+    fun loadFeed(wikiSite: WikiSite, slotsToLoad: List<Slot>? = null): Flow<ForYouModuleState> = channelFlow {
         val slots = slotsToLoad ?: getSlots(wikiSite)
-        slots.forEach { send(ForYouSlotState.Loading(it)) }
+        slots.forEach { send(ForYouModuleState.Loading(it)) }
         slots.forEach { slot ->
             launch { send(loadSlot(slot, wikiSite)) }
         }
@@ -62,27 +62,27 @@ class ForYouRepository {
      * Loads one slot, also on its own when the user taps Retry on its error card. Hidden cards are
      * dropped first and at most MAX_CARDS_PER_MODULE are kept, so what is shown is also what is saved.
      */
-    suspend fun loadSlot(slot: ForYouSlot, wikiSite: WikiSite): ForYouSlotState {
+    suspend fun loadSlot(slot: Slot, wikiSite: WikiSite): ForYouModuleState {
         return try {
             val module = loadModule(slot, wikiSite)
             val hiddenCards = SettingsRepository.hiddenCards.first()
             val cards = module?.cards.orEmpty().filterNot { hiddenCards.contains(it.hideKey) }.take(MAX_CARDS_PER_MODULE)
-            if (module == null || cards.isEmpty()) ForYouSlotState.Empty(slot) else ForYouSlotState.Ready(slot, module.withCards(cards))
+            if (module == null || cards.isEmpty()) ForYouModuleState.Empty(slot) else ForYouModuleState.Ready(slot, module.withCards(cards))
         } catch (e: CancellationException) {
             // The load was cancelled, for example by a refresh, so stop instead of marking the slot Failed.
             throw e
         } catch (e: Exception) {
             L.e(e)
-            ForYouSlotState.Failed(slot, e)
+            ForYouModuleState.Failed(slot, e)
         }
     }
 
     /**
-     * Today's saved feed for this language, as the user last saw it: finished slots shown in their
-     * saved order, and the slots that failed or never finished waiting to load again.
+     * Today's saved feed for this language: a state for every module in today's module list, Ready or Empty
+     * for the finished ones and Loading for the ones that failed or never finished, so they load again.
      * Null when there is no saved feed for today.
      */
-    suspend fun getSavedSlots(wikiSite: WikiSite): ForYouSlots? {
+    suspend fun getSavedModuleStates(wikiSite: WikiSite): ForYouModuleStates? {
         val saved = try {
             savedFeedStore.data.first()
         } catch (e: IOException) {
@@ -90,25 +90,29 @@ class ForYouRepository {
             return null
         }
         val feed = (if (saved.date == today()) saved.modulesPerLanguage[wikiSite.languageCode] else null) ?: return null
-        val shown = feed.results.mapNotNull { result ->
-            val slot = feed.slots.find { it.key == result.slotKey } ?: return@mapNotNull null
-            if (result.module == null) ForYouSlotState.Empty(slot) else ForYouSlotState.Ready(slot, result.module)
+        val results = feed.results.associateBy { it.slotKey }
+        val states = feed.slots.map { slot ->
+            val result = results[slot.key]
+            when {
+                result == null -> ForYouModuleState.Loading(slot)
+                result.module == null -> ForYouModuleState.Empty(slot)
+                else -> ForYouModuleState.Ready(slot, result.module)
+            }
         }
-        val finishedKeys = feed.results.map { it.slotKey }.toSet()
-        return ForYouSlots(shown = shown, waiting = feed.slots.filterNot { finishedKeys.contains(it.key) })
+        return ForYouModuleStates(states)
     }
 
     /**
-     * Saves the feed as the user sees it: all of today's slots, and the finished ones (Ready and Empty)
-     * in screen order. Failed and still-loading slots aren't saved as results, so they load again on reopen.
+     * Saves the feed: today's module list, and the results of the finished ones (Ready and
+     * Empty). Failed and still-loading modules aren't saved as results, so they load again on reopen.
      */
-    suspend fun saveFeed(wikiSite: WikiSite, slots: ForYouSlots) {
+    suspend fun saveFeed(wikiSite: WikiSite, moduleStates: ForYouModuleStates) {
         val languageFeed = ForYouSavedLanguageFeed(
-            slots = slots.shown.map { it.slot } + slots.waiting,
-            results = slots.shown.mapNotNull { state ->
+            slots = moduleStates.states.map { it.slot },
+            results = moduleStates.states.mapNotNull { state ->
                 when (state) {
-                    is ForYouSlotState.Ready -> ForYouSavedResult(state.slot.key, state.module)
-                    is ForYouSlotState.Empty -> ForYouSavedResult(state.slot.key, null)
+                    is ForYouModuleState.Ready -> ForYouSavedResult(state.slot.key, state.module)
+                    is ForYouModuleState.Empty -> ForYouSavedResult(state.slot.key, null)
                     else -> null
                 }
             }
@@ -140,7 +144,7 @@ class ForYouRepository {
      * Reads what the user has from the database and decides which slots they get. Experiments are
      * added only for their test group, and each one is its own slot, so it cannot slow down the others.
      */
-    private suspend fun getSlots(wikiSite: WikiSite): List<ForYouSlot> = withContext(Dispatchers.IO) {
+    private suspend fun getSlots(wikiSite: WikiSite): List<Slot> = withContext(Dispatchers.IO) {
         val languageCode = wikiSite.languageCode
         val topicDao = AppDatabase.instance.topicInterestDao()
         val seedTitles = getRandomSeedEntries(languageCode).map { it.title }
@@ -161,40 +165,40 @@ class ForYouRepository {
             .getMostRecentSavedPagesByLang(languageCode, MAX_RECENTLY_SAVED_PAGES)
             .map { ReadingListPage.toPageTitle(it) }
 
-        // Start order, not screen order
-        // usually fast modules start first and the slower topic searches last.
+        // Sorted into the screen's order, ForYouModuleType's order, so the top module's call starts first. Slots of
+        // the same type keep the order they're added in here: topics before article interests, as in the old feed.
         buildList {
-            if (continueReadingSeed != null || recentlySavedPages.isNotEmpty()) {
-                add(ForYouSlot.ContinueReading(continueReadingSeed, recentlySavedPages))
-            }
-            becauseYouReadSeed?.let { add(ForYouSlot.BecauseYouRead(it)) }
             // Experiment: it needs a topic to pick articles from.
             if (canShowReadAloud && readAloudTest.isTestGroupUser()) {
-                interestTopics.firstOrNull()?.let { add(ForYouSlot.ReadAloud(it.topicId)) }
+                interestTopics.firstOrNull()?.let { add(Slot.ReadAloud(it.topicId)) }
             }
-            interestArticles.forEach { add(ForYouSlot.ArticleInterest(it)) }
-            add(ForYouSlot.Random)
-            interestTopics.forEach { add(ForYouSlot.Topic(it.topicId)) }
-        }
+            interestTopics.forEach { add(Slot.Topic(it.topicId)) }
+            interestArticles.forEach { add(Slot.ArticleInterest(it)) }
+            becauseYouReadSeed?.let { add(Slot.BecauseYouRead(it)) }
+            if (continueReadingSeed != null || recentlySavedPages.isNotEmpty()) {
+                add(Slot.ContinueReading(continueReadingSeed, recentlySavedPages))
+            }
+            add(Slot.Random)
+        }.sortedBy { it.type.ordinal }
     }
 
     /**
      * Loads one slot and turns the response into a finished module, ready to show or save.
      * Returns null when there is nothing to show.
      */
-    private suspend fun loadModule(slot: ForYouSlot, wikiSite: WikiSite): ForYouModule? = withContext(Dispatchers.IO) {
+    private suspend fun loadModule(slot: Slot, wikiSite: WikiSite): ForYouModule? = withContext(Dispatchers.IO) {
         when (slot) {
-            is ForYouSlot.Topic -> loadTopic(slot, wikiSite)
-            is ForYouSlot.ArticleInterest -> loadArticleInterest(slot, wikiSite)
-            is ForYouSlot.BecauseYouRead -> loadBecauseYouRead(slot, wikiSite)
-            is ForYouSlot.ContinueReading -> loadContinueReading(slot, wikiSite)
-            is ForYouSlot.Random -> loadRandom(wikiSite)
-            is ForYouSlot.ReadAloud -> loadReadAloud(slot, wikiSite)
+            is Slot.Topic -> loadTopic(slot, wikiSite)
+            is Slot.ArticleInterest -> loadArticleInterest(slot, wikiSite)
+            is Slot.BecauseYouRead -> loadBecauseYouRead(slot, wikiSite)
+            is Slot.ContinueReading -> loadContinueReading(slot, wikiSite)
+            is Slot.Random -> loadRandom(wikiSite)
+            is Slot.ReadAloud -> loadReadAloud(slot, wikiSite)
         }
     }
 
     // The new feed keys modules by their place in the list, so every module's index is 0.
-    private suspend fun loadTopic(slot: ForYouSlot.Topic, wikiSite: WikiSite): ForYouModule {
+    private suspend fun loadTopic(slot: Slot.Topic, wikiSite: WikiSite): ForYouModule {
         val topic = InterestTopic(slot.topicId)
         val queryTopicId = ArticleTopics.all.find { it.topicId == slot.topicId }?.queryTopicId ?: slot.topicId
         val cards = InterestSelectionRepository.getArticlesByTopic(wikiSite, queryTopicId)
@@ -202,7 +206,7 @@ class ForYouRepository {
         return ForYouModule.BasedOnInterest(age = 0, index = 0, cards = cards)
     }
 
-    private suspend fun loadArticleInterest(slot: ForYouSlot.ArticleInterest, wikiSite: WikiSite): ForYouModule {
+    private suspend fun loadArticleInterest(slot: Slot.ArticleInterest, wikiSite: WikiSite): ForYouModule {
         val languageCode = wikiSite.languageCode
         val searchTerm = StringUtil.removeUnderscores(slot.article.apiTitle)
         val cards = ServiceFactory.get(wikiSite).searchMoreLike("morelike:$searchTerm", MORE_LIKE_RESULT_COUNT, MORE_LIKE_RESULT_COUNT)
@@ -224,7 +228,7 @@ class ForYouRepository {
         return ForYouModule.BasedOnInterest(age = 0, index = 0, cards = cards)
     }
 
-    private suspend fun loadBecauseYouRead(slot: ForYouSlot.BecauseYouRead, wikiSite: WikiSite): ForYouModule {
+    private suspend fun loadBecauseYouRead(slot: Slot.BecauseYouRead, wikiSite: WikiSite): ForYouModule {
         val seed = slot.seed
         val languageCode = wikiSite.languageCode
         val searchTerm = StringUtil.removeUnderscores(seed.prefixedText)
@@ -244,7 +248,7 @@ class ForYouRepository {
         return ForYouModule.BecauseYouRead(age = 0, index = 0, cards = cards)
     }
 
-    private suspend fun loadContinueReading(slot: ForYouSlot.ContinueReading, wikiSite: WikiSite): ForYouModule? {
+    private suspend fun loadContinueReading(slot: Slot.ContinueReading, wikiSite: WikiSite): ForYouModule? {
         val cards = buildList {
             slot.historyTitle?.let { add(ContinueReadingCard(it, HistoryEntry.SOURCE_HISTORY)) }
             slot.savedTitles.forEach { add(ContinueReadingCard(it, HistoryEntry.SOURCE_READING_LIST)) }
@@ -270,7 +274,7 @@ class ForYouRepository {
         return ForYouModule.Random(age = 0, index = 0, cards = listOf(RandomCard(random.getPageTitle(wikiSite))))
     }
 
-    private suspend fun loadReadAloud(slot: ForYouSlot.ReadAloud, wikiSite: WikiSite): ForYouModule? {
+    private suspend fun loadReadAloud(slot: Slot.ReadAloud, wikiSite: WikiSite): ForYouModule? {
         val topic = InterestTopic(slot.topicId)
         val titles = ReadAloudArticlesRepository.randomArticlesForTopic(wikiSite, slot.topicId, READ_ALOUD_ARTICLE_COUNT)
         if (titles.isEmpty()) {

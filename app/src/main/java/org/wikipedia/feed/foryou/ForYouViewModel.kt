@@ -24,7 +24,7 @@ class ForYouViewModel(
     private val repository: ForYouRepository = ForYouRepository()
 ) : ViewModel() {
 
-    private val slots = MutableStateFlow(ForYouSlots())
+    private val moduleStates = MutableStateFlow(ForYouModuleStates())
 
     /** Set when the load fails before any slot starts, for example when reading the inputs fails. */
     private val loadError = MutableStateFlow<Throwable?>(null)
@@ -37,12 +37,12 @@ class ForYouViewModel(
     private val availableModules = ForYouModuleType.entries().map { it.key }
 
     val uiState: StateFlow<ForYouUiState> = combine(
-        slots,
+        moduleStates,
         loadError,
         SettingsRepository.hiddenModules,
         SettingsRepository.hiddenCards
-    ) { slots, error, hiddenModules, hiddenCards ->
-        error?.let { ForYouUiState.Error(it) } ?: ForYouUiState.from(slots, availableModules, hiddenModules, hiddenCards)
+    ) { moduleStates, error, hiddenModules, hiddenCards ->
+        error?.let { ForYouUiState.Error(it) } ?: ForYouUiState.from(moduleStates, availableModules, hiddenModules, hiddenCards)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), ForYouUiState.Loading)
 
     /** Loads the feed the first time the tab opens, and again when the feed language changes. */
@@ -57,15 +57,15 @@ class ForYouViewModel(
         jobs.forEach { it.cancel() }
         jobs.clear()
         loadError.value = null
-        slots.value = ForYouSlots()
+        moduleStates.value = ForYouModuleStates()
         jobs += viewModelScope.launch {
-            val savedSlots = if (useSavedFeed) repository.getSavedSlots(wikiSite) else null
+            val savedModuleStates = if (useSavedFeed) repository.getSavedModuleStates(wikiSite) else null
             if (!useSavedFeed) {
                 repository.clearSavedFeed()
             }
-            // The saved modules go on screen at once, in their saved order.
-            savedSlots?.let { slots.value = it }
-            repository.loadFeed(wikiSite, savedSlots?.waiting)
+            // The saved modules go on screen at once.
+            savedModuleStates?.let { moduleStates.value = it }
+            repository.loadFeed(wikiSite, savedModuleStates?.loadingSlots)
                 .catch { error ->
                     L.e(error)
                     loadError.value = error
@@ -75,27 +75,27 @@ class ForYouViewModel(
     }
 
     /** Retry on a module's error card: loads only that module again, in its place. */
-    fun retry(slot: ForYouSlot) {
+    fun retry(slot: Slot) {
         val wikiSite = loadedWikiSite ?: return
-        showResult(wikiSite, ForYouSlotState.Loading(slot))
+        showResult(wikiSite, ForYouModuleState.Loading(slot))
         jobs += viewModelScope.launch {
             showResult(wikiSite, repository.loadSlot(slot, wikiSite))
         }
     }
 
-    /** Puts a slot's result on screen and, once the slot has finished, saves the feed as the user now sees it. */
-    private fun showResult(wikiSite: WikiSite, result: ForYouSlotState) {
-        val updated = slots.updateAndGet { it.withResult(result) }
-        if (result !is ForYouSlotState.Loading) {
+    /** Puts a module's result on screen and, once the module has finished, saves the feed as the user now sees it. */
+    private fun showResult(wikiSite: WikiSite, result: ForYouModuleState) {
+        val updated = moduleStates.updateAndGet { it.withResult(result) }
+        if (result !is ForYouModuleState.Loading) {
             // Saved in the background, so writing to disk never holds back the next module.
             jobs += viewModelScope.launch { repository.saveFeed(wikiSite, updated) }
         }
     }
 
-    /** Retry on the error screen: loads only the failed modules again, or the whole feed if planning failed. */
+    /** Retry on the error screen: loads only the failed modules again, or the whole feed if building today's module list failed. */
     fun retryFailed() {
         val wikiSite = loadedWikiSite ?: return
-        val failedSlots = slots.value.failedSlots
+        val failedSlots = moduleStates.value.failedSlots
         if (loadError.value != null || failedSlots.isEmpty()) {
             startLoad(wikiSite)
         } else {

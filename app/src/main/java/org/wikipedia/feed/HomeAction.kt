@@ -2,7 +2,7 @@ package org.wikipedia.feed
 
 import org.wikipedia.compose.components.menu.PageOverflowMenuItem
 import org.wikipedia.dataclient.page.PageSummary
-import org.wikipedia.feed.foryou.ForYouSlot
+import org.wikipedia.feed.foryou.Slot
 import org.wikipedia.feed.model.Card
 import org.wikipedia.feed.model.FeaturedImageCard
 import org.wikipedia.feed.model.ForYouCard
@@ -17,7 +17,7 @@ sealed interface HomeAction {
     data object LoadMoreCommunityContent : HomeAction
     data object LoadMoreForYouContent : HomeAction
     data object RetryForYouFeed : HomeAction
-    data class RetryForYouModule(val slot: ForYouSlot) : HomeAction
+    data class RetryForYouModule(val slot: Slot) : HomeAction
     data class HideCommunityCard(val card: Card) : HomeAction
     data class HideForYouCard(val module: ForYouModule, val card: ForYouCard) : HomeAction
     data class HideModule(val moduleKey: String) : HomeAction

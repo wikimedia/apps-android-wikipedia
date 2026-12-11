@@ -12,8 +12,8 @@ import java.io.OutputStream
 
 /**
  * Today's For you feed, saved per language as modules finish, so reopening the tab on the same day
- * shows it at once. It holds facts, not an order rule: the slots, and the finished ones in the order
- * the user saw them. Showing them in another order later is a sort.
+ * shows it at once. It holds today's module list, and the results of the
+ * finished ones.
  */
 @Serializable
 data class ForYouSavedFeed(
@@ -24,9 +24,9 @@ data class ForYouSavedFeed(
 
 @Serializable
 data class ForYouSavedLanguageFeed(
-    /** All of today's slots. They're picked at random, so a reopen uses these instead of picking again. */
-    val slots: List<ForYouSlot> = emptyList(),
-    /** The finished slots in the order the user saw them. Failed and unfinished slots aren't here, so they load again. */
+    /** Today's module list. Its modules are picked at random, so a reopen uses this list instead of picking again. */
+    val slots: List<Slot> = emptyList(),
+    /** The results of the finished modules. Failed and unfinished modules aren't here, so they load again. */
     val results: List<ForYouSavedResult> = emptyList()
 )
 

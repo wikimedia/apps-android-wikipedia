@@ -1,5 +1,6 @@
 package org.wikipedia.feed.foryou
 
+import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.snapping.rememberSnapFlingBehavior
 import androidx.compose.foundation.layout.Arrangement
@@ -43,12 +44,13 @@ import org.wikipedia.feed.forYouModuleItem
 import org.wikipedia.feed.model.EmptyForYouCard
 import org.wikipedia.page.PageTitle
 import org.wikipedia.theme.Theme
+import org.wikipedia.topics.ArticleTopics
 import org.wikipedia.util.L10nUtil
 import java.net.SocketTimeoutException
 
 /**
- * The For you tab drawn from ForYouUiState. Ready slots use the existing module composables,
- * failed slots show an error card with Retry, and slots still loading show a skeleton.
+ * The For you tab drawn from ForYouUiState. Ready modules use the existing module composables,
+ * failed modules show an error card with Retry, and modules still loading show a skeleton.
  */
 @Composable
 fun ForYouFeedTab(
@@ -59,7 +61,7 @@ fun ForYouFeedTab(
     onAction: (HomeAction) -> Unit = {}
 ) {
     when (state) {
-        ForYouUiState.Loading -> ForYouSlotSkeleton(modifier = Modifier.fillMaxSize())
+        ForYouUiState.Loading -> ForYouModuleSkeleton(modifier = Modifier.fillMaxSize())
         is ForYouUiState.Empty -> ForYouEmptyView(state.reason, topInset, wikiSite, onAction)
         is ForYouUiState.Error -> {
             Box(
@@ -71,14 +73,13 @@ fun ForYouFeedTab(
                 ErrorState(state.error, onRetry = { onAction(HomeAction.RetryForYouFeed) })
             }
         }
-        is ForYouUiState.Content -> ForYouSlotList(state.slots, state.waitingCount, topInset, wikiSite, resolveSavedState, onAction)
+        is ForYouUiState.Content -> ForYouModuleList(state.moduleStates, topInset, wikiSite, resolveSavedState, onAction)
     }
 }
 
 @Composable
-private fun ForYouSlotList(
-    slots: List<ForYouSlotState>,
-    waitingCount: Int,
+private fun ForYouModuleList(
+    moduleStates: List<ForYouModuleState>,
     topInset: Int,
     wikiSite: WikiSite,
     resolveSavedState: suspend (PageTitle) -> Boolean,
@@ -96,13 +97,13 @@ private fun ForYouSlotList(
                     .fillMaxSize()
                     .background(WikipediaTheme.colors.backgroundColor)
             ) {
-                slots.forEachIndexed { index, slotState ->
-                    val slotModifier = Modifier
+                moduleStates.forEachIndexed { index, moduleState ->
+                    val moduleModifier = Modifier
                         .fillMaxWidth()
                         .height(viewportHeight)
-                    when (slotState) {
-                        is ForYouSlotState.Ready -> forYouModuleItem(
-                            module = slotState.module,
+                    when (moduleState) {
+                        is ForYouModuleState.Ready -> forYouModuleItem(
+                            module = moduleState.module,
                             index = index,
                             topInset = topInset,
                             viewPortHeight = viewportHeight,
@@ -110,30 +111,22 @@ private fun ForYouSlotList(
                             resolveSavedState = resolveSavedState,
                             onAction = onAction
                         )
-                        // A failed slot and its retry share a key, so the card stays in place while it reloads.
-                        is ForYouSlotState.Failed -> item(key = "slot-${slotState.slot.key}") {
-                            ForYouSlotError(
-                                slot = slotState.slot,
-                                error = slotState.error,
+                        // A slot keeps its key while it loads, fails and is retried, so it stays in place.
+                        is ForYouModuleState.Failed -> item(key = "slot-${moduleState.slot.key}") {
+                            ForYouModuleError(
+                                slot = moduleState.slot,
+                                error = moduleState.error,
                                 wikiSite = wikiSite,
-                                modifier = slotModifier,
-                                onRetry = { onAction(HomeAction.RetryForYouModule(slotState.slot)) }
+                                modifier = moduleModifier,
+                                onRetry = { onAction(HomeAction.RetryForYouModule(moduleState.slot)) }
                             )
                         }
-                        else -> item(key = "slot-${slotState.slot.key}") {
-                            ForYouSlotSkeleton(modifier = slotModifier)
+                        else -> item(key = "slot-${moduleState.slot.key}") {
+                            ForYouModuleSkeleton(
+                                modifier = moduleModifier,
+                                title = LocalContext.current.slotTitle(moduleState.slot, wikiSite.languageCode)
+                            )
                         }
-                    }
-                }
-                // Skeleton keys count down to the end of the list. When a module arrives it takes the
-                // first skeleton's place, and every other skeleton keeps its key and position.
-                for (skeletonNumber in waitingCount downTo 1) {
-                    item(key = "skeleton-$skeletonNumber") {
-                        ForYouSlotSkeleton(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(viewportHeight)
-                        )
                     }
                 }
             }
@@ -141,10 +134,31 @@ private fun ForYouSlotList(
     }
 }
 
+/**
+ * The title a module shows on its cards once it loads, built from its slot, so its skeleton can show it
+ * while it loads.
+ */
+private fun Context.slotTitle(slot: Slot, languageCode: String): String? {
+    fun becauseOfInterest(name: String) = getString(languageCode, R.string.explore_feed_because_of_interest, name)
+    fun topicName(topicId: String) = ArticleTopics.all.find { it.topicId == topicId }?.let { getString(languageCode, it.msgKey) }
+    return when (slot) {
+        is Slot.Topic -> topicName(slot.topicId)?.let { becauseOfInterest(it) }
+        is Slot.ReadAloud -> topicName(slot.topicId)?.let { becauseOfInterest(it) }
+        is Slot.ArticleInterest -> becauseOfInterest(slot.article.displayTitle)
+        is Slot.BecauseYouRead -> getString(languageCode, R.string.explore_feed_because_you_read, slot.seed.displayText)
+        // The first card is the history article when there is one, otherwise a saved page.
+        is Slot.ContinueReading -> getString(
+            languageCode,
+            if (slot.historyTitle != null) R.string.app_shortcuts_continue_reading else R.string.explore_feed_from_reading_list
+        )
+        is Slot.Random -> getString(languageCode, R.string.view_random_article_card_title)
+    }
+}
+
 /** Shown in place of a module whose call failed, with Retry to load only that module again. */
 @Composable
-private fun ForYouSlotError(
-    slot: ForYouSlot,
+private fun ForYouModuleError(
+    slot: Slot,
     error: Throwable,
     wikiSite: WikiSite,
     modifier: Modifier = Modifier,
@@ -212,10 +226,10 @@ private fun ForYouEmptyView(
 
 @Preview
 @Composable
-private fun ForYouFeedTabLoadingSlotPreview() {
+private fun ForYouFeedTabLoadingModulePreview() {
     BaseTheme(currentTheme = Theme.BLACK) {
         ForYouFeedTab(
-            state = ForYouUiState.Content(slots = listOf(ForYouSlotState.Loading(ForYouSlot.Random)), waitingCount = 1),
+            state = ForYouUiState.Content(moduleStates = listOf(ForYouModuleState.Loading(Slot.Random))),
             topInset = 0,
             wikiSite = WikiSite.preview()
         )
@@ -224,10 +238,10 @@ private fun ForYouFeedTabLoadingSlotPreview() {
 
 @Preview
 @Composable
-private fun ForYouSlotErrorPreview() {
+private fun ForYouModuleErrorPreview() {
     BaseTheme(currentTheme = Theme.BLACK) {
-        ForYouSlotError(
-            slot = ForYouSlot.Random,
+        ForYouModuleError(
+            slot = Slot.Random,
             error = SocketTimeoutException(),
             wikiSite = WikiSite.preview(),
             modifier = Modifier.fillMaxSize(),

@@ -19,13 +19,13 @@ class ForYouUiStateTest {
     private val wikiSite = WikiSite.forLanguageCode("en")
     private val availableModules = ForYouModuleType.entries.map { it.name }
 
-    private val random = ForYouSlot.Random
-    private val art = ForYouSlot.Topic("art")
-    private val history = ForYouSlot.Topic("history")
+    private val random = Slot.Random
+    private val art = Slot.Topic("art")
+    private val history = Slot.Topic("history")
 
     @Test
-    fun `before the plan is ready, shows Loading`() {
-        assertEquals(ForYouUiState.Loading, from(shown = emptyList()))
+    fun `before today's module list is ready, shows Loading`() {
+        assertEquals(ForYouUiState.Loading, from(emptyList()))
     }
 
     @Test
@@ -35,52 +35,66 @@ class ForYouUiStateTest {
     }
 
     @Test
-    fun `while nothing is ready, shows Loading`() {
-        assertEquals(ForYouUiState.Loading, from(shown = emptyList(), waiting = listOf(art, random)))
+    fun `while nothing is ready, shows the list with a skeleton for each module, so the user can scroll`() {
+        val loading = listOf(ForYouModuleState.Loading(art), ForYouModuleState.Loading(random))
+        assertEquals(ForYouUiState.Content(loading), from(loading))
     }
 
     @Test
-    fun `keeps the arrival order, with a skeleton for each waiting slot after them`() {
-        val state = from(listOf(ready(random), ready(history)), waiting = listOf(art))
-        assertEquals(listOf("random", "topic:history"), state.slotKeys())
-        assertEquals(1, (state as ForYouUiState.Content).waitingCount)
+    fun `keeps the screen order, with a skeleton in place for each module still loading`() {
+        val state = from(listOf(ForYouModuleState.Loading(art), ready(history), ready(random)))
+        assertEquals(listOf("topic:art", "topic:history", "random"), state.slotKeys())
+        assertTrue((state as ForYouUiState.Content).moduleStates.first() is ForYouModuleState.Loading)
     }
 
     @Test
-    fun `Empty slots are left out, and Failed slots stay in their place`() {
-        val state = from(listOf(ready(random), ForYouSlotState.Failed(history, IOException()), ForYouSlotState.Empty(art)))
-        assertEquals(listOf("random", "topic:history"), state.slotKeys())
+    fun `modules show in ForYouModuleType's order, whatever order they were added in`() {
+        val readAloud = Slot.ReadAloud("art")
+        val state = from(listOf(ready(random), ForYouModuleState.Loading(readAloud), ready(art)))
+        assertEquals(listOf("read_aloud", "topic:art", "random"), state.slotKeys())
     }
 
     @Test
-    fun `a slot being retried stays in its place as Loading`() {
-        val state = from(listOf(ready(random), ForYouSlotState.Loading(history)))
-        assertTrue((state as ForYouUiState.Content).slots.last() is ForYouSlotState.Loading)
+    fun `modules of the same type keep the order they were added in`() {
+        val state = from(listOf(ready(history), ready(art)))
+        assertEquals(listOf("topic:history", "topic:art"), state.slotKeys())
     }
 
     @Test
-    fun `while a failed slot is retried and nothing is ready, shows Loading`() {
-        val state = from(listOf(ForYouSlotState.Failed(art, IOException()), ForYouSlotState.Loading(random)))
-        assertEquals(ForYouUiState.Loading, state)
+    fun `Empty modules are left out, and Failed modules stay in their place`() {
+        val state = from(listOf(ForYouModuleState.Failed(history, IOException()), ForYouModuleState.Empty(art), ready(random)))
+        assertEquals(listOf("topic:history", "random"), state.slotKeys())
     }
 
     @Test
-    fun `when every slot failed, shows Error`() {
+    fun `a module being retried stays in its place as Loading`() {
+        val state = from(listOf(ForYouModuleState.Loading(history), ready(random)))
+        assertTrue((state as ForYouUiState.Content).moduleStates.first() is ForYouModuleState.Loading)
+    }
+
+    @Test
+    fun `a failed module shows its error card in place while others still load`() {
+        val states = listOf(ForYouModuleState.Failed(art, IOException()), ForYouModuleState.Loading(random))
+        assertEquals(ForYouUiState.Content(states), from(states))
+    }
+
+    @Test
+    fun `when every module failed, shows Error`() {
         val error = IOException("offline")
-        val state = from(listOf(ForYouSlotState.Failed(art, error), ForYouSlotState.Failed(random, error)))
+        val state = from(listOf(ForYouModuleState.Failed(art, error), ForYouModuleState.Failed(random, error)))
         assertEquals(ForYouUiState.Error(error), state)
     }
 
     @Test
-    fun `when every slot is empty, shows the no-data message`() {
-        val state = from(listOf(ForYouSlotState.Empty(art), ForYouSlotState.Empty(random)))
+    fun `when every module is empty, shows the no-data message`() {
+        val state = from(listOf(ForYouModuleState.Empty(art), ForYouModuleState.Empty(random)))
         assertEquals(ForYouUiState.Empty(FeedEmptyState.NO_DATA), state)
     }
 
     @Test
-    fun `a hidden module type is left out, also from the waiting skeletons`() {
-        val state = from(listOf(ready(art)), waiting = listOf(random), hiddenModules = setOf(ForYouModuleType.RANDOM.name))
-        assertEquals(ForYouUiState.Content(listOf(ready(art)), waitingCount = 0), state)
+    fun `a hidden module type is left out, also while it loads`() {
+        val state = from(listOf(ready(art), ForYouModuleState.Loading(random)), hiddenModules = setOf(ForYouModuleType.RANDOM.name))
+        assertEquals(ForYouUiState.Content(listOf(ready(art))), state)
     }
 
     @Test
@@ -98,21 +112,20 @@ class ForYouUiStateTest {
     }
 
     private fun from(
-        shown: List<ForYouSlotState>,
-        waiting: List<ForYouSlot> = emptyList(),
+        states: List<ForYouModuleState>,
         hiddenModules: Set<String> = emptySet(),
         hiddenCards: Set<String> = emptySet()
-    ) = ForYouUiState.from(ForYouSlots(shown, waiting), availableModules, hiddenModules, hiddenCards)
+    ) = ForYouUiState.from(ForYouModuleStates(states), availableModules, hiddenModules, hiddenCards)
 
     // from() only looks at a module's cards, so every slot can use a Random module here.
-    private fun ready(slot: ForYouSlot, cardCount: Int = 1): ForYouSlotState.Ready {
+    private fun ready(slot: Slot, cardCount: Int = 1): ForYouModuleState.Ready {
         val name = slot.key.substringAfter(":")
         val cards = (1..cardCount).map { RandomCard(PageTitle(if (cardCount == 1) name else "$name $it", wikiSite)) }
-        return ForYouSlotState.Ready(slot, ForYouModule.Random(age = 0, index = 0, cards = cards))
+        return ForYouModuleState.Ready(slot, ForYouModule.Random(age = 0, index = 0, cards = cards))
     }
 
-    private fun ForYouUiState.slotKeys() = (this as ForYouUiState.Content).slots.map { it.slot.key }
+    private fun ForYouUiState.slotKeys() = (this as ForYouUiState.Content).moduleStates.map { it.slot.key }
 
-    private fun ForYouUiState.cardTitles() = ((this as ForYouUiState.Content).slots.single() as ForYouSlotState.Ready)
+    private fun ForYouUiState.cardTitles() = ((this as ForYouUiState.Content).moduleStates.single() as ForYouModuleState.Ready)
         .module.cards.map { (it as RandomCard).title.displayText }
 }
