@@ -2,12 +2,11 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
   <string-array name="preference_language_keys">
     <item>en</item>
-    <item>es</item>
     <item>ja</item>
+    <item>es</item>
     <item>de</item>
     <item>ru</item>
     <item>fr</item>
-    <item>pt</item>
     <item>zh-cn</item>
     <item>zh-hans</item>
     <item>zh-hant</item>
@@ -17,382 +16,382 @@
     <item>zh-sg</item>
     <item>zh-tw</item>
     <item>it</item>
-    <item>ar</item>
+    <item>pt</item>
     <item>fa</item>
+    <item>ar</item>
     <item>pl</item>
     <item>tr</item>
     <item>nl</item>
     <item>ko</item>
     <item>id</item>
-    <item>vi</item>
     <item>uk</item>
+    <item>vi</item>
     <item>sv</item>
     <item>cs</item>
+    <item>hu</item>
     <item>hi</item>
     <item>th</item>
     <item>fi</item>
     <item>he</item>
-    <item>hu</item>
+    <item>ro</item>
+    <item>nb</item>
     <item>el</item>
     <item>simple</item>
-    <item>nb</item>
-    <item>ro</item>
-    <item>ca</item>
     <item>sr-ec</item>
     <item>sr-el</item>
     <item>sr</item>
-    <item>bn</item>
+    <item>ca</item>
     <item>da</item>
     <item>bg</item>
-    <item>ms</item>
     <item>hr</item>
+    <item>bn</item>
+    <item>ms</item>
     <item>sk</item>
-    <item>ta</item>
-    <item>arz</item>
     <item>lt</item>
     <item>sl</item>
+    <item>ta</item>
     <item>zh-yue</item>
-    <item>af</item>
-    <item>te</item>
-    <item>hy</item>
+    <item>arz</item>
+    <item>eu</item>
+    <item>ceb</item>
+    <item>az</item>
     <item>sh-cyrl</item>
     <item>sh-latn</item>
     <item>sh</item>
-    <item>ka</item>
-    <item>eu</item>
+    <item>et</item>
+    <item>hy</item>
+    <item>te</item>
     <item>uz-cyrl</item>
     <item>uz-latn</item>
     <item>uz</item>
-    <item>nn</item>
-    <item>et</item>
-    <item>az</item>
-    <item>lv</item>
-    <item>ur</item>
-    <item>ceb</item>
-    <item>ml</item>
-    <item>kk</item>
-    <item>mr</item>
+    <item>ka</item>
     <item>gl</item>
+    <item>mr</item>
+    <item>eo</item>
+    <item>lv</item>
+    <item>kk</item>
+    <item>nn</item>
+    <item>ml</item>
+    <item>ur</item>
+    <item>tt</item>
     <item>sq</item>
     <item>wuu-hans</item>
     <item>wuu-hant</item>
     <item>wuu</item>
-    <item>la</item>
-    <item>mk</item>
-    <item>be-tarask</item>
-    <item>be</item>
-    <item>mn</item>
-    <item>zh-min-nan</item>
-    <item>kn</item>
-    <item>sco</item>
     <item>bs</item>
-    <item>is</item>
+    <item>war</item>
+    <item>mk</item>
+    <item>ce</item>
+    <item>cy</item>
+    <item>af</item>
+    <item>zh-min-nan</item>
+    <item>be</item>
+    <item>ast</item>
+    <item>kn</item>
     <item>my</item>
-    <item>lb</item>
-    <item>eo</item>
+    <item>la</item>
+    <item>tl</item>
+    <item>mn</item>
+    <item>azb</item>
+    <item>ha</item>
+    <item>ky</item>
+    <item>is</item>
+    <item>sw</item>
+    <item>min</item>
+    <item>ckb</item>
     <item>si</item>
     <item>ku-arab</item>
     <item>ku-latn</item>
     <item>ku</item>
-    <item>zh-classical</item>
-    <item>ha</item>
-    <item>sw</item>
-    <item>cy</item>
-    <item>ce</item>
-    <item>br</item>
-    <item>tl</item>
-    <item>ia</item>
-    <item>oc</item>
-    <item>ast</item>
-    <item>as</item>
-    <item>ckb</item>
-    <item>or</item>
-    <item>ga</item>
-    <item>min</item>
-    <item>pa</item>
-    <item>tt</item>
-    <item>an</item>
-    <item>ky</item>
-    <item>pnb</item>
-    <item>bh</item>
-    <item>pms</item>
-    <item>kw</item>
-    <item>ne</item>
-    <item>ilo</item>
-    <item>ht</item>
-    <item>mzn</item>
-    <item>jv</item>
-    <item>gu</item>
+    <item>be-tarask</item>
     <item>tg-latn</item>
     <item>tg</item>
-    <item>azb</item>
-    <item>mt</item>
-    <item>nds</item>
+    <item>zh-classical</item>
+    <item>gu</item>
+    <item>sco</item>
+    <item>an</item>
+    <item>as</item>
+    <item>pa</item>
+    <item>bh</item>
+    <item>pnb</item>
+    <item>kab</item>
+    <item>new</item>
+    <item>mzn</item>
+    <item>oc</item>
+    <item>jv</item>
+    <item>mg</item>
+    <item>lld</item>
+    <item>km</item>
+    <item>br</item>
+    <item>ba</item>
+    <item>or</item>
+    <item>ga</item>
+    <item>ne</item>
+    <item>vec</item>
     <item>gan-hans</item>
     <item>gan-hant</item>
     <item>gan</item>
-    <item>li</item>
-    <item>lmo</item>
-    <item>vo</item>
-    <item>su</item>
-    <item>km</item>
-    <item>new</item>
-    <item>hyw</item>
-    <item>war</item>
-    <item>kaa</item>
-    <item>ps</item>
     <item>fy</item>
-    <item>gpe</item>
-    <item>ig</item>
-    <item>mai</item>
-    <item>cdo</item>
-    <item>mg</item>
-    <item>nds-nl</item>
-    <item>sah</item>
+    <item>tum</item>
+    <item>kaa</item>
+    <item>zgh-latn</item>
+    <item>zgh</item>
+    <item>lb</item>
+    <item>io</item>
+    <item>shn</item>
+    <item>ht</item>
+    <item>gv</item>
+    <item>li</item>
+    <item>hak</item>
+    <item>mni-beng</item>
+    <item>mni</item>
     <item>ban-bali</item>
     <item>ban-x-dharma</item>
     <item>ban-x-palmleaf</item>
     <item>ban-x-pku</item>
     <item>ban</item>
-    <item>vec</item>
-    <item>bar</item>
+    <item>lmo</item>
     <item>am</item>
-    <item>ba</item>
-    <item>rw</item>
-    <item>als</item>
-    <item>xmf</item>
+    <item>nds</item>
+    <item>sd</item>
     <item>bcl</item>
-    <item>ary</item>
-    <item>awa</item>
-    <item>fo</item>
-    <item>szl</item>
-    <item>tk</item>
+    <item>als</item>
     <item>so</item>
-    <item>ie</item>
-    <item>se</item>
-    <item>csb</item>
-    <item>ug</item>
-    <item>gv</item>
-    <item>cv</item>
-    <item>dag</item>
-    <item>yi</item>
-    <item>pap</item>
-    <item>wa</item>
-    <item>glk</item>
-    <item>os</item>
-    <item>bjn</item>
-    <item>pam</item>
-    <item>shn</item>
-    <item>zea</item>
-    <item>io</item>
-    <item>hif</item>
-    <item>kab</item>
-    <item>tum</item>
-    <item>mad</item>
-    <item>gor</item>
     <item>crh-cyrl</item>
     <item>crh-latn</item>
     <item>crh</item>
-    <item>avk</item>
+    <item>su</item>
+    <item>rw</item>
+    <item>mai</item>
+    <item>yo</item>
+    <item>bar</item>
+    <item>szl</item>
     <item>ang</item>
-    <item>gom</item>
-    <item>vls</item>
-    <item>tcy</item>
-    <item>eml</item>
-    <item>map-bms</item>
-    <item>zgh-latn</item>
-    <item>zgh</item>
-    <item>sat</item>
-    <item>diq</item>
-    <item>ff</item>
-    <item>sc</item>
-    <item>bat-smg</item>
-    <item>mni-beng</item>
-    <item>mni</item>
-    <item>sa</item>
+    <item>xmf</item>
+    <item>ilo</item>
     <item>scn</item>
-    <item>iba</item>
-    <item>myv</item>
-    <item>sd</item>
-    <item>lg</item>
+    <item>ff</item>
+    <item>yi</item>
+    <item>bpy</item>
+    <item>os</item>
     <item>bo</item>
-    <item>lij</item>
+    <item>gd</item>
+    <item>diq</item>
+    <item>tk</item>
+    <item>pms</item>
+    <item>cv</item>
+    <item>ig</item>
+    <item>sn</item>
+    <item>fo</item>
+    <item>dag</item>
+    <item>cdo</item>
+    <item>gpe</item>
+    <item>ary</item>
+    <item>sah</item>
+    <item>pam</item>
+    <item>tcy</item>
+    <item>zu</item>
+    <item>sc</item>
+    <item>ace</item>
+    <item>hif</item>
+    <item>lo</item>
     <item>qu</item>
-    <item>mwl</item>
-    <item>lad</item>
-    <item>dv</item>
-    <item>lld</item>
-    <item>tet</item>
+    <item>ug</item>
+    <item>mt</item>
+    <item>tly-cyrl</item>
+    <item>tly</item>
+    <item>nds-nl</item>
+    <item>ia</item>
+    <item>vo</item>
     <item>rue</item>
+    <item>nap</item>
+    <item>ks</item>
+    <item>kw</item>
+    <item>ny</item>
+    <item>haw</item>
+    <item>ie</item>
+    <item>glk</item>
+    <item>bjn</item>
+    <item>ps</item>
+    <item>hyw</item>
+    <item>dv</item>
+    <item>roa-tara</item>
+    <item>lad</item>
+    <item>sa</item>
+    <item>avk</item>
+    <item>kv</item>
+    <item>got</item>
+    <item>mhr</item>
+    <item>chy</item>
+    <item>hsb</item>
+    <item>tpi</item>
+    <item>dty</item>
+    <item>lg</item>
+    <item>mi</item>
+    <item>mdf</item>
+    <item>sat</item>
+    <item>vls</item>
+    <item>fj</item>
+    <item>se</item>
+    <item>eml</item>
+    <item>ts</item>
+    <item>alt</item>
+    <item>ik</item>
+    <item>frr</item>
+    <item>mrj</item>
+    <item>bi</item>
+    <item>ext</item>
+    <item>pap</item>
+    <item>udm</item>
+    <item>map-bms</item>
+    <item>awa</item>
+    <item>smn</item>
+    <item>dsb</item>
+    <item>gor</item>
+    <item>om</item>
+    <item>csb</item>
+    <item>gom</item>
+    <item>fiu-vro</item>
+    <item>dz</item>
+    <item>frp</item>
+    <item>koi</item>
+    <item>ln</item>
+    <item>ay</item>
+    <item>st</item>
+    <item>tet</item>
+    <item>lij</item>
+    <item>jbo</item>
+    <item>mad</item>
+    <item>fat</item>
     <item>shi-latn</item>
     <item>shi-tfng</item>
     <item>shi</item>
-    <item>ks</item>
-    <item>lo</item>
-    <item>ksh</item>
-    <item>mrj</item>
-    <item>dga</item>
-    <item>dty</item>
-    <item>mag</item>
-    <item>kv</item>
-    <item>nso</item>
-    <item>ext</item>
-    <item>gd</item>
-    <item>zu</item>
-    <item>gag</item>
-    <item>yo</item>
-    <item>nap</item>
-    <item>bpy</item>
-    <item>dsb</item>
-    <item>bew</item>
-    <item>gn</item>
-    <item>frr</item>
-    <item>ace</item>
-    <item>dtp</item>
-    <item>nv</item>
-    <item>mdf</item>
-    <item>ts</item>
-    <item>tly-cyrl</item>
-    <item>tly</item>
-    <item>vep</item>
-    <item>sn</item>
-    <item>mhr</item>
-    <item>skr</item>
-    <item>isv</item>
-    <item>olo</item>
-    <item>co</item>
-    <item>pag</item>
-    <item>hak</item>
-    <item>frp</item>
-    <item>btm</item>
-    <item>tn</item>
-    <item>tyv</item>
-    <item>xh</item>
-    <item>ay</item>
-    <item>lfn</item>
-    <item>om</item>
-    <item>fiu-vro</item>
-    <item>mi</item>
-    <item>knc</item>
-    <item>anp</item>
-    <item>nup</item>
-    <item>stq</item>
-    <item>tok</item>
-    <item>tw</item>
-    <item>ny</item>
-    <item>udm</item>
-    <item>pcd</item>
-    <item>roa-tara</item>
-    <item>szy</item>
-    <item>gcr</item>
-    <item>hsb</item>
-    <item>av</item>
+    <item>zea</item>
     <item>lez</item>
-    <item>jbo</item>
-    <item>mnw</item>
-    <item>arc</item>
-    <item>pcm</item>
-    <item>rsk</item>
-    <item>smn</item>
-    <item>kcg</item>
-    <item>kbd</item>
-    <item>ln</item>
-    <item>dz</item>
-    <item>cu</item>
-    <item>cbk-zam</item>
-    <item>haw</item>
-    <item>pdc</item>
-    <item>nia</item>
-    <item>tay</item>
-    <item>rki</item>
-    <item>bol</item>
-    <item>ltg</item>
-    <item>pwn</item>
-    <item>kus</item>
-    <item>roa-rup</item>
-    <item>pfl</item>
-    <item>rn</item>
+    <item>stq</item>
+    <item>iba</item>
+    <item>skr</item>
+    <item>ksh</item>
+    <item>gag</item>
+    <item>bat-smg</item>
     <item>trv</item>
-    <item>krc</item>
-    <item>nrm</item>
-    <item>fur</item>
-    <item>syl</item>
-    <item>chy</item>
-    <item>ti</item>
+    <item>wa</item>
+    <item>nv</item>
+    <item>wo</item>
     <item>inh</item>
-    <item>ik</item>
+    <item>tyv</item>
+    <item>co</item>
+    <item>krc</item>
+    <item>olo</item>
+    <item>kbd</item>
+    <item>pdc</item>
+    <item>pcm</item>
+    <item>fur</item>
+    <item>vep</item>
+    <item>bug</item>
+    <item>bew</item>
+    <item>nov</item>
+    <item>jam</item>
     <item>pnt</item>
-    <item>bbc</item>
-    <item>za</item>
-    <item>koi</item>
-    <item>nah</item>
+    <item>pag</item>
+    <item>xal</item>
+    <item>gn</item>
+    <item>nso</item>
+    <item>sm</item>
+    <item>nqo</item>
+    <item>pcd</item>
+    <item>ady</item>
+    <item>mnw</item>
+    <item>lfn</item>
     <item>ike-cans</item>
     <item>ike-latn</item>
     <item>iu</item>
-    <item>rm</item>
-    <item>bxr</item>
-    <item>xal</item>
-    <item>bi</item>
-    <item>ee</item>
-    <item>bug</item>
-    <item>guw</item>
-    <item>jam</item>
-    <item>tpi</item>
-    <item>fj</item>
-    <item>alt</item>
-    <item>kbp</item>
-    <item>st</item>
-    <item>nov</item>
-    <item>srn</item>
-    <item>chr</item>
-    <item>bm</item>
-    <item>fat</item>
-    <item>kai</item>
+    <item>ti</item>
+    <item>ltg</item>
+    <item>knc</item>
+    <item>pfl</item>
+    <item>szy</item>
+    <item>cbk-zam</item>
     <item>blk</item>
-    <item>wo</item>
-    <item>kge</item>
-    <item>got</item>
-    <item>nqo</item>
-    <item>ady</item>
-    <item>igl</item>
-    <item>kaj</item>
-    <item>ami</item>
-    <item>pi</item>
-    <item>kg</item>
-    <item>ki</item>
-    <item>din</item>
-    <item>gur</item>
-    <item>nr</item>
-    <item>to</item>
-    <item>ch</item>
-    <item>tig</item>
-    <item>ty</item>
-    <item>ve</item>
-    <item>sm</item>
-    <item>atj</item>
-    <item>mos</item>
-    <item>ppl</item>
-    <item>rmy</item>
-    <item>ss</item>
-    <item>guc</item>
-    <item>lbe</item>
+    <item>anp</item>
     <item>fon</item>
-    <item>ann</item>
-    <item>sg</item>
+    <item>tw</item>
+    <item>dga</item>
+    <item>mwl</item>
+    <item>bbc</item>
+    <item>kbp</item>
+    <item>dtp</item>
+    <item>tok</item>
+    <item>myv</item>
+    <item>bxr</item>
+    <item>rm</item>
+    <item>xh</item>
+    <item>atj</item>
+    <item>gcr</item>
+    <item>tay</item>
+    <item>av</item>
+    <item>nrm</item>
+    <item>kcg</item>
+    <item>za</item>
+    <item>ch</item>
+    <item>rki</item>
+    <item>roa-rup</item>
+    <item>cu</item>
+    <item>tn</item>
+    <item>nah</item>
+    <item>arc</item>
+    <item>rmy</item>
+    <item>to</item>
+    <item>isv</item>
+    <item>chr</item>
+    <item>rsk</item>
+    <item>bm</item>
+    <item>gur</item>
+    <item>ki</item>
+    <item>ee</item>
+    <item>rn</item>
+    <item>nup</item>
+    <item>syl</item>
+    <item>guc</item>
+    <item>mag</item>
+    <item>ss</item>
+    <item>btm</item>
+    <item>kg</item>
+    <item>ty</item>
+    <item>kge</item>
+    <item>guw</item>
+    <item>nia</item>
+    <item>srn</item>
+    <item>igl</item>
+    <item>mos</item>
     <item>tdd</item>
+    <item>ami</item>
+    <item>lbe</item>
+    <item>ve</item>
+    <item>pi</item>
+    <item>kus</item>
+    <item>ann</item>
+    <item>din</item>
+    <item>ppl</item>
+    <item>sg</item>
+    <item>pwn</item>
+    <item>kai</item>
+    <item>bol</item>
+    <item>tig</item>
+    <item>kaj</item>
     <item>bdr</item>
+    <item>nr</item>
     <item>test</item>
     <item>test2</item>
     <item>ab</item>
   </string-array>
   <string-array name="preference_bcp47_keys">
     <item>en</item>
-    <item>es</item>
     <item>ja</item>
+    <item>es</item>
     <item>de</item>
     <item>ru</item>
     <item>fr</item>
-    <item>pt</item>
     <item>zh-Hans-CN</item>
     <item>zh-Hans</item>
     <item>zh-Hant</item>
@@ -402,382 +401,382 @@
     <item>zh-Hans-SG</item>
     <item>zh-Hant-TW</item>
     <item>it</item>
-    <item>ar</item>
+    <item>pt</item>
     <item>fa</item>
+    <item>ar</item>
     <item>pl</item>
     <item>tr</item>
     <item>nl</item>
     <item>ko</item>
     <item>id</item>
-    <item>vi</item>
     <item>uk</item>
+    <item>vi</item>
     <item>sv</item>
     <item>cs</item>
+    <item>hu</item>
     <item>hi</item>
     <item>th</item>
     <item>fi</item>
     <item>he</item>
-    <item>hu</item>
+    <item>ro</item>
+    <item>nb</item>
     <item>el</item>
     <item>en-simple</item>
-    <item>nb</item>
-    <item>ro</item>
-    <item>ca</item>
     <item>sr-Cyrl</item>
     <item>sr-Latn</item>
     <item>sr</item>
-    <item>bn</item>
+    <item>ca</item>
     <item>da</item>
     <item>bg</item>
-    <item>ms</item>
     <item>hr</item>
+    <item>bn</item>
+    <item>ms</item>
     <item>sk</item>
-    <item>ta</item>
-    <item>arz</item>
     <item>lt</item>
     <item>sl</item>
+    <item>ta</item>
     <item>yue</item>
-    <item>af</item>
-    <item>te</item>
-    <item>hy</item>
+    <item>arz</item>
+    <item>eu</item>
+    <item>ceb</item>
+    <item>az</item>
     <item>sh-Cyrl</item>
     <item>sh-Latn</item>
     <item>sh</item>
-    <item>ka</item>
-    <item>eu</item>
+    <item>et</item>
+    <item>hy</item>
+    <item>te</item>
     <item>uz-Cyrl</item>
     <item>uz-Latn</item>
     <item>uz</item>
-    <item>nn</item>
-    <item>et</item>
-    <item>az</item>
-    <item>lv</item>
-    <item>ur</item>
-    <item>ceb</item>
-    <item>ml</item>
-    <item>kk</item>
-    <item>mr</item>
+    <item>ka</item>
     <item>gl</item>
+    <item>mr</item>
+    <item>eo</item>
+    <item>lv</item>
+    <item>kk</item>
+    <item>nn</item>
+    <item>ml</item>
+    <item>ur</item>
+    <item>tt</item>
     <item>sq</item>
     <item>wuu-Hans</item>
     <item>wuu-Hant</item>
     <item>wuu</item>
-    <item>la</item>
-    <item>mk</item>
-    <item>be-tarask</item>
-    <item>be</item>
-    <item>mn</item>
-    <item>nan</item>
-    <item>kn</item>
-    <item>sco</item>
     <item>bs</item>
-    <item>is</item>
+    <item>war</item>
+    <item>mk</item>
+    <item>ce</item>
+    <item>cy</item>
+    <item>af</item>
+    <item>nan</item>
+    <item>be</item>
+    <item>ast</item>
+    <item>kn</item>
     <item>my</item>
-    <item>lb</item>
-    <item>eo</item>
+    <item>la</item>
+    <item>tl</item>
+    <item>mn</item>
+    <item>azb</item>
+    <item>ha</item>
+    <item>ky</item>
+    <item>is</item>
+    <item>sw</item>
+    <item>min</item>
+    <item>ckb</item>
     <item>si</item>
     <item>ku-Arab</item>
     <item>ku-Latn</item>
     <item>ku</item>
-    <item>lzh</item>
-    <item>ha</item>
-    <item>sw</item>
-    <item>cy</item>
-    <item>ce</item>
-    <item>br</item>
-    <item>tl</item>
-    <item>ia</item>
-    <item>oc</item>
-    <item>ast</item>
-    <item>as</item>
-    <item>ckb</item>
-    <item>or</item>
-    <item>ga</item>
-    <item>min</item>
-    <item>pa</item>
-    <item>tt</item>
-    <item>an</item>
-    <item>ky</item>
-    <item>pnb</item>
-    <item>bh</item>
-    <item>pms</item>
-    <item>kw</item>
-    <item>ne</item>
-    <item>ilo</item>
-    <item>ht</item>
-    <item>mzn</item>
-    <item>jv</item>
-    <item>gu</item>
+    <item>be-tarask</item>
     <item>tg-Latn</item>
     <item>tg</item>
-    <item>azb</item>
-    <item>mt</item>
-    <item>nds</item>
+    <item>lzh</item>
+    <item>gu</item>
+    <item>sco</item>
+    <item>an</item>
+    <item>as</item>
+    <item>pa</item>
+    <item>bh</item>
+    <item>pnb</item>
+    <item>kab</item>
+    <item>new</item>
+    <item>mzn</item>
+    <item>oc</item>
+    <item>jv</item>
+    <item>mg</item>
+    <item>lld</item>
+    <item>km</item>
+    <item>br</item>
+    <item>ba</item>
+    <item>or</item>
+    <item>ga</item>
+    <item>ne</item>
+    <item>vec</item>
     <item>gan-Hans</item>
     <item>gan-Hant</item>
     <item>gan</item>
-    <item>li</item>
-    <item>lmo</item>
-    <item>vo</item>
-    <item>su</item>
-    <item>km</item>
-    <item>new</item>
-    <item>hyw</item>
-    <item>war</item>
-    <item>kaa</item>
-    <item>ps</item>
     <item>fy</item>
-    <item>gpe</item>
-    <item>ig</item>
-    <item>mai</item>
-    <item>cdo</item>
-    <item>mg</item>
-    <item>nds-NL</item>
-    <item>sah</item>
+    <item>tum</item>
+    <item>kaa</item>
+    <item>zgh-Latn</item>
+    <item>zgh</item>
+    <item>lb</item>
+    <item>io</item>
+    <item>shn</item>
+    <item>ht</item>
+    <item>gv</item>
+    <item>li</item>
+    <item>hak</item>
+    <item>mni-beng</item>
+    <item>mni</item>
     <item>ban-Bali</item>
     <item>ban-x-dharma</item>
     <item>ban-x-palmleaf</item>
     <item>ban-x-pku</item>
     <item>ban</item>
-    <item>vec</item>
-    <item>bar</item>
+    <item>lmo</item>
     <item>am</item>
-    <item>ba</item>
-    <item>rw</item>
-    <item>gsw</item>
-    <item>xmf</item>
+    <item>nds</item>
+    <item>sd</item>
     <item>bcl</item>
-    <item>ary</item>
-    <item>awa</item>
-    <item>fo</item>
-    <item>szl</item>
-    <item>tk</item>
+    <item>gsw</item>
     <item>so</item>
-    <item>ie</item>
-    <item>se</item>
-    <item>csb</item>
-    <item>ug</item>
-    <item>gv</item>
-    <item>cv</item>
-    <item>dag</item>
-    <item>yi</item>
-    <item>pap</item>
-    <item>wa</item>
-    <item>glk</item>
-    <item>os</item>
-    <item>bjn</item>
-    <item>pam</item>
-    <item>shn</item>
-    <item>zea</item>
-    <item>io</item>
-    <item>hif</item>
-    <item>kab</item>
-    <item>tum</item>
-    <item>mad</item>
-    <item>gor</item>
     <item>crh-Cyrl</item>
     <item>crh-Latn</item>
     <item>crh</item>
-    <item>avk</item>
+    <item>su</item>
+    <item>rw</item>
+    <item>mai</item>
+    <item>yo</item>
+    <item>bar</item>
+    <item>szl</item>
     <item>ang</item>
-    <item>gom</item>
-    <item>vls</item>
-    <item>tcy</item>
-    <item>egl</item>
-    <item>jv-x-bms</item>
-    <item>zgh-Latn</item>
-    <item>zgh</item>
-    <item>sat</item>
-    <item>diq</item>
-    <item>ff</item>
-    <item>sc</item>
-    <item>sgs</item>
-    <item>mni-beng</item>
-    <item>mni</item>
-    <item>sa</item>
+    <item>xmf</item>
+    <item>ilo</item>
     <item>scn</item>
-    <item>iba</item>
-    <item>myv</item>
-    <item>sd</item>
-    <item>lg</item>
+    <item>ff</item>
+    <item>yi</item>
+    <item>bpy</item>
+    <item>os</item>
     <item>bo</item>
-    <item>lij</item>
+    <item>gd</item>
+    <item>diq</item>
+    <item>tk</item>
+    <item>pms</item>
+    <item>cv</item>
+    <item>ig</item>
+    <item>sn</item>
+    <item>fo</item>
+    <item>dag</item>
+    <item>cdo</item>
+    <item>gpe</item>
+    <item>ary</item>
+    <item>sah</item>
+    <item>pam</item>
+    <item>tcy</item>
+    <item>zu</item>
+    <item>sc</item>
+    <item>ace</item>
+    <item>hif</item>
+    <item>lo</item>
     <item>qu</item>
-    <item>mwl</item>
-    <item>lad</item>
-    <item>dv</item>
-    <item>lld</item>
-    <item>tet</item>
+    <item>ug</item>
+    <item>mt</item>
+    <item>tly-Cyrl</item>
+    <item>tly</item>
+    <item>nds-NL</item>
+    <item>ia</item>
+    <item>vo</item>
     <item>rue</item>
+    <item>nap</item>
+    <item>ks</item>
+    <item>kw</item>
+    <item>ny</item>
+    <item>haw</item>
+    <item>ie</item>
+    <item>glk</item>
+    <item>bjn</item>
+    <item>ps</item>
+    <item>hyw</item>
+    <item>dv</item>
+    <item>nap-x-tara</item>
+    <item>lad</item>
+    <item>sa</item>
+    <item>avk</item>
+    <item>kv</item>
+    <item>got</item>
+    <item>mhr</item>
+    <item>chy</item>
+    <item>hsb</item>
+    <item>tpi</item>
+    <item>dty</item>
+    <item>lg</item>
+    <item>mi</item>
+    <item>mdf</item>
+    <item>sat</item>
+    <item>vls</item>
+    <item>fj</item>
+    <item>se</item>
+    <item>egl</item>
+    <item>ts</item>
+    <item>alt</item>
+    <item>ik</item>
+    <item>frr</item>
+    <item>mrj</item>
+    <item>bi</item>
+    <item>ext</item>
+    <item>pap</item>
+    <item>udm</item>
+    <item>jv-x-bms</item>
+    <item>awa</item>
+    <item>smn</item>
+    <item>dsb</item>
+    <item>gor</item>
+    <item>om</item>
+    <item>csb</item>
+    <item>gom</item>
+    <item>vro</item>
+    <item>dz</item>
+    <item>frp</item>
+    <item>koi</item>
+    <item>ln</item>
+    <item>ay</item>
+    <item>st</item>
+    <item>tet</item>
+    <item>lij</item>
+    <item>jbo</item>
+    <item>mad</item>
+    <item>fat</item>
     <item>shi-Latn</item>
     <item>shi-Tfng</item>
     <item>shi</item>
-    <item>ks</item>
-    <item>lo</item>
-    <item>ksh</item>
-    <item>mrj</item>
-    <item>dga</item>
-    <item>dty</item>
-    <item>mag</item>
-    <item>kv</item>
-    <item>nso</item>
-    <item>ext</item>
-    <item>gd</item>
-    <item>zu</item>
-    <item>gag</item>
-    <item>yo</item>
-    <item>nap</item>
-    <item>bpy</item>
-    <item>dsb</item>
-    <item>bew</item>
-    <item>gn</item>
-    <item>frr</item>
-    <item>ace</item>
-    <item>dtp</item>
-    <item>nv</item>
-    <item>mdf</item>
-    <item>ts</item>
-    <item>tly-Cyrl</item>
-    <item>tly</item>
-    <item>vep</item>
-    <item>sn</item>
-    <item>mhr</item>
-    <item>skr</item>
-    <item>isv</item>
-    <item>olo</item>
-    <item>co</item>
-    <item>pag</item>
-    <item>hak</item>
-    <item>frp</item>
-    <item>btm</item>
-    <item>tn</item>
-    <item>tyv</item>
-    <item>xh</item>
-    <item>ay</item>
-    <item>lfn</item>
-    <item>om</item>
-    <item>vro</item>
-    <item>mi</item>
-    <item>knc</item>
-    <item>anp</item>
-    <item>nup</item>
-    <item>stq</item>
-    <item>tok</item>
-    <item>tw</item>
-    <item>ny</item>
-    <item>udm</item>
-    <item>pcd</item>
-    <item>nap-x-tara</item>
-    <item>szy</item>
-    <item>gcr</item>
-    <item>hsb</item>
-    <item>av</item>
+    <item>zea</item>
     <item>lez</item>
-    <item>jbo</item>
-    <item>mnw</item>
-    <item>arc</item>
-    <item>pcm</item>
-    <item>rsk</item>
-    <item>smn</item>
-    <item>kcg</item>
-    <item>kbd</item>
-    <item>ln</item>
-    <item>dz</item>
-    <item>cu</item>
-    <item>cbk</item>
-    <item>haw</item>
-    <item>pdc</item>
-    <item>nia</item>
-    <item>tay</item>
-    <item>rki</item>
-    <item>bol</item>
-    <item>ltg</item>
-    <item>pwn</item>
-    <item>kus</item>
-    <item>rup</item>
-    <item>pfl</item>
-    <item>rn</item>
+    <item>stq</item>
+    <item>iba</item>
+    <item>skr</item>
+    <item>ksh</item>
+    <item>gag</item>
+    <item>sgs</item>
     <item>trv</item>
-    <item>krc</item>
-    <item>nrf</item>
-    <item>fur</item>
-    <item>syl</item>
-    <item>chy</item>
-    <item>ti</item>
+    <item>wa</item>
+    <item>nv</item>
+    <item>wo</item>
     <item>inh</item>
-    <item>ik</item>
+    <item>tyv</item>
+    <item>co</item>
+    <item>krc</item>
+    <item>olo</item>
+    <item>kbd</item>
+    <item>pdc</item>
+    <item>pcm</item>
+    <item>fur</item>
+    <item>vep</item>
+    <item>bug</item>
+    <item>bew</item>
+    <item>nov</item>
+    <item>jam</item>
     <item>pnt</item>
-    <item>bbc</item>
-    <item>za</item>
-    <item>koi</item>
-    <item>nah</item>
+    <item>pag</item>
+    <item>xal</item>
+    <item>gn</item>
+    <item>nso</item>
+    <item>sm</item>
+    <item>nqo</item>
+    <item>pcd</item>
+    <item>ady</item>
+    <item>mnw</item>
+    <item>lfn</item>
     <item>ike-Cans</item>
     <item>ike-Latn</item>
     <item>iu</item>
-    <item>rm</item>
-    <item>bxr</item>
-    <item>xal</item>
-    <item>bi</item>
-    <item>ee</item>
-    <item>bug</item>
-    <item>guw</item>
-    <item>jam</item>
-    <item>tpi</item>
-    <item>fj</item>
-    <item>alt</item>
-    <item>kbp</item>
-    <item>st</item>
-    <item>nov</item>
-    <item>srn</item>
-    <item>chr</item>
-    <item>bm</item>
-    <item>fat</item>
-    <item>kai</item>
+    <item>ti</item>
+    <item>ltg</item>
+    <item>knc</item>
+    <item>pfl</item>
+    <item>szy</item>
+    <item>cbk</item>
     <item>blk</item>
-    <item>wo</item>
-    <item>kge</item>
-    <item>got</item>
-    <item>nqo</item>
-    <item>ady</item>
-    <item>igl</item>
-    <item>kaj</item>
-    <item>ami</item>
-    <item>pi</item>
-    <item>kg</item>
-    <item>ki</item>
-    <item>din</item>
-    <item>gur</item>
-    <item>nr</item>
-    <item>to</item>
-    <item>ch</item>
-    <item>tig</item>
-    <item>ty</item>
-    <item>ve</item>
-    <item>sm</item>
-    <item>atj</item>
-    <item>mos</item>
-    <item>ppl</item>
-    <item>rmy</item>
-    <item>ss</item>
-    <item>guc</item>
-    <item>lbe</item>
+    <item>anp</item>
     <item>fon</item>
-    <item>ann</item>
-    <item>sg</item>
+    <item>tw</item>
+    <item>dga</item>
+    <item>mwl</item>
+    <item>bbc</item>
+    <item>kbp</item>
+    <item>dtp</item>
+    <item>tok</item>
+    <item>myv</item>
+    <item>bxr</item>
+    <item>rm</item>
+    <item>xh</item>
+    <item>atj</item>
+    <item>gcr</item>
+    <item>tay</item>
+    <item>av</item>
+    <item>nrf</item>
+    <item>kcg</item>
+    <item>za</item>
+    <item>ch</item>
+    <item>rki</item>
+    <item>rup</item>
+    <item>cu</item>
+    <item>tn</item>
+    <item>nah</item>
+    <item>arc</item>
+    <item>rmy</item>
+    <item>to</item>
+    <item>isv</item>
+    <item>chr</item>
+    <item>rsk</item>
+    <item>bm</item>
+    <item>gur</item>
+    <item>ki</item>
+    <item>ee</item>
+    <item>rn</item>
+    <item>nup</item>
+    <item>syl</item>
+    <item>guc</item>
+    <item>mag</item>
+    <item>ss</item>
+    <item>btm</item>
+    <item>kg</item>
+    <item>ty</item>
+    <item>kge</item>
+    <item>guw</item>
+    <item>nia</item>
+    <item>srn</item>
+    <item>igl</item>
+    <item>mos</item>
     <item>tdd</item>
+    <item>ami</item>
+    <item>lbe</item>
+    <item>ve</item>
+    <item>pi</item>
+    <item>kus</item>
+    <item>ann</item>
+    <item>din</item>
+    <item>ppl</item>
+    <item>sg</item>
+    <item>pwn</item>
+    <item>kai</item>
+    <item>bol</item>
+    <item>tig</item>
+    <item>kaj</item>
     <item>bdr</item>
+    <item>nr</item>
     <item>test</item>
     <item>test2</item>
     <item>ab</item>
   </string-array>
   <string-array name="preference_language_local_names">
     <item>English</item>
-    <item>español</item>
     <item>日本語</item>
+    <item>español</item>
     <item>Deutsch</item>
     <item>русский</item>
     <item>français</item>
-    <item>português</item>
     <item>中文（中国大陆）</item>
     <item>中文（简体）</item>
     <item>中文（繁體）</item>
@@ -787,382 +786,382 @@
     <item>中文（新加坡）</item>
     <item>中文（臺灣）</item>
     <item>italiano</item>
-    <item>العربية</item>
+    <item>português</item>
     <item>فارسی</item>
+    <item>العربية</item>
     <item>polski</item>
     <item>Türkçe</item>
     <item>Nederlands</item>
     <item>한국어</item>
     <item>Bahasa Indonesia</item>
-    <item>Tiếng Việt</item>
     <item>українська</item>
+    <item>Tiếng Việt</item>
     <item>svenska</item>
     <item>čeština</item>
+    <item>magyar</item>
     <item>हिन्दी</item>
     <item>ไทย</item>
     <item>suomi</item>
     <item>עברית</item>
-    <item>magyar</item>
+    <item>română</item>
+    <item>norsk bokmål</item>
     <item>Ελληνικά</item>
     <item>Simple English</item>
-    <item>norsk bokmål</item>
-    <item>română</item>
-    <item>català</item>
     <item>српски (ћирилица)</item>
     <item>srpski (latinica)</item>
     <item>српски / srpski</item>
-    <item>বাংলা</item>
+    <item>català</item>
     <item>dansk</item>
     <item>български</item>
-    <item>Bahasa Melayu</item>
     <item>hrvatski</item>
+    <item>বাংলা</item>
+    <item>Bahasa Melayu</item>
     <item>slovenčina</item>
-    <item>தமிழ்</item>
-    <item>مصرى</item>
     <item>lietuvių</item>
     <item>slovenščina</item>
+    <item>தமிழ்</item>
     <item>粵語</item>
-    <item>Afrikaans</item>
-    <item>తెలుగు</item>
-    <item>հայերեն</item>
+    <item>مصرى</item>
+    <item>euskara</item>
+    <item>Cebuano</item>
+    <item>azərbaycanca</item>
     <item>српскохрватски (ћирилица)</item>
     <item>srpskohrvatski (latinica)</item>
     <item>srpskohrvatski / српскохрватски</item>
-    <item>ქართული</item>
-    <item>euskara</item>
+    <item>eesti</item>
+    <item>հայերեն</item>
+    <item>తెలుగు</item>
     <item>ўзбекча</item>
     <item>oʻzbekcha</item>
     <item>oʻzbekcha / ўзбекча</item>
-    <item>norsk nynorsk</item>
-    <item>eesti</item>
-    <item>azərbaycanca</item>
-    <item>latviešu</item>
-    <item>اردو</item>
-    <item>Cebuano</item>
-    <item>മലയാളം</item>
-    <item>қазақша</item>
-    <item>मराठी</item>
+    <item>ქართული</item>
     <item>galego</item>
+    <item>मराठी</item>
+    <item>Esperanto</item>
+    <item>latviešu</item>
+    <item>қазақша</item>
+    <item>norsk nynorsk</item>
+    <item>മലയാളം</item>
+    <item>اردو</item>
+    <item>татарча / tatarça</item>
     <item>shqip</item>
     <item>吴语（简体）</item>
     <item>吳語（正體）</item>
     <item>吴语</item>
-    <item>Latina</item>
-    <item>македонски</item>
-    <item>беларуская (тарашкевіца)</item>
-    <item>беларуская</item>
-    <item>монгол</item>
-    <item>Bân-lâm-gú</item>
-    <item>ಕನ್ನಡ</item>
-    <item>Scots</item>
     <item>bosanski</item>
-    <item>íslenska</item>
+    <item>Winaray</item>
+    <item>македонски</item>
+    <item>нохчийн</item>
+    <item>Cymraeg</item>
+    <item>Afrikaans</item>
+    <item>Bân-lâm-gú</item>
+    <item>беларуская</item>
+    <item>asturianu</item>
+    <item>ಕನ್ನಡ</item>
     <item>မြန်မာဘာသာ</item>
-    <item>Lëtzebuergesch</item>
-    <item>Esperanto</item>
+    <item>Latina</item>
+    <item>Tagalog</item>
+    <item>монгол</item>
+    <item>تۆرکجه</item>
+    <item>Hausa</item>
+    <item>кыргызча</item>
+    <item>íslenska</item>
+    <item>Kiswahili</item>
+    <item>Minangkabau</item>
+    <item>کوردی</item>
     <item>සිංහල</item>
     <item>کوردی (عەرەبی)</item>
     <item>kurdî (latînî)</item>
     <item>kurdî</item>
-    <item>文言</item>
-    <item>Hausa</item>
-    <item>Kiswahili</item>
-    <item>Cymraeg</item>
-    <item>нохчийн</item>
-    <item>brezhoneg</item>
-    <item>Tagalog</item>
-    <item>interlingua</item>
-    <item>occitan</item>
-    <item>asturianu</item>
-    <item>অসমীয়া</item>
-    <item>کوردی</item>
-    <item>ଓଡ଼ିଆ</item>
-    <item>Gaeilge</item>
-    <item>Minangkabau</item>
-    <item>ਪੰਜਾਬੀ</item>
-    <item>татарча / tatarça</item>
-    <item>aragonés</item>
-    <item>кыргызча</item>
-    <item>پنجابی</item>
-    <item>भोजपुरी</item>
-    <item>Piemontèis</item>
-    <item>kernowek</item>
-    <item>नेपाली</item>
-    <item>Ilokano</item>
-    <item>Kreyòl ayisyen</item>
-    <item>مازِرونی</item>
-    <item>Jawa</item>
-    <item>ગુજરાતી</item>
+    <item>беларуская (тарашкевіца)</item>
     <item>tojikī</item>
     <item>тоҷикӣ</item>
-    <item>تۆرکجه</item>
-    <item>Malti</item>
-    <item>Plattdüütsch</item>
+    <item>文言</item>
+    <item>ગુજરાતી</item>
+    <item>Scots</item>
+    <item>aragonés</item>
+    <item>অসমীয়া</item>
+    <item>ਪੰਜਾਬੀ</item>
+    <item>भोजपुरी</item>
+    <item>پنجابی</item>
+    <item>Taqbaylit</item>
+    <item>नेपाल भाषा</item>
+    <item>مازِرونی</item>
+    <item>occitan</item>
+    <item>Jawa</item>
+    <item>Malagasy</item>
+    <item>Ladin</item>
+    <item>ភាសាខ្មែរ</item>
+    <item>brezhoneg</item>
+    <item>башҡортса</item>
+    <item>ଓଡ଼ିଆ</item>
+    <item>Gaeilge</item>
+    <item>नेपाली</item>
+    <item>vèneto</item>
     <item>赣语（简体）</item>
     <item>贛語（繁體）</item>
     <item>贛語</item>
-    <item>Limburgs</item>
-    <item>lombard</item>
-    <item>Volapük</item>
-    <item>Sunda</item>
-    <item>ភាសាខ្មែរ</item>
-    <item>नेपाल भाषा</item>
-    <item>Արեւմտահայերէն</item>
-    <item>Winaray</item>
-    <item>Qaraqalpaqsha</item>
-    <item>پښتو</item>
     <item>Frysk</item>
-    <item>Ghanaian Pidgin</item>
-    <item>Igbo</item>
-    <item>मैथिली</item>
-    <item>閩東語 / Mìng-dĕ̤ng-ngṳ̄</item>
-    <item>Malagasy</item>
-    <item>Nedersaksies</item>
-    <item>саха тыла</item>
+    <item>chiTumbuka</item>
+    <item>Qaraqalpaqsha</item>
+    <item>tamaziɣt tanawayt</item>
+    <item>ⵜⴰⵎⴰⵣⵉⵖⵜ ⵜⴰⵏⴰⵡⴰⵢⵜ</item>
+    <item>Lëtzebuergesch</item>
+    <item>Ido</item>
+    <item>တႆး</item>
+    <item>Kreyòl ayisyen</item>
+    <item>Gaelg</item>
+    <item>Limburgs</item>
+    <item>客家語 / Hak-kâ-ngî</item>
+    <item></item>
+    <item>ꯃꯤꯇꯩ ꯂꯣꯟ</item>
     <item>ᬩᬲᬩᬮᬶ</item>
     <item></item>
     <item></item>
     <item></item>
     <item>Basa Bali</item>
-    <item>vèneto</item>
-    <item>Boarisch</item>
+    <item>lombard</item>
     <item>አማርኛ</item>
-    <item>башҡортса</item>
-    <item>Ikinyarwanda</item>
-    <item>Alemannisch</item>
-    <item>მარგალური</item>
+    <item>Plattdüütsch</item>
+    <item>سنڌي</item>
     <item>Bikol Central</item>
-    <item>الدارجة</item>
-    <item>अवधी</item>
-    <item>føroyskt</item>
-    <item>ślůnski</item>
-    <item>Türkmençe</item>
+    <item>Alemannisch</item>
     <item>Soomaaliga</item>
-    <item>Interlingue</item>
-    <item>davvisámegiella</item>
-    <item>kaszëbsczi</item>
-    <item>ئۇيغۇرچە / Uyghurche</item>
-    <item>Gaelg</item>
-    <item>чӑвашла</item>
-    <item>dagbanli</item>
-    <item>ייִדיש</item>
-    <item>Papiamentu</item>
-    <item>walon</item>
-    <item>گیلکی</item>
-    <item>ирон</item>
-    <item>Banjar</item>
-    <item>Kapampangan</item>
-    <item>တႆး</item>
-    <item>Zeêuws</item>
-    <item>Ido</item>
-    <item>Fiji Hindi</item>
-    <item>Taqbaylit</item>
-    <item>chiTumbuka</item>
-    <item>Madhurâ</item>
-    <item>Bahasa Hulontalo</item>
     <item>къырымтатарджа (Кирилл)</item>
     <item>qırımtatarca (Latin)</item>
     <item>qırımtatarca</item>
-    <item>Kotava</item>
+    <item>Sunda</item>
+    <item>Ikinyarwanda</item>
+    <item>मैथिली</item>
+    <item>Yorùbá</item>
+    <item>Boarisch</item>
+    <item>ślůnski</item>
     <item>Ænglisc</item>
-    <item>गोंयची कोंकणी / Gõychi Konknni</item>
-    <item>West-Vlams</item>
-    <item>ತುಳು</item>
-    <item>emiliàn e rumagnòl</item>
-    <item>Basa Banyumasan</item>
-    <item>tamaziɣt tanawayt</item>
-    <item>ⵜⴰⵎⴰⵣⵉⵖⵜ ⵜⴰⵏⴰⵡⴰⵢⵜ</item>
-    <item>ᱥᱟᱱᱛᱟᱲᱤ</item>
-    <item>Zazaki</item>
-    <item>Fulfulde</item>
-    <item>sardu</item>
-    <item>žemaitėška</item>
-    <item></item>
-    <item>ꯃꯤꯇꯩ ꯂꯣꯟ</item>
-    <item>संस्कृतम्</item>
+    <item>მარგალური</item>
+    <item>Ilokano</item>
     <item>sicilianu</item>
-    <item>Jaku Iban</item>
-    <item>эрзянь</item>
-    <item>سنڌي</item>
-    <item>Luganda</item>
+    <item>Fulfulde</item>
+    <item>ייִדיש</item>
+    <item>বিষ্ণুপ্রিয়া মণিপুরী</item>
+    <item>ирон</item>
     <item>བོད་ཡིག</item>
-    <item>Ligure</item>
+    <item>Gàidhlig</item>
+    <item>Zazaki</item>
+    <item>Türkmençe</item>
+    <item>Piemontèis</item>
+    <item>чӑвашла</item>
+    <item>Igbo</item>
+    <item>chiShona</item>
+    <item>føroyskt</item>
+    <item>dagbanli</item>
+    <item>閩東語 / Mìng-dĕ̤ng-ngṳ̄</item>
+    <item>Ghanaian Pidgin</item>
+    <item>الدارجة</item>
+    <item>саха тыла</item>
+    <item>Kapampangan</item>
+    <item>ತುಳು</item>
+    <item>isiZulu</item>
+    <item>sardu</item>
+    <item>Acèh</item>
+    <item>Fiji Hindi</item>
+    <item>ລາວ</item>
     <item>Runa Simi</item>
-    <item>Mirandés</item>
-    <item>Ladino</item>
-    <item>ދިވެހިބަސް</item>
-    <item>Ladin</item>
-    <item>tetun</item>
+    <item>ئۇيغۇرچە / Uyghurche</item>
+    <item>Malti</item>
+    <item>толыши</item>
+    <item>tolışi</item>
+    <item>Nedersaksies</item>
+    <item>interlingua</item>
+    <item>Volapük</item>
     <item>русиньскый</item>
+    <item>Napulitano</item>
+    <item>کٲشُر</item>
+    <item>kernowek</item>
+    <item>Chi-Chewa</item>
+    <item>Hawaiʻi</item>
+    <item>Interlingue</item>
+    <item>گیلکی</item>
+    <item>Banjar</item>
+    <item>پښتو</item>
+    <item>Արեւմտահայերէն</item>
+    <item>ދިވެހިބަސް</item>
+    <item>tarandíne</item>
+    <item>Ladino</item>
+    <item>संस्कृतम्</item>
+    <item>Kotava</item>
+    <item>коми</item>
+    <item>𐌲𐌿𐍄𐌹𐍃𐌺</item>
+    <item>олык марий</item>
+    <item>Tsetsêhestâhese</item>
+    <item>hornjoserbsce</item>
+    <item>Tok Pisin</item>
+    <item>डोटेली</item>
+    <item>Luganda</item>
+    <item>Māori</item>
+    <item>мокшень</item>
+    <item>ᱥᱟᱱᱛᱟᱲᱤ</item>
+    <item>West-Vlams</item>
+    <item>Na Vosa Vakaviti</item>
+    <item>davvisámegiella</item>
+    <item>emiliàn e rumagnòl</item>
+    <item>Xitsonga</item>
+    <item>алтай тил</item>
+    <item>Iñupiatun</item>
+    <item>Nordfriisk</item>
+    <item>кырык мары</item>
+    <item>Bislama</item>
+    <item>estremeñu</item>
+    <item>Papiamentu</item>
+    <item>удмурт</item>
+    <item>Basa Banyumasan</item>
+    <item>अवधी</item>
+    <item>anarâškielâ</item>
+    <item>dolnoserbski</item>
+    <item>Bahasa Hulontalo</item>
+    <item>Oromoo</item>
+    <item>kaszëbsczi</item>
+    <item>गोंयची कोंकणी / Gõychi Konknni</item>
+    <item>võro</item>
+    <item>ཇོང་ཁ</item>
+    <item>arpetan</item>
+    <item>перем коми</item>
+    <item>lingála</item>
+    <item>Aymar aru</item>
+    <item>Sesotho</item>
+    <item>tetun</item>
+    <item>Ligure</item>
+    <item>la .lojban.</item>
+    <item>Madhurâ</item>
+    <item>mfantse</item>
     <item>Taclḥit</item>
     <item>ⵜⴰⵛⵍⵃⵉⵜ</item>
     <item>Taclḥit</item>
-    <item>کٲشُر</item>
-    <item>ລາວ</item>
-    <item>Ripoarisch</item>
-    <item>кырык мары</item>
-    <item>Dagaare</item>
-    <item>डोटेली</item>
-    <item>मगही</item>
-    <item>коми</item>
-    <item>Sesotho sa Leboa</item>
-    <item>estremeñu</item>
-    <item>Gàidhlig</item>
-    <item>isiZulu</item>
-    <item>Gagauz</item>
-    <item>Yorùbá</item>
-    <item>Napulitano</item>
-    <item>বিষ্ণুপ্রিয়া মণিপুরী</item>
-    <item>dolnoserbski</item>
-    <item>Betawi</item>
-    <item>Avañe\'ẽ</item>
-    <item>Nordfriisk</item>
-    <item>Acèh</item>
-    <item>Kadazandusun</item>
-    <item>Diné bizaad</item>
-    <item>мокшень</item>
-    <item>Xitsonga</item>
-    <item>толыши</item>
-    <item>tolışi</item>
-    <item>vepsän kel’</item>
-    <item>chiShona</item>
-    <item>олык марий</item>
-    <item>سرائیکی</item>
-    <item>medžuslovjansky</item>
-    <item>livvinkarjala</item>
-    <item>corsu</item>
-    <item>Pangasinan</item>
-    <item>客家語 / Hak-kâ-ngî</item>
-    <item>arpetan</item>
-    <item>Batak Mandailing</item>
-    <item>Setswana</item>
-    <item>тыва дыл</item>
-    <item>isiXhosa</item>
-    <item>Aymar aru</item>
-    <item>Lingua Franca Nova</item>
-    <item>Oromoo</item>
-    <item>võro</item>
-    <item>Māori</item>
-    <item>Yerwa Kanuri</item>
-    <item>अंगिका</item>
-    <item>Nupe</item>
-    <item>Seeltersk</item>
-    <item>toki pona</item>
-    <item>Twi</item>
-    <item>Chi-Chewa</item>
-    <item>удмурт</item>
-    <item>Picard</item>
-    <item>tarandíne</item>
-    <item>Sakizaya</item>
-    <item>kriyòl gwiyannen</item>
-    <item>hornjoserbsce</item>
-    <item>авар</item>
+    <item>Zeêuws</item>
     <item>лезги</item>
-    <item>la .lojban.</item>
-    <item>ဘာသာမန်</item>
-    <item>ܐܪܡܝܐ</item>
-    <item>Naijá</item>
-    <item>руски</item>
-    <item>anarâškielâ</item>
-    <item>Tyap</item>
-    <item>адыгэбзэ</item>
-    <item>lingála</item>
-    <item>ཇོང་ཁ</item>
-    <item>словѣньскъ / ⰔⰎⰑⰂⰡⰐⰠⰔⰍⰟ</item>
-    <item>Chavacano de Zamboanga</item>
-    <item>Hawaiʻi</item>
-    <item>Deitsch</item>
-    <item>Li Niha</item>
-    <item>Tayal</item>
-    <item>ရခိုင်</item>
-    <item>bòo pìkkà</item>
-    <item>latgaļu</item>
-    <item>pinayuanan</item>
-    <item>Kʋsaal</item>
-    <item>armãneashti</item>
-    <item>Pälzisch</item>
-    <item>ikirundi</item>
+    <item>Seeltersk</item>
+    <item>Jaku Iban</item>
+    <item>سرائیکی</item>
+    <item>Ripoarisch</item>
+    <item>Gagauz</item>
+    <item>žemaitėška</item>
     <item>Seediq</item>
-    <item>къарачай-малкъар</item>
-    <item>Nouormand</item>
-    <item>furlan</item>
-    <item>ꠍꠤꠟꠐꠤ</item>
-    <item>Tsetsêhestâhese</item>
-    <item>ትግርኛ</item>
+    <item>walon</item>
+    <item>Diné bizaad</item>
+    <item>Wolof</item>
     <item>гӀалгӀай</item>
-    <item>Iñupiatun</item>
+    <item>тыва дыл</item>
+    <item>corsu</item>
+    <item>къарачай-малкъар</item>
+    <item>livvinkarjala</item>
+    <item>адыгэбзэ</item>
+    <item>Deitsch</item>
+    <item>Naijá</item>
+    <item>furlan</item>
+    <item>vepsän kel’</item>
+    <item>Basa Ugi</item>
+    <item>Betawi</item>
+    <item>Novial</item>
+    <item>Patois</item>
     <item>Ποντιακά</item>
-    <item>Batak Toba</item>
-    <item>Vahcuengh</item>
-    <item>перем коми</item>
-    <item>Nāhuatl</item>
+    <item>Pangasinan</item>
+    <item>хальмг</item>
+    <item>Avañe\'ẽ</item>
+    <item>Sesotho sa Leboa</item>
+    <item>Gagana Samoa</item>
+    <item>ߒߞߏ</item>
+    <item>Picard</item>
+    <item>адыгабзэ</item>
+    <item>ဘာသာမန်</item>
+    <item>Lingua Franca Nova</item>
     <item>ᐃᓄᒃᑎᑐᑦ</item>
     <item>inuktitut</item>
     <item>ᐃᓄᒃᑎᑐᑦ / inuktitut</item>
-    <item>rumantsch</item>
-    <item>буряад</item>
-    <item>хальмг</item>
-    <item>Bislama</item>
-    <item>eʋegbe</item>
-    <item>Basa Ugi</item>
-    <item>gungbe</item>
-    <item>Patois</item>
-    <item>Tok Pisin</item>
-    <item>Na Vosa Vakaviti</item>
-    <item>алтай тил</item>
-    <item>Kabɩyɛ</item>
-    <item>Sesotho</item>
-    <item>Novial</item>
-    <item>Sranantongo</item>
-    <item>ᏣᎳᎩ</item>
-    <item>bamanankan</item>
-    <item>mfantse</item>
-    <item>Karai-karai</item>
+    <item>ትግርኛ</item>
+    <item>latgaļu</item>
+    <item>Yerwa Kanuri</item>
+    <item>Pälzisch</item>
+    <item>Sakizaya</item>
+    <item>Chavacano de Zamboanga</item>
     <item>ပအိုဝ်ႏဘာႏသာႏ</item>
-    <item>Wolof</item>
-    <item>Kumoring</item>
-    <item>𐌲𐌿𐍄𐌹𐍃𐌺</item>
-    <item>ߒߞߏ</item>
-    <item>адыгабзэ</item>
-    <item>Igala</item>
-    <item>Jju</item>
-    <item>Pangcah</item>
-    <item>पालि</item>
-    <item>Kongo</item>
-    <item>Gĩkũyũ</item>
-    <item>Thuɔŋjäŋ</item>
-    <item>farefare</item>
-    <item>isiNdebele seSewula</item>
-    <item>lea faka-Tonga</item>
-    <item>Chamoru</item>
-    <item>ትግሬ</item>
-    <item>reo tahiti</item>
-    <item>Tshivenda</item>
-    <item>Gagana Samoa</item>
-    <item>Atikamekw</item>
-    <item>moore</item>
-    <item>Nawat</item>
-    <item>romani čhib</item>
-    <item>SiSwati</item>
-    <item>wayuunaiki</item>
-    <item>лакку</item>
+    <item>अंगिका</item>
     <item>fɔ̀ngbè</item>
-    <item>Obolo</item>
-    <item>Sängö</item>
+    <item>Twi</item>
+    <item>Dagaare</item>
+    <item>Mirandés</item>
+    <item>Batak Toba</item>
+    <item>Kabɩyɛ</item>
+    <item>Kadazandusun</item>
+    <item>toki pona</item>
+    <item>эрзянь</item>
+    <item>буряад</item>
+    <item>rumantsch</item>
+    <item>isiXhosa</item>
+    <item>Atikamekw</item>
+    <item>kriyòl gwiyannen</item>
+    <item>Tayal</item>
+    <item>авар</item>
+    <item>Nouormand</item>
+    <item>Tyap</item>
+    <item>Vahcuengh</item>
+    <item>Chamoru</item>
+    <item>ရခိုင်</item>
+    <item>armãneashti</item>
+    <item>словѣньскъ / ⰔⰎⰑⰂⰡⰐⰠⰔⰍⰟ</item>
+    <item>Setswana</item>
+    <item>Nāhuatl</item>
+    <item>ܐܪܡܝܐ</item>
+    <item>romani čhib</item>
+    <item>lea faka-Tonga</item>
+    <item>medžuslovjansky</item>
+    <item>ᏣᎳᎩ</item>
+    <item>руски</item>
+    <item>bamanankan</item>
+    <item>farefare</item>
+    <item>Gĩkũyũ</item>
+    <item>eʋegbe</item>
+    <item>ikirundi</item>
+    <item>Nupe</item>
+    <item>ꠍꠤꠟꠐꠤ</item>
+    <item>wayuunaiki</item>
+    <item>मगही</item>
+    <item>SiSwati</item>
+    <item>Batak Mandailing</item>
+    <item>Kongo</item>
+    <item>reo tahiti</item>
+    <item>Kumoring</item>
+    <item>gungbe</item>
+    <item>Li Niha</item>
+    <item>Sranantongo</item>
+    <item>Igala</item>
+    <item>moore</item>
     <item>ᥖᥭᥰ ᥖᥬᥲ ᥑᥨᥒᥰ</item>
+    <item>Pangcah</item>
+    <item>лакку</item>
+    <item>Tshivenda</item>
+    <item>पालि</item>
+    <item>Kʋsaal</item>
+    <item>Obolo</item>
+    <item>Thuɔŋjäŋ</item>
+    <item>Nawat</item>
+    <item>Sängö</item>
+    <item>pinayuanan</item>
+    <item>Karai-karai</item>
+    <item>bòo pìkkà</item>
+    <item>ትግሬ</item>
+    <item>Jju</item>
     <item>Bajau Sama</item>
+    <item>isiNdebele seSewula</item>
     <item>Test</item>
     <item>Test2</item>
     <item>аԥсшәа</item>
   </string-array>
   <string-array name="preference_language_canonical_names">
     <item>English</item>
-    <item>Spanish</item>
     <item>Japanese</item>
+    <item>Spanish</item>
     <item>German</item>
     <item>Russian</item>
     <item>French</item>
-    <item>Portuguese</item>
     <item>Chinese (China)</item>
     <item>Simplified Chinese</item>
     <item>Traditional Chinese</item>
@@ -1172,370 +1171,371 @@
     <item>Chinese (Singapore)</item>
     <item>Chinese (Taiwan)</item>
     <item>Italian</item>
-    <item>Arabic</item>
+    <item>Portuguese</item>
     <item>Persian</item>
+    <item>Arabic</item>
     <item>Polish</item>
     <item>Turkish</item>
     <item>Dutch</item>
     <item>Korean</item>
     <item>Indonesian</item>
-    <item>Vietnamese</item>
     <item>Ukrainian</item>
+    <item>Vietnamese</item>
     <item>Swedish</item>
     <item>Czech</item>
+    <item>Hungarian</item>
     <item>Hindi</item>
     <item>Thai</item>
     <item>Finnish</item>
     <item>Hebrew</item>
-    <item>Hungarian</item>
+    <item>Romanian</item>
+    <item>Norwegian Bokmål</item>
     <item>Greek</item>
     <item>Simple English</item>
-    <item>Norwegian Bokmål</item>
-    <item>Romanian</item>
-    <item>Catalan</item>
     <item>Serbian (Cyrillic script)</item>
     <item>Serbian (Latin script)</item>
     <item>Serbian</item>
-    <item>Bangla</item>
+    <item>Catalan</item>
     <item>Danish</item>
     <item>Bulgarian</item>
-    <item>Malay</item>
     <item>Croatian</item>
+    <item>Bangla</item>
+    <item>Malay</item>
     <item>Slovak</item>
-    <item>Tamil</item>
-    <item>Egyptian Arabic</item>
     <item>Lithuanian</item>
     <item>Slovenian</item>
+    <item>Tamil</item>
     <item>Cantonese</item>
-    <item>Afrikaans</item>
-    <item>Telugu</item>
-    <item>Armenian</item>
+    <item>Egyptian Arabic</item>
+    <item>Basque</item>
+    <item>Cebuano</item>
+    <item>Azerbaijani</item>
     <item>Serbo-Croatian (Cyrillic script)</item>
     <item>Serbo-Croatian (Latin script)</item>
     <item>Serbo-Croatian</item>
-    <item>Georgian</item>
-    <item>Basque</item>
+    <item>Estonian</item>
+    <item>Armenian</item>
+    <item>Telugu</item>
     <item>Uzbek (Cyrillic script)</item>
     <item>Uzbek (Latin script)</item>
     <item>Uzbek</item>
-    <item>Norwegian Nynorsk</item>
-    <item>Estonian</item>
-    <item>Azerbaijani</item>
-    <item>Latvian</item>
-    <item>Urdu</item>
-    <item>Cebuano</item>
-    <item>Malayalam</item>
-    <item>Kazakh</item>
-    <item>Marathi</item>
+    <item>Georgian</item>
     <item>Galician</item>
+    <item>Marathi</item>
+    <item>Esperanto</item>
+    <item>Latvian</item>
+    <item>Kazakh</item>
+    <item>Norwegian Nynorsk</item>
+    <item>Malayalam</item>
+    <item>Urdu</item>
+    <item>Tatar</item>
     <item>Albanian</item>
     <item>Wu (Simplified Han script)</item>
     <item>Wu (Traditional Han script)</item>
     <item>Wu</item>
-    <item>Latin</item>
-    <item>Macedonian</item>
-    <item>Belarusian (Taraškievica orthography)</item>
-    <item>Belarusian</item>
-    <item>Mongolian</item>
-    <item>Minnan</item>
-    <item>Kannada</item>
-    <item>Scots</item>
     <item>Bosnian</item>
-    <item>Icelandic</item>
+    <item>Waray</item>
+    <item>Macedonian</item>
+    <item>Chechen</item>
+    <item>Welsh</item>
+    <item>Afrikaans</item>
+    <item>Minnan</item>
+    <item>Belarusian</item>
+    <item>Asturian</item>
+    <item>Kannada</item>
     <item>Burmese</item>
-    <item>Luxembourgish</item>
-    <item>Esperanto</item>
+    <item>Latin</item>
+    <item>Tagalog</item>
+    <item>Mongolian</item>
+    <item>South Azerbaijani</item>
+    <item>Hausa</item>
+    <item>Kyrgyz</item>
+    <item>Icelandic</item>
+    <item>Swahili</item>
+    <item>Minangkabau</item>
+    <item>Central Kurdish</item>
     <item>Sinhala</item>
     <item>Kurdish (Arabic script)</item>
     <item>Kurdish (Latin script)</item>
     <item>Kurdish</item>
-    <item>Literary Chinese</item>
-    <item>Hausa</item>
-    <item>Swahili</item>
-    <item>Welsh</item>
-    <item>Chechen</item>
-    <item>Breton</item>
-    <item>Tagalog</item>
-    <item>Interlingua</item>
-    <item>Occitan</item>
-    <item>Asturian</item>
-    <item>Assamese</item>
-    <item>Central Kurdish</item>
-    <item>Odia</item>
-    <item>Irish</item>
-    <item>Minangkabau</item>
-    <item>Punjabi</item>
-    <item>Tatar</item>
-    <item>Aragonese</item>
-    <item>Kyrgyz</item>
-    <item>Western Punjabi</item>
-    <item>Bhojpuri</item>
-    <item>Piedmontese</item>
-    <item>Cornish</item>
-    <item>Nepali</item>
-    <item>Iloko</item>
-    <item>Haitian Creole</item>
-    <item>Mazanderani</item>
-    <item>Javanese</item>
-    <item>Gujarati</item>
+    <item>Belarusian (Taraškievica orthography)</item>
     <item>Tajik (Latin script)</item>
     <item>Tajik</item>
-    <item>South Azerbaijani</item>
-    <item>Maltese</item>
-    <item>Low German</item>
+    <item>Literary Chinese</item>
+    <item>Gujarati</item>
+    <item>Scots</item>
+    <item>Aragonese</item>
+    <item>Assamese</item>
+    <item>Punjabi</item>
+    <item>Bhojpuri</item>
+    <item>Western Punjabi</item>
+    <item>Kabyle</item>
+    <item>Newari</item>
+    <item>Mazanderani</item>
+    <item>Occitan</item>
+    <item>Javanese</item>
+    <item>Malagasy</item>
+    <item>Ladin</item>
+    <item>Khmer</item>
+    <item>Breton</item>
+    <item>Bashkir</item>
+    <item>Odia</item>
+    <item>Irish</item>
+    <item>Nepali</item>
+    <item>Venetian</item>
     <item>Gan (Simplified Han script)</item>
     <item>Gan (Traditional Han script)</item>
     <item>Gan</item>
-    <item>Limburgish</item>
-    <item>Lombard</item>
-    <item>Volapük</item>
-    <item>Sundanese</item>
-    <item>Khmer</item>
-    <item>Newari</item>
-    <item>Western Armenian</item>
-    <item>Waray</item>
-    <item>Kara-Kalpak</item>
-    <item>Pashto</item>
     <item>Western Frisian</item>
-    <item>Ghanaian Pidgin</item>
-    <item>Igbo</item>
-    <item>Maithili</item>
-    <item>Mindong</item>
-    <item>Malagasy</item>
-    <item>Low Saxon</item>
-    <item>Yakut</item>
+    <item>Tumbuka</item>
+    <item>Kara-Kalpak</item>
+    <item>Standard Moroccan Tamazight (Latin script)</item>
+    <item>Standard Moroccan Tamazight</item>
+    <item>Luxembourgish</item>
+    <item>Ido</item>
+    <item>Shan</item>
+    <item>Haitian Creole</item>
+    <item>Manx</item>
+    <item>Limburgish</item>
+    <item>Hakka Chinese</item>
+    <item></item>
+    <item>Manipuri</item>
     <item>Balinese (Balinese script)</item>
     <item></item>
     <item></item>
     <item></item>
     <item>Balinese</item>
-    <item>Venetian</item>
-    <item>Bavarian</item>
+    <item>Lombard</item>
     <item>Amharic</item>
-    <item>Bashkir</item>
-    <item>Kinyarwanda</item>
-    <item>Alemannic</item>
-    <item>Mingrelian</item>
+    <item>Low German</item>
+    <item>Sindhi</item>
     <item>Central Bikol</item>
-    <item>Moroccan Arabic</item>
-    <item>Awadhi</item>
-    <item>Faroese</item>
-    <item>Silesian</item>
-    <item>Turkmen</item>
+    <item>Alemannic</item>
     <item>Somali</item>
-    <item>Interlingue</item>
-    <item>Northern Sami</item>
-    <item>Kashubian</item>
-    <item>Uyghur</item>
-    <item>Manx</item>
-    <item>Chuvash</item>
-    <item>Dagbani</item>
-    <item>Yiddish</item>
-    <item>Papiamento</item>
-    <item>Walloon</item>
-    <item>Gilaki</item>
-    <item>Ossetic</item>
-    <item>Banjar</item>
-    <item>Pampanga</item>
-    <item>Shan</item>
-    <item>Zeelandic</item>
-    <item>Ido</item>
-    <item>Fiji Hindi</item>
-    <item>Kabyle</item>
-    <item>Tumbuka</item>
-    <item>Madurese</item>
-    <item>Gorontalo</item>
     <item>Crimean Tatar (Cyrillic script)</item>
     <item>Crimean Tatar (Latin script)</item>
     <item>Crimean Tatar</item>
-    <item>Kotava</item>
+    <item>Sundanese</item>
+    <item>Kinyarwanda</item>
+    <item>Maithili</item>
+    <item>Yoruba</item>
+    <item>Bavarian</item>
+    <item>Silesian</item>
     <item>Old English</item>
-    <item>Goan Konkani</item>
-    <item>West Flemish</item>
-    <item>Tulu</item>
-    <item>Emiliano-Romagnolo</item>
-    <item>Banyumasan</item>
-    <item>Standard Moroccan Tamazight (Latin script)</item>
-    <item>Standard Moroccan Tamazight</item>
-    <item>Santali</item>
-    <item>Dimli</item>
-    <item>Fula</item>
-    <item>Sardinian</item>
-    <item>Samogitian</item>
-    <item></item>
-    <item>Manipuri</item>
-    <item>Sanskrit</item>
+    <item>Mingrelian</item>
+    <item>Iloko</item>
     <item>Sicilian</item>
-    <item>Iban</item>
-    <item>Erzya</item>
-    <item>Sindhi</item>
-    <item>Ganda</item>
+    <item>Fula</item>
+    <item>Yiddish</item>
+    <item>Bishnupriya</item>
+    <item>Ossetic</item>
     <item>Tibetan</item>
-    <item>Ligurian</item>
+    <item>Scottish Gaelic</item>
+    <item>Dimli</item>
+    <item>Turkmen</item>
+    <item>Piedmontese</item>
+    <item>Chuvash</item>
+    <item>Igbo</item>
+    <item>Shona</item>
+    <item>Faroese</item>
+    <item>Dagbani</item>
+    <item>Mindong</item>
+    <item>Ghanaian Pidgin</item>
+    <item>Moroccan Arabic</item>
+    <item>Yakut</item>
+    <item>Pampanga</item>
+    <item>Tulu</item>
+    <item>Zulu</item>
+    <item>Sardinian</item>
+    <item>Acehnese</item>
+    <item>Fiji Hindi</item>
+    <item>Lao</item>
     <item>Quechua</item>
-    <item>Mirandese</item>
-    <item>Ladino</item>
-    <item>Divehi</item>
-    <item>Ladin</item>
-    <item>Tetum</item>
+    <item>Uyghur</item>
+    <item>Maltese</item>
+    <item>Talysh (Cyrillic script)</item>
+    <item>Talysh</item>
+    <item>Low Saxon</item>
+    <item>Interlingua</item>
+    <item>Volapük</item>
     <item>Rusyn</item>
+    <item>Neapolitan</item>
+    <item>Kashmiri</item>
+    <item>Cornish</item>
+    <item>Nyanja</item>
+    <item>Hawaiian</item>
+    <item>Interlingue</item>
+    <item>Gilaki</item>
+    <item>Banjar</item>
+    <item>Pashto</item>
+    <item>Western Armenian</item>
+    <item>Divehi</item>
+    <item>Tarantino</item>
+    <item>Ladino</item>
+    <item>Sanskrit</item>
+    <item>Kotava</item>
+    <item>Komi</item>
+    <item>Gothic</item>
+    <item>Eastern Mari</item>
+    <item>Cheyenne</item>
+    <item>Upper Sorbian</item>
+    <item>Tok Pisin</item>
+    <item>Doteli</item>
+    <item>Ganda</item>
+    <item>Māori</item>
+    <item>Moksha</item>
+    <item>Santali</item>
+    <item>West Flemish</item>
+    <item>Fijian</item>
+    <item>Northern Sami</item>
+    <item>Emiliano-Romagnolo</item>
+    <item>Tsonga</item>
+    <item>Southern Altai</item>
+    <item>Inupiaq</item>
+    <item>Northern Frisian</item>
+    <item>Western Mari</item>
+    <item>Bislama</item>
+    <item>Extremaduran</item>
+    <item>Papiamento</item>
+    <item>Udmurt</item>
+    <item>Banyumasan</item>
+    <item>Awadhi</item>
+    <item>Inari Sami</item>
+    <item>Lower Sorbian</item>
+    <item>Gorontalo</item>
+    <item>Oromo</item>
+    <item>Kashubian</item>
+    <item>Goan Konkani</item>
+    <item>Võro</item>
+    <item>Dzongkha</item>
+    <item>Arpitan</item>
+    <item>Komi-Permyak</item>
+    <item>Lingala</item>
+    <item>Aymara</item>
+    <item>Southern Sotho</item>
+    <item>Tetum</item>
+    <item>Ligurian</item>
+    <item>Lojban</item>
+    <item>Madurese</item>
+    <item>Fanti</item>
     <item>Tachelhit (Latin script)</item>
     <item>Tachelhit (Tifinagh script)</item>
     <item>Tachelhit</item>
-    <item>Kashmiri</item>
-    <item>Lao</item>
-    <item>Colognian</item>
-    <item>Western Mari</item>
-    <item>Southern Dagaare</item>
-    <item>Doteli</item>
-    <item>Magahi</item>
-    <item>Komi</item>
-    <item>Northern Sotho</item>
-    <item>Extremaduran</item>
-    <item>Scottish Gaelic</item>
-    <item>Zulu</item>
-    <item>Gagauz</item>
-    <item>Yoruba</item>
-    <item>Neapolitan</item>
-    <item>Bishnupriya</item>
-    <item>Lower Sorbian</item>
-    <item>Betawi</item>
-    <item>Guarani</item>
-    <item>Northern Frisian</item>
-    <item>Acehnese</item>
-    <item>Central Dusun</item>
-    <item>Navajo</item>
-    <item>Moksha</item>
-    <item>Tsonga</item>
-    <item>Talysh (Cyrillic script)</item>
-    <item>Talysh</item>
-    <item>Veps</item>
-    <item>Shona</item>
-    <item>Eastern Mari</item>
-    <item>Saraiki</item>
-    <item>Interslavic</item>
-    <item>Livvi-Karelian</item>
-    <item>Corsican</item>
-    <item>Pangasinan</item>
-    <item>Hakka Chinese</item>
-    <item>Arpitan</item>
-    <item>Batak Mandailing</item>
-    <item>Tswana</item>
-    <item>Tuvinian</item>
-    <item>Xhosa</item>
-    <item>Aymara</item>
-    <item>Lingua Franca Nova</item>
-    <item>Oromo</item>
-    <item>Võro</item>
-    <item>Māori</item>
-    <item>Central Kanuri</item>
-    <item>Angika</item>
-    <item>Nupe</item>
-    <item>Saterland Frisian</item>
-    <item>Toki Pona</item>
-    <item>Twi</item>
-    <item>Nyanja</item>
-    <item>Udmurt</item>
-    <item>Picard</item>
-    <item>Tarantino</item>
-    <item>Sakizaya</item>
-    <item>Guianan Creole</item>
-    <item>Upper Sorbian</item>
-    <item>Avaric</item>
+    <item>Zeelandic</item>
     <item>Lezghian</item>
-    <item>Lojban</item>
-    <item>Mon</item>
-    <item>Aramaic</item>
-    <item>Nigerian Pidgin</item>
-    <item>Pannonian Rusyn</item>
-    <item>Inari Sami</item>
-    <item>Tyap</item>
-    <item>Kabardian</item>
-    <item>Lingala</item>
-    <item>Dzongkha</item>
-    <item>Church Slavic</item>
-    <item>Chavacano</item>
-    <item>Hawaiian</item>
-    <item>Pennsylvania German</item>
-    <item>Nias</item>
-    <item>Atayal</item>
-    <item>Arakanese</item>
-    <item>Bole</item>
-    <item>Latgalian</item>
-    <item>Paiwan</item>
-    <item>Kusaal</item>
-    <item>Aromanian</item>
-    <item>Palatine German</item>
-    <item>Rundi</item>
+    <item>Saterland Frisian</item>
+    <item>Iban</item>
+    <item>Saraiki</item>
+    <item>Colognian</item>
+    <item>Gagauz</item>
+    <item>Samogitian</item>
     <item>Taroko</item>
-    <item>Karachay-Balkar</item>
-    <item>Norman</item>
-    <item>Friulian</item>
-    <item>Sylheti</item>
-    <item>Cheyenne</item>
-    <item>Tigrinya</item>
+    <item>Walloon</item>
+    <item>Navajo</item>
+    <item>Wolof</item>
     <item>Ingush</item>
-    <item>Inupiaq</item>
+    <item>Tuvinian</item>
+    <item>Corsican</item>
+    <item>Karachay-Balkar</item>
+    <item>Livvi-Karelian</item>
+    <item>Kabardian</item>
+    <item>Pennsylvania German</item>
+    <item>Nigerian Pidgin</item>
+    <item>Friulian</item>
+    <item>Veps</item>
+    <item>Buginese</item>
+    <item>Betawi</item>
+    <item>Novial</item>
+    <item>Jamaican Creole English</item>
     <item>Pontic</item>
-    <item>Batak Toba</item>
-    <item>Zhuang</item>
-    <item>Komi-Permyak</item>
-    <item>Nahuatl</item>
+    <item>Pangasinan</item>
+    <item>Kalmyk</item>
+    <item>Guarani</item>
+    <item>Northern Sotho</item>
+    <item>Samoan</item>
+    <item>N’Ko</item>
+    <item>Picard</item>
+    <item>Adyghe</item>
+    <item>Mon</item>
+    <item>Lingua Franca Nova</item>
     <item>Eastern Canadian Inuktitut (Aboriginal syllabics)</item>
     <item>Eastern Canadian Inuktitut (Latin script)</item>
     <item>Inuktitut</item>
-    <item>Romansh</item>
-    <item>Russia Buriat</item>
-    <item>Kalmyk</item>
-    <item>Bislama</item>
-    <item>Ewe</item>
-    <item>Buginese</item>
-    <item>Gun</item>
-    <item>Jamaican Creole English</item>
-    <item>Tok Pisin</item>
-    <item>Fijian</item>
-    <item>Southern Altai</item>
-    <item>Kabiye</item>
-    <item>Southern Sotho</item>
-    <item>Novial</item>
-    <item>Sranan Tongo</item>
-    <item>Cherokee</item>
-    <item>Bambara</item>
-    <item>Fanti</item>
-    <item>Karekare</item>
+    <item>Tigrinya</item>
+    <item>Latgalian</item>
+    <item>Central Kanuri</item>
+    <item>Palatine German</item>
+    <item>Sakizaya</item>
+    <item>Chavacano</item>
     <item>Pa\'O</item>
-    <item>Wolof</item>
-    <item>Komering</item>
-    <item>Gothic</item>
-    <item>N’Ko</item>
-    <item>Adyghe</item>
-    <item>Igala</item>
-    <item>Jju</item>
-    <item>Amis</item>
-    <item>Pali</item>
-    <item>Kongo</item>
-    <item>Kikuyu</item>
-    <item>Dinka</item>
-    <item>Frafra</item>
-    <item>South Ndebele</item>
-    <item>Tongan</item>
-    <item>Chamorro</item>
-    <item>Tigre</item>
-    <item>Tahitian</item>
-    <item>Venda</item>
-    <item>Samoan</item>
-    <item>Atikamekw</item>
-    <item>Mossi</item>
-    <item>Nawat</item>
-    <item>Vlax Romani</item>
-    <item>Swati</item>
-    <item>Wayuu</item>
-    <item>Lak</item>
+    <item>Angika</item>
     <item>Fon</item>
-    <item>Obolo</item>
-    <item>Sango</item>
+    <item>Twi</item>
+    <item>Southern Dagaare</item>
+    <item>Mirandese</item>
+    <item>Batak Toba</item>
+    <item>Kabiye</item>
+    <item>Central Dusun</item>
+    <item>Toki Pona</item>
+    <item>Erzya</item>
+    <item>Russia Buriat</item>
+    <item>Romansh</item>
+    <item>Xhosa</item>
+    <item>Atikamekw</item>
+    <item>Guianan Creole</item>
+    <item>Atayal</item>
+    <item>Avaric</item>
+    <item>Norman</item>
+    <item>Tyap</item>
+    <item>Zhuang</item>
+    <item>Chamorro</item>
+    <item>Arakanese</item>
+    <item>Aromanian</item>
+    <item>Church Slavic</item>
+    <item>Tswana</item>
+    <item>Nahuatl</item>
+    <item>Aramaic</item>
+    <item>Vlax Romani</item>
+    <item>Tongan</item>
+    <item>Interslavic</item>
+    <item>Cherokee</item>
+    <item>Pannonian Rusyn</item>
+    <item>Bambara</item>
+    <item>Frafra</item>
+    <item>Kikuyu</item>
+    <item>Ewe</item>
+    <item>Rundi</item>
+    <item>Nupe</item>
+    <item>Sylheti</item>
+    <item>Wayuu</item>
+    <item>Magahi</item>
+    <item>Swati</item>
+    <item>Batak Mandailing</item>
+    <item>Kongo</item>
+    <item>Tahitian</item>
+    <item>Komering</item>
+    <item>Gun</item>
+    <item>Nias</item>
+    <item>Sranan Tongo</item>
+    <item>Igala</item>
+    <item>Mossi</item>
     <item>Tai Nuea</item>
+    <item>Amis</item>
+    <item>Lak</item>
+    <item>Venda</item>
+    <item>Pali</item>
+    <item>Kusaal</item>
+    <item>Obolo</item>
+    <item>Dinka</item>
+    <item>Nawat</item>
+    <item>Sango</item>
+    <item>Paiwan</item>
+    <item>Karekare</item>
+    <item>Bole</item>
+    <item>Tigre</item>
+    <item>Jju</item>
     <item>West Coast Bajau</item>
+    <item>South Ndebele</item>
     <item>Test</item>
     <item>Test2</item>
     <item>Abkhazian</item>

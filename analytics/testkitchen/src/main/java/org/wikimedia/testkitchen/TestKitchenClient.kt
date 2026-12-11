@@ -67,10 +67,12 @@ class TestKitchenClient(
     }
 
     fun submitExperimentExposure(
-        experiment: ExperimentImpl
+        experiment: ExperimentImpl,
+        mediawikiData: MediawikiData? = null
     ) {
         submitInteraction(SCHEMA_APP_BASE, STREAM_APP_BASE,
             interactionData = InteractionData(action = "experiment_exposure"),
+            mediawikiData = mediawikiData,
             experiment = experiment)
     }
 

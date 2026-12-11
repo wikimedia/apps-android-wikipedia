@@ -789,6 +789,7 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
                 return@addListener
             }
             bridge.onPcsReady()
+            bridge.execute(JavaScriptActionHandler.enableMediaCaptions())
             articleInteractionEvent?.logLoaded()
             callback()?.onPageLoadComplete()
 
@@ -1000,9 +1001,9 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
         }
     }
 
-    fun openInNewForegroundTab(title: PageTitle, entry: HistoryEntry) {
+    fun openInNewForegroundTab(title: PageTitle, entry: HistoryEntry, highlightText: String? = null) {
         openInNewTab(title, entry, foregroundTabPosition)
-        pageFragmentLoadState.loadFromBackStack()
+        pageFragmentLoadState.loadFromBackStack(highlightText)
     }
 
     fun openFromExistingTab(title: PageTitle, entry: HistoryEntry) {

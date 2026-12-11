@@ -31,6 +31,14 @@ object PrefsIoUtil {
         setInt(getKey(id), value)
     }
 
+    fun getFloat(@StringRes id: Int, defaultValue: Float): Float {
+        return preferences.getFloat(getKey(id), defaultValue)
+    }
+
+    fun setFloat(@StringRes id: Int, value: Float) {
+        edit().putFloat(getKey(id), value).apply()
+    }
+
     fun getBoolean(@StringRes id: Int, defaultValue: Boolean): Boolean {
         return getBoolean(getKey(id), defaultValue)
     }

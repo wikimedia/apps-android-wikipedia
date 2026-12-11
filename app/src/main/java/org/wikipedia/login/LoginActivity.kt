@@ -48,6 +48,7 @@ import java.time.LocalDate
 class LoginActivity : BaseActivity() {
     private lateinit var binding: ActivityLoginBinding
     private lateinit var captchaHandler: CaptchaHandler
+    private lateinit var nonEmptyValidator: NonEmptyValidator
     private lateinit var loginSource: String
 
     private var wiki = WikipediaApp.instance.wikiSite
@@ -125,7 +126,7 @@ class LoginActivity : BaseActivity() {
         }
 
         // Don't allow user to attempt login until they've put in a username and password
-        NonEmptyValidator(binding.loginButton, binding.loginUsernameText, binding.loginPasswordInput, binding.login2faText)
+        nonEmptyValidator = NonEmptyValidator(binding.loginButton, binding.loginUsernameText, binding.loginPasswordInput, binding.login2faText)
         binding.loginPasswordInput.editText?.setOnEditorActionListener { _, actionId, _ ->
             if (actionId == EditorInfo.IME_ACTION_DONE) {
                 validateThenLogin()
@@ -292,6 +293,8 @@ class LoginActivity : BaseActivity() {
         if (uiPromptResult == null && captchaResult == null && hCaptchaToken == null) {
             loginClient.login(lifecycleScope, WikipediaApp.instance.wikiSite, username, password, cb = loginCallback)
         } else {
+            // Note about the "continuation" field:
+            // It should be set to true only when coming back from a 2FA workflow, NOT from captcha.
             loginClient.login(lifecycleScope, WikipediaApp.instance.wikiSite, username, password, token = firstStepToken,
                 captchaId = if (captchaResult != null) captchaHandler.captchaId() else null,
                 captchaWord = if (hCaptchaToken != null) hCaptchaToken else if (captchaResult != null) captchaHandler.captchaWord() else null,
@@ -366,7 +369,12 @@ class LoginActivity : BaseActivity() {
 
     private fun showProgressBar(enable: Boolean) {
         binding.viewProgressBar.visibility = if (enable) View.VISIBLE else View.GONE
-        binding.loginButton.isEnabled = !enable
+        if (enable) {
+            binding.loginButton.isEnabled = false
+        } else {
+            // Let the validator decide, so that a failed attempt does not enable the button while a field is empty.
+            nonEmptyValidator.revalidate(force = true)
+        }
         binding.loginButton.setText(if (enable) R.string.login_in_progress_dialog_message else R.string.menu_login)
     }
 
