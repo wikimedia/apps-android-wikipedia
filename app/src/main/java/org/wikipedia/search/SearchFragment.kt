@@ -77,7 +77,8 @@ class SearchFragment : Fragment(), SearchResultCallback, RecentSearchesFragment.
 
         override fun onQueryTextChange(queryText: String): Boolean {
             binding.searchCabView.setCloseButtonVisibility(queryText)
-            startSearch(queryText.trim(), force = false)
+            // Not trimmed, as on iOS: a trailing space changes the prefix search, so it starts a new search.
+            startSearch(queryText, force = false)
             return true
         }
     }
@@ -158,7 +159,7 @@ class SearchFragment : Fragment(), SearchResultCallback, RecentSearchesFragment.
         startSearch(query, langBtnClicked)
         binding.searchCabView.setCloseButtonVisibility(query)
         recentSearchesFragment.binding.namespacesContainer.isVisible = invokeSource != InvokeSource.PLACES
-        if (!query.isNullOrEmpty()) {
+        if (!query.isNullOrBlank()) {
             showPanel(PANEL_SEARCH_RESULTS)
         }
     }
@@ -275,7 +276,7 @@ class SearchFragment : Fragment(), SearchResultCallback, RecentSearchesFragment.
         if (!isSearchActive) {
             openSearch()
         }
-        if (term.isNullOrEmpty()) {
+        if (term.isNullOrBlank()) {
             showPanel(PANEL_RECENT_SEARCHES)
         } else if (activePanel == PANEL_RECENT_SEARCHES) {
             // start with title search...
@@ -309,7 +310,7 @@ class SearchFragment : Fragment(), SearchResultCallback, RecentSearchesFragment.
 
     private fun closeSearch() {
         isSearchActive = false
-        addRecentSearch(query)
+        addRecentSearch(query?.trim())
     }
 
     private fun showPanel(panel: Int) {
