@@ -3,36 +3,26 @@ package org.wikipedia.feed
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
-import androidx.compose.foundation.gestures.snapping.rememberSnapFlingBehavior
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.LinkInteractionListener
@@ -43,7 +33,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
@@ -62,7 +51,6 @@ import org.wikipedia.feed.discover.DiscoverEnablePromptModule
 import org.wikipedia.feed.interests.BasedOnInterestModule
 import org.wikipedia.feed.model.Card
 import org.wikipedia.feed.model.DiscoverEnablePromptCard
-import org.wikipedia.feed.model.EmptyForYouCard
 import org.wikipedia.feed.model.PlacesOfInterestLocationPromptCard
 import org.wikipedia.feed.places.PlacesOfInterestArticlesModule
 import org.wikipedia.feed.places.PlacesOfInterestLocationPromptModule
@@ -71,177 +59,6 @@ import org.wikipedia.feed.readaloud.ReadAloudLeadSectionModule
 import org.wikipedia.feed.wikigames.GamesModule
 import org.wikipedia.page.PageTitle
 import org.wikipedia.theme.Theme
-import org.wikipedia.util.L10nUtil
-
-@Composable
-fun ForYouContentTab(
-    state: ForYouContentState,
-    topInset: Int,
-    wikiSite: WikiSite,
-    resolveSavedState: suspend (PageTitle) -> Boolean = { false },
-    onAction: (HomeAction) -> Unit = {}
-) {
-    when {
-        state.isInitialLoading -> {
-            LaunchedEffect(Unit) { ForYouLatencyLog.log("[ui] full-screen spinner shown") }
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(color = WikipediaTheme.colors.backgroundColor),
-                contentAlignment = Alignment.Center
-            ) {
-                LoadingIndicator(modifier = Modifier.fillMaxHeight())
-            }
-        }
-        state.emptyState == FeedEmptyState.NO_DATA -> {
-            val card = EmptyForYouCard()
-            onAction(HomeAction.CardImpression(card, 0))
-            ForYouFeedMessageView(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(WikipediaTheme.colors.paperColor)
-                    .padding(horizontal = 16.dp)
-                    .padding(top = (topInset * 2 + 64).dp)
-                    .verticalScroll(rememberScrollState()),
-                wikiSite = wikiSite,
-                illustrationResId = R.drawable.empty_feed_illustration,
-                titleResId = R.string.home_feed_for_you_screen_empty_title,
-                descriptionResId = R.string.home_feed_for_you_screen_empty_description,
-                headerResId = R.string.home_feed_for_you_screen_empty_ways_to_start,
-                customizeInterestsTextResId = R.string.home_feed_for_you_screen_empty_add_interests,
-                showCustomizeInterests = !state.isInterestModuleHidden,
-                onCustomizeClick = { onAction(HomeAction.CustomizeClick(card)) },
-                navigateToCommunityTab = { onAction(HomeAction.SelectTab(HomeTab.COMMUNITY, card)) }
-            )
-        }
-        state.emptyState == FeedEmptyState.ALL_MODULES_HIDDEN -> {
-            val context = LocalContext.current
-            FeedEmptyStateView(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(WikipediaTheme.colors.paperColor)
-                    .padding(horizontal = 16.dp)
-                    .padding(top = (topInset * 2 + 64).dp)
-                    .verticalScroll(rememberScrollState()),
-                title = context.getString(wikiSite.languageCode, R.string.home_feed_screen_empty_state_label),
-                description = context.getString(wikiSite.languageCode, R.string.home_feed_for_you_screen_all_modules_disabled_description),
-                buttonText = context.getString(wikiSite.languageCode, R.string.home_feed_screen_all_modules_disabled_btn_label),
-                onCallToActionClick = { onAction(HomeAction.ManageModulesClick) }
-            )
-        }
-        state.error != null && state.modules.isEmpty() -> {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(color = WikipediaTheme.colors.backgroundColor),
-                contentAlignment = Alignment.Center
-            ) {
-                ErrorState(state.error, onRetry = { onAction(HomeAction.LoadMoreForYouContent) })
-            }
-        }
-        else -> {
-            val layoutDirection = if (L10nUtil.isLangRTL(wikiSite.languageCode)) LayoutDirection.Rtl else LayoutDirection.Ltr
-            CompositionLocalProvider(LocalLayoutDirection provides layoutDirection) {
-                val listState = rememberLazyListState()
-                val modules = state.modules
-
-                LaunchedEffect(modules.isNotEmpty()) {
-                    if (modules.isNotEmpty()) {
-                        androidx.compose.runtime.withFrameNanos { }
-                        ForYouLatencyLog.log("[ui] first frame with modules drawn: ${modules.joinToString { it.moduleKey() }}")
-                    }
-                }
-
-                LaunchedEffect(listState, modules.size) {
-                    snapshotFlow {
-                        Pair(listState.firstVisibleItemIndex, listState.isScrollInProgress)
-                    }.collect { (index, isScrolling) ->
-                        val dummyIndex = modules.size + 1
-                        if (!isScrolling && index >= dummyIndex) {
-                            listState.scrollToItem(0)
-                        }
-                    }
-                }
-
-                BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-                    val viewportHeight = maxHeight
-
-                    LazyColumn(
-                        state = listState,
-                        flingBehavior = rememberSnapFlingBehavior(lazyListState = listState),
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .background(WikipediaTheme.colors.backgroundColor)
-                    ) {
-                        modules.forEachIndexed { index, module ->
-                            forYouModuleItem(
-                                module = module,
-                                index = index,
-                                topInset = topInset,
-                                viewPortHeight = viewportHeight,
-                                wikiSite = wikiSite,
-                                resolveSavedState = resolveSavedState,
-                                onAction = onAction
-                            )
-                        }
-
-                        item(key = "load-more-foryou") {
-                            if (state.isLoadingMore) {
-                                LoadingIndicator()
-                            } else if (state.canLoadMore) {
-                                // In case we want to load more For You items in the future:
-                                // LoadMoreButton(
-                                //     wikiSite = wikiSite,
-                                //     isCommunity = false,
-                                //     onClick = onLoadMore
-                                // )
-                            } else if (state.modules.isNotEmpty()) {
-                                // only when we don't serve new content on the same day
-                                val card = EmptyForYouCard()
-                                ForYouFeedMessageView(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .height(viewportHeight)
-                                        .background(colorResource(R.color.green800))
-                                        .padding(16.dp)
-                                        .padding(top = (topInset * 2 + 64).dp)
-                                        .navigationBarsPadding(),
-                                    wikiSite = wikiSite,
-                                    illustrationResId = R.drawable.yir_puzzle_browser,
-                                    titleResId = R.string.home_feed_for_you_screen_end_of_feed_title,
-                                    descriptionResId = R.string.home_feed_for_you_screen_end_of_feed_description,
-                                    headerResId = R.string.home_feed_for_you_screen_end_of_feed_ways_to_keep_learning,
-                                    customizeInterestsTextResId = R.string.home_feed_for_you_screen_end_of_feed_add_interests,
-                                    onCustomizeClick = { onAction(HomeAction.CustomizeClick(card)) },
-                                    navigateToCommunityTab = { onAction(HomeAction.SelectTab(HomeTab.COMMUNITY, card)) }
-                                )
-                            }
-                        }
-
-                        if (state.error != null && state.modules.isNotEmpty()) {
-                            item(key = "error-foryou") {
-                                ErrorState(state.error, onRetry = { onAction(HomeAction.LoadMoreForYouContent) })
-                            }
-                        }
-
-                        if (state.error == null && !state.isLoadingMore && !state.canLoadMore && state.modules.isNotEmpty()) {
-                            forYouModuleItem(
-                                module = state.modules.first(),
-                                index = modules.size + 1,
-                                topInset = topInset,
-                                viewPortHeight = viewportHeight,
-                                wikiSite = wikiSite,
-                                resolveSavedState = resolveSavedState,
-                                onAction = onAction,
-                                onCardImpression = { _, _ -> }
-                            )
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
 
 internal fun LazyListScope.forYouModuleItem(
     module: ForYouModule,
@@ -315,16 +132,6 @@ internal fun LazyListScope.forYouModuleItem(
         is ForYouModule.PlacesOfInterest -> {
             item(key = key) {
                 when {
-                    module.isLoading -> {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(viewPortHeight),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            LoadingIndicator()
-                        }
-                    }
                     !module.hasLocationPermission -> {
                         onCardImpression(PlacesOfInterestLocationPromptCard(), index)
                         PlacesOfInterestLocationPromptModule(
@@ -362,16 +169,6 @@ internal fun LazyListScope.forYouModuleItem(
         is ForYouModule.Discover -> {
             item(key = key) {
                 when {
-                    module.isLoading -> {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(viewPortHeight),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            LoadingIndicator()
-                        }
-                    }
                     !module.isEnabled -> {
                         onCardImpression(DiscoverEnablePromptCard(), index)
                         DiscoverEnablePromptModule(
@@ -411,35 +208,22 @@ internal fun LazyListScope.forYouModuleItem(
         }
         is ForYouModule.Games -> {
             item(key = key) {
-                when {
-                    module.isLoading -> {
-                        Box(modifier = Modifier
-                            .fillMaxWidth()
-                            .height(viewPortHeight),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            LoadingIndicator()
-                        }
-                    }
-                    else -> {
-                        GamesModule(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(viewPortHeight)
-                                .background(ComposeColors.Green800)
-                                .padding(top = (topInset * 2 + 64).dp)
-                                .navigationBarsPadding(),
-                            wikiSite = wikiSite,
-                            module = module,
-                            onGameActionClick = { onAction(HomeAction.GameActionClick(it)) },
-                            onGoToGamesHubClick = { onAction(HomeAction.GoToGamesHubClick) },
-                            onHideCardClick = { module, card -> onAction(HomeAction.HideForYouCard(module, card)) },
-                            onHideModuleClick = { onAction(HomeAction.HideModule(module.moduleKey())) },
-                            onCardInView = { onCardImpression(it, index) },
-                            onCustomizeInterestsClick = { onAction(HomeAction.CustomizeClick(it)) }
-                        )
-                    }
-                }
+                GamesModule(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(viewPortHeight)
+                        .background(ComposeColors.Green800)
+                        .padding(top = (topInset * 2 + 64).dp)
+                        .navigationBarsPadding(),
+                    wikiSite = wikiSite,
+                    module = module,
+                    onGameActionClick = { onAction(HomeAction.GameActionClick(it)) },
+                    onGoToGamesHubClick = { onAction(HomeAction.GoToGamesHubClick) },
+                    onHideCardClick = { module, card -> onAction(HomeAction.HideForYouCard(module, card)) },
+                    onHideModuleClick = { onAction(HomeAction.HideModule(module.moduleKey())) },
+                    onCardInView = { onCardImpression(it, index) },
+                    onCustomizeInterestsClick = { onAction(HomeAction.CustomizeClick(it)) }
+                )
             }
         }
         is ForYouModule.Random -> {

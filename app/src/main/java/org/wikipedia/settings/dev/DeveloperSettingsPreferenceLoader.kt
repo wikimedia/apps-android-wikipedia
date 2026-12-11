@@ -22,6 +22,7 @@ import org.wikipedia.database.AppDatabase
 import org.wikipedia.dataclient.WikiSite
 import org.wikipedia.donate.donationreminder.DonationReminderAbTest
 import org.wikipedia.donate.donationreminder.DonationReminderConfig
+import org.wikipedia.feed.foryou.ForYouRepository
 import org.wikipedia.feed.personalization.homepreference.HomePreferenceType
 import org.wikipedia.feed.readaloud.ReadAloudLeadSectionABTest
 import org.wikipedia.games.onthisday.OnThisDayGameNotificationManager
@@ -450,7 +451,7 @@ internal class DeveloperSettingsPreferenceLoader(fragment: PreferenceFragmentCom
                     PageImage(wikiSite.languageCode, title.namespace, title.text, null, null, 90)
                 )
             }
-            Prefs.homeForYouModulesToday = ""
+            ForYouRepository().clearSavedFeed()
             Toast.makeText(activity, "Added $count history entries.", Toast.LENGTH_SHORT).show()
         }
     }

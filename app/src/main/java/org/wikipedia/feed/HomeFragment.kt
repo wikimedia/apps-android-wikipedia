@@ -21,10 +21,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.core.net.toUri
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.repeatOnLifecycle
-import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.wikipedia.Constants.InvokeSource
 import org.wikipedia.R
@@ -113,23 +109,12 @@ class HomeFragment : Fragment(), LinkPreviewDialog.LoadPageCallback {
 
     private val customizeInterestsLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         if (it.resultCode == RESULT_INTERESTS_UPDATED) {
-            Prefs.homeForYouModulesToday = ""
             forYouViewModel.startLoad(viewModel.wikiSite.value, useSavedFeed = false)
         }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.CREATED) {
-                viewModel.forYouNetworkLatency.collectLatest {
-                    if (it > 0) {
-                        instrument.submitInteraction("timing", actionSource = "for_you_latency", actionContext = mapOf("latency" to it))
-                    }
-                }
-            }
-        }
 
         if (savedInstanceState == null) {
             maybeShowExploreFeedUpdatePrompt()
@@ -267,7 +252,6 @@ class HomeFragment : Fragment(), LinkPreviewDialog.LoadPageCallback {
                 selectTab(action.tab)
             }
             is HomeAction.RefreshTab -> {
-                Prefs.homeForYouModulesToday = ""
                 if (action.tab == HomeTab.COMMUNITY) {
                     viewModel.refreshCommunityContent()
                 } else {

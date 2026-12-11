@@ -16,6 +16,7 @@ import kotlinx.coroutines.launch
 import org.wikipedia.WikipediaApp
 import org.wikipedia.database.AppDatabase
 import org.wikipedia.dataclient.WikiSite
+import org.wikipedia.feed.foryou.ForYouRepository
 import org.wikipedia.feed.personalization.homepreference.HomeContentState
 import org.wikipedia.feed.personalization.homepreference.HomePreferenceContent
 import org.wikipedia.feed.personalization.homepreference.HomePreferenceRepository
@@ -397,8 +398,8 @@ class PersonalizationViewModel(
             }
         }
 
-        private fun clearForYouCache() {
-            Prefs.homeForYouModulesToday = ""
+        private suspend fun clearForYouCache() {
+            ForYouRepository().clearSavedFeed()
         }
     }
 }

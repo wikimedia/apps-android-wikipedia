@@ -156,6 +156,8 @@ class ForYouRepository {
      * Null when there is no saved feed for today.
      */
     suspend fun getSavedModuleStates(wikiSite: WikiSite): ForYouModuleStates? {
+        // removing the old saved feed which still lives in older version and can load in full everytime user is in for you
+        Prefs.removeOldForYouSavedFeed()
         val saved = try {
             savedFeedStore.data.first()
         } catch (e: IOException) {

@@ -2,18 +2,21 @@ package org.wikipedia.feed.foryou
 
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.wikipedia.R
 import org.wikipedia.WikipediaApp
 import org.wikipedia.dataclient.WikiSite
 import org.wikipedia.feed.ForYouModule
 import org.wikipedia.feed.model.GamesModulePromptCard
 import org.wikipedia.feed.model.RandomCard
 import org.wikipedia.page.PageTitle
+import org.wikipedia.settings.PrefsIoUtil
 import java.io.IOException
 
 @RunWith(RobolectricTestRunner::class)
@@ -104,6 +107,15 @@ class ForYouSavedFeedTest {
 
         assertNull(repository.getSavedModuleStates(en))
         assertNull(repository.getSavedModuleStates(de))
+    }
+
+    @Test
+    fun `reading the saved feed removes the old one from prefs`() = runBlocking<Unit> {
+        PrefsIoUtil.setString(R.string.preference_key_home_for_you_modules_today, "{}")
+
+        repository.getSavedModuleStates(en)
+
+        assertFalse(PrefsIoUtil.contains(R.string.preference_key_home_for_you_modules_today))
     }
 
     private fun ready(slot: Slot) = ForYouModuleState.Ready(
