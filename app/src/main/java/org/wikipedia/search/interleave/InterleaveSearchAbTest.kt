@@ -61,8 +61,9 @@ class InterleaveSearchAbTest(
         return Prefs.interleaveSearchLanguageOverride || semanticSearchConfig().languages.any { it.equals(languageCode, true) }
     }
 
+    // Only reads the group, so opening Settings never enrolls anyone. As on iOS, the app languages have no effect.
     fun isInterleaveSearchSettingVisible(): Boolean {
-        return isTestActive() && isUserEnrolled() && isTestGroupUser()
+        return isTestActive() && isGroupAssigned && isTestGroupUser()
     }
 
     fun isInterleaveSearchEligible(languageCode: String?): Boolean {
