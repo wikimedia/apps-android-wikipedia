@@ -30,6 +30,7 @@ import org.wikipedia.dataclient.page.PageSummary
 import org.wikipedia.dataclient.restbase.Attribution
 import org.wikipedia.json.JsonUtil
 import org.wikipedia.page.PageTitle
+import org.wikipedia.search.InterleaveSearchFailedException
 import org.wikipedia.search.SearchRepository
 import org.wikipedia.search.SearchResult
 import org.wikipedia.search.StandardSearchResults
@@ -111,7 +112,7 @@ class InterleaveSearchRepositoryTest {
     }
 
     @Test
-    fun testListLengthComesFromRemoteConfig() {
+    fun testListLengthAndGenerationComeFromRemoteConfig() {
         val lexicalRepository = FakeSearchRepository {
             StandardSearchResults((1..3).map { searchResult("Lexical $it", SearchResult.SearchResultType.PREFIX, pageId = it) }, continuation = null)
         }
@@ -119,10 +120,12 @@ class InterleaveSearchRepositoryTest {
             StandardSearchResults((4..6).map { searchResult("Semantic $it", SearchResult.SearchResultType.SEMANTIC, pageId = it) }, continuation = null)
         }
         val repository = InterleaveSearchRepository(lexicalRepository, semanticRepository, newSeed = { SEMANTIC_FIRST_SEED },
-            semanticSearchConfig = { RemoteConfig.RemoteConfigSemanticSearch(listLength = 4) })
+            semanticSearchConfig = { RemoteConfig.RemoteConfigSemanticSearch(listLength = 4, generation = 2) })
 
         val firstPage = search(repository, continuation = null, isPrefixSearch = true)
         val nextPage = search(repository, continuation = firstPage.continuation, isPrefixSearch = false)
+
+        assertEquals(2, firstPage.interleaveListInfo?.generation)
 
         assertEquals(4, (firstPage.results + nextPage.results).size)
         assertNull(nextPage.continuation)
@@ -141,7 +144,21 @@ class InterleaveSearchRepositoryTest {
         val firstPage = search(repository, continuation = null, isPrefixSearch = true)
 
         assertEquals(semanticResults, firstPage.results)
-        assertEquals(InterleaveState.SEMANTIC_ONLY, firstPage.interleaveState)
+        assertEquals(InterleaveState.SEMANTIC_ONLY_ERROR, firstPage.interleaveState)
+    }
+
+    @Test
+    fun testFailedLexicalSearchWithoutSemanticHitsGivesEmptySemanticOnlyErrorList() {
+        val repository = InterleaveSearchRepository(
+            lexicalRepository = FakeSearchRepository { throw IOException() },
+            semanticRepository = FakeSearchRepository { StandardSearchResults(emptyList(), continuation = null) }
+        )
+
+        val firstPage = search(repository, continuation = null, isPrefixSearch = true)
+
+        assertTrue(firstPage.results.isEmpty())
+        assertEquals(InterleaveState.SEMANTIC_ONLY_ERROR, firstPage.interleaveState)
+        assertNull(firstPage.interleaveListInfo?.semanticFailure)
     }
 
     @Test
@@ -177,16 +194,38 @@ class InterleaveSearchRepositoryTest {
     }
 
     @Test
-    fun testBothSearchesFailingThrowsTheLexicalError() {
+    fun testBothSearchesFailingThrowsTheLexicalErrorWithAnEmptyErrorList() {
         val lexicalError = IOException("lexical")
         val repository = InterleaveSearchRepository(
             lexicalRepository = FakeSearchRepository { throw lexicalError },
             semanticRepository = FakeSearchRepository { throw IOException("semantic") }
         )
 
-        val error = assertThrows(IOException::class.java) { search(repository, continuation = null, isPrefixSearch = true) }
+        val error = assertThrows(InterleaveSearchFailedException::class.java) { search(repository, continuation = null, isPrefixSearch = true) }
 
-        assertEquals(lexicalError.message, error.message)
+        assertEquals(lexicalError, error.cause)
+        assertEquals(InterleaveState.ERROR, error.listInfo.interleaveState)
+        assertEquals(SemanticSearchFailure.ERROR, error.listInfo.semanticFailure)
+        assertTrue(error.listInfo.interleaveResult.slots.isEmpty())
+        assertTrue(error.listInfo.listId.isNotEmpty())
+        assertEquals("eiffel", error.listInfo.searchTerm)
+    }
+
+    @Test
+    fun testFailedLexicalAndSlowSemanticSearchesThrowWithAnEmptyErrorList() {
+        val repository = InterleaveSearchRepository(
+            lexicalRepository = FakeSearchRepository { throw IOException("lexical") },
+            semanticRepository = FakeSearchRepository {
+                delay(10_000)
+                StandardSearchResults(listOf(searchResult("Gustave Eiffel", SearchResult.SearchResultType.SEMANTIC, pageId = 3)), continuation = null)
+            },
+            semanticSearchConfig = { RemoteConfig.RemoteConfigSemanticSearch(timeoutMillis = 10) }
+        )
+
+        val error = assertThrows(InterleaveSearchFailedException::class.java) { search(repository, continuation = null, isPrefixSearch = true) }
+
+        assertEquals(InterleaveState.ERROR, error.listInfo.interleaveState)
+        assertEquals(SemanticSearchFailure.TIMEOUT, error.listInfo.semanticFailure)
     }
 
     @Test
@@ -233,7 +272,9 @@ class InterleaveSearchRepositoryTest {
         }
 
         Prefs.interleaveSearchForcedState = InterleaveSearchForcedState.BOTH_FAILED
-        assertThrows(IOException::class.java) { search(repository, continuation = null, isPrefixSearch = true) }
+        val error = assertThrows(InterleaveSearchFailedException::class.java) { search(repository, continuation = null, isPrefixSearch = true) }
+        assertTrue(error.cause is IOException)
+        assertEquals(InterleaveState.ERROR, error.listInfo.interleaveState)
     }
 
     @Test

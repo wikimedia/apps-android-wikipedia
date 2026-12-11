@@ -154,18 +154,25 @@ class SearchResultsViewModel : ViewModel() {
                         lastXSearchIdPrefix = result.xSearchIdPrefix.orEmpty()
                         lastXSearchIdFullText = result.xSearchIdFullText.orEmpty()
                         result.xSearchIdSemantic?.let { lastXSearchIdSemantic = it }
-                        interleaveListInfo = result.interleaveListInfo
-                        listShownMillis = System.currentTimeMillis()
-                        timeToDisplayMillis = listShownMillis - searchStartMillis
-                        _firstPageResultsForLogging.trySend(LoadedResultsList(
-                            listInfo = interleaveListInfo,
-                            resultsActionContext = getExperimentResultsActionContext(),
-                            timeToDisplayMillis = timeToDisplayMillis
-                        ))
+                        onFirstPageShown(result.interleaveListInfo)
+                    },
+                    onInterleaveSearchFailed = { listInfo ->
+                        onFirstPageShown(listInfo)
                     }
                 )
             }.flow
         }.cachedIn(viewModelScope)
+
+    private fun onFirstPageShown(listInfo: InterleaveListInfo?) {
+        interleaveListInfo = listInfo
+        listShownMillis = System.currentTimeMillis()
+        timeToDisplayMillis = listShownMillis - searchStartMillis
+        _firstPageResultsForLogging.trySend(LoadedResultsList(
+            listInfo = interleaveListInfo,
+            resultsActionContext = getExperimentResultsActionContext(),
+            timeToDisplayMillis = timeToDisplayMillis
+        ))
+    }
 
     // Interleaved search sends a semantic search with every lexical one, so it waits longer for typing to settle.
     private fun searchDebounceMillis(): Long {
@@ -343,7 +350,8 @@ class SearchResultsViewModel : ViewModel() {
         private var invokeSource: Constants.InvokeSource,
         private val repository: SearchRepository<StandardSearchResults>,
         private val loadsCountsPerLanguageCode: Boolean = true,
-        private val onFirstPageLoaded: (StandardSearchResults) -> Unit
+        private val onFirstPageLoaded: (StandardSearchResults) -> Unit,
+        private val onInterleaveSearchFailed: (InterleaveListInfo) -> Unit = {}
     ) : PagingSource<Int, SearchResult>() {
         private var localResultTitles = emptySet<String>()
 
@@ -381,6 +389,11 @@ class SearchResultsViewModel : ViewModel() {
                 return LoadResult.Page(pageResults, null, result.continuation)
             } catch (e: CancellationException) {
                 throw e
+            } catch (e: InterleaveSearchFailedException) {
+                if (params.key == null) {
+                    onInterleaveSearchFailed(e.listInfo)
+                }
+                LoadResult.Error(e.cause)
             } catch (e: Exception) {
                 LoadResult.Error(e)
             }
@@ -420,3 +433,8 @@ class SearchResultsViewModel : ViewModel() {
         }
     }
 }
+
+class InterleaveSearchFailedException(
+    val listInfo: InterleaveListInfo,
+    override val cause: Throwable
+) : Exception(cause.message, cause)
