@@ -59,6 +59,15 @@ interface HistoryEntryDao {
     @Query("SELECT COUNT(*) FROM HistoryEntry")
     suspend fun getHistoryCount(): Int
 
+    @Query("SELECT COALESCE(SUM(timeSpentSec), 0) FROM HistoryEntry WHERE timestamp BETWEEN :startMillis AND :endMillis")
+    suspend fun getTimeSpentBetween(startMillis: Long, endMillis: Long = System.currentTimeMillis()): Long
+
+    // The local day with the most time spent reading mainspace articles, excluding the given Main Pages; a tie goes to the more recent day.
+    @Query("SELECT date(timestamp / 1000, 'unixepoch', 'localtime') AS day, SUM(timeSpentSec) AS timeSpentSec FROM HistoryEntry " +
+            "WHERE timestamp BETWEEN :startMillis AND :endMillis AND namespace = '' AND apiTitle NOT IN (:mainPageApiTitles) " +
+            "GROUP BY day HAVING SUM(timeSpentSec) > 0 ORDER BY SUM(timeSpentSec) DESC, day DESC LIMIT 1")
+    suspend fun getBiggestReadingDayBetween(startMillis: Long, endMillis: Long, mainPageApiTitles: List<String>): DayTimeSpent?
+
     @Query("SELECT COUNT(*) FROM (SELECT DISTINCT date(timestamp / 1000, 'unixepoch', 'localtime') FROM HistoryEntry WHERE timestamp > :timestamp)")
     suspend fun getDistinctReadingDaysCountSince(timestamp: Long): Int
 
@@ -73,6 +82,17 @@ interface HistoryEntryDao {
 
     @Query("SELECT * FROM HistoryEntry ORDER BY timestamp DESC LIMIT 1")
     suspend fun getMostRecentEntry(): HistoryEntry?
+
+    @Query("UPDATE HistoryEntry SET timeSpentSec = timeSpentSec + :timeSpentSec WHERE authority = :authority AND lang = :lang AND namespace = :namespace AND apiTitle = :apiTitle AND timestamp = :timestamp")
+    suspend fun addTimeSpentByVisit(authority: String, lang: String, namespace: String, apiTitle: String, timestamp: Long, timeSpentSec: Int): Int
+
+    // The visit is matched by its fields rather than its id, since the id is assigned asynchronously after the
+    // entry is first saved.
+    suspend fun addTimeSpent(entry: HistoryEntry, timeSpentSec: Int) {
+        if (timeSpentSec > 0) {
+            addTimeSpentByVisit(entry.authority, entry.lang, entry.namespace, entry.apiTitle, entry.timestamp.time, timeSpentSec)
+        }
+    }
 
     // Article visits per local hour of the day. Hours without any visits are left out.
     @Query("SELECT CAST(strftime('%H', timestamp / 1000, 'unixepoch', 'localtime') AS INTEGER) AS hour, COUNT(*) AS visitCount " +
@@ -96,8 +116,21 @@ interface HistoryEntryDao {
         }
     }
 
+    @Query("SELECT * FROM HistoryEntry WHERE authority = :authority AND lang = :lang AND namespace = :namespace AND apiTitle = :apiTitle")
+    suspend fun findAllVisitsBy(authority: String, lang: String, namespace: String, apiTitle: String): List<HistoryEntry>
+
     suspend fun delete(entry: HistoryEntry) {
         deleteBy(entry.authority, entry.lang, entry.namespace, entry.apiTitle)
+    }
+
+    // Deletes every visit to the articles of the given entries, and returns the deleted visits so that they can be restored.
+    @Transaction
+    suspend fun deleteAllVisits(entries: List<HistoryEntry>): List<HistoryEntry> {
+        return entries.flatMap { entry ->
+            findAllVisitsBy(entry.authority, entry.lang, entry.namespace, entry.apiTitle).also {
+                delete(entry)
+            }
+        }
     }
 
     @Transaction

@@ -77,6 +77,14 @@ class PageFragmentLoadState(private var model: PageViewModel,
         }
     }
 
+    // The back stack holds the visit as it was first created, while the model holds its copy with a normalized title,
+    // so the two are matched by timestamp.
+    fun replaceCurrentBackStackEntry(oldEntry: HistoryEntry, newEntry: HistoryEntry) {
+        currentTab.backStack.getOrNull(currentTab.backStackPosition)
+            ?.takeIf { it.historyEntry.timestamp == oldEntry.timestamp }
+            ?.historyEntry = newEntry
+    }
+
     fun setTab(tab: Tab): Boolean {
         val isDifferent = tab != currentTab
         currentTab = tab
@@ -289,9 +297,8 @@ class PageFragmentLoadState(private var model: PageViewModel,
 
                 MainScope().launch {
                     // Insert and/or update this history entry in the DB
-                    AppDatabase.instance.historyEntryDao().upsert(entry).run {
-                        model.curEntry?.id = this
-                    }
+                    // Assigned to this entry rather than model.curEntry, which may be a newer page by now.
+                    entry.id = AppDatabase.instance.historyEntryDao().upsert(entry)
 
                     // Update metadata in the DB
                     AppDatabase.instance.pageImagesDao().upsertForMetadata(entry, title.thumbUrl, title.description, pageSummary?.coordinates?.latitude, pageSummary?.coordinates?.longitude)

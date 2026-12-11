@@ -444,10 +444,10 @@ internal class DeveloperSettingsPreferenceLoader(fragment: PreferenceFragmentCom
                 val title = PageTitle(TEST_HISTORY_TITLES[index], wikiSite)
                 val timestamp = Date(System.currentTimeMillis() - TimeUnit.DAYS.toMillis(index * 2L))
                 AppDatabase.instance.historyEntryDao().insertEntry(
-                    HistoryEntry(title, HistoryEntry.SOURCE_INTERNAL_LINK, timestamp)
+                    HistoryEntry(title, HistoryEntry.SOURCE_INTERNAL_LINK, timestamp).apply { timeSpentSec = 90 }
                 )
                 AppDatabase.instance.pageImagesDao().insertPageImage(
-                    PageImage(wikiSite.languageCode, title.namespace, title.text, null, null, 90)
+                    PageImage(wikiSite.languageCode, title.namespace, title.text, null, null)
                 )
             }
             Prefs.homeForYouModulesToday = ""

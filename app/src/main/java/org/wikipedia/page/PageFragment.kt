@@ -119,6 +119,8 @@ import org.wikipedia.watchlist.WatchlistViewModel
 import org.wikipedia.wiktionary.WiktionaryDialog
 import java.time.Duration
 import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
 import kotlin.coroutines.cancellation.CancellationException
 
 class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.CommunicationBridgeListener, ThemeChooserDialog.Callback,
@@ -158,6 +160,7 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
     val binding get() = _binding!!
 
     private val activeTimer = ActiveTimer()
+    private var curEntryTimeSpentSec = 0
     private val scrollTriggerListener = WebViewScrollTriggerListener()
     private val pageRefreshListener = OnRefreshListener {
         webView.clearCache(true)
@@ -295,7 +298,12 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
             updateProgressBar(false)
         }
         activeTimer.pause()
-        addTimeSpentReading(activeTimer.elapsedSec)
+        // The visit is saved, and given its id, once the page's metadata loads. Until then, its time stays in
+        // the timer to be recorded on a later pause.
+        if ((model.curEntry?.id ?: 0) > 0) {
+            addTimeSpentReading(activeTimer.elapsedSec)
+            activeTimer.reset()
+        }
         pageFragmentLoadState.updateCurrentBackStackItem()
         app.commitTabState()
         val time = if (app.tabList.size >= 1 && !pageFragmentLoadState.backStackEmpty()) System.currentTimeMillis() else 0
@@ -305,6 +313,7 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
 
     override fun onResume() {
         super.onResume()
+        startNewVisitIfFromEarlierDay()
         activeTimer.resume()
         val params = CoordinatorLayout.LayoutParams(1, 1)
         binding.pageImageTransitionHolder.layoutParams = params
@@ -608,14 +617,51 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
         }
     }
 
+    // Reading a page on a later local day than its visit started counts as a new visit, so that the time spent is
+    // credited to the day it was spent. The new visit keeps the old one's prevId, so it isn't counted as a link
+    // from the page to itself.
+    private fun visitForToday(entry: HistoryEntry): HistoryEntry {
+        val zone = ZoneId.systemDefault()
+        if (!entry.timestamp.toInstant().atZone(zone).toLocalDate().isBefore(LocalDate.now(zone))) {
+            return entry
+        }
+        val newEntry = HistoryEntry(entry.title, entry.source).apply {
+            prevId = entry.prevId
+            referrer = entry.referrer
+        }
+        pageFragmentLoadState.replaceCurrentBackStackEntry(entry, newEntry)
+        return newEntry
+    }
+
+    private fun startNewVisitIfFromEarlierDay() {
+        val entry = model.curEntry ?: return
+        val newEntry = visitForToday(entry)
+        if (newEntry === entry) {
+            return
+        }
+        // Once the page has loaded, its visit has been saved, and the new visit must be saved here. Until then,
+        // the page load saves whichever visit is current when it finishes, and gets the time still in the timer.
+        if (model.page != null) {
+            addTimeSpentReading(activeTimer.elapsedSec)
+            activeTimer.reset()
+            MainScope().launch(CoroutineExceptionHandler { _, throwable -> L.e(throwable) }) {
+                newEntry.id = AppDatabase.instance.historyEntryDao().upsert(newEntry)
+            }
+        }
+        model.curEntry = newEntry
+        curEntryTimeSpentSec = 0
+    }
+
     private fun addTimeSpentReading(timeSpentSec: Int) {
         model.curEntry?.let {
             MainScope().launch(CoroutineExceptionHandler { _, throwable -> L.e(throwable) }) {
-                AppDatabase.instance.pageImagesDao().upsertForTimeSpent(it, timeSpentSec)
+                AppDatabase.instance.historyEntryDao().addTimeSpent(it, timeSpentSec)
             }
+            val previousTimeSpentSec = curEntryTimeSpentSec
+            curEntryTimeSpentSec += timeSpentSec
 
             // Update the article visit for Donation Reminder
-            DonationReminderHelper.increaseArticleVisitCount(timeSpentSec)
+            DonationReminderHelper.increaseArticleVisitCount(previousTimeSpentSec, curEntryTimeSpentSec)
         }
     }
 
@@ -1061,13 +1107,18 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
         // update the time spent reading of the current page, before loading the new one
         addTimeSpentReading(activeTimer.elapsedSec)
         activeTimer.reset()
+        val visit = visitForToday(entry)
+        // A refresh reloads the same visit, so its time spent carries over.
+        if (visit !== model.curEntry) {
+            curEntryTimeSpentSec = 0
+        }
         callback()?.onPageSetToolbarElevationEnabled(false)
         sidePanelHandler.setEnabled(false)
         errorState = false
         binding.pageError.visibility = View.GONE
         model.title = title
         model.pendingHighlightText = highlightText
-        model.curEntry = entry
+        model.curEntry = visit
         model.page = null
         model.readingListPage = null
         model.forceNetwork = isRefresh
@@ -1249,7 +1300,6 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
                 binding.pageError.visibility = View.GONE
                 binding.pageActionsTabLayout.enableAllTabs()
                 errorState = false
-                model.curEntry = HistoryEntry(title, HistoryEntry.SOURCE_HISTORY)
                 loadPage(title, entry, false, stagedScrollY, app.isOnline)
             }
         }
