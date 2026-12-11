@@ -10,6 +10,7 @@
 * Cobija
 * Cooltey
 * Dbrant
+* Efygz
 * Envlh
 * Fitoschido
 * Gambollar
@@ -190,6 +191,7 @@
   <string name="search_no_results_found">Hiçbir sonuç bulunamadı</string>
   <string name="search_reading_list_no_results">\"%s\" içinde sonuç bulunamadı</string>
   <string name="search_reading_lists_no_results">Okuma listelerinde sonuç bulunamadı</string>
+  <string name="search_all_articles_no_results">Tüm maddelerde sonuç bulunamadı</string>
   <string name="search_collections_no_results">Okuma listelerinde hiçbir sonuç bulunamadı.</string>
   <string name="search_history_no_results">Geçmişte sonuç bulunamadı</string>
   <string name="edit_section_captcha_message">Otomatik spamlara karşı korunmaya yardımcı olmak için aşağıda görünen kelimeleri yazınız.</string>
@@ -1931,6 +1933,7 @@
   <string name="wikipedia_games_title">Vikipedi oyunları</string>
   <string name="wikipedia_games_subtitle">Vikipedi içeriğine dayalı günlük bilgi yarışması oyunları.</string>
   <string name="yir_minutes_read_headline">Okumaya harcanan toplam dakika:</string>
+  <string name="yir_reading_streak_headline">En uzun okuma serinizdeki gün sayısı:</string>
   <string name="yir_contributor_thanks_headline">Teşekkürler!</string>
   <string name="yir_quiz_headline">Sen hangi Vikipedi\'sin?</string>
   <string name="yir_quiz_action">Testi çöz</string>
@@ -1969,14 +1972,6 @@
   <string name="year_in_review_share_subject">Vikipedi Yıl Değerlendirmem</string>
   <string name="year_in_review_share_body">İşte Vikipedi Yıl Değerlendirmem. Vikipedi Android uygulaması ile oluşturuldu %1$s %2$s</string>
   <string name="year_in_review_globe_icon">Küre simgesi</string>
-  <string name="settings_app_icon_title">Uygulama simgesi</string>
-  <string name="settings_app_icon_subtitle">Katkıcı avantajı</string>
-  <string name="settings_app_icon_preference_subtitle">Vikipedi\'ye yaptığınız %d uygulama içi katkıyı kutlayan özel bir simgeye erişiminiz var. Bu simge ana ekranınızda görüntülenecektir.</string>
-  <string name="settings_app_icon_updated">Uygulama simgeniz güncellendi.</string>
-  <string name="year_in_review_slide_app_icon_title_unlocked">Ana ekranınız için yeni uygulama simgesi açıldı</string>
-  <string name="year_in_review_slide_app_icon_title_unlock">Gelecek yıl için katkıcı ödülünüzü açın!</string>
-  <string name="year_in_review_slide_app_icon_body_unlocked">Ayarlar\'daki Uygulama simgesi bölümünden yeni uygulama simgenizi etkinleştirin. Özgür bilginin geleceğine yatırım yaptığınız için teşekkürler. %2$d yılında %1$s olarak yaptığınız katkılar, özgür bilgi dünyasının yolunu açmaya yardımcı oluyor ve sonuç olarak ana ekranınız için özel bir katkıcı Vikipedi simgesi açtınız.</string>
-  <string name="year_in_review_slide_app_icon_body_unlock">Vikipedi\'nin %1$d yılınızın bir parçası olmasına sevindik! Bir katkıcı olarak %2$d Yıl Değerlendirmenizde özel bir ödül açın – ister &lt;a href=\"%3$s\"&gt;Vikipedi\'yi düzenleyerek&lt;/a&gt; ister uygulamadan arkasındaki kâr amacı gütmeyen kuruluş &lt;a href=\"%4$s\"&gt;Vikimedia Vakfı\'na&lt;/a&gt; bağış yaparak. Vikipedi sizin için faydalıysa, geleceğini sürdürmeye ve onu ücretsiz, reklamsız, güvenilir ve herkes için erişilebilir tutmaya yardımcı olmak için bağış yapmayı düşünün. Başka bir yerden bağış yaptıysanız desteğiniz derinden takdir edilmektedir.</string>
   <string name="year_in_review_slide_app_icon_donor">bağışçı</string>
   <string name="year_in_review_slide_app_icon_editor">editör</string>
   <string name="year_in_review_slide_app_icon_donor_and_editor">bağışçı ve editör</string>
@@ -2490,7 +2485,7 @@
   <string name="home_feed_games_module_cta_prompt_title">Daha fazla oyun oynamak ister misiniz?</string>
   <string name="home_feed_games_module_cta_prompt_subtitle">Oyun merkezine gidin</string>
   <string name="home_feed_games_module_cta_prompt_button_text">Oyun merkezi</string>
+  <string name="random_article_widget_name">Rastgele makale</string>
   <string name="reading_lists_remove_articles_confirm_button">Kaydetmeyi geri al</string>
   <string name="reading_lists_save_sheet_create">Oluştur</string>
-  <string name="semantic_search_results_feedback_input_hint">Bize daha fazla bilgi verin (isteğe bağlı)</string>
 </resources>

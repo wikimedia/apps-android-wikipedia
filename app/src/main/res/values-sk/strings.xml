@@ -2206,7 +2206,7 @@
   <string name="yir_community_global_reach_headline">Globálny dosah Wikipédie: jedna z desiatich najnavštevovanejších webových stránok na svete</string>
   <string name="yir_community_global_reach_supporting">Wikipédia je chrbticou poznania na internete. Učia sa z nej všetci, od študentov po chatboty.</string>
   <string name="yir_community_contribute_headline">Na vás záleží.</string>
-  <string name="yir_community_contribute_supporting">Wikipédia existuje vďaka skutočným ľuďom, ako ste vy, ktorí prispievajú, ako môžu, aby udržala svoju prosperitu. Ak je pre vás Wikipédia cenná, zvážte jej podporu darovaním alebo úpravami. \n\nUž ste prispievateľom? Prihláste sa alebo si vytvorte účet a pozrite si svoje úspechy.</string>
+  <string name="yir_community_contribute_supporting" fuzzy="true">Wikipédia existuje vďaka skutočným ľuďom, ako ste vy, ktorí prispievajú, ako môžu, aby udržala svoju prosperitu. Ak je pre vás Wikipédia cenná, zvážte jej podporu darovaním alebo úpravami. \n\nUž ste prispievateľom? Prihláste sa alebo si vytvorte účet a pozrite si svoje úspechy.</string>
   <string name="yir_closing_headline">Do ďalšieho ponoru do hlbín</string>
   <string name="yir_closing_supporting">Či ste prišli kvôli jednému článku alebo stovke, ďakujeme, že s nami na Wikipédii objavujete, čítate a zostávate zvedaví.</string>
   <string name="yir_closing_share_action">Zdieľať zaujímavosti</string>
@@ -2337,14 +2337,6 @@
   <string name="year_in_review_share_subject">Môj Rok v skratke na Wikipédii</string>
   <string name="year_in_review_share_body">Toto je môj Rok v skratke na Wikipédii. Vytvorené v aplikácii Wikipédia pre Android %1$s %2$s</string>
   <string name="year_in_review_globe_icon">Ikona glóbusu</string>
-  <string name="settings_app_icon_title">Ikona aplikácie</string>
-  <string name="settings_app_icon_subtitle">Výhoda pre prispievateľov</string>
-  <string name="settings_app_icon_preference_subtitle">Máte prístup k osobitnej ikone, ktorá oslavuje vaše príspevky do Wikipédie v aplikácii za rok %d. Zostane až do ďalšieho Roku v skratke.</string>
-  <string name="settings_app_icon_updated">Vaša ikona aplikácie bola aktualizovaná.</string>
-  <string name="year_in_review_slide_app_icon_title_unlocked">Odomkli ste novú ikonu aplikácie pre svoju domovskú obrazovku</string>
-  <string name="year_in_review_slide_app_icon_title_unlock">Odomknite si odmenu pre prispievateľov na budúci rok!</string>
-  <string name="year_in_review_slide_app_icon_body_unlocked">Aktivujte si novú ikonu aplikácie v Nastaveniach v časti Ikona aplikácie. Ďakujeme, že investujete do budúcnosti slobodných vedomostí. Vaše príspevky ako %1$s v roku %2$d pomáhajú dláždiť cestu k svetu slobodných informácií, a preto ste si odomkli osobitnú ikonu prispievateľa pre Wikipédiu na svojej domovskej obrazovke.</string>
-  <string name="year_in_review_slide_app_icon_body_unlock">Sme radi, že Wikipédia bola súčasťou vášho roka %1$d! Odomknite si špeciálnu odmenu vo svojom Roku v skratke %2$d tým, že sa stanete prispievateľom – či už &lt;a href=\"%3$s\"&gt;úpravou Wikipédie&lt;/a&gt;, alebo darom z aplikácie &lt;a href=\"%4$s\"&gt;nadácii Wikimedia Foundation&lt;/a&gt;, neziskovej organizácii, ktorá za ňou stojí. Ak je pre vás Wikipédia užitočná, zvážte prosím dar, ktorý pomôže udržať jej budúcnosť a zachovať ju bezplatnú, bez reklám, dôveryhodnú a prístupnú pre všetkých. Ak ste darovali inde, vašu podporu si hlboko vážime.</string>
   <string name="year_in_review_slide_app_icon_donor">darca</string>
   <string name="year_in_review_slide_app_icon_editor">redaktor</string>
   <string name="year_in_review_slide_app_icon_donor_and_editor">darca a redaktor</string>
@@ -3033,7 +3025,7 @@
   <string name="semantic_search_entry_point_card_message">Vyhľadávajte v článkoch a prejdite priamo na relevantnú pasáž</string>
   <string name="semantic_search_entry_point_card_text_button">Vyskúšať teraz</string>
   <string name="semantic_search_info_dialog_title">Čo je táto funkcia?</string>
-  <string name="semantic_search_info_dialog_message">Nájdite odpovede na svoje otázky v článkoch Wikipédie a prejdite priamo na relevantnú pasáž. \n\nPasáže pochádzajú z článkov, ktoré ľudia preskúmali, napísali a upravili, a každá je podložená citovanými zdrojmi, ktoré si môžete overiť.</string>
+  <string name="semantic_search_info_dialog_message" fuzzy="true">Nájdite odpovede na svoje otázky v článkoch Wikipédie a prejdite priamo na relevantnú pasáž. \n\nPasáže pochádzajú z článkov, ktoré ľudia preskúmali, napísali a upravili, a každá je podložená citovanými zdrojmi, ktoré si môžete overiť.</string>
   <string name="semantic_search_info_dialog_button_text">Viac informácií</string>
   <string name="semantic_search_info_btn_content_description">Tlačidlo s ikonou informácií o sémantickom vyhľadávaní</string>
   <string name="semantic_search_close_btn_content_description">Tlačidlo s ikonou na vypnutie a zatvorenie sémantického vyhľadávania</string>
@@ -3054,17 +3046,9 @@
     <item quantity="other">%d citácií</item>
   </plurals>
   <string name="semantic_search_results_last_updated_label">Naposledy aktualizované %s</string>
-  <string name="semantic_search_results_feedback_title">Našli ste, čo ste hľadali?</string>
   <string name="semantic_search_results_feedback_thumb_up_content_description">Palec hore</string>
   <string name="semantic_search_results_feedback_thumb_down_content_description">Palec dole</string>
-  <string name="semantic_search_results_feedback_input_hint">Povedzte nám viac (nepovinné)</string>
-  <string name="semantic_search_results_feedback_submit_button_text">Odoslať</string>
   <string name="semantic_search_results_feedback_submitted_message">Ďakujeme za spätnú väzbu</string>
-  <string name="semantic_search_feedback_dialog_title">Spätná väzba</string>
-  <string name="semantic_search_feedback_dialog_close_button_content_description">Zatvoriť spätnú väzbu k sémantickému vyhľadávaniu</string>
   <string name="preference_heading_semantic_search">Vyhľadávanie</string>
   <string name="preference_title_semantic_search_within_articles">Vyhľadávať v článkoch</string>
-  <string name="preference_summary_semantic_search_jump_to_passage">Prejsť priamo na relevantnú pasáž</string>
-  <string name="semantic_search_snackbar_message">Modul je skrytý. Znova ho môžete zobraziť v Nastaveniach</string>
-  <string name="semantic_search_snackbar_action_label">Upraviť</string>
 </resources>

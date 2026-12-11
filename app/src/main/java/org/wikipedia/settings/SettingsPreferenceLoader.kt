@@ -20,12 +20,11 @@ import org.wikipedia.donate.donationreminder.DonationReminderActivity
 import org.wikipedia.donate.donationreminder.DonationReminderHelper
 import org.wikipedia.edit.EDITOR_CHOICE_VE
 import org.wikipedia.login.LoginActivity
-import org.wikipedia.page.ExclusiveBottomSheetPresenter
 import org.wikipedia.readinglist.recommended.RecommendedReadingListOnboardingActivity
 import org.wikipedia.readinglist.recommended.RecommendedReadingListSettingsActivity
 import org.wikipedia.readinglist.recommended.RecommendedReadingListSource
 import org.wikipedia.readinglist.sync.ReadingListSyncAdapter
-import org.wikipedia.search.semantic.SemanticSearchAbTest
+import org.wikipedia.search.interleave.InterleaveSearchAbTest
 import org.wikipedia.settings.homefeed.HomeFeedSettingsActivity
 import org.wikipedia.settings.languages.WikipediaLanguagesActivity
 import org.wikipedia.theme.ThemeFittingRoomActivity
@@ -71,15 +70,6 @@ internal class SettingsPreferenceLoader(fragment: PreferenceFragmentCompat) : Ba
                         elementId = "editing_method"
                     )
                 activity.startActivity(VisualEditorSettingsActivity.newIntent(activity))
-                true
-            }
-        }
-
-        findPreference(R.string.preference_key_selected_app_icon).let {
-            it.isVisible = YearInReviewViewModel.isCustomIconAllowed
-            it.summary = fragment.getString(R.string.settings_app_icon_preference_subtitle, YearInReviewViewModel.YIR_YEAR)
-            it.onPreferenceClickListener = Preference.OnPreferenceClickListener {
-                ExclusiveBottomSheetPresenter.show(fragment.parentFragmentManager, AppIconDialog())
                 true
             }
         }
@@ -205,15 +195,15 @@ internal class SettingsPreferenceLoader(fragment: PreferenceFragmentCompat) : Ba
         return true
     }
 
-    fun updateSemanticSearchPreference() {
-        val semanticSearchPref = findPreference(R.string.preference_key_semantic_search_settings_category)
-        semanticSearchPref.isVisible = SemanticSearchAbTest().isSemanticSearchSettingVisible()
-        findPreference(R.string.preference_key_semantic_search_enabled).onPreferenceChangeListener = Preference.OnPreferenceChangeListener { _, newValue ->
+    fun updateInterleaveSearchPreference() {
+        val interleaveSearchPref = findPreference(R.string.preference_key_interleave_search_settings_category)
+        interleaveSearchPref.isVisible = InterleaveSearchAbTest().isInterleaveSearchSettingVisible()
+        findPreference(R.string.preference_key_interleave_search_enabled).onPreferenceChangeListener = Preference.OnPreferenceChangeListener { _, newValue ->
             val isEnable = newValue as Boolean
-            val semanticSearchAbTest = SemanticSearchAbTest()
-            semanticSearchAbTest.runIfEligible {
+            val interleaveSearchAbTest = InterleaveSearchAbTest()
+            interleaveSearchAbTest.runIfEligible {
                 TestKitchenAdapter.client.getInstrument("apps-search")
-                    .setExperiment(TestKitchenAdapter.getExperiment(semanticSearchAbTest))
+                    .setExperiment(TestKitchenAdapter.getExperiment(interleaveSearchAbTest))
                     .submitInteraction(
                         action = if (isEnable) "enable" else "disable",
                         actionSource = "settings",

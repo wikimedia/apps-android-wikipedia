@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Authors:
+* ARamadan-WMF
 * Aaribaud
 * Allylly
 * Alno
@@ -14,6 +15,7 @@
 * Cooltey
 * Crochet.david
 * Crowwhailord
+* Célian
 * Daniel236
 * Dbrant
 * DePlusJean
@@ -21,11 +23,13 @@
 * Djiboun
 * DreZhsh
 * Easmit
+* Eihel
 * Elodark
 * Eneelk
 * Envlh
 * Eric.LEWIN
 * Escargot bleu
+* Feldo
 * Fitoschido
 * Florian COLLIN
 * Framawiki
@@ -41,6 +45,7 @@
 * Jhammock
 * KATRINE1992
 * Kimyungjog
+* LPetty-WMF
 * Lenchanteur
 * Linedwell
 * Lofhi
@@ -76,6 +81,7 @@
 * Trial
 * Tubezlob
 * Urhixidur
+* Uriel
 * VIGNERON
 * Verdy p
 * Wladek92
@@ -219,6 +225,8 @@
   <string name="search_no_results_found">Aucun résultat trouvé</string>
   <string name="search_reading_list_no_results">Aucun résultat trouvé dans « %s »</string>
   <string name="search_reading_lists_no_results">Aucun résultat trouvé dans les listes de lecture</string>
+  <string name="search_all_articles_no_results">Aucun résultat n\'a été trouvé dans tous les articles</string>
+  <string name="search_collections_no_results">Aucun résultat trouvé dans les listes de lecture</string>
   <string name="search_history_no_results">Aucun résultat trouvé dans l’historique</string>
   <string name="edit_section_captcha_message">Pour aider à la protection contre le pourriel automatisé, veuillez saisir les mots qui apparaissent ci-dessous</string>
   <string name="edit_section_captcha_request_an_account_message">Impossible de voir l’image ? &lt;a href=\"https://en.wikipedia.org/wiki/Wikipedia:Request_an_account\"&gt;Demander un compte&lt;/a&gt;</string>
@@ -396,6 +404,12 @@
   <string name="edit_notices_please_read">Veuillez lire avant de modifier</string>
   <string name="edit_notices_show_auto">Afficher automatiquement les avertissements de modification</string>
   <string name="edit_notices_tooltip">Taper sur ce bouton pour afficher les avertissements de modification pour cet article.</string>
+  <string name="editor_select_dialog_title">Choisissez comment modifier</string>
+  <string name="editor_select_dialog_ve_title">Éditeur visuel</string>
+  <string name="editor_select_dialog_source_title">Éditeur de code source</string>
+  <string name="editor_select_dialog_dont_show_again">Ne plus afficher ce message. Ce paramètre peut être changé plus tard dans les paramètres.</string>
+  <string name="editor_select_dialog_continue">Continuer</string>
+  <string name="editor_select_title_settings_screen">Modifier les préférences</string>
   <string name="find_next">Rechercher le suivant</string>
   <string name="find_previous">Rechercher le précédent</string>
   <string name="find_first_occurence">Ceci est la première occurrence</string>
@@ -667,13 +681,18 @@
   <string name="reading_lists_item_deleted">%s supprimé des listes</string>
   <string name="reading_list_item_delete_undo">Annuler</string>
   <string name="reading_list_deleted">%s supprimé</string>
-  <string name="saved_list_empty_title" fuzzy="true">Encore aucune page enregistrée</string>
+  <string name="saved_list_empty_title">Aucun article enregistré pour le moment</string>
   <string name="reading_lists_empty_message">Ajouter des articles à une liste pour les lire plus tard, même quand vous serez hors connexion.</string>
+  <string name="reading_lists_search_empty_articles_title">Aucun article enregistré trouvé</string>
+  <string name="reading_lists_search_empty_articles_message">Nous n\'avons pas trouvé « %s » dans vos articles enregistrés.</string>
+  <string name="reading_lists_search_empty_collections_title">Aucune liste de lecture trouvée</string>
+  <string name="reading_lists_search_empty_collections_message">Nous n\'avons pas trouvé « %s » dans vos listes de lecture.</string>
   <string name="reading_list_empty">Vous n’avez aucun article ajouté à cette liste.</string>
   <string name="reading_list_article_offline">Disponible hors connexion</string>
   <string name="reading_list_article_make_offline">Marquer cet article comme disponible hors connexion</string>
   <string name="reading_list_add_to_other_list">Ajouter à une autre liste de lecture</string>
   <string name="reading_list_move_to_other_list">Déplacer vers une autre liste de lecture</string>
+  <string name="reading_list_add_to_collection">Ajouter à la liste de lecture</string>
   <string name="reading_list_move_from_to_other_list">Déplacer de %s vers une autre liste de lecture</string>
   <string name="reading_list_remove_from_list">Supprimer de %s</string>
   <string name="reading_list_remove_from_lists">Supprimer des listes de lecture</string>
@@ -719,7 +738,7 @@
   <string name="reading_list_saved_list_rename">%1$s (créé par l’utilisateur)</string>
   <string name="split_reading_list_message">Les listes de lecture sont limitées à %d articles par liste. Les listes existantes qui en avait trop ont été scindées en plusieurs listes.</string>
   <string name="reading_list_move_article_limit_message">Impossible d’ajouter à cette liste. Vous avez atteint la limite de %2$d articles par liste pour « %1$s ».</string>
-  <string name="reading_list_article_limit_message" fuzzy="true">Impossible d’ajouter à cette liste. Vous avez atteint la limite de %2$d articles par liste pour « %1$s ».</string>
+  <string name="reading_list_article_limit_message">Impossible d’ajouter à cette liste. Vous avez atteint la limite de %2$d articles par liste pour « %1$s ».</string>
   <string name="reading_lists_limit_message">Impossible de créer une autre liste. Vous avez atteint la limite de 100 listes de lecture par compte.</string>
   <string name="reading_lists_menu_create_list">Créer une nouvelle liste</string>
   <string name="reading_lists_menu_import_list">Importer la liste</string>
@@ -1348,7 +1367,7 @@
   <string name="onboarding_explore_title">Nouvelles façons d’explorer</string>
   <string name="onboarding_explore_text">Plongez dans l\'univers de Wikipédia avec un fil d\'actualité continuellement mis à jour.&lt;br/&gt; &lt;b&gt;Personnalisez&lt;/b&gt; le flux selon vos centres d\'intérêt — que ce soit pour découvrir les événements historiques &lt;b&gt;Ce jour-là&lt;/b&gt;, ou tenter votre chance avec &lt;b&gt;l\'option Aléatoire&lt;/b&gt;.</string>
   <string name="onboarding_reading_list_sync_title">Listes de lecture avec synchronisation</string>
-  <string name="onboarding_reading_list_sync_text_v2" fuzzy="true">Vous pouvez créer des listes de lecture depuis les articles que vous voulez lire ultérieurement, même lorsque vous êtes hors connexion.&lt;br /&gt;\nConnectez-vous à votre compte Wikipédia pour synchroniser vos listes de lecture. &lt;a href=\"#login\"&gt;Rejoindre Wikipédia&lt;/a&gt;</string>
+  <string name="onboarding_reading_list_sync_text_v2">Vous pouvez créer des listes de lecture depuis les articles que vous voulez lire ultérieurement, même lorsque vous êtes hors connexion.&lt;br /&gt;\nConnectez-vous à votre compte Wikipédia pour synchroniser vos listes de lecture. &lt;a href=\"#login\"&gt;Rejoindre Wikipédia&lt;/a&gt;</string>
   <string name="onboarding_data_privacy_title">Données &amp; confidentialité</string>
   <string name="onboarding_data_privacy_text">Nous considérons que vous ne devriez pas avoir à fournir d’informations personnelles pour participer au mouvement du savoir libre. Les données d’utilisation collectées pour cette application sont anonymes. Apprenez-en plus sur notre &lt;a href=\"#privacy\"&gt;politique de confidentialité&lt;/a&gt; et &lt;a href=\"#termsOfUse\"&gt;nos conditions d’utilisation&lt;/a&gt;.</string>
   <string name="onboarding_analytics_switch_title">Envoyer les données d’utilisation</string>
@@ -1874,6 +1893,8 @@
   <string name="places_empty_message_snackbar">Il n\'y a pas d\'articles à proximité. Essayez de dézoomer ou de déplacer la carte.</string>
   <string name="survey_dialog_title">Aidez-nous à améliorer cette fonctionnalité</string>
   <string name="survey_dialog_message">Etes-vous satisfait de cette fonctionnalité ?</string>
+  <string name="home_feed_survey_title">Aidez à améliorer le fil d\'actualité</string>
+  <string name="home_feed_survey_message">Êtes-vous satisfait des flux « Communauté » et « Pour vous » ?</string>
   <string name="survey_dialog_option_satisfied">Satisfait</string>
   <string name="survey_dialog_option_neutral">Neutre</string>
   <string name="survey_dialog_option_unsatisfied">Insatisfait</string>
@@ -1941,7 +1962,7 @@
   <string name="on_this_day_game_notification_undo">Annuler</string>
   <string name="on_this_day_game_share_link_message">Je joue à « Qui est arrivé en premier ? », un jeu-questionnaire quotidien sur l\'application Android Wikipédia %s</string>
   <string name="on_this_day_game_share_screen_title">J\'ai obtenu un score de %1$d/%2$d sur « Qu\'est-ce qui est venu en premier ? ».</string>
-  <string name="on_this_day_game_share_screen_subtitle">Thèmes abordés :</string>
+  <string name="on_this_day_game_share_screen_subtitle">Sujets abordés :</string>
   <string name="on_this_day_game_archive_calendar_title">Choisissez un jeu par date.</string>
   <string name="on_this_day_game_score_toast_message">Votre score pour ce jour est de %1$d/%2$d.</string>
   <string name="on_this_day_game_continue_btn_text">Continuer le jeu du jour</string>
@@ -1964,6 +1985,216 @@
   <string name="on_this_day_game_stats_log_in_prompt_card_description">Voir vos streaks, vos scores et plus encore</string>
   <string name="wikipedia_games_title">Jeux de Wikipédia</string>
   <string name="wikipedia_games_subtitle">Jeux quotidiens basés sur le contenu de Wikipédia.</string>
+  <string name="yir_intro_headline">Votre bilan annuel Wikipédia est ici.</string>
+  <plurals name="yir_intro_supporting">
+    <item quantity="one">Merci d\'avoir passé %1$d jours sur votre fidèle application Wikipédia en %2$d .</item>
+    <item quantity="other">Merci d\'avoir passé %1$d jours sur votre fidèle application Wikipédia en %2$d .</item>
+  </plurals>
+  <string name="yir_article_count_headline">Votre nombre total d\'articles:</string>
+  <plurals name="yir_article_count_supporting_top">
+    <item quantity="one">Cela vous place parmi les %1$s%% des lecteurs de Wikipédia au niveau mondial. En moyenne, une personne lit %2$d article par an.</item>
+    <item quantity="other">Cela vous place parmi les %1$s%% des lecteurs de Wikipédia au niveau mondial. En moyenne, une personne lit %2$d articles par an.</item>
+  </plurals>
+  <string name="yir_article_count_supporting">Vous avez exploré toute l\'année. Chaque article a enrichi vos connaissances.</string>
+  <string name="yir_article_count_empty_headline">Vous avez des millions d\'articles à découvrir</string>
+  <string name="yir_article_count_empty_supporting">Attends juste de découvrir tout ce qu\'il y a à apprendre sur Wikipedia.</string>
+  <string name="yir_days_visited_headline">Jours où vous avez consulté Wikipédia en %1$d:</string>
+  <plurals name="yir_days_visited_supporting">
+    <item quantity="one">Votre activité a atteint un pic en %1$s, période durant laquelle vous avez lu pendant %2$d jour.</item>
+    <item quantity="other">Votre activité a atteint un pic en %1$s, période durant laquelle vous avez lu pendant %2$d jours différents.</item>
+  </plurals>
+  <string name="yir_minutes_read_headline">Durée totale de lecture (en minutes) :</string>
+  <string name="yir_minutes_read_supporting">%1$s Le temps file quand on s\'enfonce dans une recherche interminable.</string>
+  <string name="yir_reading_streak_headline">Nombre de jours de votre plus longue série de lecture:</string>
+  <string name="yir_reading_streak_supporting">Du %1$s au %2$s, vous avez vraiment pris l’habitude de lire chaque jour.</string>
+  <string name="yir_reading_streak_empty_headline">0 séries de lecture... pour l\'instant</string>
+  <plurals name="yir_reading_streak_empty_supporting">
+    <item quantity="one">On ne peut pas parler de série tant qu’on ne l’a pas fait pendant %1$d jour consécutif. Pourquoi ne pas commencer maintenant ?</item>
+    <item quantity="other">On ne peut pas parler de série tant qu’on ne l’a pas fait pendant %1$d jours consécutifs. Pourquoi ne pas commencer maintenant ?</item>
+  </plurals>
+  <string name="yir_reading_time_headline">Moment privilégié pour explorer:</string>
+  <plurals name="yir_reading_time_supporting">
+    <item quantity="one">%1$d%% de vos découvertes ont eu lieu à ce moment de la journée. Coïncidence ou... pas ?</item>
+    <item quantity="other">%1$d%% de vos découvertes ont eu lieu à ce moment de la journée. Coïncidence ou... pas ?</item>
+  </plurals>
+  <string name="yir_reading_time_empty_headline">Vous lisez pratiquement tout le temps</string>
+  <string name="yir_reading_time_empty_supporting">Il n’y a pas de jour ni d’heure définis pour décider de découvrir les pages de Wikipédia.</string>
+  <string name="yir_top_topic_headline">Votre sujet principal en %1$d :</string>
+  <plurals name="yir_top_topic_supporting">
+    <item quantity="one">Du %1$s au %2$s, %3$d de vos articles était lié à ce sujet. %4$s</item>
+    <item quantity="other">Du %1$s au %2$s, %3$d de vos articles étaient liés à ce sujet. %4$s</item>
+  </plurals>
+  <string name="yir_top_topic_empty_headline">Votre sujet numéro 1 en %1$d est… tous</string>
+  <string name="yir_top_topic_empty_supporting">Avec tant d\'intérêts, il n\'y a aucun sujet qui a défini vos habitudes de lecture.</string>
+  <string name="yir_runner_up_topics_headline">Et voici vos finalistes pour %1$d:</string>
+  <plurals name="yir_runner_up_topics_article_count">
+    <item quantity="one">%1$d article</item>
+    <item quantity="other">%1$d articles</item>
+  </plurals>
+  <string name="yir_biggest_reading_day_headline">Plus grand jour de lecture:</string>
+  <plurals name="yir_biggest_reading_day_supporting">
+    <item quantity="one">Vous avez passé au total %1$d minute sur Wikipédia. N’est-ce pas une belle preuve de productivité ?</item>
+    <item quantity="other">Vous avez passé au total %1$d minutes sur Wikipédia. N’est-ce pas une belle preuve de productivité ?</item>
+  </plurals>
+  <string name="yir_articles_read_headline">Un aperçu des articles que vous lisez:</string>
+  <string name="yir_most_time_article_headline">Sur lequel avez-vous passé le plus de temps?</string>
+  <string name="yir_guess_article_choose_action">Choisir %s</string>
+  <plurals name="yir_most_time_article_supporting">
+    <item quantity="one">Vous avez passé un total de %1$d minute sur cet article au cours de %2$d !</item>
+    <item quantity="other">Vous avez passé un total de %1$d minutes sur cet article au cours de %2$d !</item>
+  </plurals>
+  <string name="yir_rabbit_hole_headline">Laquelle de vos recherches était la plus interminable?</string>
+  <plurals name="yir_rabbit_hole_depth_headline">
+    <item quantity="one">Une profondeur de %1$d lien est impressionnante.</item>
+    <item quantity="other">Une profondeur de %1$d liens est impressionnante.</item>
+  </plurals>
+  <string name="yir_rabbit_hole_depth_supporting">Dans quelle recherche interminable allez-vous vous aventurer ensuite?</string>
+  <string name="yir_niche_category_headline">Parlons d’avoir des centres d’intérêt très spécifiques, par exemple:</string>
+  <string name="yir_niche_category_supporting">Pour une raison ou une autre, quand il a été question de cette catégorie, vous avez mis le paquet!</string>
+  <string name="yir_reread_articles_headline">Quelques articles que vous consultez:</string>
+  <plurals name="yir_reread_articles_visits_count">
+    <item quantity="one">%1$d visite</item>
+    <item quantity="other">%1$d visites</item>
+  </plurals>
+  <string name="yir_reread_articles_empty_headline">Vous n\'avez pas l’air de relire les articles</string>
+  <string name="yir_reread_articles_empty_supporting">Vous ne consultez pas deux fois le même article. Vous privilégiez la nouveauté et le fait de vous laisser entraîner dans des recherches interminables.</string>
+  <string name="yir_places_headline">Elles vous ont, en quelque sorte, transporté vers :</string>
+  <plurals name="yir_places_article_count">
+    <item quantity="one">Basé sur %1$d article</item>
+    <item quantity="other">Basé sur %1$d articles</item>
+  </plurals>
+  <string name="yir_places_empty_headline">Vos lectures vous ont fait voyager aux quatre coins du monde.</string>
+  <string name="yir_places_empty_supporting">En %1$d, vous avez parcouru Wikipédia en long et en large. Découvrez la fonctionnalité “Lieux” pour trouver des idées de destinations lors de vos déplacements.</string>
+  <plurals name="yir_saved_articles_headline">
+    <item quantity="one">Article que vous avez enregistré pour plus tard : %1$d</item>
+    <item quantity="other">Articles que vous avez enregistrés pour plus tard : %1$d</item>
+  </plurals>
+  <plurals name="yir_article_view_count">
+    <item quantity="one">%1$s vue</item>
+    <item quantity="other"> %1$s vues</item>
+  </plurals>
+  <string name="yir_saved_articles_empty_headline">Vous avez 0 articles enregistrés</string>
+  <string name="yir_saved_articles_empty_supporting">Vous avez actuellement 0 articles enregistrés. Repérez l’icône en forme de signet sur un article pour pouvoir le consulter plus tard.</string>
+  <string name="yir_edits_headline">Vos modifications:</string>
+  <string name="yir_edits_supporting">Que vous contribuiez à Wikipédia, Wikimedia Commons ou Wikidata, merci de votre effort à améliorer l’accès de tous à la connaissance humaine.</string>
+  <string name="yir_edits_empty_headline">Vous avez effectué 0 modification jusqu’à présent.</string>
+  <string name="yir_edits_empty_supporting">Vous n’avez pas encore effectué de modification, mais il est très facile d’apprendre comment le faire. C’est le moment idéal pour rejoindre la communauté qui construit Wikipédia.</string>
+  <string name="yir_edit_views_headline">Nombre de vues de vos modifications:</string>
+  <string name="yir_edit_views_supporting">En %1$d, des lecteurs du monde entier ont consulté les modifications que vous avez apportées.</string>
+  <string name="yir_most_viewed_edited_articles_headline">Les articles les plus consultés depuis votre modification:</string>
+  <string name="yir_contributor_thanks_headline">Merci!</string>
+  <string name="yir_contributor_thanks_supporting">En tant que %1$s, vos contributions permettent à Wikipédia de rester sans publicité, fiable et accessible à tous. Nous ne saurions trop vous remercier pour votre soutien à Wikipédia !</string>
+  <string name="yir_non_contributor_headline">Vous comptez.</string>
+  <string name="yir_non_contributor_supporting">Wikipédia existe grâce à des personnes réelles comme vous, qui apportent leur contribution pour assurer sa pérennité. Si Wikipédia vous est utile, pensez à la soutenir en faisant un don ou en participant à sa rédaction.</string>
+  <string name="yir_community_intro_headline">Notre bilan de l’année est ici</string>
+  <string name="yir_community_intro_supporting">L\'activité a été insuffisante pour générer votre propre bilan de l\'année, mais vous pouvez tout de même découvrir ce que le monde a exploré collectivement.</string>
+  <string name="yir_community_reading_hours_headline">Nombre d’heures passées à lire Wikipédia en %1$d:</string>
+  <plurals name="yir_community_reading_hours_supporting">
+    <item quantity="one">Au total, toutes langues confondues, les lecteurs comme vous ont passé environ %1$,d an à lire Wikipédia.</item>
+    <item quantity="other">Au total, toutes langues confondues, les lecteurs comme vous ont passé environ %1$,d ans à lire Wikipédia.</item>
+  </plurals>
+  <string name="yir_community_languages_title">Langues dans lesquelles Wikipédia est disponible:</string>
+  <plurals name="yir_community_languages_headline">
+    <item quantity="one">Langues dans lesquelles Wikipédia est disponible : plus de %1$d</item>
+    <item quantity="other">Langues dans lesquelles Wikipédia est disponible : plus de %1$d</item>
+  </plurals>
+  <string name="yir_community_languages_supporting">Wikipédia est modifiée et entretenue par des communautés de bénévoles du monde entier, preuve que la connaissance humaine ne se limite pas à une seule langue.</string>
+  <string name="yir_community_articles_headline">Articles sur Wikipédia</string>
+  <string name="yir_community_articles_supporting">Wikipédia continue d’être construite par des humains: Des bénévoles venus du monde entier qui utilisent des sources fiables pour créer et enrichir l’ensemble de son contenu.</string>
+  <string name="yir_community_saved_articles_headline">Articles enregistrés en %1$d :</string>
+  <string name="yir_community_saved_articles_supporting">Les lecteurs ont mis en favoris des milliers d’articles, pour les lire une première, une troisième ou une centième fois.</string>
+  <string name="yir_community_editors_headline">Rédacteurs.trices volontaires:</string>
+  <string name="yir_community_editors_supporting">Saviez-vous que tous les projets Wikimedia sont entretenus par des bénévoles? Les contributeurs rédigent de nouveaux articles et améliorent ceux qui existent déjà.</string>
+  <string name="yir_community_edits_headline">Modifications faites par des bénévoles:</string>
+  <string name="yir_community_edits_supporting">À toute heure de la journée, des bénévoles à travers le monde améliorent Wikipédia en mettant à jour les informations contenues dans les articles, en photographiant des monuments historiques et en corrigeant des erreurs d’orthographe.</string>
+  <string name="yir_community_global_reach_title">Portée mondiale de Wikipédia :</string>
+  <string name="yir_community_global_reach_subtitle">Un des dix sites web les plus visités au monde</string>
+  <string name="yir_community_global_reach_headline">Portée mondiale de Wikipédia :\nUn des dix sites web les plus visités au monde</string>
+  <string name="yir_community_global_reach_supporting">Wikipédia constitue la colonne vertébrale du savoir sur Internet. Des étudiants aux agents conversationnels, tout le monde y puise des connaissances.</string>
+  <string name="yir_community_contribute_headline">Vous comptez.</string>
+  <string name="yir_community_contribute_supporting">Wikipédia existe grâce à des personnes réelles comme vous, qui apportent leur contribution pour assurer sa pérennité. Si Wikipédia vous est utile, pensez à la soutenir en faisant un don ou en participant à sa rédaction. Vous contribuez déjà? Connectez-vous ou créez un compte pour accéder à votre récompense de contributeur.</string>
+  <string name="yir_closing_headline">Jusqu’à la prochaine recherche interminable</string>
+  <string name="yir_closing_supporting">Que vous soyez venu(e) pour un seul article ou pour une centaine, merci d’explorer, de lire et de rester curieux.se avec nous sur Wikipédia.</string>
+  <string name="yir_closing_share_action">Partager les moments forts</string>
+  <string name="yir_store_discount_headline">Un petit remerciement</string>
+  <plurals name="yir_store_discount_supporting">
+    <item quantity="one">Parce que vous contribuez à préserver la liberté du savoir, nous vous offrons une réduction de %1$d%% sur la boutique Wikipédia. Aucun code n’est nécessaire. La remise s’applique automatiquement au moment du paiement.</item>
+    <item quantity="other">Parce que vous contribuez à préserver la liberté du savoir, nous vous offrons une réduction de %1$d%% sur la boutique Wikipédia. Aucun code n’est nécessaire. La remise s’applique automatiquement au moment du paiement.</item>
+  </plurals>
+  <string name="yir_store_discount_action">Visitez le magasin</string>
+  <string name="yir_games_headline">Prêt pour un autre défi ?</string>
+  <string name="yir_games_supporting">Mettez vos cerveau de Wikipédia à l’épreuve grâce à des jeux rapides inspirés par la connaissance mondiale.</string>
+  <string name="yir_games_action">Commencer à jouer</string>
+  <string name="yir_customize_home_headline">Faites de ce fil d\'actualité le vôtre</string>
+  <string name="yir_customize_home_supporting">Choisissez les sujets qui vous passionnent et obtenez des recommandations adaptées à vos centres d’intérêt.</string>
+  <string name="yir_customize_home_action">Personnaliser les centres d’intérêt</string>
+  <string name="yir_community_recap_headline">Notre bilan de l’année</string>
+  <string name="yir_community_recap_supporting">Redécouvrir à quel point, à travers le monde, nous avons lu, modifié et exploré ensemble.</string>
+  <string name="yir_community_recap_action">Explorer maintenant</string>
+  <string name="yir_quiz_headline">Quelle Wikipédia êtes-vous?</string>
+  <string name="yir_quiz_supporting">De l’époque des connexions par ligne commutée à aujourd’hui, parcourez l’histoire de Wikipédia.</string>
+  <string name="yir_quiz_action">Faire le quiz</string>
+  <string name="yir_open_tabs_headline">Revoir vos fenêtres ouvertes</string>
+  <string name="yir_share_text">Voici mon bilan de l’année %1$d de Wikipédia, tiré de l\'application Wikipédia : %2$s</string>
+  <string name="yir_feature_card_title">Bilan de l’année de Wikipédia %1$d</string>
+  <string name="yir_feature_card_articles_read">Nombre d’articles lus:</string>
+  <string name="yir_feature_card_minutes_read">Nombre total de minutes de lecture :</string>
+  <string name="yir_feature_card_articles_reread">Articles que je consulte régulièrement:</string>
+  <string name="yir_feature_card_longest_rabbit_hole">Recherche interminable la plus longue:</string>
+  <string name="yir_feature_card_top_category">Catégorie niche explorée:</string>
+  <string name="yir_feature_card_created_with">Créé avec l’application Wikipédia</string>
+  <string name="yir_topic_comment_architecture">Vous avez passé l’année à apprécier des choses conçues pour durer.</string>
+  <string name="yir_topic_comment_art">Vous étiez attiré par ce qui est beau, audacieux et, parfois, déroutant.</string>
+  <string name="yir_topic_comment_comics_and_anime">Pas à pas, vous avez exploré en profondeur les univers des bandes dessinées et des animes.</string>
+  <string name="yir_topic_comment_entertainment">Vous n\'avez pas pu rester à l\'écart du monde du divertissement cette année.</string>
+  <string name="yir_topic_comment_fashion">Vous avez exploré l’univers de la mode plus que la plupart des gens.</string>
+  <string name="yir_topic_comment_literature">Vos lectures ont pris une tournure littéraire cette année.</string>
+  <string name="yir_topic_comment_music">Votre curiosité a été accompagnée d’une bande-son cette année.</string>
+  <string name="yir_topic_comment_performing_arts">Vous vous êtes tourné vers la scène, sous une forme ou une autre.</string>
+  <string name="yir_topic_comment_sports">Cette année, vous avez suivi de près l’actualité sportive.</string>
+  <string name="yir_topic_comment_tv_and_film">Vos lectures ont également servi de liste de suggestions à visionner cette année.</string>
+  <string name="yir_topic_comment_video_games">Vous avez approfondi vos connaissances sur les jeux vidéo.</string>
+  <string name="yir_topic_comment_biography">Vous avez passé l’année à découvrir les histoires d’autres personnes.</string>
+  <string name="yir_topic_comment_women">Vous avez passé l’année à découvrir les histoires d’autres personnes.</string>
+  <string name="yir_topic_comment_business_and_economics">Vous avez gardé un œil sur comment le monde fonctionne.</string>
+  <string name="yir_topic_comment_education">S’intéresser à l’apprentissage, c’était quelque chose qui vous a intéressé cette année.</string>
+  <string name="yir_topic_comment_food_and_drink">Votre curiosité a fait preuve d’un bel appétit cette année.</string>
+  <string name="yir_topic_comment_history">Vous êtes manifestement fasciné.e par le passé.</string>
+  <string name="yir_topic_comment_military_and_warfare">Vous vous êtes penché sur l’histoire des conflits et de la défense.</string>
+  <string name="yir_topic_comment_philosophy_and_religion">Vous vous êtes penché sur les grandes questions, cette année.</string>
+  <string name="yir_topic_comment_politics_and_government">Vous avez exploré les règles qui régissent l’univers.</string>
+  <string name="yir_topic_comment_society">Vous vous êtes intéressé à la façon dont les êtres humains vivent et s’organisent.</string>
+  <string name="yir_topic_comment_transportation">Vous vous êtes penché(e) sur la manière dont le monde se déplace.</string>
+  <string name="yir_topic_comment_biology">Vous avez exploré la science des êtres vivants.</string>
+  <string name="yir_topic_comment_chemistry">Vous avez intégré un peu de chimie à vos lectures cette année.</string>
+  <string name="yir_topic_comment_computers_and_internet">Vous avez consacré un bon moment à comprendre la technologie qui se cache derrière votre écran.</string>
+  <string name="yir_topic_comment_earth_and_environment">Vous avez gardé vos lectures bien ancrées au sol, littéralement.</string>
+  <string name="yir_topic_comment_engineering">Vous avez aimé apprendre comment les choses sont construites et comment elles fonctionnent.</string>
+  <string name="yir_topic_comment_general_science">Votre curiosité s’est déployée dans des domaines scientifiques très variés.</string>
+  <string name="yir_topic_comment_mathematics">Vous avez accordé aux chiffres une place de prédilection cette année.</string>
+  <string name="yir_topic_comment_medicine_and_health">Vous avez consacré du temps à comprendre le fonctionnement du corps.</string>
+  <string name="yir_topic_comment_physics">Vous avez exploré les règles qui régissent l’univers.</string>
+  <string name="yir_topic_comment_technology">Vous avez gardé un œil sur l’évolution des choses.</string>
+  <string name="yir_topic_comment_africa">Vos lectures vous ont fait parcourir l’Afrique cette année.</string>
+  <string name="yir_topic_comment_asia">Vos lectures vous ont fait parcourir l’Asie cette année.</string>
+  <string name="yir_topic_comment_central_america">Vos lectures vous ont fait parcourir l’Amérique centrale cette année.</string>
+  <string name="yir_topic_comment_europe">Vos lectures vous ont fait parcourir l’Europe cette année.</string>
+  <string name="yir_topic_comment_north_america">Vos lectures vous ont permis de rester près de chez vous en Amérique du Nord (ou de la découvrir à distance).</string>
+  <string name="yir_topic_comment_oceania">Vos lectures vous ont fait parcourir l’Océanie cette année.</string>
+  <string name="yir_topic_comment_south_america">Vos lectures vous ont fait parcourir l’Amérique du Sud cette année.</string>
+  <string name="yir_time_spent_comment_1">C’est plus que le temps qu’il faut au cœur d’un colibri pour battre 1200 fois.</string>
+  <string name="yir_time_spent_comment_9">C’est plus que le temps qu’il faut à la lumière du Soleil pour arriver jusqu’à la Terre.</string>
+  <string name="yir_time_spent_comment_13">C\'est plus que le temps nécessaire pour cuire un œuf dur.</string>
+  <string name="yir_time_spent_comment_19">C’est plus que le temps qu’il faut en moyenne aux gens pour s’endormir.</string>
+  <string name="yir_time_spent_comment_31">C’est plus qu’un épisode de sitcom, publicités incluses.</string>
+  <string name="yir_time_spent_comment_93">C\'est plus long que la Station spatiale internationale ne doit orbiter une fois autour de la Terre.</string>
+  <string name="yir_time_spent_comment_121">C\'est plus que le record du monde actuel du marathon.</string>
+  <string name="yir_time_spent_comment_540">C\'est plus qu\'une nuit de sommeil complète.</string>
+  <string name="yir_time_spent_comment_1441">C’est plus que le temps qu’il faut à une reine des abeilles pour pondre jusqu’à 2000 œufs.</string>
+  <plurals name="yir_time_spent_comment_2800">
+    <item quantity="one">C’est plus que %1$d journée entière.</item>
+    <item quantity="other">C’est plus que %1$d journées entières.</item>
+  </plurals>
   <string name="year_in_review_learn_more">En savoir plus</string>
   <string name="year_in_review_get_started">Commencer</string>
   <string name="year_in_review_topbar_w_icon">Icône de Wikipédia W</string>
@@ -1998,14 +2229,6 @@
   <string name="year_in_review_share_subject">Ma rétrospective annuelle de Wikipédia</string>
   <string name="year_in_review_share_body">Voici ma rétrospective annuelle de Wikipédia, créée avec l’appli Wikipédia pour Android %1$s %2$s</string>
   <string name="year_in_review_globe_icon">Icône de globe</string>
-  <string name="settings_app_icon_title">Icône de l’appli</string>
-  <string name="settings_app_icon_subtitle">Privilège des contributeurs</string>
-  <string name="settings_app_icon_preference_subtitle">Vous avez accès à une icône personnalisée qui met en valeur vos contributions à Wikipédia en %d via l’application. Elle restera affichée jusqu’au prochain bilan annuel.</string>
-  <string name="settings_app_icon_updated">L’icône de votre appli a été mise à jour.</string>
-  <string name="year_in_review_slide_app_icon_title_unlocked">Nouvelle icône d’appli débloquée pour votre écran d’accueil</string>
-  <string name="year_in_review_slide_app_icon_title_unlock">Débloquez votre récompense pour vos contributions !</string>
-  <string name="year_in_review_slide_app_icon_body_unlocked">Activez votre nouvelle icône d\'application dans les paramètres en dessous de l\'icône de l\'application. Merci d\'avoir investi dans le futur du savoir gratuit. Vos contributions en tant que %1$s dans %2$d aident à bâtir un monde d\'information gratuite, et grâce à ça, vous avez débloqué une icône customisée de contributeur pour Wikipedia sur votre écran d\'accueil.</string>
-  <string name="year_in_review_slide_app_icon_body_unlock">Nous sommes ravis que Wikipédia ait fait partie de votre année %1$d&amp;nbsp;! Débloquez une récompense spéciale dans votre Bilan %2$d en devenant contributeur·rice&amp;nbsp;— que ce soit en &lt;a href=\"%3$s\"&gt;modifiant Wikipédia&lt;/a&gt; ou en faisant un don depuis l’application à la &lt;a href=\"%4$s\"&gt;Fondation Wikimedia&lt;/a&gt;, l’organisme à but non lucratif qui la soutient. Si Wikipédia vous est utile, pensez à faire un don pour aider à préserver son avenir et la garder gratuite, sans publicité, fiable et accessible à toutes et à tous. Si vous avez déjà fait un don ailleurs, votre soutien nous touche profondément.</string>
   <string name="year_in_review_slide_app_icon_donor">donateur·rice</string>
   <string name="year_in_review_slide_app_icon_editor">contributeur·rice</string>
   <string name="year_in_review_slide_app_icon_donor_and_editor">donateur·rice et contributeur·rice</string>
@@ -2453,6 +2676,11 @@
   <string name="home_feed_settings_for_you_modules_description">Désactiver un module le masque dans votre flux « Pour vous ». Vous pouvez le réactiver ici à tout moment.</string>
   <string name="home_feed_settings_based_on_interest_title">En fonction de vos intérêts</string>
   <string name="home_feed_settings_based_on_interest_subtitle">Des articles adaptés aux sujets que vous avez choisis.&lt;br /&gt; &lt;a href=\"#drivingFeed\"&gt;Qu\'est-ce qui influence votre flux ?&lt;/a&gt;</string>
+  <string name="home_feed_new_within_interest_card_heading">Nouveautés dans vos centres d\'intérêt</string>
+  <string name="home_feed_new_within_interest_title">Nouveaux articles dans vos intérêts</string>
+  <string name="home_feed_new_within_interest_subtitle">Articles récemment créés dans les thèmes que vous suivez</string>
+  <string name="home_feed_settings_read_aloud_lead_section_title">Écoutez les introductions des articles</string>
+  <string name="home_feed_settings_read_aloud_lead_section_subtitle">Contenu audio généré pour les introductions d\'articles dans les thèmes que vous suivez</string>
   <string name="home_feed_settings_because_you_read_subtitle">Suggestions basées sur un article récemment lu de votre historique</string>
   <string name="home_feed_settings_continue_reading_title">Continuer à lire</string>
   <string name="home_feed_settings_continue_reading_subtitle">Reprendre les articles que vous n\'avez pas terminés.</string>
@@ -2514,7 +2742,7 @@
   <string name="semantic_search_entry_point_card_message">Effectuez une recherche dans les articles et accédez directement au passage pertinent.</string>
   <string name="semantic_search_entry_point_card_text_button">Essayer maintenant</string>
   <string name="semantic_search_info_dialog_title">Quelle est cette fonctionnalité ?</string>
-  <string name="semantic_search_info_dialog_message">Trouvez des réponses à vos questions dans les articles Wikipédia et accédez directement au passage concerné.\n\nLes passages sont issus d\'articles recherchés, rédigés et édités par des contributeurs, et s\'appuient tous sur des sources citées que vous pouvez vérifier.</string>
+  <string name="semantic_search_info_dialog_message" fuzzy="true">Trouvez des réponses à vos questions dans les articles Wikipédia et accédez directement au passage concerné.\n\nLes passages sont issus d\'articles recherchés, rédigés et édités par des contributeurs, et s\'appuient tous sur des sources citées que vous pouvez vérifier.</string>
   <string name="semantic_search_info_dialog_button_text">En savoir plus</string>
   <string name="semantic_search_info_btn_content_description">Icône info recherche sémantique</string>
   <string name="semantic_search_close_btn_content_description">Bouton de désactivation et de fermeture de la recherche sémantique</string>
@@ -2531,14 +2759,18 @@
     <item quantity="other">%d références</item>
   </plurals>
   <string name="semantic_search_results_last_updated_label">Dernière mise à jour %s</string>
-  <string name="semantic_search_results_feedback_title">Avez-vous trouvé ce que vous cherchiez ?</string>
   <string name="semantic_search_results_feedback_thumb_up_content_description">Pouce levé</string>
   <string name="semantic_search_results_feedback_thumb_down_content_description">Pouces vers le bas</string>
-  <string name="semantic_search_results_feedback_input_hint">Dites-nous en plus (facultatif)</string>
-  <string name="semantic_search_results_feedback_submit_button_text">Envoyer</string>
   <string name="semantic_search_results_feedback_submitted_message">Merci pour votre retour</string>
-  <string name="semantic_search_feedback_dialog_title">Commentaires</string>
-  <string name="semantic_search_feedback_dialog_close_button_content_description">Fermer le retour de recherche sémantique</string>
-  <string name="semantic_search_snackbar_message">Module masqué. Vous pouvez le rendre de nouveau visible dans les paramètres</string>
-  <string name="semantic_search_snackbar_action_label">Modifier</string>
+  <string name="preference_heading_semantic_search">Recherche</string>
+  <string name="preference_title_semantic_search_within_articles">Rechercher dans les articles</string>
+  <string name="preference_summary_semantic_search_passages_from_articles">Certains résultats contiennent des passages tirés d’articles que des personnes ont rédigés et révisés après avoir fait des recherches.</string>
+  <string name="semantic_search_trail_lead">Introduction</string>
+  <string name="semantic_search_relevance_question">Ce résultat est-il pertinent ?</string>
+  <string name="semantic_search_learn_more_button_text">En savoir plus</string>
+  <string name="semantic_search_turn_feature_off_button_text">Désactiver la fonctionnalité</string>
+  <string name="notifications_experiment_weekly_most_read_channel_title">Chaînes les plus lus de la semaine</string>
+  <string name="notifications_experiment_weekly_most_read_channel_description">Notifications des articles les plus lus de la semaine</string>
+  <string name="notifications_experiment_weekly_most_read_notification_title">Tendances de la semaine 📈</string>
+  <string name="notifications_experiment_weekly_most_read_notification_description">N° 1 : %s. Découvrez ce que tout le monde lit.</string>
 </resources>

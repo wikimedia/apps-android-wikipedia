@@ -36,6 +36,7 @@ import org.wikipedia.readinglist.recommended.NotificationsExperimentDiscoverSour
 import org.wikipedia.readinglist.recommended.RecommendedReadingListSource
 import org.wikipedia.readinglist.recommended.RecommendedReadingListUpdateFrequency
 import org.wikipedia.readinglist.recommended.SourceWithOffset
+import org.wikipedia.search.interleave.InterleaveSearchForcedState
 import org.wikipedia.settings.dev.playground.YearInReviewPlaygroundData
 import org.wikipedia.settings.dev.playground.YearInReviewPlaygroundEntryPoint
 import org.wikipedia.suggestededits.SuggestedEditsRecentEditsFilterTypes
@@ -251,6 +252,10 @@ object Prefs {
         PrefsIoUtil.setInt(R.string.preference_key_reading_list_page_sort_mode, sortMode)
     }
 
+    var hCaptchaUseTestSiteKeyEnabled
+        get() = PrefsIoUtil.getBoolean(R.string.preference_key_hcaptcha_use_test_site_key, false)
+        set(value) = PrefsIoUtil.setBoolean(R.string.preference_key_hcaptcha_use_test_site_key, value)
+
     var lastBackgroundLoginDateTime
         get() = PrefsIoUtil.getString(R.string.preference_key_last_background_login_date_time, "")
         set(value) = PrefsIoUtil.setString(R.string.preference_key_last_background_login_date_time, value)
@@ -346,11 +351,6 @@ object Prefs {
         get() = JsonUtil.decodeFromString<List<Int>>(PrefsIoUtil.getString(R.string.preference_key_feed_cards_order, null))
             ?: emptyList()
         set(orderList) = PrefsIoUtil.setString(R.string.preference_key_feed_cards_order, JsonUtil.encodeToString(orderList))
-
-    var feedCardsLangSupported
-        get() = JsonUtil.decodeFromString<Map<Int, List<String>>>(PrefsIoUtil.getString(R.string.preference_key_feed_cards_lang_supported, null))
-            ?: emptyMap()
-        set(langSupportedMap) = PrefsIoUtil.setString(R.string.preference_key_feed_cards_lang_supported, JsonUtil.encodeToString(langSupportedMap))
 
     var feedCardsLangDisabled
         get() = JsonUtil.decodeFromString<Map<Int, List<String>>>(PrefsIoUtil.getString(R.string.preference_key_feed_cards_lang_disabled, null))
@@ -794,10 +794,6 @@ object Prefs {
         get() = PrefsIoUtil.getString(R.string.preference_key_otd_game_state, null).orEmpty()
         set(value) = PrefsIoUtil.setString(R.string.preference_key_otd_game_state, value)
 
-    var otdGameHistory
-        get() = PrefsIoUtil.getString(R.string.preference_key_otd_game_history, null).orEmpty()
-        set(value) = PrefsIoUtil.setString(R.string.preference_key_otd_game_history, value)
-
     var otdLastPlayedDate
         get() = PrefsIoUtil.getString(R.string.preference_key_otd_last_played_date, null).orEmpty()
         set(value) = PrefsIoUtil.setString(R.string.preference_key_otd_last_played_date, value)
@@ -827,6 +823,10 @@ object Prefs {
     var yearInReviewVisited: Boolean
         get() = PrefsIoUtil.getBoolean(R.string.preference_key_year_in_review_visited, false)
         set(value) = PrefsIoUtil.setBoolean(R.string.preference_key_year_in_review_visited, value)
+
+    var isYearInReviewSoundOn
+        get() = PrefsIoUtil.getBoolean(R.string.preference_key_year_in_review_sound_on, true)
+        set(value) = PrefsIoUtil.setBoolean(R.string.preference_key_year_in_review_sound_on, value)
 
     var yearInReviewSurveyState: YearInReviewSurveyState
         get() = PrefsIoUtil.getString(R.string.preference_key_yir_survey_state, null)?.let {
@@ -928,10 +928,6 @@ object Prefs {
             ?: emptyMap()
         set(statsByYear) = PrefsIoUtil.setString(R.string.preference_key_yir_cached_stats, JsonUtil.encodeToString(statsByYear))
 
-    var selectedAppIcon
-        get() = PrefsIoUtil.getString(R.string.preference_key_selected_app_icon, LauncherIcon.DEFAULT.key)
-        set(value) = PrefsIoUtil.setString(R.string.preference_key_selected_app_icon, value)
-
     var isGameStatsUnavailableSnackbarShown
         get() = PrefsIoUtil.getBoolean(R.string.preference_key_game_stats_snackbar_shown, false)
         set(value) = PrefsIoUtil.setBoolean(R.string.preference_key_game_stats_snackbar_shown, value)
@@ -996,6 +992,10 @@ object Prefs {
         get() = PrefsIoUtil.getBoolean(R.string.preference_key_home_swipe_to_explore_prompt_shown, false)
         set(value) = PrefsIoUtil.setBoolean(R.string.preference_key_home_swipe_to_explore_prompt_shown, value)
 
+    var isYearInReviewSwipeTutorialShown
+        get() = PrefsIoUtil.getBoolean(R.string.preference_key_year_in_review_swipe_tutorial_shown, false)
+        set(value) = PrefsIoUtil.setBoolean(R.string.preference_key_year_in_review_swipe_tutorial_shown, value)
+
     var searchWidgetInstallPromptShown
         get() = PrefsIoUtil.getBoolean(R.string.preference_key_search_widget_install_prompt_shown, false)
         set(value) = PrefsIoUtil.setBoolean(R.string.preference_key_search_widget_install_prompt_shown, value)
@@ -1023,23 +1023,6 @@ object Prefs {
     var readAloudLeadSectionOverrideConfig
         get() = PrefsIoUtil.getBoolean(R.string.preference_key_read_aloud_lead_section_override_config, false)
         set(value) = PrefsIoUtil.setBoolean(R.string.preference_key_read_aloud_lead_section_override_config, value)
-
-    var isSemanticSearchEnabled
-        get() = PrefsIoUtil.getBoolean(R.string.preference_key_semantic_search_enabled, true)
-        set(value) = PrefsIoUtil.setBoolean(R.string.preference_key_semantic_search_enabled, value)
-
-    var isSemanticSearchFirstUse
-        get() = PrefsIoUtil.getBoolean(R.string.preference_key_semantic_search_first_use, true)
-        set(value) = PrefsIoUtil.setBoolean(R.string.preference_key_semantic_search_first_use, value)
-
-    var semanticSearchLanguageOverride
-        get() = PrefsIoUtil.getBoolean(R.string.preference_key_semantic_search_override_supported_language, false)
-        set(value) = PrefsIoUtil.setBoolean(R.string.preference_key_semantic_search_override_supported_language, value)
-
-    var semanticSearchIsTestActive
-        get() = PrefsIoUtil.getBoolean(R.string.preference_key_semantic_search_is_test_active, false)
-        set(value) = PrefsIoUtil.setBoolean(R.string.preference_key_semantic_search_is_test_active, value)
-
     var notificationsIsTestActive
         get() = PrefsIoUtil.getBoolean(R.string.preference_key_notifications_is_test_active, false)
         set(value) = PrefsIoUtil.setBoolean(R.string.preference_key_notifications_is_test_active, value)
@@ -1055,4 +1038,42 @@ object Prefs {
     var notificationsExperimentDiscoverDevTriggerTime
         get() = PrefsIoUtil.getLong(R.string.preference_key_notifications_experiment_discover_dev_trigger_time, 0)
         set(value) = PrefsIoUtil.setLong(R.string.preference_key_notifications_experiment_discover_dev_trigger_time, value)
+
+    var notificationsMostReadIsTestActive
+        get() = PrefsIoUtil.getBoolean(R.string.preference_key_notifications_most_read_is_test_active, false)
+        set(value) = PrefsIoUtil.setBoolean(R.string.preference_key_notifications_most_read_is_test_active, value)
+
+    var notificationsExperimentWeeklyMostReadScheduled
+        get() = PrefsIoUtil.getBoolean(R.string.preference_key_notifications_experiment_weekly_most_read_scheduled, false)
+        set(value) = PrefsIoUtil.setBoolean(R.string.preference_key_notifications_experiment_weekly_most_read_scheduled, value)
+
+    var notificationsExperimentWeeklyMostReadDevTriggerTime
+        get() = PrefsIoUtil.getLong(R.string.preference_key_notifications_experiment_weekly_most_read_dev_trigger_time, 0L)
+        set(value) = PrefsIoUtil.setLong(R.string.preference_key_notifications_experiment_weekly_most_read_dev_trigger_time, value)
+
+    var isInterleaveSearchEnabled
+        get() = PrefsIoUtil.getBoolean(R.string.preference_key_interleave_search_enabled, true)
+        set(value) = PrefsIoUtil.setBoolean(R.string.preference_key_interleave_search_enabled, value)
+
+    var interleaveSearchLanguageOverride
+        get() = PrefsIoUtil.getBoolean(R.string.preference_key_interleave_search_override_supported_language, false)
+        set(value) = PrefsIoUtil.setBoolean(R.string.preference_key_interleave_search_override_supported_language, value)
+
+    var interleaveSearchIsTestActive
+        get() = PrefsIoUtil.getBoolean(R.string.preference_key_interleave_search_is_test_active, false)
+        set(value) = PrefsIoUtil.setBoolean(R.string.preference_key_interleave_search_is_test_active, value)
+
+    // A value in [0, 1) generated once per install; -1 means it has not been generated yet.
+    var interleaveSearchEnrollmentValue
+        get() = PrefsIoUtil.getFloat(R.string.preference_key_interleave_search_enrollment_value, -1f)
+        set(value) = PrefsIoUtil.setFloat(R.string.preference_key_interleave_search_enrollment_value, value)
+
+    var interleaveSearchForcedState
+        get() = InterleaveSearchForcedState.entries.find { it.name == PrefsIoUtil.getString(R.string.preference_key_interleave_search_forced_state, null) }
+            ?: InterleaveSearchForcedState.NONE
+        set(value) = PrefsIoUtil.setString(R.string.preference_key_interleave_search_forced_state, value.name)
+
+    var isInterleaveSearchSourceLabelEnabled
+        get() = PrefsIoUtil.getBoolean(R.string.preference_key_interleave_search_show_source_label, false)
+        set(value) = PrefsIoUtil.setBoolean(R.string.preference_key_interleave_search_show_source_label, value)
 }

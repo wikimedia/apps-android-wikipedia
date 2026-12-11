@@ -124,11 +124,11 @@ data class RiveSlideFont(
 @SuppressLint("ResourceType")
 val YearInReviewRiveFonts = listOf(
     // If we want to use the system serif font:
-    // RiveSlideFont(RiveFontSource.SystemFamily("serif"), registrationKey = "SerifFont-6815481"),
-    RiveSlideFont(RiveFontSource.RawResource(R.font.ebgaramond_regular), registrationKey = "SerifFont-6815481"),
+    // RiveSlideFont(RiveFontSource.SystemFamily("serif"), registrationKey = "SerifFont-7260919"),
+    RiveSlideFont(RiveFontSource.RawResource(R.font.ebgaramond_regular), registrationKey = "SerifFont-7260919"),
     // Static instances of the variable Roboto Flex at weights 400 and 700, since Rive can't pick a weight from a variable font
-    RiveSlideFont(RiveFontSource.RawResource(R.font.robotoflex_regular), registrationKey = "SanSerifFont-Regular-6847910"),
-    RiveSlideFont(RiveFontSource.RawResource(R.font.robotoflex_bold), registrationKey = "SanSerifFont-6815482")
+    RiveSlideFont(RiveFontSource.RawResource(R.font.robotoflex_regular), registrationKey = "SanSerifFont-Regular-7260879"),
+    RiveSlideFont(RiveFontSource.RawResource(R.font.robotoflex_bold), registrationKey = "SanSerifFont-7226664")
 )
 
 private const val MAX_RIVE_TEXT_SCALE = 1.5f
@@ -190,11 +190,13 @@ fun rememberYearInReviewRiveFonts(riveWorker: RiveWorker?, fonts: List<RiveSlide
 // A slide can also use its own .riv file: give its spec a different resourceId and that file is loaded separately.
 // Specs with the same resourceId but a different artboard still share the one loaded file.
 // riveFontsResult can be null if the app doesn't use any fonts, otherwise it should be the result of rememberYearInReviewRiveFonts().
+// deferDecoding makes Rive decode each artboard only when it's first used, for screens that show only few artboards.
 @Composable
 fun rememberYearInReviewRiveFiles(
     riveWorker: RiveWorker?,
     resourceIds: List<Int>,
-    riveFontsResult: Result<Unit>? = null
+    riveFontsResult: Result<Unit>? = null,
+    deferDecoding: Boolean = false
 ): Map<Int, Result<RiveFile>> {
     return resourceIds.distinct().associateWith { resourceId ->
         key(resourceId) {
@@ -204,7 +206,8 @@ fun rememberYearInReviewRiveFiles(
                 (riveFontsResult ?: Result.Success(Unit)).andThen {
                     rememberRiveFile(
                         source = RiveFileSource.RawRes.from(resourceId),
-                        riveWorker = riveWorker
+                        riveWorker = riveWorker,
+                        deferDecoding = deferDecoding
                     )
                 }
             }
@@ -224,6 +227,7 @@ fun YearInReviewRiveSlide(
     screenshotGetters: MutableMap<String, RiveSlideScreenshotFun>? = null,
     onUseWhiteTopBarIconsChange: (Boolean) -> Unit = {},
     onRiveLoaded: () -> Unit = {},
+    onGuessablePageRevealed: () -> Unit = {},
     onRiveError: (Throwable) -> Unit
 ) {
     when (riveFileResult) {
@@ -239,7 +243,8 @@ fun YearInReviewRiveSlide(
             slideId = slideId,
             screenshotGetters = screenshotGetters,
             onUseWhiteTopBarIconsChange = onUseWhiteTopBarIconsChange,
-            onRiveLoaded = onRiveLoaded
+            onRiveLoaded = onRiveLoaded,
+            onGuessablePageRevealed = onGuessablePageRevealed
         )
     }
 }
@@ -349,7 +354,8 @@ private fun YearInReviewRiveArtboard(
     slideId: String?,
     screenshotGetters: MutableMap<String, RiveSlideScreenshotFun>?,
     onUseWhiteTopBarIconsChange: (Boolean) -> Unit,
-    onRiveLoaded: () -> Unit
+    onRiveLoaded: () -> Unit,
+    onGuessablePageRevealed: () -> Unit
 ) {
     val guessResult = rememberPreparedRiveContent(riveFile, content, restartKey)
     // Prepared up front, so the Rive view can switch to it without going blank while it loads
@@ -387,6 +393,7 @@ private fun YearInReviewRiveArtboard(
                 spec = spec,
                 textProperties = shown.content.textProperties,
                 numberProperties = shown.content.numberProperties,
+                booleanProperties = shown.content.booleanProperties,
                 images = shown.images,
                 textSizes = shown.textSizes,
                 isRtl = layoutDirection == LayoutDirection.Rtl,
@@ -430,6 +437,7 @@ private fun YearInReviewRiveArtboard(
                 guess.instance.getTriggerFlow(propertyName).collect {
                     if (currentPlaying) {
                         isRevealed = true
+                        onGuessablePageRevealed()
                     }
                 }
             }

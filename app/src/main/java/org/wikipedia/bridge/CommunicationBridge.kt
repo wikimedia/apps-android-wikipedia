@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.os.Handler
 import android.os.Looper
 import android.os.Message
+import android.view.View
 import android.webkit.ConsoleMessage
 import android.webkit.JavascriptInterface
 import android.webkit.ValueCallback
@@ -24,17 +25,18 @@ import org.wikipedia.util.log.L
 /**
  * Two-way communications bridge between JS in a WebView and Java.
  *
- * Messages TO the WebView are sent by calling loadUrl() with the Javascript payload in it.
+ * Messages TO the WebView are sent by calling evaluateJavascript() with the Javascript payload.
  *
  * Messages FROM the WebView are received by leveraging @JavascriptInterface methods.
  */
 @SuppressLint("AddJavascriptInterface", "SetJavaScriptEnabled")
-class CommunicationBridge constructor(private val communicationBridgeListener: CommunicationBridgeListener) {
+class CommunicationBridge(private val communicationBridgeListener: CommunicationBridgeListener) {
     private val eventListeners = HashMap<String, MutableList<JSEventListener>>()
     private var isMetadataReady = false
     private var isPcsReady = false
     private val pendingJSMessages = ArrayList<String>()
     private val pendingEvals = HashMap<String, ValueCallback<String>>()
+    private val fullscreenHandler = WebViewFullscreenHandler(this, communicationBridgeListener.webView) { communicationBridgeListener.model.title?.wikiSite }
 
     fun interface JSEventListener {
         fun onMessage(messageType: String, messagePayload: JsonObject?)
@@ -53,6 +55,7 @@ class CommunicationBridge constructor(private val communicationBridgeListener: C
         communicationBridgeListener.webView.settings.allowUniversalAccessFromFileURLs = true
         communicationBridgeListener.webView.settings.mediaPlaybackRequiresUserGesture = false
         communicationBridgeListener.webView.webChromeClient = CommunicatingChrome()
+        communicationBridgeListener.webView.setDownloadListener(WebViewDownloadHandler(communicationBridgeListener.webView))
         communicationBridgeListener.webView.addJavascriptInterface(PcsClientJavascriptInterface(), "pcsClient")
     }
 
@@ -92,7 +95,9 @@ class CommunicationBridge constructor(private val communicationBridgeListener: C
         eventListeners.clear()
         incomingMessageHandler?.removeCallbacksAndMessages(null)
         incomingMessageHandler = null
+        fullscreenHandler.exit()
         communicationBridgeListener.webView.webViewClient = WebViewClient()
+        communicationBridgeListener.webView.setDownloadListener(null)
         communicationBridgeListener.webView.removeJavascriptInterface("pcsClient")
         // Explicitly load a blank page into the WebView, to stop playback of any media.
         loadBlankPage()
@@ -103,7 +108,7 @@ class CommunicationBridge constructor(private val communicationBridgeListener: C
     }
 
     fun execute(js: String) {
-        pendingJSMessages.add("javascript:$js")
+        pendingJSMessages.add(js)
         flushMessages()
     }
 
@@ -121,7 +126,7 @@ class CommunicationBridge constructor(private val communicationBridgeListener: C
             return
         }
         for (jsString in pendingJSMessages) {
-            communicationBridgeListener.webView.loadUrl(jsString)
+            communicationBridgeListener.webView.evaluateJavascript(jsString, null)
         }
         pendingJSMessages.clear()
         for ((key, callback) in pendingEvals) {
@@ -148,10 +153,18 @@ class CommunicationBridge constructor(private val communicationBridgeListener: C
         false
     })
 
-    private class CommunicatingChrome : WebChromeClient() {
+    private inner class CommunicatingChrome : WebChromeClient() {
         override fun onConsoleMessage(consoleMessage: ConsoleMessage): Boolean {
             L.d(consoleMessage.sourceId() + ":" + consoleMessage.lineNumber() + " - " + consoleMessage.message())
             return true
+        }
+
+        override fun onShowCustomView(view: View, callback: CustomViewCallback) {
+            fullscreenHandler.show(view, callback)
+        }
+
+        override fun onHideCustomView() {
+            fullscreenHandler.hide()
         }
     }
 
