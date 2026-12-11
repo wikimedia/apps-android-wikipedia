@@ -17,14 +17,22 @@ import androidx.core.view.isVisible
 import androidx.core.widget.ImageViewCompat
 import androidx.core.widget.addTextChangedListener
 import androidx.swiperefreshlayout.widget.CircularProgressDrawable
+import kotlinx.coroutines.CoroutineExceptionHandler
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import org.wikipedia.R
 import org.wikipedia.WikipediaApp
 import org.wikipedia.analytics.eventplatform.MachineGeneratedArticleDescriptionsAnalyticsHelper
 import org.wikipedia.databinding.GroupCaptchaBinding
 import org.wikipedia.databinding.ViewDescriptionEditBinding
+import org.wikipedia.dataclient.ServiceFactory
+import org.wikipedia.dataclient.liftwing.LanguagePrediction
+import org.wikipedia.dataclient.liftwing.LiftWingModelService
+import org.wikipedia.extensions.coroutineScope
 import org.wikipedia.extensions.setLayoutDirectionByLang
+import org.wikipedia.language.AppLanguageLookUpTable
 import org.wikipedia.language.LanguageUtil
-import org.wikipedia.mlkit.MlKitLanguageDetector
 import org.wikipedia.page.PageTitle
 import org.wikipedia.settings.Prefs
 import org.wikipedia.suggestededits.PageSummaryForEdit
@@ -34,10 +42,12 @@ import org.wikipedia.util.FeedbackUtil
 import org.wikipedia.util.ResourceUtil
 import org.wikipedia.util.StringUtil
 import org.wikipedia.util.UriUtil
+import org.wikipedia.util.log.L
 import org.wikipedia.views.SuggestedArticleDescriptionsDialog
 import java.util.Locale
+import kotlin.time.Duration.Companion.milliseconds
 
-class DescriptionEditView(context: Context, attrs: AttributeSet?) : LinearLayout(context, attrs), MlKitLanguageDetector.Callback {
+class DescriptionEditView(context: Context, attrs: AttributeSet?) : LinearLayout(context, attrs) {
     interface Callback {
         fun onSaveClick()
         fun onCancelClick()
@@ -48,16 +58,18 @@ class DescriptionEditView(context: Context, attrs: AttributeSet?) : LinearLayout
 
     private lateinit var pageTitle: PageTitle
     private lateinit var pageSummaryForEdit: PageSummaryForEdit
+    private lateinit var liftWingModelService: LiftWingModelService
+
     private var action: DescriptionEditActivity.Action? = null
     private val binding = ViewDescriptionEditBinding.inflate(LayoutInflater.from(context), this)
-    private val mlKitLanguageDetector = MlKitLanguageDetector()
-    private val languageDetectRunnable = Runnable { mlKitLanguageDetector.detectLanguageFromText(binding.viewDescriptionEditText.text.toString()) }
+    private var languageDetectJob: Job? = null
     private val textValidateRunnable = Runnable { validateText() }
     private var suggestedDescriptionsProgressDrawable: CircularProgressDrawable? = null
     private var originalDescription: String? = null
     private var isTranslationEdit = false
     private var isLanguageWrong = false
     private var isTextValid = false
+    private var isInitialSet = false
     var callback: Callback? = null
 
     var isSuggestionButtonEnabled = false
@@ -71,12 +83,12 @@ class DescriptionEditView(context: Context, attrs: AttributeSet?) : LinearLayout
             if (!text.isNullOrEmpty()) {
                 binding.viewDescriptionEditText.setSelection(text.length)
             }
+            isInitialSet = true
         }
 
     init {
         FeedbackUtil.setButtonTooltip(binding.viewDescriptionEditSaveButton, binding.viewDescriptionEditCancelButton)
         orientation = VERTICAL
-        mlKitLanguageDetector.callback = this
         binding.hCaptchaDisclaimer.movementMethod = LinkMovementMethod.getInstance()
 
         binding.viewDescriptionEditSaveButton.setOnClickListener {
@@ -99,9 +111,29 @@ class DescriptionEditView(context: Context, attrs: AttributeSet?) : LinearLayout
                 wasSuggestionModified = true
             }
             enqueueValidateText()
+            if (!isInitialSet) {
+                return@addTextChangedListener
+            }
             isLanguageWrong = false
-            removeCallbacks(languageDetectRunnable)
-            postDelayed(languageDetectRunnable, TEXT_VALIDATE_DELAY_MILLIS / 2)
+            languageDetectJob?.cancel()
+            languageDetectJob = this.coroutineScope().launch(CoroutineExceptionHandler { _, throwable ->
+                L.e(throwable)
+            }) {
+                delay((TEXT_VALIDATE_DELAY_MILLIS / 2).milliseconds)
+                liftWingModelService.getLanguageIdentification(
+                    LanguagePrediction.Request(binding.viewDescriptionEditText.text.toString())
+                ).let { response ->
+                    val threshold = 0.75f
+                    if (response.score > threshold) {
+                        val languageCodes = if (response.wikiCode == AppLanguageLookUpTable.NORWEGIAN_LEGACY_LANGUAGE_CODE) {
+                            listOf(AppLanguageLookUpTable.NORWEGIAN_LEGACY_LANGUAGE_CODE, AppLanguageLookUpTable.NORWEGIAN_BOKMAL_LANGUAGE_CODE)
+                        } else {
+                            listOf(response.wikiCode)
+                        }
+                        onLanguageDetectionSuccess(languageCodes)
+                    }
+                }
+            }
         }
 
         binding.viewDescriptionEditText.setOnEditorActionListener { _, actionId, _ ->
@@ -124,9 +156,7 @@ class DescriptionEditView(context: Context, attrs: AttributeSet?) : LinearLayout
 
     override fun onDetachedFromWindow() {
         super.onDetachedFromWindow()
-        removeCallbacks(languageDetectRunnable)
         removeCallbacks(textValidateRunnable)
-        mlKitLanguageDetector.close()
         stopSuggestedDescriptionsLoadingProgress()
     }
 
@@ -142,6 +172,7 @@ class DescriptionEditView(context: Context, attrs: AttributeSet?) : LinearLayout
         description = originalDescription
         setReviewHeaderText(false)
         binding.viewDescriptionEditTextLayout.counterMaxLength = resources.getInteger(if (pageTitle.wikiSite.languageCode == "en") R.integer.description_max_chars_en else R.integer.description_max_chars)
+        liftWingModelService = ServiceFactory[pageTitle.wikiSite, LiftWingModelService.API_URL, LiftWingModelService::class.java]
     }
 
     private fun setVoiceInput() {
@@ -417,7 +448,7 @@ class DescriptionEditView(context: Context, attrs: AttributeSet?) : LinearLayout
         callback?.onBottomBarClick()
     }
 
-    override fun onLanguageDetectionSuccess(languageCodes: List<String>) {
+    private fun onLanguageDetectionSuccess(languageCodes: List<String>) {
         if (!languageCodes.contains(pageSummaryForEdit.lang) &&
             !languageCodes.contains(WikipediaApp.instance.languageState.getDefaultLanguageCode(pageSummaryForEdit.lang))) {
             isLanguageWrong = true

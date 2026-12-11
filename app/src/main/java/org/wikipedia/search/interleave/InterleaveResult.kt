@@ -31,7 +31,9 @@ enum class InterleaveState(val logValue: String) {
     LEXICAL_ONLY_ERROR("lexical_only_error"),
     LEXICAL_ONLY_RATE_LIMITED("lexical_only_rate_limited"),
     SEMANTIC_ONLY("semantic_only"),
-    NONE("none")
+    SEMANTIC_ONLY_ERROR("semantic_only_error"),
+    NONE("none"),
+    ERROR("error")
 }
 
 enum class SemanticSearchFailure(val logValue: String, val lexicalOnlyState: InterleaveState) {
@@ -49,6 +51,7 @@ data class InterleaveListInfo(
     val searchTerm: String,
     val languageCode: String,
     val listLength: Int,
+    val generation: Int,
     val interleaveState: InterleaveState,
     val semanticFailure: SemanticSearchFailure?,
     val interleaveResult: InterleaveResult<SearchResult>,
