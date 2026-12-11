@@ -114,7 +114,7 @@ class SearchResultsViewModel : ViewModel() {
     }.distinctUntilChanged()
 
     val isInterleaveSearchEnabled = languageCodeWithInterleaveSearchEnabled
-        .map { [_, isEnabled] -> isEnabled }
+        .map { (_, isEnabled) -> isEnabled }
         .stateIn(
             viewModelScope,
             SharingStarted.Eagerly,
@@ -136,9 +136,9 @@ class SearchResultsViewModel : ViewModel() {
             _searchTerm.debounce { term -> if (term.isNullOrBlank()) 0L else searchDebounceMillis() },
             languageCodeWithInterleaveSearchEnabled,
             _refreshSearchResults
-        ) { term, [lang, isInterleaveEnabled], _ ->
+        ) { term, (lang, isInterleaveEnabled), _ ->
             Triple(term, lang, isInterleaveEnabled)
-        }.flatMapLatest { [term, lang, isInterleaveEnabled] ->
+        }.flatMapLatest { (term, lang, isInterleaveEnabled) ->
             displayedSearchTerm.value = term
             _relevanceRatings.value = emptyMap()
             // A language change or refresh can re-emit the previous debounced term before the new one settles.
