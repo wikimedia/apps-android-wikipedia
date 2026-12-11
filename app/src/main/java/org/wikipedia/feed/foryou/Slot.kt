@@ -56,9 +56,27 @@ sealed class Slot {
         override val type get() = ForYouModuleType.READ_ALOUD_LEAD_SECTION
     }
 
-    @Serializable
-    data object Discover : Slot() {
-        override val key: String get() = "discover"
-        override val type: ForYouModuleType get() = ForYouModuleType.DISCOVER
+    /**
+     * A module that's always in the feed and shows what's on the device right now: Discover, Places and Games.
+     * It isn't part of today's module list. It's built fresh on every open, never saved, keeps all its cards,
+     * and loads again each time its data changes.
+     */
+    sealed class Live : Slot()
+
+    data object Discover : Live() {
+        override val key get() = "discover"
+        override val type get() = ForYouModuleType.DISCOVER
+    }
+
+    /** Articles near the location last used in Places. */
+    data object Places : Live() {
+        override val key get() = "places"
+        override val type get() = ForYouModuleType.PLACES_OF_INTEREST
+    }
+
+    /** Today's games, only in languages that have them. */
+    data object Games : Live() {
+        override val key get() = "games"
+        override val type get() = ForYouModuleType.GAMES
     }
 }

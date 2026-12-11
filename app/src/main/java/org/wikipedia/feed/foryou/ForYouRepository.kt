@@ -1,5 +1,9 @@
 package org.wikipedia.feed.foryou
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.location.Location
+import androidx.core.content.ContextCompat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -25,13 +29,19 @@ import org.wikipedia.feed.model.BasedOnInterestCard
 import org.wikipedia.feed.model.BecauseYouReadCard
 import org.wikipedia.feed.model.ContinueReadingCard
 import org.wikipedia.feed.model.DiscoverCard
+import org.wikipedia.feed.model.GamesModulePromptCard
+import org.wikipedia.feed.model.PlacesOfInterestCard
 import org.wikipedia.feed.model.RandomCard
 import org.wikipedia.feed.model.ReadAloudLeadSectionCard
 import org.wikipedia.feed.model.SeeAllRecommendationCard
+import org.wikipedia.feed.model.WikiGameCard
 import org.wikipedia.feed.personalization.db.entity.InterestTopic
 import org.wikipedia.feed.personalization.interest.InterestSelectionRepository
 import org.wikipedia.feed.readaloud.ReadAloudArticlesRepository
 import org.wikipedia.feed.readaloud.ReadAloudLeadSectionABTest
+import org.wikipedia.feed.wikigames.WikiGame
+import org.wikipedia.games.WikiGames
+import org.wikipedia.games.onthisday.OnThisDayGameProvider
 import org.wikipedia.history.HistoryEntry
 import org.wikipedia.page.PageTitle
 import org.wikipedia.readinglist.database.ReadingListPage
@@ -41,11 +51,13 @@ import org.wikipedia.settings.Prefs
 import org.wikipedia.settings.SettingsRepository
 import org.wikipedia.staticdata.MainPageNameData
 import org.wikipedia.topics.ArticleTopics
+import org.wikipedia.util.GeoUtil
 import org.wikipedia.util.StringUtil
 import org.wikipedia.util.log.L
 import java.io.IOException
 import java.time.LocalDate
 import java.time.ZoneId
+import java.util.Locale
 import kotlin.coroutines.cancellation.CancellationException
 
 /**
@@ -57,23 +69,44 @@ class ForYouRepository {
     private val savedFeedStore = WikipediaApp.instance.forYouSavedFeedDataStore
 
     /**
-     * Discover: Loading, then its result, and again each time its settings change or a new recommended list is
-     * made. It isn't part of today's module list: it's always in the feed and built fresh on every open, as in
-     * the old feed. A newer change cancels a load still running.
+     * The live modules includes:
+     * - Discover, when its settings change or a new recommended list is made.
+     * - Places, when the location last used in Places changes.
+     * - Games, when the user's progress in today's game changes. Only in languages that have games.
+     */
+    fun liveModuleStates(wikiSite: WikiSite): Flow<ForYouModuleState> {
+        val discoverChanges = merge(
+            Prefs.observeKeys(
+                R.string.preference_key_recommended_reading_list_enabled,
+                R.string.preference_key_recommended_reading_list_articles_number,
+                R.string.preference_key_recommended_reading_list_source,
+                R.string.preference_key_recommended_reading_list_update_frequency
+            ),
+            FlowEventBus.events.filterIsInstance<NewRecommendedReadingListEvent>()
+        )
+        return buildList {
+            add(liveModule(Slot.Discover, discoverChanges, wikiSite))
+            add(liveModule(Slot.Places, Prefs.placesLastLocationFlow, wikiSite))
+            if (getSupportedGames(wikiSite.languageCode).isNotEmpty()) {
+                add(liveModule(Slot.Games, todaysGameChanges(wikiSite), wikiSite))
+            }
+        }.merge()
+    }
+
+    /**
+     * One live module, loaded each time [changes] emits. Every [changes] flow here emits its current value as soon
+     * as it's collected, which is the first load. A newer change cancels a load still running.
      */
     @OptIn(ExperimentalCoroutinesApi::class)
-    fun discoverStates(wikiSite: WikiSite): Flow<ForYouModuleState> = merge(
-        Prefs.observeKeys(
-            R.string.preference_key_recommended_reading_list_enabled,
-            R.string.preference_key_recommended_reading_list_articles_number,
-            R.string.preference_key_recommended_reading_list_source,
-            R.string.preference_key_recommended_reading_list_update_frequency
-        ),
-        FlowEventBus.events.filterIsInstance<NewRecommendedReadingListEvent>()
-    ).transformLatest {
-        emit(ForYouModuleState.Loading(Slot.Discover))
-        emit(loadSlot(Slot.Discover, wikiSite))
-    }.catch { L.e(it) }
+    private fun liveModule(slot: Slot.Live, changes: Flow<Any?>, wikiSite: WikiSite): Flow<ForYouModuleState> {
+        return changes
+            .transformLatest {
+                emit(ForYouModuleState.Loading(slot))
+                emit(loadSlot(slot, wikiSite))
+            }
+            // A change that can't be watched only stops this module's updates.
+            .catch { L.e(it) }
+    }
 
     /**
      * Loads the feed with every slot on its own, so no slot waits for another. Emits Loading for
@@ -91,7 +124,7 @@ class ForYouRepository {
     }
 
     /**
-     * Loads one slot, also on its own when the user taps Retry on its error card. Except for Discover, hidden
+     * Loads one slot, also on its own when the user taps Retry on its error card. Except for live modules, hidden
      * cards are dropped first and at most MAX_CARDS_PER_MODULE are kept, so what is shown is also what is saved.
      */
     suspend fun loadSlot(slot: Slot, wikiSite: WikiSite): ForYouModuleState {
@@ -99,8 +132,9 @@ class ForYouRepository {
             val module = loadModule(slot, wikiSite)
             when {
                 module == null -> ForYouModuleState.Empty(slot)
-                // Discover keeps all its cards ("See all" is the 5th), and when it's off it's a prompt with no cards.
-                slot is Slot.Discover -> ForYouModuleState.Ready(slot, module)
+                // Live modules keep all their cards, like Discover's "See all" and up to 10 places, and can be a
+                // prompt with no cards, like the one to turn Discover on.
+                slot is Slot.Live -> ForYouModuleState.Ready(slot, module)
                 else -> {
                     val hiddenCards = SettingsRepository.hiddenCards.first()
                     val cards = module.cards.filterNot { hiddenCards.contains(it.hideKey) }.take(MAX_CARDS_PER_MODULE)
@@ -144,10 +178,10 @@ class ForYouRepository {
     /**
      * Saves the feed: today's module list, and the results of the finished ones (Ready and
      * Empty). Failed and still-loading modules aren't saved as results, so they load again on reopen.
-     * Discover isn't saved: it's built fresh on every open.
+     * Live modules aren't saved: they're built fresh on every open.
      */
     suspend fun saveFeed(wikiSite: WikiSite, moduleStates: ForYouModuleStates) {
-        val statesToSave = moduleStates.states.filter { it.slot != Slot.Discover }
+        val statesToSave = moduleStates.states.filter { it.slot !is Slot.Live }
         val languageFeed = ForYouSavedLanguageFeed(
             slots = statesToSave.map { it.slot },
             results = statesToSave.mapNotNull { state ->
@@ -236,6 +270,8 @@ class ForYouRepository {
             is Slot.Random -> loadRandom(wikiSite)
             is Slot.ReadAloud -> loadReadAloud(slot, wikiSite)
             is Slot.Discover -> loadDiscover(wikiSite)
+            is Slot.Places -> loadPlaces(wikiSite)
+            is Slot.Games -> loadGames(wikiSite)
         }
     }
 
@@ -403,11 +439,92 @@ class ForYouRepository {
         AppDatabase.instance.recommendedPageDao().updateAll(missing.filter { it.extract != null })
     }
 
+    /**
+     * Up to PLACES_ARTICLES_REQUEST_LIMIT articles near the location last used in Places, nearest first.
+     * Without location permission or a saved location, it's a prompt to go to Places.
+     */
+    private suspend fun loadPlaces(wikiSite: WikiSite): ForYouModule? {
+        if (!hasLocationPermission()) {
+            return ForYouModule.PlacesOfInterest(age = 0, index = 0, cards = emptyList(), hasLocationPermission = false)
+        }
+        val location = Prefs.placesLastLocationAndZoomLevel?.first
+            ?: return ForYouModule.PlacesOfInterest(age = 0, index = 0, cards = emptyList(), hasLocationPermission = false)
+        val cards = getPlacesCards(location, wikiSite)
+        if (cards.isEmpty()) {
+            return null
+        }
+        return ForYouModule.PlacesOfInterest(age = 0, index = 0, cards = cards, hasLocationPermission = true)
+    }
+
+    private suspend fun getPlacesCards(savedLocation: Location, wikiSite: WikiSite): List<PlacesOfInterestCard> {
+        val coordinates = "${savedLocation.latitude}|${savedLocation.longitude}"
+        return ServiceFactory.get(wikiSite)
+            .getGeoSearchWithExtracts(coordinates, PLACES_SEARCH_RADIUS_METERS, PLACES_ARTICLES_REQUEST_LIMIT, PLACES_ARTICLES_REQUEST_LIMIT)
+            .query?.pages.orEmpty()
+            .filter { it.coordinates != null }
+            .sortedBy {
+                savedLocation.distanceTo(Location("").apply {
+                    latitude = it.coordinates!![0].lat
+                    longitude = it.coordinates[0].lon
+                })
+            }
+            .map { page ->
+                val title = PageTitle(
+                    text = page.title,
+                    wiki = wikiSite,
+                    thumbUrl = page.thumbUrl(),
+                    description = page.description,
+                    displayText = page.displayTitle(wikiSite.languageCode),
+                    extract = page.extract
+                )
+                val articleLocation = Location("").apply {
+                    latitude = page.coordinates!![0].lat
+                    longitude = page.coordinates[0].lon
+                }
+                val distance = GeoUtil.getDistanceWithUnit(savedLocation, articleLocation, Locale.getDefault())
+                PlacesOfInterestCard(title, distance)
+            }
+    }
+
+    private fun hasLocationPermission(): Boolean {
+        val context = WikipediaApp.instance
+        return ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED ||
+            ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
+    }
+
+    /** A card for each of today's games in this language, showing the user's progress, then a link to the games hub. */
+    private suspend fun loadGames(wikiSite: WikiSite): ForYouModule {
+        val today = LocalDate.now()
+        val gameCards = getSupportedGames(wikiSite.languageCode).map { game ->
+            val wikiGame = when (game) {
+                WikiGames.WHICH_CAME_FIRST -> WikiGame.OnThisDayGame(OnThisDayGameProvider.getGameState(wikiSite, today))
+            }
+            WikiGameCard(wikiGame, today.toString())
+        }
+        return ForYouModule.Games(age = 0, index = 0, cards = gameCards + GamesModulePromptCard())
+    }
+
+    /** Today's game in this language, each time the user's progress in it changes. */
+    private fun todaysGameChanges(wikiSite: WikiSite): Flow<Any?> {
+        val today = LocalDate.now()
+        return AppDatabase.instance.dailyGameHistoryDao().findGameHistoryByDateFlow(
+            gameName = WikiGames.WHICH_CAME_FIRST.ordinal,
+            language = wikiSite.languageCode,
+            year = today.year,
+            month = today.monthValue,
+            day = today.dayOfMonth
+        )
+    }
+
+    private fun getSupportedGames(languageCode: String) = WikiGames.entries.filter { it.isLangSupported(languageCode) }
+
     companion object {
         private const val MAX_INTERESTS = 5
         private const val MAX_CARDS_PER_MODULE = 4
         private const val MAX_RECENTLY_SAVED_PAGES = 2
         private const val MAX_DISCOVER_ARTICLE_CARDS = 4
+        private const val PLACES_ARTICLES_REQUEST_LIMIT = 10
+        private const val PLACES_SEARCH_RADIUS_METERS = 10000
         private const val MORE_LIKE_RESULT_COUNT = 10
         private const val BECAUSE_YOU_READ_MAX_AGE_SECONDS = 86400
         private const val READ_ALOUD_ARTICLE_COUNT = 4

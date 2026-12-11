@@ -164,6 +164,9 @@ private fun Context.slotTitle(slot: Slot, languageCode: String): String? {
         } else {
             null
         }
+        // Places' cards each show their own distance and Games has no shared title, so these show the module's name.
+        is Slot.Places -> getString(languageCode, slot.type.title)
+        is Slot.Games -> getString(languageCode, slot.type.title)
     }
 }
 

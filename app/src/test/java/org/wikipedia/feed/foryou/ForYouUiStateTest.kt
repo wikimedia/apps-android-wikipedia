@@ -117,6 +117,18 @@ class ForYouUiStateTest {
         assertEquals(ForYouUiState.Content(listOf(prompt)), from(listOf(prompt)))
     }
 
+    @Test
+    fun `without location permission, the Places prompt is still shown`() {
+        val prompt = ForYouModuleState.Ready(Slot.Places, ForYouModule.PlacesOfInterest(age = 0, index = 0, cards = emptyList(), hasLocationPermission = false))
+        assertEquals(ForYouUiState.Content(listOf(prompt)), from(listOf(prompt)))
+    }
+
+    @Test
+    fun `live modules go to their own place, though they load separately`() {
+        val state = from(listOf(ready(random), ForYouModuleState.Loading(Slot.Games), ready(art), ForYouModuleState.Loading(Slot.Places)))
+        assertEquals(listOf("topic:art", "places", "random", "games"), state.slotKeys())
+    }
+
     private fun from(
         states: List<ForYouModuleState>,
         hiddenModules: Set<String> = emptySet(),

@@ -79,4 +79,5 @@ sealed interface ForYouUiState {
 }
 
 /** A module that asks the user to do something, like turn Discover on, instead of showing articles. */
-private val ForYouModule.isPrompt get() = this is ForYouModule.Discover && !isEnabled
+private val ForYouModule.isPrompt get() =
+    (this is ForYouModule.Discover && !isEnabled) || (this is ForYouModule.PlacesOfInterest && !hasLocationPermission)
