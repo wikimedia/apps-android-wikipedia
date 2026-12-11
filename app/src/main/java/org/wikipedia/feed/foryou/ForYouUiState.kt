@@ -1,6 +1,7 @@
 package org.wikipedia.feed.foryou
 
 import org.wikipedia.feed.FeedEmptyState
+import org.wikipedia.feed.ForYouModule
 
 /**
  * is the whole screen's state, it covers every module failed, all module types hidden, no data
@@ -63,7 +64,8 @@ sealed interface ForYouUiState {
          * Removes the cards hidden since the module loaded. A module whose cards are all hidden counts as Empty.
          */
         private fun ForYouModuleState.withoutHiddenCards(hiddenCards: Set<String>): ForYouModuleState {
-            if (this !is ForYouModuleState.Ready) {
+            // Loading, Empty and Failed have no cards to hide, and a prompt doesn't show any.
+            if (this !is ForYouModuleState.Ready || module.isPrompt) {
                 return this
             }
             val visibleCards = module.cards.filterNot { hiddenCards.contains(it.hideKey) }
@@ -75,3 +77,6 @@ sealed interface ForYouUiState {
         }
     }
 }
+
+/** A module that asks the user to do something, like turn Discover on, instead of showing articles. */
+private val ForYouModule.isPrompt get() = this is ForYouModule.Discover && !isEnabled

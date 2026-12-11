@@ -43,6 +43,7 @@ import org.wikipedia.feed.HomeTab
 import org.wikipedia.feed.forYouModuleItem
 import org.wikipedia.feed.model.EmptyForYouCard
 import org.wikipedia.page.PageTitle
+import org.wikipedia.settings.Prefs
 import org.wikipedia.theme.Theme
 import org.wikipedia.topics.ArticleTopics
 import org.wikipedia.util.L10nUtil
@@ -141,6 +142,7 @@ private fun ForYouModuleList(
 private fun Context.slotTitle(slot: Slot, languageCode: String): String? {
     fun becauseOfInterest(name: String) = getString(languageCode, R.string.explore_feed_because_of_interest, name)
     fun topicName(topicId: String) = ArticleTopics.all.find { it.topicId == topicId }?.let { getString(languageCode, it.msgKey) }
+
     return when (slot) {
         is Slot.Topic -> topicName(slot.topicId)?.let { becauseOfInterest(it) }
         is Slot.ReadAloud -> topicName(slot.topicId)?.let { becauseOfInterest(it) }
@@ -152,6 +154,16 @@ private fun Context.slotTitle(slot: Slot, languageCode: String): String? {
             if (slot.historyTitle != null) R.string.app_shortcuts_continue_reading else R.string.explore_feed_from_reading_list
         )
         is Slot.Random -> getString(languageCode, R.string.view_random_article_card_title)
+        // When Discover is off, it loads as a prompt with no title.
+        is Slot.Discover -> if (Prefs.isRecommendedReadingListEnabled) {
+            getString(
+                languageCode,
+                R.string.home_feed_discover_card_footer,
+                getString(languageCode, Prefs.recommendedReadingListUpdateFrequency.displayStringRes)
+            )
+        } else {
+            null
+        }
     }
 }
 

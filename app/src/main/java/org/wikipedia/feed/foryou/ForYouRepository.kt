@@ -1,23 +1,33 @@
 package org.wikipedia.feed.foryou
 
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.channelFlow
+import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.merge
+import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.wikipedia.Constants
+import org.wikipedia.R
 import org.wikipedia.WikipediaApp
+import org.wikipedia.concurrency.FlowEventBus
 import org.wikipedia.database.AppDatabase
 import org.wikipedia.dataclient.ServiceFactory
 import org.wikipedia.dataclient.WikiSite
 import org.wikipedia.dataclient.page.PageSummary
+import org.wikipedia.events.NewRecommendedReadingListEvent
 import org.wikipedia.feed.ForYouModule
 import org.wikipedia.feed.model.BasedOnInterestCard
 import org.wikipedia.feed.model.BecauseYouReadCard
 import org.wikipedia.feed.model.ContinueReadingCard
+import org.wikipedia.feed.model.DiscoverCard
 import org.wikipedia.feed.model.RandomCard
 import org.wikipedia.feed.model.ReadAloudLeadSectionCard
+import org.wikipedia.feed.model.SeeAllRecommendationCard
 import org.wikipedia.feed.personalization.db.entity.InterestTopic
 import org.wikipedia.feed.personalization.interest.InterestSelectionRepository
 import org.wikipedia.feed.readaloud.ReadAloudArticlesRepository
@@ -25,6 +35,9 @@ import org.wikipedia.feed.readaloud.ReadAloudLeadSectionABTest
 import org.wikipedia.history.HistoryEntry
 import org.wikipedia.page.PageTitle
 import org.wikipedia.readinglist.database.ReadingListPage
+import org.wikipedia.readinglist.database.RecommendedPage
+import org.wikipedia.readinglist.recommended.RecommendedReadingListHelper
+import org.wikipedia.settings.Prefs
 import org.wikipedia.settings.SettingsRepository
 import org.wikipedia.staticdata.MainPageNameData
 import org.wikipedia.topics.ArticleTopics
@@ -44,6 +57,25 @@ class ForYouRepository {
     private val savedFeedStore = WikipediaApp.instance.forYouSavedFeedDataStore
 
     /**
+     * Discover: Loading, then its result, and again each time its settings change or a new recommended list is
+     * made. It isn't part of today's module list: it's always in the feed and built fresh on every open, as in
+     * the old feed. A newer change cancels a load still running.
+     */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    fun discoverStates(wikiSite: WikiSite): Flow<ForYouModuleState> = merge(
+        Prefs.observeKeys(
+            R.string.preference_key_recommended_reading_list_enabled,
+            R.string.preference_key_recommended_reading_list_articles_number,
+            R.string.preference_key_recommended_reading_list_source,
+            R.string.preference_key_recommended_reading_list_update_frequency
+        ),
+        FlowEventBus.events.filterIsInstance<NewRecommendedReadingListEvent>()
+    ).transformLatest {
+        emit(ForYouModuleState.Loading(Slot.Discover))
+        emit(loadSlot(Slot.Discover, wikiSite))
+    }.catch { L.e(it) }
+
+    /**
      * Loads the feed with every slot on its own, so no slot waits for another. Emits Loading for
      * every slot, then each slot's result as soon as it arrives. A slot that fails becomes Failed
      * without affecting the others.
@@ -59,15 +91,22 @@ class ForYouRepository {
     }
 
     /**
-     * Loads one slot, also on its own when the user taps Retry on its error card. Hidden cards are
-     * dropped first and at most MAX_CARDS_PER_MODULE are kept, so what is shown is also what is saved.
+     * Loads one slot, also on its own when the user taps Retry on its error card. Except for Discover, hidden
+     * cards are dropped first and at most MAX_CARDS_PER_MODULE are kept, so what is shown is also what is saved.
      */
     suspend fun loadSlot(slot: Slot, wikiSite: WikiSite): ForYouModuleState {
         return try {
             val module = loadModule(slot, wikiSite)
-            val hiddenCards = SettingsRepository.hiddenCards.first()
-            val cards = module?.cards.orEmpty().filterNot { hiddenCards.contains(it.hideKey) }.take(MAX_CARDS_PER_MODULE)
-            if (module == null || cards.isEmpty()) ForYouModuleState.Empty(slot) else ForYouModuleState.Ready(slot, module.withCards(cards))
+            when {
+                module == null -> ForYouModuleState.Empty(slot)
+                // Discover keeps all its cards ("See all" is the 5th), and when it's off it's a prompt with no cards.
+                slot is Slot.Discover -> ForYouModuleState.Ready(slot, module)
+                else -> {
+                    val hiddenCards = SettingsRepository.hiddenCards.first()
+                    val cards = module.cards.filterNot { hiddenCards.contains(it.hideKey) }.take(MAX_CARDS_PER_MODULE)
+                    if (cards.isEmpty()) ForYouModuleState.Empty(slot) else ForYouModuleState.Ready(slot, module.withCards(cards))
+                }
+            }
         } catch (e: CancellationException) {
             // The load was cancelled, for example by a refresh, so stop instead of marking the slot Failed.
             throw e
@@ -105,11 +144,13 @@ class ForYouRepository {
     /**
      * Saves the feed: today's module list, and the results of the finished ones (Ready and
      * Empty). Failed and still-loading modules aren't saved as results, so they load again on reopen.
+     * Discover isn't saved: it's built fresh on every open.
      */
     suspend fun saveFeed(wikiSite: WikiSite, moduleStates: ForYouModuleStates) {
+        val statesToSave = moduleStates.states.filter { it.slot != Slot.Discover }
         val languageFeed = ForYouSavedLanguageFeed(
-            slots = moduleStates.states.map { it.slot },
-            results = moduleStates.states.mapNotNull { state ->
+            slots = statesToSave.map { it.slot },
+            results = statesToSave.mapNotNull { state ->
                 when (state) {
                     is ForYouModuleState.Ready -> ForYouSavedResult(state.slot.key, state.module)
                     is ForYouModuleState.Empty -> ForYouSavedResult(state.slot.key, null)
@@ -194,6 +235,7 @@ class ForYouRepository {
             is Slot.ContinueReading -> loadContinueReading(slot, wikiSite)
             is Slot.Random -> loadRandom(wikiSite)
             is Slot.ReadAloud -> loadReadAloud(slot, wikiSite)
+            is Slot.Discover -> loadDiscover(wikiSite)
         }
     }
 
@@ -309,10 +351,63 @@ class ForYouRepository {
         )
     }
 
+    private suspend fun loadDiscover(wikiSite: WikiSite): ForYouModule? {
+        if (!Prefs.isRecommendedReadingListEnabled) {
+            return ForYouModule.Discover(age = 0, index = 0, cards = emptyList(), isEnabled = false)
+        }
+        val pages = RecommendedReadingListHelper.generateRecommendedReadingList(Prefs.resetRecommendedReadingList)
+
+        val displayPages = pages.take(MAX_DISCOVER_ARTICLE_CARDS)
+        if (displayPages.isEmpty()) {
+            return null
+        }
+        updateMissingExtracts(displayPages, wikiSite)
+        val cards = displayPages.map { page ->
+            DiscoverCard(
+                PageTitle(
+                    text = page.apiTitle,
+                    wiki = page.wiki,
+                    thumbUrl = page.thumbUrl,
+                    description = page.description,
+                    displayText = page.displayTitle,
+                    extract = page.extract
+                )
+            )
+        }
+        val displayCards = if (pages.size > MAX_DISCOVER_ARTICLE_CARDS) cards + SeeAllRecommendationCard() else cards
+        return ForYouModule.Discover(
+            age = 0,
+            index = 0,
+            cards = displayCards,
+            isEnabled = true,
+            updateFrequency = Prefs.recommendedReadingListUpdateFrequency
+        )
+    }
+
+    /**
+     * Pages cached before the [RecommendedPage.extract] column existed have a null extract.
+     * This function fetches those null extracts in a single batched request and saves them to DB.
+     */
+    private suspend fun updateMissingExtracts(pages: List<RecommendedPage>, wikiSite: WikiSite) {
+        val missing = pages.filter { it.extract == null }
+        if (missing.isEmpty()) {
+            return
+        }
+        runCatching {
+            ServiceFactory.get(wikiSite)
+                .getInfoWithExtractsByPageTitles(missing.joinToString("|") { it.apiTitle })
+                .query?.pages?.forEach { page ->
+                    missing.find { it.apiTitle == StringUtil.addUnderscores(page.title) }?.extract = page.extract
+                }
+        }.onFailure { L.e(it) }
+        AppDatabase.instance.recommendedPageDao().updateAll(missing.filter { it.extract != null })
+    }
+
     companion object {
         private const val MAX_INTERESTS = 5
         private const val MAX_CARDS_PER_MODULE = 4
         private const val MAX_RECENTLY_SAVED_PAGES = 2
+        private const val MAX_DISCOVER_ARTICLE_CARDS = 4
         private const val MORE_LIKE_RESULT_COUNT = 10
         private const val BECAUSE_YOU_READ_MAX_AGE_SECONDS = 86400
         private const val READ_ALOUD_ARTICLE_COUNT = 4

@@ -65,6 +65,9 @@ class ForYouViewModel(
             }
             // The saved modules go on screen at once.
             savedModuleStates?.let { moduleStates.value = it }
+            // Discover isn't saved, so it loads on every open, alongside today's module list. It starts only after
+            // the saved modules are set, so setting them can't wipe out Discover's state.
+            launch { repository.discoverStates(wikiSite).collect { showResult(wikiSite, it) } }
             repository.loadFeed(wikiSite, savedModuleStates?.loadingSlots)
                 .catch { error ->
                     L.e(error)
@@ -86,7 +89,8 @@ class ForYouViewModel(
     /** Puts a module's result on screen and, once the module has finished, saves the feed as the user now sees it. */
     private fun showResult(wikiSite: WikiSite, result: ForYouModuleState) {
         val updated = moduleStates.updateAndGet { it.withResult(result) }
-        if (result !is ForYouModuleState.Loading) {
+        // Discover isn't saved, so its results don't need to write.
+        if (result !is ForYouModuleState.Loading && result.slot != Slot.Discover) {
             // Saved in the background, so writing to disk never holds back the next module.
             jobs += viewModelScope.launch { repository.saveFeed(wikiSite, updated) }
         }

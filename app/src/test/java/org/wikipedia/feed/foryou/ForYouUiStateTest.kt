@@ -111,6 +111,12 @@ class ForYouUiStateTest {
         assertEquals(listOf("art 2", "art 3", "art 4"), state.cardTitles())
     }
 
+    @Test
+    fun `when Discover is turned off in its settings its prompt is still shown`() {
+        val prompt = ForYouModuleState.Ready(Slot.Discover, ForYouModule.Discover(age = 0, index = 0, cards = emptyList(), isEnabled = false))
+        assertEquals(ForYouUiState.Content(listOf(prompt)), from(listOf(prompt)))
+    }
+
     private fun from(
         states: List<ForYouModuleState>,
         hiddenModules: Set<String> = emptySet(),

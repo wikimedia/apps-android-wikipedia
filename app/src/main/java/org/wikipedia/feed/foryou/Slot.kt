@@ -55,4 +55,10 @@ sealed class Slot {
         override val key get() = "read_aloud"
         override val type get() = ForYouModuleType.READ_ALOUD_LEAD_SECTION
     }
+
+    @Serializable
+    data object Discover : Slot() {
+        override val key: String get() = "discover"
+        override val type: ForYouModuleType get() = ForYouModuleType.DISCOVER
+    }
 }
