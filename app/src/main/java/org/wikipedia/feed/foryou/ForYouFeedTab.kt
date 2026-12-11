@@ -10,8 +10,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -21,12 +23,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import org.wikipedia.R
@@ -89,6 +94,24 @@ private fun ForYouModuleList(
     val layoutDirection = if (L10nUtil.isLangRTL(wikiSite.languageCode)) LayoutDirection.Rtl else LayoutDirection.Ltr
     CompositionLocalProvider(LocalLayoutDirection provides layoutDirection) {
         val listState = rememberLazyListState()
+        // As in the old feed, the end-of-feed page and the loop back to the top come once every module has loaded.
+        val isFinishedLoading = moduleStates.none { it is ForYouModuleState.Loading }
+        // After the modules comes the end-of-feed page, then a copy of the first module.
+        val loopCopyIndex = moduleStates.size + 1
+
+        // Once the list settles on the copy of the first module, it jumps to the real one, which looks the same,
+        // so scrolling past the end loops back to the top.
+        LaunchedEffect(listState, loopCopyIndex, isFinishedLoading) {
+            if (isFinishedLoading) {
+                snapshotFlow { listState.firstVisibleItemIndex to listState.isScrollInProgress }
+                    .collect { (index, isScrolling) ->
+                        if (!isScrolling && index >= loopCopyIndex) {
+                            listState.scrollToItem(0)
+                        }
+                    }
+            }
+        }
+
         BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
             val viewportHeight = maxHeight
             LazyColumn(
@@ -99,38 +122,86 @@ private fun ForYouModuleList(
                     .background(WikipediaTheme.colors.backgroundColor)
             ) {
                 moduleStates.forEachIndexed { index, moduleState ->
-                    val moduleModifier = Modifier
-                        .fillMaxWidth()
-                        .height(viewportHeight)
-                    when (moduleState) {
-                        is ForYouModuleState.Ready -> forYouModuleItem(
-                            module = moduleState.module,
-                            index = index,
-                            topInset = topInset,
-                            viewPortHeight = viewportHeight,
+                    forYouModuleStateItem(moduleState, index, viewportHeight, topInset, wikiSite, resolveSavedState, onAction)
+                }
+                if (isFinishedLoading) {
+                    item(key = "end-of-feed") {
+                        val card = remember { EmptyForYouCard() }
+                        ForYouFeedMessageView(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(viewportHeight)
+                                .background(colorResource(R.color.green800))
+                                .padding(16.dp)
+                                .padding(top = (topInset * 2 + 64).dp)
+                                .navigationBarsPadding(),
                             wikiSite = wikiSite,
-                            resolveSavedState = resolveSavedState,
-                            onAction = onAction
+                            illustrationResId = R.drawable.yir_puzzle_browser,
+                            titleResId = R.string.home_feed_for_you_screen_end_of_feed_title,
+                            descriptionResId = R.string.home_feed_for_you_screen_end_of_feed_description,
+                            headerResId = R.string.home_feed_for_you_screen_end_of_feed_ways_to_keep_learning,
+                            customizeInterestsTextResId = R.string.home_feed_for_you_screen_end_of_feed_add_interests,
+                            onCustomizeClick = { onAction(HomeAction.CustomizeClick(card)) },
+                            navigateToCommunityTab = { onAction(HomeAction.SelectTab(HomeTab.COMMUNITY, card)) }
                         )
-                        // A slot keeps its key while it loads, fails and is retried, so it stays in place.
-                        is ForYouModuleState.Failed -> item(key = "slot-${moduleState.slot.key}") {
-                            ForYouModuleError(
-                                slot = moduleState.slot,
-                                error = moduleState.error,
-                                wikiSite = wikiSite,
-                                modifier = moduleModifier,
-                                onRetry = { onAction(HomeAction.RetryForYouModule(moduleState.slot)) }
-                            )
-                        }
-                        else -> item(key = "slot-${moduleState.slot.key}") {
-                            ForYouModuleSkeleton(
-                                modifier = moduleModifier,
-                                title = LocalContext.current.slotTitle(moduleState.slot, wikiSite.languageCode)
-                            )
-                        }
                     }
+                    forYouModuleStateItem(moduleStates.first(), loopCopyIndex, viewportHeight, topInset, wikiSite, resolveSavedState, onAction, isLoopCopy = true)
                 }
             }
+        }
+    }
+}
+
+/**
+ * One module in the list: its cards when Ready, an error card with Retry when Failed, or a skeleton while it loads.
+ *
+ * @param isLoopCopy the copy of the first module after the end of the feed. It has its own key and sends
+ * no card impressions, so the same module isn't counted twice.
+ */
+private fun LazyListScope.forYouModuleStateItem(
+    moduleState: ForYouModuleState,
+    index: Int,
+    viewportHeight: Dp,
+    topInset: Int,
+    wikiSite: WikiSite,
+    resolveSavedState: suspend (PageTitle) -> Boolean,
+    onAction: (HomeAction) -> Unit,
+    isLoopCopy: Boolean = false
+) {
+    val moduleModifier = Modifier
+        .fillMaxWidth()
+        .height(viewportHeight)
+    // A slot keeps its key while it loads, fails and is retried, so it stays in place.
+    val key = if (isLoopCopy) "loop-${moduleState.slot.key}" else "slot-${moduleState.slot.key}"
+    when (moduleState) {
+        is ForYouModuleState.Ready -> forYouModuleItem(
+            module = moduleState.module,
+            index = index,
+            topInset = topInset,
+            viewPortHeight = viewportHeight,
+            wikiSite = wikiSite,
+            resolveSavedState = resolveSavedState,
+            onAction = onAction,
+            onCardImpression = { card, cardIndex ->
+                if (!isLoopCopy) {
+                    onAction(HomeAction.CardImpression(card, cardIndex))
+                }
+            }
+        )
+        is ForYouModuleState.Failed -> item(key = key) {
+            ForYouModuleError(
+                slot = moduleState.slot,
+                error = moduleState.error,
+                wikiSite = wikiSite,
+                modifier = moduleModifier,
+                onRetry = { onAction(HomeAction.RetryForYouModule(moduleState.slot)) }
+            )
+        }
+        else -> item(key = key) {
+            ForYouModuleSkeleton(
+                modifier = moduleModifier,
+                title = LocalContext.current.slotTitle(moduleState.slot, wikiSite.languageCode)
+            )
         }
     }
 }
