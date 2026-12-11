@@ -619,10 +619,11 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
             MainScope().launch(CoroutineExceptionHandler { _, throwable -> L.e(throwable) }) {
                 AppDatabase.instance.historyEntryDao().addTimeSpent(it, timeSpentSec)
             }
+            val previousTimeSpentSec = curEntryTimeSpentSec
             curEntryTimeSpentSec += timeSpentSec
 
             // Update the article visit for Donation Reminder
-            DonationReminderHelper.increaseArticleVisitCount(curEntryTimeSpentSec)
+            DonationReminderHelper.increaseArticleVisitCount(previousTimeSpentSec, curEntryTimeSpentSec)
         }
     }
 
@@ -1068,7 +1069,10 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
         // update the time spent reading of the current page, before loading the new one
         addTimeSpentReading(activeTimer.elapsedSec)
         activeTimer.reset()
-        curEntryTimeSpentSec = 0
+        // A refresh reloads the same visit, so its time spent carries over.
+        if (entry !== model.curEntry) {
+            curEntryTimeSpentSec = 0
+        }
         callback()?.onPageSetToolbarElevationEnabled(false)
         sidePanelHandler.setEnabled(false)
         errorState = false

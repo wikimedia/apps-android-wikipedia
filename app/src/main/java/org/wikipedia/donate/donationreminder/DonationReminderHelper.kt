@@ -86,8 +86,9 @@ object DonationReminderHelper {
         }
     }
 
-    fun increaseArticleVisitCount(timeSpentSec: Int) {
-        if (!isEnabled || timeSpentSec < validReadCountOnSeconds) return
+    // Counts a visit once, when its total time spent first reaches the threshold.
+    fun increaseArticleVisitCount(previousTimeSpentSec: Int, timeSpentSec: Int) {
+        if (!isEnabled || previousTimeSpentSec >= validReadCountOnSeconds || timeSpentSec < validReadCountOnSeconds) return
 
         val config = Prefs.donationReminderConfig
         if (!config.isSetup) return
