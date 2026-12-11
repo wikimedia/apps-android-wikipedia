@@ -114,21 +114,32 @@ class SearchResultsViewModel : ViewModel() {
     }.distinctUntilChanged()
 
     val isInterleaveSearchEnabled = languageCodeWithInterleaveSearchEnabled
-        .map { (_, isEnabled) -> isEnabled }
+        .map { [_, isEnabled] -> isEnabled }
         .stateIn(
             viewModelScope,
             SharingStarted.Eagerly,
             interleaveSearchAbTest.isInterleaveSearchEnabled(_languageCode.value)
         )
 
+    private val displayedSearchTerm = MutableStateFlow<String?>(null)
+
+    val isAwaitingFirstResults = combine(_searchTerm, displayedSearchTerm) { typedTerm, shownTerm ->
+        !typedTerm.isNullOrBlank() && shownTerm.isNullOrBlank()
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, false)
+
     @OptIn(
         FlowPreview::class,
         ExperimentalCoroutinesApi::class
     ) // TODO: revisit if the debounce method changed.
     val searchResultsFlow =
-        combine(_searchTerm.debounce { searchDebounceMillis() }, languageCodeWithInterleaveSearchEnabled, _refreshSearchResults) { term, (lang, isInterleaveEnabled), _ ->
+        combine(
+            _searchTerm.debounce { term -> if (term.isNullOrBlank()) 0L else searchDebounceMillis() },
+            languageCodeWithInterleaveSearchEnabled,
+            _refreshSearchResults
+        ) { term, [lang, isInterleaveEnabled], _ ->
             Triple(term, lang, isInterleaveEnabled)
-        }.flatMapLatest { (term, lang, isInterleaveEnabled) ->
+        }.flatMapLatest { [term, lang, isInterleaveEnabled] ->
+            displayedSearchTerm.value = term
             _relevanceRatings.value = emptyMap()
             // A language change or refresh can re-emit the previous debounced term before the new one settles.
             if (term == _searchTerm.value) {
