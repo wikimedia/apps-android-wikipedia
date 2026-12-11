@@ -2543,12 +2543,12 @@
   <string name="semantic_search_results_close_button_content_description">إغلاق نتائج البحث الدلالي</string>
   <string name="semantic_search_results_read_in_article_label">اقرأ في المقالة</string>
   <plurals name="semantic_search_result_contributors">
-    <item quantity="zero">%d المساهمون</item>
-    <item quantity="one">%d المساهمون</item>
-    <item quantity="two">%d المساهمون</item>
-    <item quantity="few">%d المساهمون</item>
-    <item quantity="many">%d المساهمون</item>
-    <item quantity="other">%d المساهمون</item>
+    <item quantity="zero">%d مساهمون</item>
+    <item quantity="one">%d مساهم</item>
+    <item quantity="two">%d مساهمون</item>
+    <item quantity="few">%d مساهمون</item>
+    <item quantity="many">%d مساهمون</item>
+    <item quantity="other">%d مساهمون</item>
   </plurals>
   <plurals name="semantic_search_result_references">
     <item quantity="zero">%d المراجع</item>
