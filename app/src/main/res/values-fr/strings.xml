@@ -2759,8 +2759,8 @@
     <item quantity="other">%d références</item>
   </plurals>
   <string name="semantic_search_results_last_updated_label">Dernière mise à jour %s</string>
-  <string name="semantic_search_results_feedback_thumb_up_content_description">Pouce levé</string>
-  <string name="semantic_search_results_feedback_thumb_down_content_description">Pouces vers le bas</string>
+  <string name="semantic_search_results_feedback_thumb_up_content_description">Oui</string>
+  <string name="semantic_search_results_feedback_thumb_down_content_description">Non</string>
   <string name="semantic_search_results_feedback_submitted_message">Merci pour votre retour</string>
   <string name="preference_heading_semantic_search">Recherche</string>
   <string name="preference_title_semantic_search_within_articles">Rechercher dans les articles</string>

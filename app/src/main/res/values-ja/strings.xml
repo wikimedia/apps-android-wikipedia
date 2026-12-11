@@ -2723,8 +2723,8 @@
     <item quantity="other">%d 参考文献</item>
   </plurals>
   <string name="semantic_search_results_last_updated_label">最終更新 %s</string>
-  <string name="semantic_search_results_feedback_thumb_up_content_description">いいぞ</string>
-  <string name="semantic_search_results_feedback_thumb_down_content_description">難しいです</string>
+  <string name="semantic_search_results_feedback_thumb_up_content_description">はい</string>
+  <string name="semantic_search_results_feedback_thumb_down_content_description">いいえ</string>
   <string name="semantic_search_results_feedback_submitted_message">フィードバックありがとうございます</string>
   <string name="preference_heading_semantic_search">検索</string>
   <string name="preference_title_semantic_search_within_articles">記事内を検索</string>
