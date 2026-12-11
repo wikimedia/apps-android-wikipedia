@@ -119,6 +119,8 @@ import org.wikipedia.watchlist.WatchlistViewModel
 import org.wikipedia.wiktionary.WiktionaryDialog
 import java.time.Duration
 import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
 import kotlin.coroutines.cancellation.CancellationException
 
 class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.CommunicationBridgeListener, ThemeChooserDialog.Callback,
@@ -311,6 +313,7 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
 
     override fun onResume() {
         super.onResume()
+        startNewVisitIfFromEarlierDay()
         activeTimer.resume()
         val params = CoordinatorLayout.LayoutParams(1, 1)
         binding.pageImageTransitionHolder.layoutParams = params
@@ -612,6 +615,41 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
         while (app.tabList.size > Constants.MAX_TABS) {
             app.tabList.removeAt(0)
         }
+    }
+
+    // Reading a page on a later local day than its visit started counts as a new visit, so that the time spent is
+    // credited to the day it was spent. The new visit keeps the old one's prevId, so it isn't counted as a link
+    // from the page to itself.
+    private fun visitForToday(entry: HistoryEntry): HistoryEntry {
+        val zone = ZoneId.systemDefault()
+        if (!entry.timestamp.toInstant().atZone(zone).toLocalDate().isBefore(LocalDate.now(zone))) {
+            return entry
+        }
+        val newEntry = HistoryEntry(entry.title, entry.source).apply {
+            prevId = entry.prevId
+            referrer = entry.referrer
+        }
+        pageFragmentLoadState.replaceCurrentBackStackEntry(entry, newEntry)
+        return newEntry
+    }
+
+    private fun startNewVisitIfFromEarlierDay() {
+        val entry = model.curEntry ?: return
+        val newEntry = visitForToday(entry)
+        if (newEntry === entry) {
+            return
+        }
+        // Once the page has loaded, its visit has been saved, and the new visit must be saved here. Until then,
+        // the page load saves whichever visit is current when it finishes, and gets the time still in the timer.
+        if (model.page != null) {
+            addTimeSpentReading(activeTimer.elapsedSec)
+            activeTimer.reset()
+            MainScope().launch(CoroutineExceptionHandler { _, throwable -> L.e(throwable) }) {
+                newEntry.id = AppDatabase.instance.historyEntryDao().upsert(newEntry)
+            }
+        }
+        model.curEntry = newEntry
+        curEntryTimeSpentSec = 0
     }
 
     private fun addTimeSpentReading(timeSpentSec: Int) {
@@ -1069,8 +1107,9 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
         // update the time spent reading of the current page, before loading the new one
         addTimeSpentReading(activeTimer.elapsedSec)
         activeTimer.reset()
+        val visit = visitForToday(entry)
         // A refresh reloads the same visit, so its time spent carries over.
-        if (entry !== model.curEntry) {
+        if (visit !== model.curEntry) {
             curEntryTimeSpentSec = 0
         }
         callback()?.onPageSetToolbarElevationEnabled(false)
@@ -1079,7 +1118,7 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
         binding.pageError.visibility = View.GONE
         model.title = title
         model.pendingHighlightText = highlightText
-        model.curEntry = entry
+        model.curEntry = visit
         model.page = null
         model.readingListPage = null
         model.forceNetwork = isRefresh

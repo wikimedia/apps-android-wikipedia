@@ -77,6 +77,14 @@ class PageFragmentLoadState(private var model: PageViewModel,
         }
     }
 
+    // The back stack holds the visit as it was first created, while the model holds its copy with a normalized title,
+    // so the two are matched by timestamp.
+    fun replaceCurrentBackStackEntry(oldEntry: HistoryEntry, newEntry: HistoryEntry) {
+        currentTab.backStack.getOrNull(currentTab.backStackPosition)
+            ?.takeIf { it.historyEntry.timestamp == oldEntry.timestamp }
+            ?.historyEntry = newEntry
+    }
+
     fun setTab(tab: Tab): Boolean {
         val isDifferent = tab != currentTab
         currentTab = tab
