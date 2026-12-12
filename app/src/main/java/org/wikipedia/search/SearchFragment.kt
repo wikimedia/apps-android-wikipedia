@@ -278,6 +278,7 @@ class SearchFragment : Fragment(), SearchResultCallback, RecentSearchesFragment.
         }
         if (term.isNullOrBlank()) {
             showPanel(PANEL_RECENT_SEARCHES)
+            searchResultsFragment.clearSearch()
         } else if (activePanel == PANEL_RECENT_SEARCHES) {
             // start with title search...
             showPanel(PANEL_SEARCH_RESULTS)

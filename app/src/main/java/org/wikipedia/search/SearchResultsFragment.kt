@@ -172,6 +172,10 @@ class SearchResultsFragment : Fragment() {
         }
     }
 
+    fun clearSearch() {
+        viewModel.updateSearchTerm("")
+    }
+
     private fun callback(): SearchResultCallback? {
         return getCallback(this, SearchResultCallback::class.java)
     }
