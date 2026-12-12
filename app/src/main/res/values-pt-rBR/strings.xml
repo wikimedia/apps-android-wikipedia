@@ -1989,7 +1989,7 @@
     <item quantity="other">Só se considera uma sequência quando você tiver feito isso por %1$d dias consecutivos. Por que não começar agora?</item>
   </plurals>
   <string name="yir_reading_time_headline">Melhor horário para explorar:</string>
-  <string name="yir_reading_time_supporting">%1$d% das suas explorações ocorreram nessa hora do dia. Coincidência… ou não?</string>
+  <string name="yir_reading_time_supporting">%1$d%% das suas explorações ocorreram nessa hora do dia. Coincidência… ou não?</string>
   <string name="yir_reading_time_empty_headline">Você lê basicamente quando quiser</string>
   <string name="yir_reading_time_empty_supporting">Não há um dia ou horário específico para decidir explorar as páginas da Wikipédia.</string>
   <string name="yir_top_topic_headline">Seu tópico mais popular de %1$d:</string>
