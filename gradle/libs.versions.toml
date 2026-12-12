@@ -26,7 +26,7 @@ kotlinCoroutinesVersion = "1.11.0"
 kotlinStdlibJdk8 = "2.5.0"
 kotlinxSerializationJson = "1.13.0"
 kspPlugin = "2.3.15"
-ktlint = "1.8.0"
+ktlint = "2.0.0"
 leakCanaryVersion = "2.14"
 mapLibre = "13.8.0"
 mapLibreAnnotation = "3.0.2"
@@ -102,7 +102,7 @@ kotlin-stdlib-jdk8 = { module = "org.jetbrains.kotlin:kotlin-stdlib-jdk8", versi
 kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "kotlinCoroutinesVersion" }
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinCoroutinesVersion" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinxSerializationJson" }
-ktlint = { module = "com.pinterest.ktlint:ktlint-cli", version.ref = "ktlint" }
+ktlint = { module = "io.github.ktlint.core:ktlint-cli", version.ref = "ktlint" }
 leakcanary-android = { module = "com.squareup.leakcanary:leakcanary-android", version.ref = "leakCanaryVersion" }
 maplibre = { module = "org.maplibre.gl:android-sdk-opengl", version.ref = "mapLibre" }
 maplibre-annotation = { module = "org.maplibre.gl:android-plugin-annotation-v9", version.ref = "mapLibreAnnotation" }
