@@ -2,6 +2,7 @@ package org.wikipedia.feed
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
@@ -388,16 +389,22 @@ class HomeViewModel(
             if (!useSavedFeed) {
                 forYouRepository.clearSavedFeed()
             }
-            // The saved modules go on screen at once.
-            savedModuleStates?.let { forYouModuleStates.value = it }
-            // Live modules aren't saved, so they load on every open, alongside today's module list. They start only
-            // after the saved modules are set, so setting them can't wipe out a live module's state.
+            val todayModuleStates = savedModuleStates ?: try {
+                ForYouModuleStates(forYouRepository.getSlots(wikiSite).map { ForYouModuleState.Loading(it) })
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                L.e(e)
+                forYouLoadError.value = e
+                return@launch
+            }
+            // Every module, live ones included, gets its place before the list first shows, so a module that
+            // loads later never lands above the one the user is looking at.
+            val liveModuleStates = forYouRepository.liveSlots(wikiSite).map { ForYouModuleState.Loading(it) }
+            forYouModuleStates.value = ForYouModuleStates(todayModuleStates.states + liveModuleStates)
+            // Live modules aren't saved, so they load on every open.
             launch { forYouRepository.liveModuleStates(wikiSite).collect { showForYouResult(wikiSite, it) } }
-            forYouRepository.loadFeed(wikiSite, savedModuleStates?.loadingSlots)
-                .catch { error ->
-                    L.e(error)
-                    forYouLoadError.value = error
-                }
+            forYouRepository.loadFeed(wikiSite, todayModuleStates.loadingSlots)
                 .collect { result -> showForYouResult(wikiSite, result) }
         }
     }

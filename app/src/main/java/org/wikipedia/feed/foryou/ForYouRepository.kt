@@ -75,22 +75,31 @@ class ForYouRepository {
      * - Games, when the user's progress in today's game changes. Only in languages that have games.
      */
     fun liveModuleStates(wikiSite: WikiSite): Flow<ForYouModuleState> {
-        val discoverChanges = merge(
-            Prefs.observeKeys(
-                R.string.preference_key_recommended_reading_list_enabled,
-                R.string.preference_key_recommended_reading_list_articles_number,
-                R.string.preference_key_recommended_reading_list_source,
-                R.string.preference_key_recommended_reading_list_update_frequency
-            ),
-            FlowEventBus.events.filterIsInstance<NewRecommendedReadingListEvent>()
-        )
-        return buildList {
-            add(liveModule(Slot.Discover, discoverChanges, wikiSite))
-            add(liveModule(Slot.Places, Prefs.placesLastLocationFlow, wikiSite))
-            if (getSupportedGames(wikiSite.languageCode).isNotEmpty()) {
-                add(liveModule(Slot.Games, todaysGameChanges(wikiSite), wikiSite))
+        return liveSlots(wikiSite).map { slot ->
+            val changes = when (slot) {
+                Slot.Discover -> merge(
+                    Prefs.observeKeys(
+                        R.string.preference_key_recommended_reading_list_enabled,
+                        R.string.preference_key_recommended_reading_list_articles_number,
+                        R.string.preference_key_recommended_reading_list_source,
+                        R.string.preference_key_recommended_reading_list_update_frequency
+                    ),
+                    FlowEventBus.events.filterIsInstance<NewRecommendedReadingListEvent>()
+                )
+                Slot.Places -> Prefs.placesLastLocationFlow
+                Slot.Games -> todaysGameChanges(wikiSite)
             }
+            liveModule(slot, changes, wikiSite)
         }.merge()
+    }
+
+    /** The live modules this language gets. Games only comes in languages that have games. */
+    fun liveSlots(wikiSite: WikiSite): List<Slot.Live> = buildList {
+        add(Slot.Discover)
+        add(Slot.Places)
+        if (getSupportedGames(wikiSite.languageCode).isNotEmpty()) {
+            add(Slot.Games)
+        }
     }
 
     /**
@@ -109,15 +118,10 @@ class ForYouRepository {
     }
 
     /**
-     * Loads the feed with every slot on its own, so no slot waits for another. Emits Loading for
-     * every slot, then each slot's result as soon as it arrives. A slot that fails becomes Failed
-     * without affecting the others.
-     *
-     * @param slotsToLoad the slots a saved feed is still missing, or null to decide today's slots now.
+     * Loads every slot on its own, so no slot waits for another, and emits each slot's result as soon as it
+     * arrives. A slot that fails becomes Failed without affecting the others.
      */
-    fun loadFeed(wikiSite: WikiSite, slotsToLoad: List<Slot>? = null): Flow<ForYouModuleState> = channelFlow {
-        val slots = slotsToLoad ?: getSlots(wikiSite)
-        slots.forEach { send(ForYouModuleState.Loading(it)) }
+    fun loadFeed(wikiSite: WikiSite, slots: List<Slot>): Flow<ForYouModuleState> = channelFlow {
         slots.forEach { slot ->
             launch { send(loadSlot(slot, wikiSite)) }
         }
@@ -221,7 +225,7 @@ class ForYouRepository {
      * Reads what the user has from the database and decides which slots they get. Experiments are
      * added only for their test group, and each one is its own slot, so it cannot slow down the others.
      */
-    private suspend fun getSlots(wikiSite: WikiSite): List<Slot> = withContext(Dispatchers.IO) {
+    suspend fun getSlots(wikiSite: WikiSite): List<Slot> = withContext(Dispatchers.IO) {
         val languageCode = wikiSite.languageCode
         val topicDao = AppDatabase.instance.topicInterestDao()
         val seedTitles = getRandomSeedEntries(languageCode).map { it.title }
