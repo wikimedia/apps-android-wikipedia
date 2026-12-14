@@ -66,6 +66,8 @@ class SearchResultsViewModel : ViewModel() {
 
     lateinit var invokeSource: Constants.InvokeSource
 
+    val isInterleaveSearchAllowedForInvokeSource get() = invokeSource !in INVOKE_SOURCES_WITHOUT_INTERLEAVE_SEARCH
+
     private val _searchTerm = MutableStateFlow<String?>(null)
     var searchTerm = _searchTerm.asStateFlow()
 
@@ -151,7 +153,7 @@ class SearchResultsViewModel : ViewModel() {
                 val notLoading = LoadState.NotLoading(endOfPaginationReached = false)
                 return@flatMapLatest flowOf(PagingData.empty(LoadStates(refresh = notLoading, prepend = notLoading, append = notLoading)))
             }
-            val repository = if (isInterleaveEnabled && invokeSource != Constants.InvokeSource.PLACES) interleaveSearchRepository else standardSearchRepository
+            val repository = if (isInterleaveEnabled && isInterleaveSearchAllowedForInvokeSource) interleaveSearchRepository else standardSearchRepository
             Pager(PagingConfig(pageSize = batchSize)) {
                 SearchResultsPagingSource(
                     searchTerm = term,
@@ -187,7 +189,7 @@ class SearchResultsViewModel : ViewModel() {
 
     // Interleaved search sends a semantic search with every lexical one, so it waits longer for typing to settle.
     private fun searchDebounceMillis(): Long {
-        return if (isInterleaveSearchEnabled.value && invokeSource != Constants.InvokeSource.PLACES) {
+        return if (isInterleaveSearchEnabled.value && isInterleaveSearchAllowedForInvokeSource) {
             RemoteConfig.config.semanticSearch.debounceMillis
         } else {
             delayMillis
@@ -283,7 +285,7 @@ class SearchResultsViewModel : ViewModel() {
     // It carries the wiki of the search language, which can differ from the app's primary language.
     private fun maybeSendInterleaveSearchExposure() {
         val languageCode = _languageCode.value
-        if (isInterleaveSearchExposureSent || _searchTerm.value.isNullOrBlank() || invokeSource == Constants.InvokeSource.PLACES ||
+        if (isInterleaveSearchExposureSent || _searchTerm.value.isNullOrBlank() || !isInterleaveSearchAllowedForInvokeSource ||
             !Prefs.isInterleaveSearchEnabled || !interleaveSearchAbTest.isInterleaveSearchEligible(languageCode)) {
             return
         }
@@ -430,6 +432,14 @@ class SearchResultsViewModel : ViewModel() {
     }
 
     companion object {
+        // Searches that pick an article for another screen, rather than open it, only show the standard results.
+        private val INVOKE_SOURCES_WITHOUT_INTERLEAVE_SEARCH = setOf(
+            Constants.InvokeSource.PLACES,
+            Constants.InvokeSource.EDIT_ACTIVITY,
+            Constants.InvokeSource.FEED_INTEREST_SELECTION,
+            Constants.InvokeSource.READING_LIST_ACTIVITY
+        )
+
         fun buildList(
             response: MwQueryResponse?,
             invokeSource: Constants.InvokeSource,

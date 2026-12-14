@@ -20,10 +20,6 @@ internal fun SearchResult.cardDescription(): String? {
     return pageTitle.description?.trim()?.takeIf { it.isNotEmpty() }
 }
 
-internal fun SearchResult.cardRedirectFrom(): String? {
-    return redirectFrom?.trim()?.takeIf { it.isNotEmpty() }
-}
-
 private val SearchResult.isLexical get() = type in setOf(SearchResult.SearchResultType.PREFIX, SearchResult.SearchResultType.FULL_TEXT)
 
 // The section name for semantic section matches, or null where the card shows "Lead".
@@ -62,7 +58,7 @@ internal fun SearchResult.cardResultState(): String {
     return when {
         needsLeadText -> "lex_loading"
         cardExcerpt().isNotEmpty() -> "lex_extract"
-        cardRedirectFrom() == null && cardDescription() != null -> "lex_description_only"
+        cardDescription() != null -> "lex_description_only"
         else -> "lex_none"
     }
 }
