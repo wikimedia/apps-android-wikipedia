@@ -2707,8 +2707,8 @@
     <item quantity="other">%d Referenzen</item>
   </plurals>
   <string name="semantic_search_results_last_updated_label">Fir d\'lescht aktualiséiert %s</string>
-  <string name="semantic_search_results_feedback_thumb_up_content_description">Daum no uewen</string>
-  <string name="semantic_search_results_feedback_thumb_down_content_description">Daum no ënnen</string>
+  <string name="semantic_search_results_feedback_thumb_up_content_description" fuzzy="true">Daum no uewen</string>
+  <string name="semantic_search_results_feedback_thumb_down_content_description" fuzzy="true">Daum no ënnen</string>
   <string name="semantic_search_results_feedback_submitted_message">Merci fir Äre Feedback</string>
   <string name="preference_heading_semantic_search">Sich</string>
   <string name="preference_title_semantic_search_within_articles">An Artikele sichen</string>
