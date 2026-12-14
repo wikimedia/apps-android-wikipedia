@@ -23,6 +23,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -93,7 +94,9 @@ fun ForYouFeedTab(
                 ErrorState(state.error, onRetry = { onAction(HomeAction.RetryForYouFeed) })
             }
         }
-        is ForYouUiState.Content -> ForYouModuleList(state.moduleStates, topInset, wikiSite, resolveSavedState, onAction)
+        is ForYouUiState.Content -> key(state.loadId) {
+            ForYouModuleList(state.moduleStates, topInset, wikiSite, resolveSavedState, onAction)
+        }
     }
 }
 

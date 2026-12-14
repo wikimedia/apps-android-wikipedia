@@ -15,8 +15,10 @@ sealed interface ForYouUiState {
     /**
      * The list, as soon as today's modules exist, so the user can scroll past a module that's still loading.
      * @param moduleStates the module states in screen order
+     * @param loadId changes with every new load, so the list starts again from the top instead of keeping its old
+     * scroll position, for example after the user changes their interests.
      */
-    data class Content(val moduleStates: List<ForYouModuleState>) : ForYouUiState
+    data class Content(val moduleStates: List<ForYouModuleState>, val loadId: Int = 0) : ForYouUiState
 
     data class Empty(val reason: FeedEmptyState) : ForYouUiState
 
@@ -35,7 +37,8 @@ sealed interface ForYouUiState {
             moduleStates: ForYouModuleStates,
             availableModules: List<String>,
             hiddenModules: Set<String>,
-            hiddenCards: Set<String>
+            hiddenCards: Set<String>,
+            loadId: Int = 0
         ): ForYouUiState {
             if (availableModules.all { hiddenModules.contains(it) }) {
                 return Empty(FeedEmptyState.ALL_MODULES_HIDDEN)
@@ -53,7 +56,7 @@ sealed interface ForYouUiState {
                 .filterNot { it is ForYouModuleState.Empty }
             return when {
                 // Every module has its place from the start, with a skeleton while it loads.
-                states.any { it is ForYouModuleState.Ready || it is ForYouModuleState.Loading } -> Content(states)
+                states.any { it is ForYouModuleState.Ready || it is ForYouModuleState.Loading } -> Content(states, loadId)
                 // Only Failed modules are left.
                 states.isNotEmpty() -> Error((states.first() as ForYouModuleState.Failed).error)
                 else -> Empty(FeedEmptyState.NO_DATA)

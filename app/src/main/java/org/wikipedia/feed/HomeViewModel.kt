@@ -246,15 +246,18 @@ class HomeViewModel(
 
     private var forYouWikiSite: WikiSite? = null
 
+    private val forYouLoadId = MutableStateFlow(0)
+
     private val availableForYouModules = ForYouModuleType.entries().map { it.key }
 
     val forYouUiState: StateFlow<ForYouUiState> = combine(
         forYouModuleStates,
         forYouLoadError,
         SettingsRepository.hiddenModules,
-        SettingsRepository.hiddenCards
-    ) { moduleStates, error, hiddenModules, hiddenCards ->
-        error?.let { ForYouUiState.Error(it) } ?: ForYouUiState.from(moduleStates, availableForYouModules, hiddenModules, hiddenCards)
+        SettingsRepository.hiddenCards,
+        forYouLoadId
+    ) { moduleStates, error, hiddenModules, hiddenCards, loadId ->
+        error?.let { ForYouUiState.Error(it) } ?: ForYouUiState.from(moduleStates, availableForYouModules, hiddenModules, hiddenCards, loadId)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(MAX_STOP_TIMEOUT_MILLIS), ForYouUiState.Loading)
 
     init {
@@ -384,6 +387,7 @@ class HomeViewModel(
         forYouJobs.clear()
         forYouLoadError.value = null
         forYouModuleStates.value = ForYouModuleStates()
+        forYouLoadId.update { it + 1 }
         forYouJobs += viewModelScope.launch {
             val savedModuleStates = if (useSavedFeed) forYouRepository.getSavedModuleStates(wikiSite) else null
             if (!useSavedFeed) {
