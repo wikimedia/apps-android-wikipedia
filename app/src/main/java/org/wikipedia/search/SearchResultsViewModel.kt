@@ -437,7 +437,8 @@ class SearchResultsViewModel : ViewModel() {
             Constants.InvokeSource.PLACES,
             Constants.InvokeSource.EDIT_ACTIVITY,
             Constants.InvokeSource.FEED_INTEREST_SELECTION,
-            Constants.InvokeSource.READING_LIST_ACTIVITY
+            Constants.InvokeSource.READING_LIST_ACTIVITY,
+            Constants.InvokeSource.TALK_REPLY_ACTIVITY
         )
 
         fun buildList(
