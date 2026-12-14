@@ -95,6 +95,7 @@ private data class PersonalizedViewModelState(
 class PersonalizationViewModel(
     private val interestSelectionRepository: InterestSelectionRepository,
     private val homePreferenceRepository: HomePreferenceRepository,
+    private val forYouRepository: ForYouRepository,
     showInterestsOnly: Boolean = false
 ) : ViewModel() {
     // Single source of truth for all personalization state, can be easily extended to include feed preference and language selection states as well
@@ -374,6 +375,10 @@ class PersonalizationViewModel(
         }
     }
 
+    private suspend fun clearForYouCache() {
+        forYouRepository.clearSavedFeed()
+    }
+
     companion object {
         val Factory = viewModelFactory {
             initializer {
@@ -393,13 +398,10 @@ class PersonalizationViewModel(
                         historyEntryWithImageDao = appDatabase.historyEntryWithImageDao(),
                         wikiSite = wikiSite
                     ),
+                    forYouRepository = ForYouRepository(),
                     showInterestsOnly = createSavedStateHandle().get<Boolean>(PersonalizationActivity.EXTRA_SHOW_INTERESTS_ONLY) ?: false
                 )
             }
-        }
-
-        private suspend fun clearForYouCache() {
-            ForYouRepository().clearSavedFeed()
         }
     }
 }
