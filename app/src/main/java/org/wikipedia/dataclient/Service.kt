@@ -52,12 +52,13 @@ interface Service {
                              @Query("gpsoffset") gpsOffset: Int?): MwQueryResponse
 
     @GET(
-        MW_API_PREFIX + "action=query&redirects=&converttitles=&prop=description|pageimages|coordinates|info&piprop=thumbnail" +
+        MW_API_PREFIX + "action=query&redirects=&converttitles=&piprop=thumbnail" +
                 "&pilicense=any&generator=prefixsearch&gpsnamespace=0&inprop=varianttitles|displaytitle&pithumbsize=" + PREFERRED_THUMB_SIZE
     )
     suspend fun prefixSearchResponse(@Query("gpssearch") searchTerm: String?,
                              @Query("gpslimit") maxResults: Int,
-                             @Query("gpsoffset") gpsOffset: Int?): Response<MwQueryResponse>
+                             @Query("gpsoffset") gpsOffset: Int?,
+                             @Query("prop", encoded = true) prop: String = PREFIX_SEARCH_PROPS): Response<MwQueryResponse>
 
     @GET(
         MW_API_PREFIX + "action=query&converttitles=" +
@@ -75,7 +76,7 @@ interface Service {
 
     @GET(
         MW_API_PREFIX + "action=query&converttitles=" +
-                "&prop=description|pageimages|pageprops|coordinates|info&ppprop=mainpage|disambiguation" +
+                "&ppprop=mainpage|disambiguation" +
                 "&generator=search&gsrnamespace=0&gsrwhat=text" +
                 "&inprop=varianttitles|displaytitle" +
                 "&gsrinfo=&gsrprop=redirecttitle|snippet|sectiontitle&piprop=thumbnail&pilicense=any&pithumbsize=" +
@@ -85,7 +86,8 @@ interface Service {
         @Query("gsrsearch") searchTerm: String?,
         @Query("gsrlimit") gsrLimit: Int,
         @Query("gsroffset") gsrOffset: Int?,
-        @Query("cirrusSemanticSearch") semanticSearchType: String? = null
+        @Query("cirrusSemanticSearch") semanticSearchType: String? = null,
+        @Query("prop", encoded = true) prop: String = FULL_TEXT_SEARCH_PROPS
     ): Response<MwQueryResponse>
 
     @GET(MW_API_PREFIX + "action=query&list=allusers&auwitheditsonly=1")
@@ -800,6 +802,8 @@ interface Service {
         const val URL_FRAGMENT_FROM_COMMONS = "/wikipedia/commons/"
         const val MW_API_PREFIX = "w/api.php?format=json&formatversion=2&errorformat=html&errorsuselocal=1&"
         const val PREFERRED_THUMB_SIZE = 330
+        const val PREFIX_SEARCH_PROPS = "description|pageimages|coordinates|info"
+        const val FULL_TEXT_SEARCH_PROPS = "description|pageimages|pageprops|coordinates|info"
 
         // Maximum cache time for site-specific data, and other things not likely to change very often.
         const val SITE_INFO_MAXAGE = 86400

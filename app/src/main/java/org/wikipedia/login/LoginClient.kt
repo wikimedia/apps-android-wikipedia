@@ -37,7 +37,7 @@ class LoginClient {
                 enqueueForceEmailAuth = true
             }
 
-            if (isContinuation != true) {
+            if (isContinuation != true && captchaWord.isNullOrEmpty()) {
                 // For investigating https://phabricator.wikimedia.org/T439670
                 // Not intended as a permanent solution, since this removes the user's temporary account, if they have one.
                 SharedPreferenceCookieManager.instance.clearAllCookies()

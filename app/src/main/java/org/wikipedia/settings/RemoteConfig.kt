@@ -36,6 +36,9 @@ object RemoteConfig {
     ) {
         val disableReadingListSync
             get() = androidv1?.disableReadingListSync == true
+
+        val semanticSearch
+            get() = androidv1?.semanticSearch ?: RemoteConfigSemanticSearch()
     }
 
     @Suppress("unused")
@@ -53,8 +56,7 @@ object RemoteConfig {
     class RemoteConfigAndroidV1(
         val disableReadingListSync: Boolean? = false,
         val hCaptcha: RemoteConfigHCaptcha? = null,
-        val semanticSearchEnabledv2: Boolean? = null,
-        val semanticSearchLanguagesv2: List<String>? = null,
+        @SerialName("semanticSearchv3") val semanticSearch: RemoteConfigSemanticSearch? = null,
         val visualEditorEnabled: Boolean? = null,
         val readAloudLeadSectionEnabled: Boolean? = null,
         val notificationsExperimentEnabledv1: Boolean? = null,
@@ -75,6 +77,19 @@ object RemoteConfig {
         @SerialName("reportapi") val reportApi: String = "",
         val sentry: Boolean = false,
         val siteKey: String = ""
+    )
+
+    @Suppress("unused")
+    @Serializable
+    class RemoteConfigSemanticSearch(
+        val enabled: Boolean = false,
+        val languages: List<String> = emptyList(),
+        val listLength: Int = 10,
+        val debounceMillis: Long = 500,
+        val timeoutMillis: Long = 5000,
+        // Fraction of users, from 0.0 to 1.0, enrolled in the experiment.
+        val enrollmentPercentage: Double = 0.0,
+        val generation: Int = 0
     )
 
     // TODO: remove this comment once remote config yir date names are confirmed

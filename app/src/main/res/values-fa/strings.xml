@@ -2402,7 +2402,7 @@
     <item quantity="one">تعداد دفعات ویرایش</item>
     <item quantity="other">تعداد دفعات ویرایش</item>
   </plurals>
-  <string name="year_in_review_highlights_share_button_title">همرسانی نکات برجسته</string>
+  <string name="year_in_review_highlights_share_button_title">هم‌رسانی نکات برجسته</string>
   <string name="year_in_review_highlights_logo_description">نشان‌وارهٔ ویکی‌پدیا</string>
   <string name="year_in_review_swipe_tutorial_title">برای کاوش صفحه را بکشید</string>
   <string name="year_in_review_swipe_tutorial_message">برای پیمودن مرور سالانه، صفحه را به بالا بکشید.</string>
@@ -2681,7 +2681,7 @@
   <string name="home_feed_settings_community_empty_dialog_title">محتوای انجمن شما خالی خواهد بود</string>
   <string name="home_feed_settings_for_you_empty_dialog_title">محتوای «برای شما» تو خالی خواهد بود</string>
   <string name="home_feed_settings_empty_dialog_text">برای دیدن محتوا، حداقل یکی از پودمان‌ها را فعال کنید.</string>
-  <string name="home_feed_settings_empty_dialog_positive">با این وجود ادامه بده</string>
+  <string name="home_feed_settings_empty_dialog_positive">به‌هرحال ادامه بده</string>
   <string name="home_feed_screen_empty_state_label">محتوای شما خالی است</string>
   <string name="home_feed_community_screen_all_modules_disabled_description">پودمان‌های &lt;b&gt;جامعه&lt;/b&gt; را فعال کنید تا محتوای گردآوری‌شده و مربوط به جامعه ویکی‌مدیا را مشاهده کنید.</string>
   <string name="home_feed_for_you_screen_all_modules_disabled_description">برای مشاهدهٔ محتوا بر اساس ترجیحات خود، پودمان‌های &lt;b&gt;برای شما&lt;/b&gt; را فعال کنید.</string>
@@ -2799,18 +2799,11 @@
     <item quantity="other">%d منبع</item>
   </plurals>
   <string name="semantic_search_results_last_updated_label">آخرین به‌روزرسانی: %s</string>
-  <string name="semantic_search_results_feedback_title">آنچه دنبالش بودید پیدا کردید؟</string>
-  <string name="semantic_search_results_feedback_thumb_up_content_description">پسندیدن</string>
-  <string name="semantic_search_results_feedback_thumb_down_content_description">نپسندیدن</string>
-  <string name="semantic_search_results_feedback_input_hint">بیشتر توضیح دهید (اختیاری)</string>
-  <string name="semantic_search_results_feedback_submit_button_text">ارسال</string>
+  <string name="semantic_search_results_feedback_thumb_up_content_description" fuzzy="true">پسندیدن</string>
+  <string name="semantic_search_results_feedback_thumb_down_content_description" fuzzy="true">نپسندیدن</string>
   <string name="semantic_search_results_feedback_submitted_message">از بازخوردتان سپاسگزاریم</string>
-  <string name="semantic_search_feedback_dialog_title">بازخورد</string>
-  <string name="semantic_search_feedback_dialog_close_button_content_description">بستن بازخورد جستجوی معنایی</string>
   <string name="preference_heading_semantic_search">جستجو</string>
   <string name="preference_title_semantic_search_within_articles">جستجو درون مقاله‌ها</string>
-  <string name="semantic_search_snackbar_message">بخش پنهان شد. می‌توانید از تنظیمات دوباره آن را نمایش دهید</string>
-  <string name="semantic_search_snackbar_action_label">تغییر</string>
   <string name="notifications_experiment_discover_interests_title">چون به %s علاقه دارید</string>
   <string name="notifications_experiment_discover_saved_or_history_title">چون دربارهٔ %s خوانده‌اید</string>
   <string name="notifications_experiment_discover_message">بر پایهٔ این علاقه و علاقه‌های دیگرتان فهرست مطالعهٔ تازه‌ای برای شما ساخته‌ایم.</string>

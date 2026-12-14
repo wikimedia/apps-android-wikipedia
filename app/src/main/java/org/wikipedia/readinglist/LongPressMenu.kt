@@ -40,6 +40,7 @@ class LongPressMenu(
         fun onMoveRequest(page: ReadingListPage?, entry: HistoryEntry)
         fun onRemoveRequest() {}
         fun onShareRequest() {}
+        fun onCopyLinkRequest() {}
     }
 
     private var listsContainingPage: List<ReadingList>? = null
@@ -176,6 +177,7 @@ class LongPressMenu(
                 R.id.menu_long_press_copy_page -> {
                     sendPlacesEvent("copy_link_click")
                     entry?.let {
+                        callback?.onCopyLinkRequest()
                         ClipboardUtil.setPlainText(getActivity(), text = it.title.uri)
                         FeedbackUtil.showMessage((getActivity()), R.string.address_copied)
                     }

@@ -19,7 +19,7 @@ class NonEmptyValidator(private val actionButton: Button, private vararg val tex
         revalidate(true)
     }
 
-    private fun revalidate(force: Boolean = false) {
+    fun revalidate(force: Boolean = false) {
         val isValid = textInputs.all { it.isGone || it.editText!!.text.isNotEmpty() }
         if (isValid != lastIsValidValue || force) {
             lastIsValidValue = isValid

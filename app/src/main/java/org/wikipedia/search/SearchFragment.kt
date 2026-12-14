@@ -23,6 +23,7 @@ import org.wikipedia.WikipediaApp
 import org.wikipedia.analytics.eventplatform.PlacesEvent
 import org.wikipedia.database.AppDatabase
 import org.wikipedia.databinding.FragmentSearchBinding
+import org.wikipedia.dataclient.WikiSite
 import org.wikipedia.extensions.instrument
 import org.wikipedia.history.HistoryEntry
 import org.wikipedia.json.JsonUtil
@@ -32,9 +33,8 @@ import org.wikipedia.page.PageTitle
 import org.wikipedia.places.PlacesActivity
 import org.wikipedia.readinglist.ReadingListBehaviorsUtil
 import org.wikipedia.search.db.RecentSearch
-import org.wikipedia.search.semantic.SemanticSearchAbTest
+import org.wikipedia.search.interleave.InterleaveSearchAbTest
 import org.wikipedia.search.semantic.SemanticSearchInfoDialog
-import org.wikipedia.search.semantic.SemanticSearchResultsDialog
 import org.wikipedia.settings.Prefs
 import org.wikipedia.settings.languages.WikipediaLanguagesActivity
 import org.wikipedia.settings.languages.WikipediaLanguagesFragment
@@ -62,6 +62,9 @@ class SearchFragment : Fragment(), SearchResultCallback, RecentSearchesFragment.
 
     private val searchCloseListener = View.OnClickListener {
         requireActivity().instrument?.submitInteraction("click", elementId = "search_close")
+        InterleaveSearchAbTest().runIfEligible {
+            requireActivity().instrument?.submitInteraction("click", elementId = "close_result_button")
+        }
         closeSearch()
         setSearchText("")
     }
@@ -74,7 +77,8 @@ class SearchFragment : Fragment(), SearchResultCallback, RecentSearchesFragment.
 
         override fun onQueryTextChange(queryText: String): Boolean {
             binding.searchCabView.setCloseButtonVisibility(queryText)
-            startSearch(queryText.trim(), force = false)
+            // Not trimmed, as on iOS: a trailing space changes the prefix search, so it starts a new search.
+            startSearch(queryText, force = false)
             return true
         }
     }
@@ -134,7 +138,11 @@ class SearchFragment : Fragment(), SearchResultCallback, RecentSearchesFragment.
             PlacesEvent.logImpression("search_view")
         }
 
-        SemanticSearchAbTest().runIfEligible {
+        // The language tabs are set up later, so the wiki of the first events is read from the saved tab.
+        val initialSearchLanguageCode = app.languageState.appLanguageCodes.getOrNull(Prefs.selectedLanguagePositionInSearch) ?: searchLanguageCode
+        requireActivity().instrument?.setDefaultMediaWikiData(WikiSite.forLanguageCode(initialSearchLanguageCode).dbName())
+
+        InterleaveSearchAbTest().runIfEligible {
             requireActivity().instrument?.submitInteraction("impression",
                 actionSubtype = invokeSource.value
             )
@@ -151,7 +159,7 @@ class SearchFragment : Fragment(), SearchResultCallback, RecentSearchesFragment.
         startSearch(query, langBtnClicked)
         binding.searchCabView.setCloseButtonVisibility(query)
         recentSearchesFragment.binding.namespacesContainer.isVisible = invokeSource != InvokeSource.PLACES
-        if (!query.isNullOrEmpty()) {
+        if (!query.isNullOrBlank()) {
             showPanel(PANEL_SEARCH_RESULTS)
         }
     }
@@ -214,7 +222,7 @@ class SearchFragment : Fragment(), SearchResultCallback, RecentSearchesFragment.
         switchToSearch(text)
     }
 
-    override fun navigateToTitle(item: PageTitle, inNewTab: Boolean, position: Int, location: Location?, showSemanticSearchFeedback: Boolean, highlightText: String?, semanticSearchId: String?) {
+    override fun navigateToTitle(item: PageTitle, inNewTab: Boolean, position: Int, location: Location?, highlightText: String?) {
         if (!isAdded) {
             return
         }
@@ -233,9 +241,6 @@ class SearchFragment : Fragment(), SearchResultCallback, RecentSearchesFragment.
             else PageActivity.newIntentForCurrentTab(requireContext(), historyEntry, historyEntry.title, false)
             startActivity(
                 intent
-                    .putExtra(PageActivity.EXTRA_SHOW_SEMANTIC_SEARCH_FEEDBACK, showSemanticSearchFeedback)
-                    .putExtra(PageActivity.EXTRA_SEMANTIC_SEARCH_ID, semanticSearchId)
-                    .putExtra(PageActivity.EXTRA_SEMANTIC_SEARCH_FUNNEL, requireActivity().instrument?.funnel)
                     .putExtra(PageActivity.EXTRA_HIGHLIGHT_TEXT, highlightText)
             )
         }
@@ -255,23 +260,9 @@ class SearchFragment : Fragment(), SearchResultCallback, RecentSearchesFragment.
         binding.searchProgressBar.visibility = if (enabled) View.VISIBLE else View.GONE
     }
 
-    override fun showSemanticSearchResultsDialog(query: String) {
-        DeviceUtil.hideSoftKeyboard(requireActivity())
-        ExclusiveBottomSheetPresenter.show(childFragmentManager, SemanticSearchResultsDialog.newInstance(query, searchLanguageCode, invokeSource,
-            showFeedback = !searchResultsFragment.isSemanticSearchFeedbackShown))
-    }
-
     override fun showSemanticSearchInfoDialog() {
         DeviceUtil.hideSoftKeyboard(requireActivity())
         ExclusiveBottomSheetPresenter.show(childFragmentManager, SemanticSearchInfoDialog.newInstance(searchLanguageCode))
-    }
-
-    override fun onSemanticSearchFeedbackShown() {
-        searchResultsFragment.onSemanticSearchFeedbackShown()
-    }
-
-    override fun onSemanticSearchIdLoaded(searchId: String) {
-        searchResultsFragment.setSemanticSearchId(searchId)
     }
 
     private fun onSearchContainerClick() {
@@ -289,8 +280,9 @@ class SearchFragment : Fragment(), SearchResultCallback, RecentSearchesFragment.
         if (!isSearchActive) {
             openSearch()
         }
-        if (term.isNullOrEmpty()) {
+        if (term.isNullOrBlank()) {
             showPanel(PANEL_RECENT_SEARCHES)
+            searchResultsFragment.clearSearch()
         } else if (activePanel == PANEL_RECENT_SEARCHES) {
             // start with title search...
             showPanel(PANEL_SEARCH_RESULTS)
@@ -323,7 +315,7 @@ class SearchFragment : Fragment(), SearchResultCallback, RecentSearchesFragment.
 
     private fun closeSearch() {
         isSearchActive = false
-        addRecentSearch(query)
+        addRecentSearch(query?.trim())
     }
 
     private fun showPanel(panel: Int) {

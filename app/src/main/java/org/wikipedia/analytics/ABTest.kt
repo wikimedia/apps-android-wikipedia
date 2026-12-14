@@ -35,10 +35,10 @@ abstract class ABTest(private val abTestName: String, private val abTestGroupCou
         return true
     }
 
-    fun maybeSendExposureEvent() {
+    fun maybeSendExposureEvent(mediawikiDatabase: String? = null) {
         PrefsIoUtil.getInt(exposureEventSentKey, 0).let { sentCount ->
             if (sentCount < AB_TEST_EXPOSURE_SENT_MAX_TIMES) {
-                TestKitchenAdapter.submitExperimentExposure(this)
+                TestKitchenAdapter.submitExperimentExposure(this, mediawikiDatabase)
                 PrefsIoUtil.setInt(exposureEventSentKey, sentCount + 1)
             }
         }

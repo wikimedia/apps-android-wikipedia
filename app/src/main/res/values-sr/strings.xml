@@ -1808,7 +1808,6 @@
   <string name="home_feed_random_title">Случајно</string>
   <string name="home_feed_random_shuffle_button">Промешај</string>
   <string name="home_feed_settings_feed_configuration_languages_title">Језици</string>
-  <string name="semantic_search_results_feedback_submit_button_text">Проследи</string>
   <string name="preference_heading_semantic_search">Претрага</string>
   <string name="semantic_search_trail_lead">Увод</string>
   <string name="semantic_search_learn_more_button_text">Сазнајте више</string>
