@@ -2784,8 +2784,8 @@
     <item quantity="other">%d forrás</item>
   </plurals>
   <string name="semantic_search_results_last_updated_label">Utoljára frissítve: %s</string>
-  <string name="semantic_search_results_feedback_thumb_up_content_description">Megtaláltam</string>
-  <string name="semantic_search_results_feedback_thumb_down_content_description">Nem találtam meg</string>
+  <string name="semantic_search_results_feedback_thumb_up_content_description" fuzzy="true">Megtaláltam</string>
+  <string name="semantic_search_results_feedback_thumb_down_content_description" fuzzy="true">Nem találtam meg</string>
   <string name="semantic_search_results_feedback_submitted_message">Köszönjük a visszajelzésedet</string>
   <string name="preference_heading_semantic_search">Keresés</string>
   <string name="preference_title_semantic_search_within_articles">Keresés a szócikkekben</string>
