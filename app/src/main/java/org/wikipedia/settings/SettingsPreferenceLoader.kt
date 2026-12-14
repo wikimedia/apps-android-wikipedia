@@ -201,7 +201,7 @@ internal class SettingsPreferenceLoader(fragment: PreferenceFragmentCompat) : Ba
         findPreference(R.string.preference_key_interleave_search_enabled).onPreferenceChangeListener = Preference.OnPreferenceChangeListener { _, newValue ->
             val isEnable = newValue as Boolean
             val interleaveSearchAbTest = InterleaveSearchAbTest()
-            interleaveSearchAbTest.runIfEligible {
+            if (interleaveSearchAbTest.isInterleaveSearchSettingVisible()) {
                 TestKitchenAdapter.client.getInstrument("apps-search")
                     .setExperiment(TestKitchenAdapter.getExperiment(interleaveSearchAbTest))
                     .submitInteraction(

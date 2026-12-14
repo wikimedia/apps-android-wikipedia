@@ -2390,4 +2390,5 @@
   <string name="reading_lists_remove_articles_confirm_button">Annulla salvataggio</string>
   <string name="semantic_search_entry_point_card_text_button">Provalo subito</string>
   <string name="semantic_search_results_last_updated_label">Ultimo aggiornamento %s</string>
+  <string name="semantic_search_results_feedback_thumb_up_content_description">Sì</string>
 </resources>

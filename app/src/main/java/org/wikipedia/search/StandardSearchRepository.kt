@@ -35,14 +35,16 @@ class StandardSearchRepository(
         var lastXSearchIdFullText: String? = null
 
         if (isPrefixSearch) {
-            if (includesLocalResults && searchTerm.length >= 2 && invokeSource != Constants.InvokeSource.PLACES) {
+            // The query is sent as typed, but the spaces around it do not change which local pages match.
+            val localSearchTerm = searchTerm.trim()
+            if (includesLocalResults && localSearchTerm.length >= 2 && invokeSource != Constants.InvokeSource.PLACES) {
                 withContext(Dispatchers.IO) {
                     listOf(async {
-                        getSearchResultsFromTabs(wikiSite, searchTerm)
+                        getSearchResultsFromTabs(wikiSite, localSearchTerm)
                     }, async {
-                        AppDatabase.instance.historyEntryWithImageDao().findHistoryItem(wikiSite, searchTerm)
+                        AppDatabase.instance.historyEntryWithImageDao().findHistoryItem(wikiSite, localSearchTerm)
                     }, async {
-                        AppDatabase.instance.readingListPageDao().findPageForSearchQueryInAnyList(wikiSite, searchTerm)
+                        AppDatabase.instance.readingListPageDao().findPageForSearchQueryInAnyList(wikiSite, localSearchTerm)
                     }).awaitAll().forEach {
                         localResults.addAll(it.results.take(1))
                     }

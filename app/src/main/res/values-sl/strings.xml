@@ -2082,6 +2082,8 @@
     <item quantity="other">Odstranitev teh člankov jih bo odstranila iz vseh povezanih zbirk.</item>
   </plurals>
   <string name="semantic_search_info_dialog_message">Nekateri rezultati vključujejo odlomke iz člankov, ki so jih ljudje raziskovali, napisali in urejali, vsak od njih pa je podprt z navedenimi viri, ki jih lahko preverite.\n\nTo je poskus, ki nam bo pomagal izboljšati iskanje.</string>
+  <string name="semantic_search_results_feedback_thumb_up_content_description">Da</string>
+  <string name="semantic_search_results_feedback_thumb_down_content_description">Ne</string>
   <string name="preference_summary_semantic_search_passages_from_articles">Nekateri zadetki vključujejo odlomke iz člankov, ki so jih ljudje raziskovali, pisali in urejali.</string>
   <string name="semantic_search_trail_lead">Uvod</string>
   <string name="semantic_search_relevance_question">Je ta zadetek relevanten?</string>

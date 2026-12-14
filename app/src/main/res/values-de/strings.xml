@@ -2819,8 +2819,8 @@
     <item quantity="other">%d Einzelnachweise</item>
   </plurals>
   <string name="semantic_search_results_last_updated_label">Zuletzt aktualisiert: %s</string>
-  <string name="semantic_search_results_feedback_thumb_up_content_description">Daumen hoch</string>
-  <string name="semantic_search_results_feedback_thumb_down_content_description">Daumen runter</string>
+  <string name="semantic_search_results_feedback_thumb_up_content_description" fuzzy="true">Daumen hoch</string>
+  <string name="semantic_search_results_feedback_thumb_down_content_description" fuzzy="true">Daumen runter</string>
   <string name="semantic_search_results_feedback_submitted_message">Danke für dein Feedback</string>
   <string name="preference_heading_semantic_search">Suche</string>
   <string name="preference_title_semantic_search_within_articles">In Artikeln suchen</string>

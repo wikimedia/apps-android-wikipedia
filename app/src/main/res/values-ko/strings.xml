@@ -2424,8 +2424,8 @@
   </plurals>
   <string name="semantic_search_info_dialog_button_text">더 알아보기</string>
   <string name="semantic_search_beta_label">베타</string>
-  <string name="semantic_search_results_feedback_thumb_up_content_description">좋아요</string>
-  <string name="semantic_search_results_feedback_thumb_down_content_description">어려워요</string>
+  <string name="semantic_search_results_feedback_thumb_up_content_description" fuzzy="true">좋아요</string>
+  <string name="semantic_search_results_feedback_thumb_down_content_description" fuzzy="true">어려워요</string>
   <string name="preference_heading_semantic_search">검색</string>
   <string name="notifications_experiment_weekly_most_read_channel_title">이번 주 가장 많이 읽은 문서</string>
   <string name="notifications_experiment_weekly_most_read_channel_description">이번 주 가장 많이 읽은 문서에 대한 알림</string>
