@@ -1870,4 +1870,6 @@
   <string name="reading_lists_search_collections">پڑھݨ تندیراں دی ڳول</string>
   <string name="reading_lists_remove_articles_confirm_button" fuzzy="true">ہٹاؤ</string>
   <string name="semantic_search_results_last_updated_label">چھیکڑی تجدید تھئی %s</string>
+  <string name="semantic_search_results_feedback_thumb_up_content_description">جیا</string>
+  <string name="semantic_search_results_feedback_thumb_down_content_description">کو</string>
 </resources>
