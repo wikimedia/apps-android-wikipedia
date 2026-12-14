@@ -111,7 +111,7 @@ private fun ForYouModuleList(
     val layoutDirection = if (L10nUtil.isLangRTL(wikiSite.languageCode)) LayoutDirection.Rtl else LayoutDirection.Ltr
     CompositionLocalProvider(LocalLayoutDirection provides layoutDirection) {
         val listState = rememberLazyListState()
-        // As in the old feed, the end-of-feed page and the loop back to the top come once every module has loaded.
+        // the end-of-feed page and the loop back to the top come once every module has loaded.
         val isFinishedLoading = moduleStates.none { it is ForYouModuleState.Loading }
         // After the modules comes the end-of-feed page, then a copy of the first module.
         val loopCopyIndex = moduleStates.size + 1
@@ -193,6 +193,7 @@ private fun LazyListScope.forYouModuleStateItem(
     when (moduleState) {
         is ForYouModuleState.Ready -> forYouModuleItem(
             module = moduleState.module,
+            key = key,
             index = index,
             topInset = topInset,
             viewPortHeight = viewportHeight,
@@ -260,6 +261,7 @@ private fun Context.slotTitle(slot: Slot, languageCode: String): String? {
 
 private fun LazyListScope.forYouModuleItem(
     module: ForYouModule,
+    key: String,
     index: Int,
     topInset: Int,
     viewPortHeight: Dp,
@@ -268,7 +270,6 @@ private fun LazyListScope.forYouModuleItem(
     onAction: (HomeAction) -> Unit,
     onCardImpression: (card: Card, index: Int) -> Unit = { card, index -> onAction(HomeAction.CardImpression(card, index)) }
 ) {
-    val key = "${module.javaClass.simpleName}-${module.age}-$index"
     when (module) {
         is ForYouModule.BasedOnInterest -> {
             item(key = key) {

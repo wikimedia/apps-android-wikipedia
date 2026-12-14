@@ -39,14 +39,14 @@ class ForYouSavedFeedTest {
 
     @Test
     fun `with nothing saved, there is no saved feed`() = runBlocking<Unit> {
-        assertNull(repository.getSavedModuleStates(en))
+        assertNull(repository.getSavedModuleStateList(en))
     }
 
     @Test
     fun `finished modules come back with their cards, and unfinished ones come back Loading`() = runBlocking<Unit> {
-        repository.saveFeed(en, ForYouModuleStates(listOf(ready(random), ForYouModuleState.Empty(art), ForYouModuleState.Loading(history))))
+        repository.saveFeed(en, ForYouModuleStateList(listOf(ready(random), ForYouModuleState.Empty(art), ForYouModuleState.Loading(history))))
 
-        val saved = repository.getSavedModuleStates(en)!!
+        val saved = repository.getSavedModuleStateList(en)!!
         assertEquals(listOf("random", "topic:art", "topic:history"), saved.keys())
         assertEquals(listOf("Earth"), (saved.states[0] as ForYouModuleState.Ready).module.cardTitles())
         assertTrue(saved.states[1] is ForYouModuleState.Empty)
@@ -56,9 +56,9 @@ class ForYouSavedFeedTest {
     @Test
     fun `failed and retrying modules are not saved as results, so they load again`() = runBlocking<Unit> {
         val states = listOf(ready(random), ForYouModuleState.Failed(history, IOException()), ForYouModuleState.Loading(art))
-        repository.saveFeed(en, ForYouModuleStates(states))
+        repository.saveFeed(en, ForYouModuleStateList(states))
 
-        val saved = repository.getSavedModuleStates(en)!!
+        val saved = repository.getSavedModuleStateList(en)!!
         assertEquals(listOf("random", "topic:history", "topic:art"), saved.keys())
         assertEquals(listOf(history, art), saved.loadingSlots)
     }
@@ -68,52 +68,52 @@ class ForYouSavedFeedTest {
     fun `live modules are not saved, so they are built again on every open`() = runBlocking<Unit> {
         val discover = ForYouModuleState.Ready(Slot.Discover, ForYouModule.Discover(age = 0, index = 0, cards = emptyList(), isEnabled = false))
         val games = ForYouModuleState.Ready(Slot.Games, ForYouModule.Games(age = 0, index = 0, cards = listOf(GamesModulePromptCard())))
-        repository.saveFeed(en, ForYouModuleStates(listOf(discover, games, ready(random), ForYouModuleState.Loading(Slot.Places))))
+        repository.saveFeed(en, ForYouModuleStateList(listOf(discover, games, ready(random), ForYouModuleState.Loading(Slot.Places))))
 
-        assertEquals(listOf("random"), repository.getSavedModuleStates(en)!!.keys())
+        assertEquals(listOf("random"), repository.getSavedModuleStateList(en)!!.keys())
     }
 
     @Test
     fun `a feed saved on another day is ignored`() = runBlocking<Unit> {
         savedFeedStore.updateData { ForYouSavedFeed(date = "2020-01-01", modulesPerLanguage = mapOf("en" to savedRandom())) }
 
-        assertNull(repository.getSavedModuleStates(en))
+        assertNull(repository.getSavedModuleStateList(en))
     }
 
     @Test
     fun `each language keeps its own feed for the day`() = runBlocking<Unit> {
-        repository.saveFeed(en, ForYouModuleStates(listOf(ready(random))))
-        repository.saveFeed(de, ForYouModuleStates(listOf(ForYouModuleState.Empty(art))))
+        repository.saveFeed(en, ForYouModuleStateList(listOf(ready(random))))
+        repository.saveFeed(de, ForYouModuleStateList(listOf(ForYouModuleState.Empty(art))))
 
-        assertEquals(listOf("random"), repository.getSavedModuleStates(en)!!.keys())
-        assertEquals(listOf("topic:art"), repository.getSavedModuleStates(de)!!.keys())
+        assertEquals(listOf("random"), repository.getSavedModuleStateList(en)!!.keys())
+        assertEquals(listOf("topic:art"), repository.getSavedModuleStateList(de)!!.keys())
     }
 
     @Test
     fun `saving on a new day drops the other languages' old feeds`() = runBlocking<Unit> {
         savedFeedStore.updateData { ForYouSavedFeed(date = "2020-01-01", modulesPerLanguage = mapOf("de" to savedRandom())) }
 
-        repository.saveFeed(en, ForYouModuleStates(listOf(ready(random))))
+        repository.saveFeed(en, ForYouModuleStateList(listOf(ready(random))))
 
-        assertNull(repository.getSavedModuleStates(de))
+        assertNull(repository.getSavedModuleStateList(de))
     }
 
     @Test
     fun `clearing forgets every language`() = runBlocking<Unit> {
-        repository.saveFeed(en, ForYouModuleStates(listOf(ready(random))))
-        repository.saveFeed(de, ForYouModuleStates(listOf(ready(random))))
+        repository.saveFeed(en, ForYouModuleStateList(listOf(ready(random))))
+        repository.saveFeed(de, ForYouModuleStateList(listOf(ready(random))))
 
         repository.clearSavedFeed()
 
-        assertNull(repository.getSavedModuleStates(en))
-        assertNull(repository.getSavedModuleStates(de))
+        assertNull(repository.getSavedModuleStateList(en))
+        assertNull(repository.getSavedModuleStateList(de))
     }
 
     @Test
     fun `reading the saved feed removes the old one from prefs`() = runBlocking<Unit> {
         PrefsIoUtil.setString(R.string.preference_key_home_for_you_modules_today, "{}")
 
-        repository.getSavedModuleStates(en)
+        repository.getSavedModuleStateList(en)
 
         assertFalse(PrefsIoUtil.contains(R.string.preference_key_home_for_you_modules_today))
     }
@@ -130,5 +130,5 @@ class ForYouSavedFeedTest {
 
     private fun ForYouModule.cardTitles() = cards.map { (it as RandomCard).title.prefixedText }
 
-    private fun ForYouModuleStates.keys() = states.map { it.slot.key }
+    private fun ForYouModuleStateList.keys() = states.map { it.slot.key }
 }

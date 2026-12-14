@@ -7,6 +7,7 @@ import org.wikipedia.feed.ForYouModule
  * Ready, Empty or Failed, independently of the other modules.
  */
 sealed interface ForYouModuleState {
+    // the place module takes in the ForYouFeed. It keeps the same place while it loads, ready or fails.
     val slot: Slot
 
     /** Still loading: the feed shows a skeleton in its place. */

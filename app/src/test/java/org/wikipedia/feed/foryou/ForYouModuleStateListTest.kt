@@ -12,14 +12,14 @@ import org.wikipedia.page.PageTitle
 import java.io.IOException
 
 @RunWith(RobolectricTestRunner::class)
-class ForYouModuleStatesTest {
+class ForYouModuleStateListTest {
 
     private val wikiSite = WikiSite.forLanguageCode("en")
     private val art = Slot.Topic("art")
     private val history = Slot.Topic("history")
     private val random = Slot.Random
 
-    private val allLoading = ForYouModuleStates()
+    private val allLoading = ForYouModuleStateList()
         .withResult(ForYouModuleState.Loading(art))
         .withResult(ForYouModuleState.Loading(history))
         .withResult(ForYouModuleState.Loading(random))
@@ -71,5 +71,5 @@ class ForYouModuleStatesTest {
         ForYouModule.Random(age = 0, index = 0, cards = listOf(RandomCard(PageTitle(slot.key, wikiSite))))
     )
 
-    private fun ForYouModuleStates.keys() = states.map { it.slot.key }
+    private fun ForYouModuleStateList.keys() = states.map { it.slot.key }
 }

@@ -29,7 +29,7 @@ import org.wikipedia.database.AppDatabase
 import org.wikipedia.dataclient.ServiceFactory
 import org.wikipedia.dataclient.WikiSite
 import org.wikipedia.feed.foryou.ForYouModuleState
-import org.wikipedia.feed.foryou.ForYouModuleStates
+import org.wikipedia.feed.foryou.ForYouModuleStateList
 import org.wikipedia.feed.foryou.ForYouRepository
 import org.wikipedia.feed.foryou.ForYouUiState
 import org.wikipedia.feed.foryou.Slot
@@ -236,7 +236,7 @@ class HomeViewModel(
     private val _unreadCount = MutableStateFlow(NotificationBellState())
     val unreadCount = _unreadCount.asStateFlow()
 
-    private val forYouModuleStates = MutableStateFlow(ForYouModuleStates())
+    private val forYouModuleStateList = MutableStateFlow(ForYouModuleStateList())
 
     /** Set when the For you load fails before any slot starts, for example when reading the inputs fails. */
     private val forYouLoadError = MutableStateFlow<Throwable?>(null)
@@ -251,13 +251,13 @@ class HomeViewModel(
     private val availableForYouModules = ForYouModuleType.entries().map { it.key }
 
     val forYouUiState: StateFlow<ForYouUiState> = combine(
-        forYouModuleStates,
+        forYouModuleStateList,
         forYouLoadError,
         SettingsRepository.hiddenModules,
         SettingsRepository.hiddenCards,
         forYouLoadId
-    ) { moduleStates, error, hiddenModules, hiddenCards, loadId ->
-        error?.let { ForYouUiState.Error(it) } ?: ForYouUiState.from(moduleStates, availableForYouModules, hiddenModules, hiddenCards, loadId)
+    ) { moduleStateList, error, hiddenModules, hiddenCards, loadId ->
+        error?.let { ForYouUiState.Error(it) } ?: ForYouUiState.from(moduleStateList, availableForYouModules, hiddenModules, hiddenCards, loadId)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(MAX_STOP_TIMEOUT_MILLIS), ForYouUiState.Loading)
 
     init {
@@ -386,15 +386,15 @@ class HomeViewModel(
         forYouJobs.forEach { it.cancel() }
         forYouJobs.clear()
         forYouLoadError.value = null
-        forYouModuleStates.value = ForYouModuleStates()
+        forYouModuleStateList.value = ForYouModuleStateList()
         forYouLoadId.update { it + 1 }
         forYouJobs += viewModelScope.launch {
-            val savedModuleStates = if (useSavedFeed) forYouRepository.getSavedModuleStates(wikiSite) else null
+            val savedModuleStateList = if (useSavedFeed) forYouRepository.getSavedModuleStateList(wikiSite) else null
             if (!useSavedFeed) {
                 forYouRepository.clearSavedFeed()
             }
-            val todayModuleStates = savedModuleStates ?: try {
-                ForYouModuleStates(forYouRepository.getSlots(wikiSite).map { ForYouModuleState.Loading(it) })
+            val todayModuleStateList = savedModuleStateList ?: try {
+                ForYouModuleStateList(forYouRepository.getSlots(wikiSite).map { ForYouModuleState.Loading(it) })
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -405,10 +405,10 @@ class HomeViewModel(
             // Every module, live ones included, gets its place before the list first shows, so a module that
             // loads later never lands above the one the user is looking at.
             val liveModuleStates = forYouRepository.liveSlots(wikiSite).map { ForYouModuleState.Loading(it) }
-            forYouModuleStates.value = ForYouModuleStates(todayModuleStates.states + liveModuleStates)
+            forYouModuleStateList.value = ForYouModuleStateList(todayModuleStateList.states + liveModuleStates)
             // Live modules aren't saved, so they load on every open.
             launch { forYouRepository.liveModuleStates(wikiSite).collect { showForYouResult(wikiSite, it) } }
-            forYouRepository.loadFeed(wikiSite, todayModuleStates.loadingSlots)
+            forYouRepository.loadFeed(wikiSite, todayModuleStateList.loadingSlots)
                 .collect { result -> showForYouResult(wikiSite, result) }
         }
     }
@@ -425,7 +425,7 @@ class HomeViewModel(
     /** Retry on the error screen: loads only the failed modules again, or the whole feed if building today's module list failed. */
     fun retryFailedForYouModules() {
         val wikiSite = forYouWikiSite ?: return
-        val failedSlots = forYouModuleStates.value.failedSlots
+        val failedSlots = forYouModuleStateList.value.failedSlots
         if (forYouLoadError.value != null || failedSlots.isEmpty()) {
             loadForYouContent(wikiSite)
         } else {
@@ -435,7 +435,7 @@ class HomeViewModel(
 
     /** Puts a module's result on screen and, once the module has finished, saves the feed as the user now sees it. */
     private fun showForYouResult(wikiSite: WikiSite, result: ForYouModuleState) {
-        val updated = forYouModuleStates.updateAndGet { it.withResult(result) }
+        val updated = forYouModuleStateList.updateAndGet { it.withResult(result) }
         // Live modules aren't saved, so their results don't need a write.
         if (result !is ForYouModuleState.Loading && result.slot !is Slot.Live) {
             // Saved in the background, so writing to disk never holds back the next module.

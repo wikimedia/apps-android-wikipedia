@@ -159,7 +159,7 @@ class ForYouRepository {
      * for the finished ones and Loading for the ones that failed or never finished, so they load again.
      * Null when there is no saved feed for today.
      */
-    suspend fun getSavedModuleStates(wikiSite: WikiSite): ForYouModuleStates? {
+    suspend fun getSavedModuleStateList(wikiSite: WikiSite): ForYouModuleStateList? {
         // removing the old saved feed which still lives in older version and can load in full everytime user is in for you
         Prefs.removeOldForYouSavedFeed()
         val saved = try {
@@ -178,7 +178,7 @@ class ForYouRepository {
                 else -> ForYouModuleState.Ready(slot, result.module)
             }
         }
-        return ForYouModuleStates(states)
+        return ForYouModuleStateList(states)
     }
 
     /**
@@ -186,8 +186,8 @@ class ForYouRepository {
      * Empty). Failed and still-loading modules aren't saved as results, so they load again on reopen.
      * Live modules aren't saved: they're built fresh on every open.
      */
-    suspend fun saveFeed(wikiSite: WikiSite, moduleStates: ForYouModuleStates) {
-        val statesToSave = moduleStates.states.filter { it.slot !is Slot.Live }
+    suspend fun saveFeed(wikiSite: WikiSite, moduleStateList: ForYouModuleStateList) {
+        val statesToSave = moduleStateList.states.filter { it.slot !is Slot.Live }
         val languageFeed = ForYouSavedLanguageFeed(
             slots = statesToSave.map { it.slot },
             results = statesToSave.mapNotNull { state ->

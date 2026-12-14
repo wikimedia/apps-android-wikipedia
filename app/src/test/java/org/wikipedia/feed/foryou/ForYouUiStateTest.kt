@@ -133,7 +133,7 @@ class ForYouUiStateTest {
         states: List<ForYouModuleState>,
         hiddenModules: Set<String> = emptySet(),
         hiddenCards: Set<String> = emptySet()
-    ) = ForYouUiState.from(ForYouModuleStates(states), availableModules, hiddenModules, hiddenCards)
+    ) = ForYouUiState.from(ForYouModuleStateList(states), availableModules, hiddenModules, hiddenCards)
 
     // from() only looks at a module's cards, so every slot can use a Random module here.
     private fun ready(slot: Slot, cardCount: Int = 1): ForYouModuleState.Ready {

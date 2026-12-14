@@ -34,7 +34,7 @@ sealed interface ForYouUiState {
          * @param availableModules keys of the module types the user can hide, from ForYouModuleType.entries().
          */
         fun from(
-            moduleStates: ForYouModuleStates,
+            moduleStateList: ForYouModuleStateList,
             availableModules: List<String>,
             hiddenModules: Set<String>,
             hiddenCards: Set<String>,
@@ -44,12 +44,12 @@ sealed interface ForYouUiState {
                 return Empty(FeedEmptyState.ALL_MODULES_HIDDEN)
             }
             // The load has only just started and today's module list isn't ready yet.
-            if (moduleStates.isEmpty) {
+            if (moduleStateList.isEmpty) {
                 return Loading
             }
             // Modules show in ForYouModuleType's order, the order of the For you settings screen, wherever they were
             // loaded. Modules of the same type keep the order they were added in.
-            val states = moduleStates.states
+            val states = moduleStateList.states
                 .sortedBy { it.slot.type.ordinal }
                 .filterNot { hiddenModules.contains(it.slot.type.name) }
                 .map { it.withoutHiddenCards(hiddenCards) }
