@@ -2783,8 +2783,8 @@
     <item quantity="other">%d referencer</item>
   </plurals>
   <string name="semantic_search_results_last_updated_label">Sidst opdateret %s</string>
-  <string name="semantic_search_results_feedback_thumb_up_content_description">Tommelfingeren op</string>
-  <string name="semantic_search_results_feedback_thumb_down_content_description">Tommelfingeren nedad</string>
+  <string name="semantic_search_results_feedback_thumb_up_content_description" fuzzy="true">Tommelfingeren op</string>
+  <string name="semantic_search_results_feedback_thumb_down_content_description" fuzzy="true">Tommelfingeren nedad</string>
   <string name="semantic_search_results_feedback_submitted_message">Tak for din tilbagemelding</string>
   <string name="preference_heading_semantic_search">Søg</string>
   <string name="preference_title_semantic_search_within_articles">Søg i artikler</string>
