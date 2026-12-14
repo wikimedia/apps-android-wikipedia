@@ -3157,8 +3157,8 @@
     <item quantity="other">%d daveenn</item>
   </plurals>
   <string name="semantic_search_results_last_updated_label">Hizivadenn nevesañ %s</string>
-  <string name="semantic_search_results_feedback_thumb_up_content_description">Kavet</string>
-  <string name="semantic_search_results_feedback_thumb_down_content_description">Kazeg</string>
+  <string name="semantic_search_results_feedback_thumb_up_content_description" fuzzy="true">Kavet</string>
+  <string name="semantic_search_results_feedback_thumb_down_content_description" fuzzy="true">Kazeg</string>
   <string name="semantic_search_results_feedback_submitted_message">Trugarez deoch evit ho evezhiadennoù</string>
   <string name="preference_heading_semantic_search">Klask</string>
   <string name="preference_title_semantic_search_within_articles">Klask e pennadoù</string>

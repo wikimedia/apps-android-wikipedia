@@ -3055,8 +3055,8 @@
     <item quantity="other">%d приміток</item>
   </plurals>
   <string name="semantic_search_results_last_updated_label">Останнє оновлення %s</string>
-  <string name="semantic_search_results_feedback_thumb_up_content_description">Палець вгору</string>
-  <string name="semantic_search_results_feedback_thumb_down_content_description">Палець донизу</string>
+  <string name="semantic_search_results_feedback_thumb_up_content_description" fuzzy="true">Палець вгору</string>
+  <string name="semantic_search_results_feedback_thumb_down_content_description" fuzzy="true">Палець донизу</string>
   <string name="semantic_search_results_feedback_submitted_message">Дякуємо за ваш відгук</string>
   <string name="preference_heading_semantic_search">Пошук</string>
   <string name="preference_title_semantic_search_within_articles">Пошук у статтях</string>

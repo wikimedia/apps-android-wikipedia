@@ -2809,8 +2809,8 @@
     <item quantity="other">%d referenties</item>
   </plurals>
   <string name="semantic_search_results_last_updated_label">Laatst bijgewerkt %s</string>
-  <string name="semantic_search_results_feedback_thumb_up_content_description">Duim omhoog</string>
-  <string name="semantic_search_results_feedback_thumb_down_content_description">Duim omlaag</string>
+  <string name="semantic_search_results_feedback_thumb_up_content_description" fuzzy="true">Duim omhoog</string>
+  <string name="semantic_search_results_feedback_thumb_down_content_description" fuzzy="true">Duim omlaag</string>
   <string name="semantic_search_results_feedback_submitted_message">Bedankt voor uw terugkoppeling</string>
   <string name="preference_heading_semantic_search">Zoeken</string>
   <string name="preference_title_semantic_search_within_articles">Zoeken binnen artikelen</string>
