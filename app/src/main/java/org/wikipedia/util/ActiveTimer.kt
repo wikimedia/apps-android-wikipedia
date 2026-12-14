@@ -1,5 +1,6 @@
 package org.wikipedia.util
 
+import android.os.SystemClock
 import java.util.concurrent.TimeUnit
 
 class ActiveTimer {
@@ -12,22 +13,22 @@ class ActiveTimer {
     }
 
     fun reset() {
-        startMillis = System.currentTimeMillis()
+        startMillis = SystemClock.elapsedRealtime()
         pauseMillis = startMillis
     }
 
     fun pause() {
-        pauseMillis = System.currentTimeMillis()
+        pauseMillis = SystemClock.elapsedRealtime()
         isPaused = true
     }
 
     fun resume() {
-        startMillis += System.currentTimeMillis() - pauseMillis
+        startMillis += SystemClock.elapsedRealtime() - pauseMillis
         isPaused = false
     }
 
     val elapsedMillis: Long
-        get() = if (isPaused) pauseMillis - startMillis else System.currentTimeMillis() - startMillis
+        get() = if (isPaused) pauseMillis - startMillis else SystemClock.elapsedRealtime() - startMillis
 
     val elapsedSec: Int
         get() = TimeUnit.MILLISECONDS.toSeconds(elapsedMillis).toInt()
