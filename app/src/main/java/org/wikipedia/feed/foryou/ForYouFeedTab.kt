@@ -118,7 +118,7 @@ private fun ForYouModuleList(
         LaunchedEffect(listState, loopCopyIndex, isFinishedLoading) {
             if (isFinishedLoading) {
                 snapshotFlow { listState.firstVisibleItemIndex to listState.isScrollInProgress }
-                    .collect { [index, isScrolling] ->
+                    .collect { (index, isScrolling) ->
                         if (!isScrolling && index >= loopCopyIndex) {
                             listState.scrollToItem(0)
                         }
