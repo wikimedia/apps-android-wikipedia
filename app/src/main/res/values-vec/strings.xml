@@ -2750,8 +2750,8 @@
     <item quantity="other">%d referense</item>
   </plurals>
   <string name="semantic_search_results_last_updated_label">Ùltemo ajornamento: %s</string>
-  <string name="semantic_search_results_feedback_thumb_up_content_description">Pòłese in su</string>
-  <string name="semantic_search_results_feedback_thumb_down_content_description">Pòłese in zo</string>
+  <string name="semantic_search_results_feedback_thumb_up_content_description" fuzzy="true">Pòłese in su</string>
+  <string name="semantic_search_results_feedback_thumb_down_content_description" fuzzy="true">Pòłese in zo</string>
   <string name="semantic_search_results_feedback_submitted_message">Grassie del to parer</string>
   <string name="preference_heading_semantic_search">Serca</string>
   <string name="preference_title_semantic_search_within_articles">Serca inte łe voze</string>

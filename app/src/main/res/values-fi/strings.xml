@@ -2700,8 +2700,8 @@
     <item quantity="other">%d viitettä</item>
   </plurals>
   <string name="semantic_search_results_last_updated_label">Päivitetty viimeksi %s</string>
-  <string name="semantic_search_results_feedback_thumb_up_content_description">Peukku ylös</string>
-  <string name="semantic_search_results_feedback_thumb_down_content_description">Peukku alas</string>
+  <string name="semantic_search_results_feedback_thumb_up_content_description">Kyllä</string>
+  <string name="semantic_search_results_feedback_thumb_down_content_description">Ei</string>
   <string name="semantic_search_results_feedback_submitted_message">Kiitos palautteesta</string>
   <string name="preference_heading_semantic_search">Hae</string>
   <string name="preference_title_semantic_search_within_articles">Etsi artikkeleista</string>

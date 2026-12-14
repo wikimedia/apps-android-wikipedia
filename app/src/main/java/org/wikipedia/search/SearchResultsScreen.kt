@@ -130,7 +130,9 @@ fun SearchResultsScreen(
 
     // this is a callback to show loading indicator in the SearchFragment.
     // It is placed outside the UI logic to prevent flickering. We need to show the loader both initial load (refresh) and pagination (append) without hiding the list or conflicting with other UI states.
-    val isLoading = loadState.refresh is LoadState.Loading || loadState.append is LoadState.Loading
+    val isAwaitingFirstResults by viewModel.isAwaitingFirstResults.collectAsState()
+    val isRefreshing = isAwaitingFirstResults || loadState.refresh is LoadState.Loading
+    val isLoading = isRefreshing || loadState.append is LoadState.Loading
     LaunchedEffect(isLoading) {
         onLoading(isLoading)
     }
@@ -206,7 +208,7 @@ fun SearchResultsScreen(
 
             when {
                 // Showing nothing else while loading also keeps an old list from appearing when offline.
-                loadState.refresh is LoadState.Loading -> {
+                isRefreshing -> {
                     if (isInterleaveSearchEnabled) {
                         items(SKELETON_CARD_COUNT) {
                             SearchResultCardSkeleton(
