@@ -95,7 +95,7 @@ fun ForYouFeedTab(
             }
         }
         is ForYouUiState.Content -> key(state.loadId) {
-            ForYouModuleList(state.moduleStates, topInset, wikiSite, resolveSavedState, onAction)
+            ForYouModuleList(state.moduleStates, state.waitingCount, topInset, wikiSite, resolveSavedState, onAction)
         }
     }
 }
@@ -103,6 +103,7 @@ fun ForYouFeedTab(
 @Composable
 private fun ForYouModuleList(
     moduleStates: List<ForYouModuleState>,
+    waitingCount: Int,
     topInset: Int,
     wikiSite: WikiSite,
     resolveSavedState: suspend (PageTitle) -> Boolean,
@@ -112,7 +113,7 @@ private fun ForYouModuleList(
     CompositionLocalProvider(LocalLayoutDirection provides layoutDirection) {
         val listState = rememberLazyListState()
         // the end-of-feed page and the loop back to the top come once every module has loaded.
-        val isFinishedLoading = moduleStates.none { it is ForYouModuleState.Loading }
+        val isFinishedLoading = waitingCount == 0 && moduleStates.none { it is ForYouModuleState.Loading }
         // After the modules comes the end-of-feed page, then a copy of the first module.
         val loopCopyIndex = moduleStates.size + 1
 
@@ -140,6 +141,18 @@ private fun ForYouModuleList(
             ) {
                 moduleStates.forEachIndexed { index, moduleState ->
                     forYouModuleStateItem(moduleState, index, viewportHeight, topInset, wikiSite, resolveSavedState, onAction)
+                }
+                // Skeleton keys count down to the end of the list. When a module finishes it takes the first
+                // skeleton's place, and every other skeleton keeps its key and position, so nothing moves above
+                // the user.
+                for (skeletonNumber in waitingCount downTo 1) {
+                    item(key = "skeleton-$skeletonNumber") {
+                        ForYouModuleSkeleton(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(viewportHeight)
+                        )
+                    }
                 }
                 if (isFinishedLoading) {
                     item(key = "end-of-feed") {
@@ -545,7 +558,7 @@ private fun ForYouEmptyView(
 private fun ForYouFeedTabLoadingModulePreview() {
     BaseTheme(currentTheme = Theme.BLACK) {
         ForYouFeedTab(
-            state = ForYouUiState.Content(moduleStates = listOf(ForYouModuleState.Loading(Slot.Random))),
+            state = ForYouUiState.Content(moduleStates = listOf(ForYouModuleState.Loading(Slot.Random)), waitingCount = 1),
             topInset = 0,
             wikiSite = WikiSite.preview()
         )

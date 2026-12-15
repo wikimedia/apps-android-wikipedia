@@ -394,7 +394,7 @@ class HomeViewModel(
                 forYouRepository.clearSavedFeed()
             }
             val todayModuleStateList = savedModuleStateList ?: try {
-                ForYouModuleStateList(forYouRepository.getSlots(wikiSite).map { ForYouModuleState.Loading(it) })
+                ForYouModuleStateList(waiting = forYouRepository.getSlots(wikiSite))
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -402,13 +402,11 @@ class HomeViewModel(
                 forYouLoadError.value = e
                 return@launch
             }
-            // Every module, live ones included, gets its place before the list first shows, so a module that
-            // loads later never lands above the one the user is looking at.
-            val liveModuleStates = forYouRepository.liveSlots(wikiSite).map { ForYouModuleState.Loading(it) }
-            forYouModuleStateList.value = ForYouModuleStateList(todayModuleStateList.states + liveModuleStates)
+            // Live modules wait too, so the end of the feed only shows once they have finished.
+            forYouModuleStateList.value = todayModuleStateList.copy(waiting = todayModuleStateList.waiting + forYouRepository.liveSlots(wikiSite))
             // Live modules aren't saved, so they load on every open.
             launch { forYouRepository.liveModuleStates(wikiSite).collect { showForYouResult(wikiSite, it) } }
-            forYouRepository.loadFeed(wikiSite, todayModuleStateList.loadingSlots)
+            forYouRepository.loadFeed(wikiSite, todayModuleStateList.waiting)
                 .collect { result -> showForYouResult(wikiSite, result) }
         }
     }

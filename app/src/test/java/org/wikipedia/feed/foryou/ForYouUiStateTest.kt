@@ -1,7 +1,6 @@
 package org.wikipedia.feed.foryou
 
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -25,7 +24,7 @@ class ForYouUiStateTest {
 
     @Test
     fun `before today's module list is ready, shows Loading`() {
-        assertEquals(ForYouUiState.Loading, from(emptyList()))
+        assertEquals(ForYouUiState.Loading, from())
     }
 
     @Test
@@ -35,29 +34,15 @@ class ForYouUiStateTest {
     }
 
     @Test
-    fun `while nothing is ready, shows the list with a skeleton for each module, so the user can scroll`() {
-        val loading = listOf(ForYouModuleState.Loading(art), ForYouModuleState.Loading(random))
-        assertEquals(ForYouUiState.Content(loading), from(loading))
+    fun `while no module is ready, shows one skeleton`() {
+        assertEquals(ForYouUiState.Loading, from(waiting = listOf(art, random)))
+        assertEquals(ForYouUiState.Loading, from(listOf(ForYouModuleState.Failed(art, IOException())), waiting = listOf(random)))
     }
 
     @Test
-    fun `keeps the screen order, with a skeleton in place for each module still loading`() {
-        val state = from(listOf(ForYouModuleState.Loading(art), ready(history), ready(random)))
-        assertEquals(listOf("topic:art", "topic:history", "random"), state.slotKeys())
-        assertTrue((state as ForYouUiState.Content).moduleStates.first() is ForYouModuleState.Loading)
-    }
-
-    @Test
-    fun `modules show in ForYouModuleType's order, whatever order they were added in`() {
-        val readAloud = Slot.ReadAloud("art")
-        val state = from(listOf(ready(random), ForYouModuleState.Loading(readAloud), ready(art)))
-        assertEquals(listOf("read_aloud", "topic:art", "random"), state.slotKeys())
-    }
-
-    @Test
-    fun `modules of the same type keep the order they were added in`() {
-        val state = from(listOf(ready(history), ready(art)))
-        assertEquals(listOf("topic:history", "topic:art"), state.slotKeys())
+    fun `shows the modules in the order they finished, and counts the ones still waiting`() {
+        val state = from(listOf(ready(history), ready(random)), waiting = listOf(art))
+        assertEquals(ForYouUiState.Content(listOf(ready(history), ready(random)), waitingCount = 1), state)
     }
 
     @Test
@@ -68,14 +53,14 @@ class ForYouUiStateTest {
 
     @Test
     fun `a module being retried stays in its place as Loading`() {
-        val state = from(listOf(ForYouModuleState.Loading(history), ready(random)))
-        assertTrue((state as ForYouUiState.Content).moduleStates.first() is ForYouModuleState.Loading)
+        val shown = listOf(ForYouModuleState.Loading(history), ready(random))
+        assertEquals(ForYouUiState.Content(shown), from(shown))
     }
 
     @Test
     fun `a failed module shows its error card in place while others still load`() {
-        val states = listOf(ForYouModuleState.Failed(art, IOException()), ForYouModuleState.Loading(random))
-        assertEquals(ForYouUiState.Content(states), from(states))
+        val shown = listOf(ForYouModuleState.Failed(art, IOException()), ready(random))
+        assertEquals(ForYouUiState.Content(shown, waitingCount = 1), from(shown, waiting = listOf(history)))
     }
 
     @Test
@@ -92,8 +77,8 @@ class ForYouUiStateTest {
     }
 
     @Test
-    fun `a hidden module type is left out, also while it loads`() {
-        val state = from(listOf(ready(art), ForYouModuleState.Loading(random)), hiddenModules = setOf(ForYouModuleType.RANDOM.name))
+    fun `a hidden module type is left out, also while it waits`() {
+        val state = from(listOf(ready(art)), waiting = listOf(random), hiddenModules = setOf(ForYouModuleType.RANDOM.name))
         assertEquals(ForYouUiState.Content(listOf(ready(art))), state)
     }
 
@@ -123,17 +108,12 @@ class ForYouUiStateTest {
         assertEquals(ForYouUiState.Content(listOf(prompt)), from(listOf(prompt)))
     }
 
-    @Test
-    fun `live modules go to their own place, though they load separately`() {
-        val state = from(listOf(ready(random), ForYouModuleState.Loading(Slot.Games), ready(art), ForYouModuleState.Loading(Slot.Places)))
-        assertEquals(listOf("topic:art", "places", "random", "games"), state.slotKeys())
-    }
-
     private fun from(
-        states: List<ForYouModuleState>,
+        shown: List<ForYouModuleState> = emptyList(),
+        waiting: List<Slot> = emptyList(),
         hiddenModules: Set<String> = emptySet(),
         hiddenCards: Set<String> = emptySet()
-    ) = ForYouUiState.from(ForYouModuleStateList(states), availableModules, hiddenModules, hiddenCards)
+    ) = ForYouUiState.from(ForYouModuleStateList(shown, waiting), availableModules, hiddenModules, hiddenCards)
 
     // from() only looks at a module's cards, so every slot can use a Random module here.
     private fun ready(slot: Slot, cardCount: Int = 1): ForYouModuleState.Ready {

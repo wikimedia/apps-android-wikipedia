@@ -43,24 +43,24 @@ class ForYouSavedFeedTest {
     }
 
     @Test
-    fun `finished modules come back with their cards, and unfinished ones come back Loading`() = runBlocking<Unit> {
-        repository.saveFeed(en, ForYouModuleStateList(listOf(ready(random), ForYouModuleState.Empty(art), ForYouModuleState.Loading(history))))
+    fun `finished modules come back shown in the order they finished, and unfinished ones come back waiting`() = runBlocking<Unit> {
+        repository.saveFeed(en, ForYouModuleStateList(listOf(ready(random), ForYouModuleState.Empty(art)), waiting = listOf(history)))
 
         val saved = repository.getSavedModuleStateList(en)!!
-        assertEquals(listOf("random", "topic:art", "topic:history"), saved.keys())
-        assertEquals(listOf("Earth"), (saved.states[0] as ForYouModuleState.Ready).module.cardTitles())
-        assertTrue(saved.states[1] is ForYouModuleState.Empty)
-        assertEquals(listOf(history), saved.loadingSlots)
+        assertEquals(listOf("random", "topic:art"), saved.keys())
+        assertEquals(listOf("Earth"), (saved.shown[0] as ForYouModuleState.Ready).module.cardTitles())
+        assertTrue(saved.shown[1] is ForYouModuleState.Empty)
+        assertEquals(listOf(history), saved.waiting)
     }
 
     @Test
     fun `failed and retrying modules are not saved as results, so they load again`() = runBlocking<Unit> {
-        val states = listOf(ready(random), ForYouModuleState.Failed(history, IOException()), ForYouModuleState.Loading(art))
-        repository.saveFeed(en, ForYouModuleStateList(states))
+        val shown = listOf(ready(random), ForYouModuleState.Failed(history, IOException()), ForYouModuleState.Loading(art))
+        repository.saveFeed(en, ForYouModuleStateList(shown))
 
         val saved = repository.getSavedModuleStateList(en)!!
-        assertEquals(listOf("random", "topic:history", "topic:art"), saved.keys())
-        assertEquals(listOf(history, art), saved.loadingSlots)
+        assertEquals(listOf("random"), saved.keys())
+        assertEquals(listOf(history, art), saved.waiting)
     }
 
     // Live slots aren't @Serializable, so saving one would throw.
@@ -68,9 +68,11 @@ class ForYouSavedFeedTest {
     fun `live modules are not saved, so they are built again on every open`() = runBlocking<Unit> {
         val discover = ForYouModuleState.Ready(Slot.Discover, ForYouModule.Discover(age = 0, index = 0, cards = emptyList(), isEnabled = false))
         val games = ForYouModuleState.Ready(Slot.Games, ForYouModule.Games(age = 0, index = 0, cards = listOf(GamesModulePromptCard())))
-        repository.saveFeed(en, ForYouModuleStateList(listOf(discover, games, ready(random), ForYouModuleState.Loading(Slot.Places))))
+        repository.saveFeed(en, ForYouModuleStateList(listOf(discover, games, ready(random)), waiting = listOf(Slot.Places, art)))
 
-        assertEquals(listOf("random"), repository.getSavedModuleStateList(en)!!.keys())
+        val saved = repository.getSavedModuleStateList(en)!!
+        assertEquals(listOf("random"), saved.keys())
+        assertEquals(listOf(art), saved.waiting)
     }
 
     @Test
@@ -130,5 +132,5 @@ class ForYouSavedFeedTest {
 
     private fun ForYouModule.cardTitles() = cards.map { (it as RandomCard).title.prefixedText }
 
-    private fun ForYouModuleStateList.keys() = states.map { it.slot.key }
+    private fun ForYouModuleStateList.keys() = shown.map { it.slot.key }
 }

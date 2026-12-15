@@ -26,7 +26,10 @@ data class ForYouSavedFeed(
 data class ForYouSavedLanguageFeed(
     /** Today's module list. Its modules are picked at random, so a reopen uses this list instead of picking again. */
     val slots: List<Slot> = emptyList(),
-    /** The results of the finished modules. Failed and unfinished modules aren't here, so they load again. */
+    /**
+     * The results of the finished modules, in the order they finished. Failed and unfinished modules aren't here,
+     * so they load again.
+     */
     val results: List<ForYouSavedResult> = emptyList()
 )
 

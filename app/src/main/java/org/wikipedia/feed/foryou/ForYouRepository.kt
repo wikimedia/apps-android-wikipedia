@@ -155,8 +155,8 @@ class ForYouRepository {
     }
 
     /**
-     * Today's saved feed for this language: a state for every module in today's module list, Ready or Empty
-     * for the finished ones and Loading for the ones that failed or never finished, so they load again.
+     * Today's saved feed for this language: the finished modules shown in the order they finished, Ready or
+     * Empty, and the ones that failed or never finished waiting, so they load again.
      * Null when there is no saved feed for today.
      */
     suspend fun getSavedModuleStateList(wikiSite: WikiSite): ForYouModuleStateList? {
@@ -169,28 +169,25 @@ class ForYouRepository {
             return null
         }
         val feed = (if (saved.date == today()) saved.modulesPerLanguage[wikiSite.languageCode] else null) ?: return null
-        val results = feed.results.associateBy { it.slotKey }
-        val states = feed.slots.map { slot ->
-            val result = results[slot.key]
-            when {
-                result == null -> ForYouModuleState.Loading(slot)
-                result.module == null -> ForYouModuleState.Empty(slot)
-                else -> ForYouModuleState.Ready(slot, result.module)
-            }
+        val slotsByKey = feed.slots.associateBy { it.key }
+        val shown = feed.results.mapNotNull { result ->
+            val slot = slotsByKey[result.slotKey] ?: return@mapNotNull null
+            result.module?.let { ForYouModuleState.Ready(slot, it) } ?: ForYouModuleState.Empty(slot)
         }
-        return ForYouModuleStateList(states)
+        val finishedKeys = feed.results.map { it.slotKey }.toSet()
+        return ForYouModuleStateList(shown, waiting = feed.slots.filterNot { finishedKeys.contains(it.key) })
     }
 
     /**
-     * Saves the feed: today's module list, and the results of the finished ones (Ready and
-     * Empty). Failed and still-loading modules aren't saved as results, so they load again on reopen.
+     * Saves the feed: today's module list, and the results of the finished ones (Ready and Empty) in the order
+     * they finished. Failed and still-loading modules aren't saved as results, so they load again on reopen.
      * Live modules aren't saved: they're built fresh on every open.
      */
     suspend fun saveFeed(wikiSite: WikiSite, moduleStateList: ForYouModuleStateList) {
-        val statesToSave = moduleStateList.states.filter { it.slot !is Slot.Live }
+        val shownToSave = moduleStateList.shown.filter { it.slot !is Slot.Live }
         val languageFeed = ForYouSavedLanguageFeed(
-            slots = statesToSave.map { it.slot },
-            results = statesToSave.mapNotNull { state ->
+            slots = shownToSave.map { it.slot } + moduleStateList.waiting.filter { it !is Slot.Live },
+            results = shownToSave.mapNotNull { state ->
                 when (state) {
                     is ForYouModuleState.Ready -> ForYouSavedResult(state.slot.key, state.module)
                     is ForYouModuleState.Empty -> ForYouSavedResult(state.slot.key, null)
@@ -246,8 +243,8 @@ class ForYouRepository {
             .getMostRecentSavedPagesByLang(languageCode, MAX_RECENTLY_SAVED_PAGES)
             .map { ReadingListPage.toPageTitle(it) }
 
-        // Sorted into the screen's order, ForYouModuleType's order, so the top module's call starts first. Slots of
-        // the same type keep the order they're added in here: topics before article interests, as in the old feed.
+        // The calls start in ForYouModuleType's order, the old feed's order; the screen shows modules in the order
+        // they finish. Slots of the same type keep the order they're added in here: topics before article interests.
         buildList {
             // Experiment: it needs a topic to pick articles from.
             if (canShowReadAloud && readAloudTest.isTestGroupUser()) {

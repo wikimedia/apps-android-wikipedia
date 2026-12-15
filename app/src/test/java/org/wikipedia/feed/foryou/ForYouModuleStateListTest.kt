@@ -19,51 +19,49 @@ class ForYouModuleStateListTest {
     private val history = Slot.Topic("history")
     private val random = Slot.Random
 
-    private val allLoading = ForYouModuleStateList()
-        .withResult(ForYouModuleState.Loading(art))
-        .withResult(ForYouModuleState.Loading(history))
-        .withResult(ForYouModuleState.Loading(random))
+    private val allWaiting = ForYouModuleStateList(waiting = listOf(art, history, random))
 
     @Test
-    fun `modules keep the order of today's module list`() {
-        assertEquals(listOf("topic:art", "topic:history", "random"), allLoading.keys())
-        assertEquals(listOf(art, history, random), allLoading.loadingSlots)
+    fun `modules show in the order they finish`() {
+        val moduleStates = allWaiting
+            .withResult(ready(random))
+            .withResult(ForYouModuleState.Failed(history, IOException()))
+        assertEquals(listOf("random", "topic:history"), moduleStates.keys())
+        assertEquals(listOf(art), moduleStates.waiting)
     }
 
     @Test
-    fun `a result takes its module's place, whichever finishes first`() {
-        val moduleStates = allLoading
-            .withResult(ready(random))
-            .withResult(ForYouModuleState.Failed(history, IOException()))
-        assertEquals(listOf("topic:art", "topic:history", "random"), moduleStates.keys())
-        assertTrue(moduleStates.states[0] is ForYouModuleState.Loading)
-        assertTrue(moduleStates.states[1] is ForYouModuleState.Failed)
-        assertTrue(moduleStates.states[2] is ForYouModuleState.Ready)
-        assertEquals(listOf(art), moduleStates.loadingSlots)
+    fun `a Loading result for a waiting slot keeps it waiting`() {
+        assertEquals(allWaiting, allWaiting.withResult(ForYouModuleState.Loading(art)))
     }
 
     @Test
     fun `a retried module stays in its place while loading and after its result`() {
-        val failed = allLoading
-            .withResult(ready(random))
+        val failed = allWaiting
             .withResult(ForYouModuleState.Failed(history, IOException()))
-            .withResult(ready(art))
+            .withResult(ready(random))
         val retrying = failed.withResult(ForYouModuleState.Loading(history))
-        assertEquals(listOf("topic:art", "topic:history", "random"), retrying.keys())
-        assertTrue(retrying.states[1] is ForYouModuleState.Loading)
+        assertEquals(listOf("topic:history", "random"), retrying.keys())
+        assertTrue(retrying.shown[0] is ForYouModuleState.Loading)
 
-        val retried = retrying.withResult(ready(history))
-        assertEquals(listOf("topic:art", "topic:history", "random"), retried.keys())
-        assertTrue(retried.states[1] is ForYouModuleState.Ready)
+        val retried = retrying.withResult(ready(art)).withResult(ready(history))
+        assertEquals(listOf("topic:history", "random", "topic:art"), retried.keys())
+        assertTrue(retried.shown[0] is ForYouModuleState.Ready)
     }
 
     @Test
-    fun `failedSlots lists the failed slots in the order of today's module list`() {
-        val moduleStates = allLoading
+    fun `a slot that isn't in the feed yet waits at the end`() {
+        val moduleStates = allWaiting.withResult(ForYouModuleState.Loading(Slot.Places))
+        assertEquals(listOf(art, history, random, Slot.Places), moduleStates.waiting)
+    }
+
+    @Test
+    fun `failedSlots lists the failed slots in the order they finished`() {
+        val moduleStates = allWaiting
             .withResult(ForYouModuleState.Failed(random, IOException()))
             .withResult(ready(history))
             .withResult(ForYouModuleState.Failed(art, IOException()))
-        assertEquals(listOf(art, random), moduleStates.failedSlots)
+        assertEquals(listOf(random, art), moduleStates.failedSlots)
     }
 
     private fun ready(slot: Slot) = ForYouModuleState.Ready(
@@ -71,5 +69,5 @@ class ForYouModuleStateListTest {
         ForYouModule.Random(age = 0, index = 0, cards = listOf(RandomCard(PageTitle(slot.key, wikiSite))))
     )
 
-    private fun ForYouModuleStateList.keys() = states.map { it.slot.key }
+    private fun ForYouModuleStateList.keys() = shown.map { it.slot.key }
 }
