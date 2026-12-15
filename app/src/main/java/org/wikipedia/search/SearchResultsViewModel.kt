@@ -66,7 +66,7 @@ class SearchResultsViewModel : ViewModel() {
 
     lateinit var invokeSource: Constants.InvokeSource
 
-    val isInterleaveSearchAllowedForInvokeSource get() = invokeSource !in INVOKE_SOURCES_WITHOUT_INTERLEAVE_SEARCH
+    val isInterleaveSearchAllowedForInvokeSource get() = InterleaveSearchAbTest.isSupportedInvokeSource(invokeSource)
 
     private val _searchTerm = MutableStateFlow<String?>(null)
     var searchTerm = _searchTerm.asStateFlow()
@@ -432,15 +432,6 @@ class SearchResultsViewModel : ViewModel() {
     }
 
     companion object {
-        // Searches that pick an article for another screen, rather than open it, only show the standard results.
-        private val INVOKE_SOURCES_WITHOUT_INTERLEAVE_SEARCH = setOf(
-            Constants.InvokeSource.PLACES,
-            Constants.InvokeSource.EDIT_ACTIVITY,
-            Constants.InvokeSource.FEED_INTEREST_SELECTION,
-            Constants.InvokeSource.READING_LIST_ACTIVITY,
-            Constants.InvokeSource.TALK_REPLY_ACTIVITY
-        )
-
         fun buildList(
             response: MwQueryResponse?,
             invokeSource: Constants.InvokeSource,
