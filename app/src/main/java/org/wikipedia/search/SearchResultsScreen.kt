@@ -107,8 +107,7 @@ fun SearchResultsScreen(
 ) {
     val searchResults = viewModel.searchResultsFlow.collectAsLazyPagingItems()
     val searchTerm = viewModel.searchTerm.collectAsState()
-    val isInterleaveSearchEnabledState = viewModel.isInterleaveSearchEnabled.collectAsState()
-    val isInterleaveSearchEnabled = isInterleaveSearchEnabledState.value && viewModel.isInterleaveSearchAllowedForInvokeSource
+    val isInterleaveSearchEnabled = viewModel.isInterleaveSearchEnabled.collectAsState().value
     // Developer setting: tags each interleaved card with the search that produced it. Read when the screen opens.
     val isSourceLabelEnabled = remember { Prefs.isInterleaveSearchSourceLabelEnabled }
     val loadState = searchResults.loadState

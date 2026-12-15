@@ -22,6 +22,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
@@ -64,7 +65,10 @@ class SearchResultsViewModel : ViewModel() {
     var countsPerLanguageCode = mutableListOf<Pair<String, Int>>()
     var isFromRecentSearch = false
 
-    lateinit var invokeSource: Constants.InvokeSource
+    private val _invokeSource = MutableStateFlow<Constants.InvokeSource?>(null)
+    var invokeSource: Constants.InvokeSource
+        get() = checkNotNull(_invokeSource.value) { "invokeSource is read before it is set" }
+        set(value) { _invokeSource.value = value }
 
     val isInterleaveSearchAllowedForInvokeSource get() = InterleaveSearchAbTest.isSupportedInvokeSource(invokeSource)
 
@@ -108,20 +112,19 @@ class SearchResultsViewModel : ViewModel() {
     private val _relevanceRatings = MutableStateFlow<Map<Int, Boolean>>(emptyMap())
     val relevanceRatings = _relevanceRatings.asStateFlow()
 
+    // Checking the experiment enrolls the user, so it waits for the invoke source and skips the sources outside the experiment.
     private val languageCodeWithInterleaveSearchEnabled = combine(
         _languageCode,
+        _invokeSource.filterNotNull(),
         interleaveSearchEnabledPrefUpdates
-    ) { currentLanguageCode, _ ->
-        currentLanguageCode to interleaveSearchAbTest.isInterleaveSearchEnabled(currentLanguageCode)
+    ) { currentLanguageCode, currentInvokeSource, _ ->
+        currentLanguageCode to (InterleaveSearchAbTest.isSupportedInvokeSource(currentInvokeSource) &&
+                interleaveSearchAbTest.isInterleaveSearchEnabled(currentLanguageCode))
     }.distinctUntilChanged()
 
     val isInterleaveSearchEnabled = languageCodeWithInterleaveSearchEnabled
         .map { (_, isEnabled) -> isEnabled }
-        .stateIn(
-            viewModelScope,
-            SharingStarted.Eagerly,
-            interleaveSearchAbTest.isInterleaveSearchEnabled(_languageCode.value)
-        )
+        .stateIn(viewModelScope, SharingStarted.Eagerly, false)
 
     private val displayedSearchTerm = MutableStateFlow<String?>(null)
 
@@ -153,7 +156,7 @@ class SearchResultsViewModel : ViewModel() {
                 val notLoading = LoadState.NotLoading(endOfPaginationReached = false)
                 return@flatMapLatest flowOf(PagingData.empty(LoadStates(refresh = notLoading, prepend = notLoading, append = notLoading)))
             }
-            val repository = if (isInterleaveEnabled && isInterleaveSearchAllowedForInvokeSource) interleaveSearchRepository else standardSearchRepository
+            val repository = if (isInterleaveEnabled) interleaveSearchRepository else standardSearchRepository
             Pager(PagingConfig(pageSize = batchSize)) {
                 SearchResultsPagingSource(
                     searchTerm = term,
@@ -189,7 +192,7 @@ class SearchResultsViewModel : ViewModel() {
 
     // Interleaved search sends a semantic search with every lexical one, so it waits longer for typing to settle.
     private fun searchDebounceMillis(): Long {
-        return if (isInterleaveSearchEnabled.value && isInterleaveSearchAllowedForInvokeSource) {
+        return if (isInterleaveSearchEnabled.value) {
             RemoteConfig.config.semanticSearch.debounceMillis
         } else {
             delayMillis
