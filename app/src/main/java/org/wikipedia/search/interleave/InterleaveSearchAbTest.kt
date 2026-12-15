@@ -1,6 +1,7 @@
 package org.wikipedia.search.interleave
 
 import org.wikimedia.testkitchen.instrument.InstrumentImpl
+import org.wikipedia.Constants
 import org.wikipedia.WikipediaApp
 import org.wikipedia.analytics.ABTest
 import org.wikipedia.analytics.testkitchen.TestKitchenAdapter
@@ -80,9 +81,29 @@ class InterleaveSearchAbTest(
         }
     }
 
+    fun runIfEligible(invokeSource: Constants.InvokeSource, function: () -> Unit) {
+        if (isSupportedInvokeSource(invokeSource)) {
+            runIfEligible(function)
+        }
+    }
+
     fun setExperimentIfEligible(instrument: InstrumentImpl) {
         runIfEligible {
             instrument.setExperiment(TestKitchenAdapter.getExperiment(this))
+        }
+    }
+
+    companion object {
+        private val UNSUPPORTED_INVOKE_SOURCES = setOf(
+            Constants.InvokeSource.PLACES,
+            Constants.InvokeSource.EDIT_ACTIVITY,
+            Constants.InvokeSource.FEED_INTEREST_SELECTION,
+            Constants.InvokeSource.READING_LIST_ACTIVITY,
+            Constants.InvokeSource.TALK_REPLY_ACTIVITY
+        )
+
+        fun isSupportedInvokeSource(invokeSource: Constants.InvokeSource?): Boolean {
+            return invokeSource !in UNSUPPORTED_INVOKE_SOURCES
         }
     }
 }
