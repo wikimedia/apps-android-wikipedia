@@ -131,8 +131,7 @@ object ShareUtil {
     }
 
     private fun getCacheFolder(context: Context): File {
-        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) context.cacheDir
-        else context.getExternalFilesDir(null)!!
+        return context.cacheDir
     }
     
     private fun getShareFolder(context: Context): File {
