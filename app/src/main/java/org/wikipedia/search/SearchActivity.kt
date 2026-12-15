@@ -36,10 +36,13 @@ class SearchActivity : SingleFragmentActivity<SearchFragment>() {
         }
         onBackPressedDispatcher.addCallback(this, onBackPressedCallback)
 
-        _instrument = TestKitchenAdapter.client.getInstrument("apps-search")
-            .setDefaultActionSource("search")
-            .startFunnel("search")
-            .also { InterleaveSearchAbTest().setExperimentIfEligible(it) }
+        val source = intent.getSerializableExtra(Constants.INTENT_EXTRA_INVOKE_SOURCE) as InvokeSource?
+        if (InterleaveSearchAbTest.isSupportedInvokeSource(source)) {
+            _instrument = TestKitchenAdapter.client.getInstrument("apps-search")
+                .setDefaultActionSource("search")
+                .startFunnel("search")
+                .also { InterleaveSearchAbTest().setExperimentIfEligible(it) }
+        }
     }
 
     public override fun createFragment(): SearchFragment {

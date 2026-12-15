@@ -151,7 +151,6 @@ object InterleaveSearchAnalytics {
             Constants.InvokeSource.FEED, Constants.InvokeSource.FEED_BAR -> "top_of_feed"
             Constants.InvokeSource.NAV_MENU -> "search_tab"
             Constants.InvokeSource.TOOLBAR, Constants.InvokeSource.PAGE_ACTIVITY -> "article"
-            Constants.InvokeSource.PLACES -> "places"
             else -> "unknown"
         }
     }

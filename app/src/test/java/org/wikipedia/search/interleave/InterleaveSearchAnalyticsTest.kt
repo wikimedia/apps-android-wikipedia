@@ -308,7 +308,6 @@ class InterleaveSearchAnalyticsTest {
     @Test
     fun testResearchSourceIsOneTheSchemaAccepts() {
         assertEquals("top_of_feed", InterleaveSearchAnalytics.researchSourceOf(Constants.InvokeSource.FEED_BAR))
-        assertEquals("places", InterleaveSearchAnalytics.researchSourceOf(Constants.InvokeSource.PLACES))
         assertEquals("unknown", InterleaveSearchAnalytics.researchSourceOf(Constants.InvokeSource.VOICE))
     }
 
