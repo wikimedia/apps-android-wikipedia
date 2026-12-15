@@ -64,6 +64,20 @@ class ForYouModuleStateListTest {
         assertEquals(listOf(random, art), moduleStates.failedSlots)
     }
 
+    @Test
+    fun `a prompt that gets articles is placed again, after the modules already shown`() {
+        val prompt = ForYouModuleState.Ready(Slot.Discover, ForYouModule.Discover(age = 0, index = 0, cards = emptyList(), isEnabled = false))
+        val reloading = allWaiting
+            .withResult(prompt)
+            .withResult(ready(random))
+            .withResult(ForYouModuleState.Loading(Slot.Discover))
+        assertEquals(listOf("random"), reloading.keys())
+        assertEquals(listOf(art, history, Slot.Discover), reloading.waiting)
+
+        val reloaded = reloading.withResult(ready(art)).withResult(ready(Slot.Discover))
+        assertEquals(listOf("random", "topic:art", "discover"), reloaded.keys())
+    }
+
     private fun ready(slot: Slot) = ForYouModuleState.Ready(
         slot,
         ForYouModule.Random(age = 0, index = 0, cards = listOf(RandomCard(PageTitle(slot.key, wikiSite))))

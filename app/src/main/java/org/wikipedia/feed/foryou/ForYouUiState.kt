@@ -1,7 +1,6 @@
 package org.wikipedia.feed.foryou
 
 import org.wikipedia.feed.FeedEmptyState
-import org.wikipedia.feed.ForYouModule
 
 /**
  * is the whole screen's state, it covers every module failed, all module types hidden, no data
@@ -17,10 +16,17 @@ sealed interface ForYouUiState {
      * @param moduleStates the shown modules, in the order they finished.
      * @param waitingCount how many modules haven't finished yet. Each shows as a plain skeleton after the shown
      * modules, and the next module to finish takes the first one's place.
+     * @param endModuleStates the Discover and Places prompts, which go at the end of the feed, after the
+     * skeletons, in ForYouModuleType's order.
      * @param loadId changes with every new load, so the list starts again from the top instead of keeping its old
      * scroll position, for example after the user changes their interests.
      */
-    data class Content(val moduleStates: List<ForYouModuleState>, val waitingCount: Int = 0, val loadId: Int = 0) : ForYouUiState
+    data class Content(
+        val moduleStates: List<ForYouModuleState>,
+        val waitingCount: Int = 0,
+        val endModuleStates: List<ForYouModuleState> = emptyList(),
+        val loadId: Int = 0
+    ) : ForYouUiState
 
     data class Empty(val reason: FeedEmptyState) : ForYouUiState
 
@@ -49,16 +55,22 @@ sealed interface ForYouUiState {
             if (moduleStateList.isEmpty) {
                 return Loading
             }
-            val shownStates = moduleStateList.shown
-                .filterNot { hiddenModules.contains(it.slot.type.name) }
+            fun List<ForYouModuleState>.visible() = filterNot { hiddenModules.contains(it.slot.type.name) }
                 .map { it.withoutHiddenCards(hiddenCards) }
                 .filterNot { it is ForYouModuleState.Empty }
+            // Prompts, like Discover turned off, go at the end, so a new user right after onboarding sees modules from
+            // their interests first. Discover and Places with articles show where they finished, like any module.
+            val (promptStates, shownStates) = moduleStateList.shown.visible().partition { it.isPrompt }
             val waitingCount = moduleStateList.waiting.count { !hiddenModules.contains(it.type.name) }
+            val endModuleStates = promptStates.sortedBy { it.slot.type.ordinal }
+            val allStates = shownStates + endModuleStates
             return when {
-                shownStates.any { it is ForYouModuleState.Ready } -> Content(shownStates, waitingCount, loadId)
+                shownStates.any { it is ForYouModuleState.Ready } -> Content(shownStates, waitingCount, endModuleStates, loadId)
                 waitingCount > 0 || shownStates.any { it is ForYouModuleState.Loading } -> Loading
+                // Only prompts are left to show.
+                endModuleStates.isNotEmpty() -> Content(shownStates, waitingCount, endModuleStates, loadId)
                 // Only Failed modules are left.
-                shownStates.isNotEmpty() -> Error((shownStates.first() as ForYouModuleState.Failed).error)
+                allStates.isNotEmpty() -> Error((allStates.first() as ForYouModuleState.Failed).error)
                 else -> Empty(FeedEmptyState.NO_DATA)
             }
         }
@@ -80,7 +92,3 @@ sealed interface ForYouUiState {
         }
     }
 }
-
-/** A module that asks the user to do something, like turn Discover on, instead of showing articles. */
-private val ForYouModule.isPrompt get() =
-    (this is ForYouModule.Discover && !isEnabled) || (this is ForYouModule.PlacesOfInterest && !hasLocationPermission)

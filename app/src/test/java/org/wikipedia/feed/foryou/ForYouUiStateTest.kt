@@ -98,15 +98,47 @@ class ForYouUiStateTest {
 
     @Test
     fun `when Discover is turned off in its settings its prompt is still shown`() {
-        val prompt = ForYouModuleState.Ready(Slot.Discover, ForYouModule.Discover(age = 0, index = 0, cards = emptyList(), isEnabled = false))
-        assertEquals(ForYouUiState.Content(listOf(prompt)), from(listOf(prompt)))
+        assertEquals(ForYouUiState.Content(emptyList(), endModuleStates = listOf(discoverPrompt)), from(listOf(discoverPrompt)))
     }
 
     @Test
     fun `without location permission, the Places prompt is still shown`() {
-        val prompt = ForYouModuleState.Ready(Slot.Places, ForYouModule.PlacesOfInterest(age = 0, index = 0, cards = emptyList(), hasLocationPermission = false))
-        assertEquals(ForYouUiState.Content(listOf(prompt)), from(listOf(prompt)))
+        assertEquals(ForYouUiState.Content(emptyList(), endModuleStates = listOf(placesPrompt)), from(listOf(placesPrompt)))
     }
+
+    @Test
+    fun `the Discover and Places prompts go at the end, after the skeletons, Places first`() {
+        val state = from(listOf(discoverPrompt, ready(random), placesPrompt), waiting = listOf(art))
+        assertEquals(ForYouUiState.Content(listOf(ready(random)), waitingCount = 1, endModuleStates = listOf(placesPrompt, discoverPrompt)), state)
+    }
+
+    @Test
+    fun `Discover and Places with articles show in the order they finished, like the other modules`() {
+        val state = from(listOf(ready(Slot.Discover), ready(random), ready(Slot.Places)))
+        assertEquals(listOf("discover", "random", "places"), state.slotKeys())
+        assertEquals(emptyList<ForYouModuleState>(), (state as ForYouUiState.Content).endModuleStates)
+    }
+
+    @Test
+    fun `Games shows in the order it finished, like the other modules`() {
+        val state = from(listOf(ready(Slot.Games), discoverPrompt, ready(random)))
+        assertEquals(listOf("games", "random"), state.slotKeys())
+    }
+
+    @Test
+    fun `a prompt doesn't end the full-screen loading`() {
+        assertEquals(ForYouUiState.Loading, from(listOf(discoverPrompt), waiting = listOf(art)))
+    }
+
+    @Test
+    fun `Discover and Places wait as plain skeletons, like the other modules`() {
+        val state = from(listOf(ready(art)), waiting = listOf(Slot.Discover))
+        assertEquals(ForYouUiState.Content(listOf(ready(art)), waitingCount = 1), state)
+    }
+
+    private val discoverPrompt = ForYouModuleState.Ready(Slot.Discover, ForYouModule.Discover(age = 0, index = 0, cards = emptyList(), isEnabled = false))
+
+    private val placesPrompt = ForYouModuleState.Ready(Slot.Places, ForYouModule.PlacesOfInterest(age = 0, index = 0, cards = emptyList(), hasLocationPermission = false))
 
     private fun from(
         shown: List<ForYouModuleState> = emptyList(),

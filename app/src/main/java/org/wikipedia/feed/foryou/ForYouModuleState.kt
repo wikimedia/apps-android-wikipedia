@@ -24,3 +24,9 @@ sealed interface ForYouModuleState {
      */
     data class Failed(override val slot: Slot, val error: Throwable) : ForYouModuleState
 }
+
+/** A module that asks the user to do something, like turn Discover on, instead of showing articles. */
+val ForYouModule.isPrompt get() =
+    (this is ForYouModule.Discover && !isEnabled) || (this is ForYouModule.PlacesOfInterest && !hasLocationPermission)
+
+val ForYouModuleState.isPrompt get() = this is ForYouModuleState.Ready && module.isPrompt

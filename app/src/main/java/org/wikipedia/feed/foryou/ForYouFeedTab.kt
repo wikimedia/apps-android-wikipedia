@@ -95,7 +95,7 @@ fun ForYouFeedTab(
             }
         }
         is ForYouUiState.Content -> key(state.loadId) {
-            ForYouModuleList(state.moduleStates, state.waitingCount, topInset, wikiSite, resolveSavedState, onAction)
+            ForYouModuleList(state.moduleStates, state.waitingCount, state.endModuleStates, topInset, wikiSite, resolveSavedState, onAction)
         }
     }
 }
@@ -104,6 +104,7 @@ fun ForYouFeedTab(
 private fun ForYouModuleList(
     moduleStates: List<ForYouModuleState>,
     waitingCount: Int,
+    endModuleStates: List<ForYouModuleState>,
     topInset: Int,
     wikiSite: WikiSite,
     resolveSavedState: suspend (PageTitle) -> Boolean,
@@ -113,9 +114,10 @@ private fun ForYouModuleList(
     CompositionLocalProvider(LocalLayoutDirection provides layoutDirection) {
         val listState = rememberLazyListState()
         // the end-of-feed page and the loop back to the top come once every module has loaded.
-        val isFinishedLoading = waitingCount == 0 && moduleStates.none { it is ForYouModuleState.Loading }
+        val allModuleStates = moduleStates + endModuleStates
+        val isFinishedLoading = waitingCount == 0 && allModuleStates.none { it is ForYouModuleState.Loading }
         // After the modules comes the end-of-feed page, then a copy of the first module.
-        val loopCopyIndex = moduleStates.size + 1
+        val loopCopyIndex = allModuleStates.size + 1
 
         // Once the list settles on the copy of the first module, it jumps to the real one, which looks the same,
         // so scrolling past the end loops back to the top.
@@ -154,6 +156,9 @@ private fun ForYouModuleList(
                         )
                     }
                 }
+                endModuleStates.forEachIndexed { index, moduleState ->
+                    forYouModuleStateItem(moduleState, moduleStates.size + index, viewportHeight, topInset, wikiSite, resolveSavedState, onAction)
+                }
                 if (isFinishedLoading) {
                     item(key = "end-of-feed") {
                         val card = remember { EmptyForYouCard() }
@@ -175,7 +180,7 @@ private fun ForYouModuleList(
                             navigateToCommunityTab = { onAction(HomeAction.SelectTab(HomeTab.COMMUNITY, card)) }
                         )
                     }
-                    forYouModuleStateItem(moduleStates.first(), loopCopyIndex, viewportHeight, topInset, wikiSite, resolveSavedState, onAction, isLoopCopy = true)
+                    forYouModuleStateItem(allModuleStates.first(), loopCopyIndex, viewportHeight, topInset, wikiSite, resolveSavedState, onAction, isLoopCopy = true)
                 }
             }
         }
