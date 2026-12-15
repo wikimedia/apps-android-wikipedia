@@ -88,9 +88,9 @@ data class WikiSite(
 
     constructor(url: String) : this(
         when {
-            url.startsWith("http") -> Uri.parse(url)
-            url.startsWith("//") -> Uri.parse("$DEFAULT_SCHEME:$url")
-            else -> Uri.parse("$DEFAULT_SCHEME://$url")
+            url.startsWith("http") -> url.toUri()
+            url.startsWith("//") -> "$DEFAULT_SCHEME:$url".toUri()
+            else -> "$DEFAULT_SCHEME://$url".toUri()
         }
     )
 
@@ -138,7 +138,7 @@ data class WikiSite(
         private var DEFAULT_BASE_URL: String? = null
 
         fun supportedAuthority(authority: String): Boolean {
-            return authority.endsWith(DEFAULT_BASE_URL!!.toUri().authority!!)
+            return Service.matchesAuthority(authority, DEFAULT_BASE_URL!!.toUri().authority!!)
         }
 
         fun setDefaultBaseUrl(url: String) {
@@ -158,8 +158,18 @@ data class WikiSite(
                 AppLanguageLookUpTable.NORWEGIAN_BOKMAL_LANGUAGE_CODE -> AppLanguageLookUpTable.NORWEGIAN_LEGACY_LANGUAGE_CODE // T114042
                 AppLanguageLookUpTable.BELARUSIAN_LEGACY_LANGUAGE_CODE -> AppLanguageLookUpTable.BELARUSIAN_TARASK_LANGUAGE_CODE // T111853
                 AppLanguageLookUpTable.CHINESE_LEGACY_YUE_LANGUAGE_CODE -> AppLanguageLookUpTable.CHINESE_YUE_LANGUAGE_CODE
+                AppLanguageLookUpTable.CHINESE_CLASSICAL_LANGUAGE_CODE -> AppLanguageLookUpTable.CHINESE_CLASSICAL_LEGACY_LANGUAGE_CODE
+                AppLanguageLookUpTable.CHINESE_MIN_NAN_LANGUAGE_CODE -> AppLanguageLookUpTable.CHINESE_MIN_NAN_LEGACY_LANGUAGE_CODE
                 else -> languageCode
             }
+        }
+
+        /**
+         * For use only in Composable Previews, since this bypasses much of the internal constructor
+         * logic that depends on a WikipediaApp instance.
+         */
+        fun preview(languageCode: String = "en"): WikiSite {
+            return WikiSite("https://$languageCode.wikipedia.org/".toUri(), languageCode)
         }
 
         private fun languageCodeToSubdomain(languageCode: String): String {

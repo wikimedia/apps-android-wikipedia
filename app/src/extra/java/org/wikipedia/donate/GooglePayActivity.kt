@@ -14,11 +14,11 @@ import androidx.core.widget.addTextChangedListener
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.google.android.gms.wallet.AutoResolveHelper
-import com.google.android.gms.wallet.PaymentData
+import com.google.android.gms.common.api.CommonStatusCodes
 import com.google.android.gms.wallet.PaymentsClient
 import com.google.android.gms.wallet.button.ButtonConstants
 import com.google.android.gms.wallet.button.ButtonOptions
+import com.google.android.gms.wallet.contract.TaskResultContracts
 import com.google.android.material.button.MaterialButton
 import kotlinx.coroutines.launch
 import org.json.JSONArray
@@ -29,6 +29,7 @@ import org.wikipedia.analytics.eventplatform.DonorExperienceEvent
 import org.wikipedia.databinding.ActivityDonateBinding
 import org.wikipedia.dataclient.donate.CampaignCollection
 import org.wikipedia.dataclient.donate.DonationConfig
+import org.wikipedia.donate.donationreminder.DonationReminderHelper
 import org.wikipedia.util.FeedbackUtil
 import org.wikipedia.util.Resource
 import org.wikipedia.util.ResourceUtil
@@ -47,6 +48,30 @@ class GooglePayActivity : BaseActivity() {
     private var typedManually = false
 
     private val transactionFee get() = max(DonateUtil.getAmountFloat(binding.donateAmountText.text.toString()) * GooglePayComponent.TRANSACTION_FEE_PERCENTAGE, viewModel.transactionFee)
+
+    private val paymentDataLauncher = registerForActivityResult(TaskResultContracts.GetPaymentDataResult()) { taskResult ->
+        when (taskResult.status.statusCode) {
+            CommonStatusCodes.SUCCESS -> {
+                taskResult.result?.let { paymentData ->
+                    viewModel.submit(paymentData,
+                        binding.checkBoxTransactionFee.isChecked,
+                        binding.checkBoxRecurring.isChecked,
+                        if (viewModel.emailOptInRequired) binding.checkBoxAllowEmail.isChecked else true,
+                        intent.getStringExtra(DonateDialog.ARG_CAMPAIGN_ID).orEmpty().ifEmpty { CAMPAIGN_ID_APP_MENU })
+                }
+            }
+
+            CommonStatusCodes.CANCELED -> {
+                // The user cancelled the payment attempt
+            }
+
+            CommonStatusCodes.ERROR -> {
+                taskResult.status.statusMessage?.let { message ->
+                    FeedbackUtil.showMessage(this, message)
+                }
+            }
+        }
+    }
 
     public override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -76,12 +101,27 @@ class GooglePayActivity : BaseActivity() {
                             }
                             is GooglePayViewModel.NoPaymentMethod -> {
                                 DonorExperienceEvent.logAction("no_payment_method", "gpay", campaignId = campaignId)
-                                DonateDialog.launchDonateLink(this@GooglePayActivity, url = intent.getStringExtra(DonateDialog.ARG_DONATE_URL))
+                                DonateDialog.launchDonateLink(
+                                    context = this@GooglePayActivity,
+                                    url = intent.getStringExtra(DonateDialog.ARG_DONATE_URL),
+                                    checkMonthly = viewModel.checkedRecurringDonation
+                                )
                                 finish()
                             }
                             is Resource.Success -> {
-                                DonorExperienceEvent.logAction("impression", "googlepay_initiated", campaignId = campaignId)
-                                onContentsReceived(resource.data)
+                                try {
+                                    onContentsReceived(resource.data)
+                                    DonorExperienceEvent.logAction("impression", "googlepay_initiated", campaignId = campaignId)
+                                } catch (_: IllegalStateException) {
+                                    // An IllegalStateException could happen on certain devices if Google Pay is not fully set up or supported.
+                                    // In this case, fall back to an external link for donation.
+                                    DonateDialog.launchDonateLink(
+                                        context = this@GooglePayActivity,
+                                        url = intent.getStringExtra(DonateDialog.ARG_DONATE_URL),
+                                        checkMonthly = viewModel.checkedRecurringDonation
+                                    )
+                                    finish()
+                                }
                             }
                             is GooglePayViewModel.DonateSuccess -> {
                                 DonorExperienceEvent.logAction("impression", "gpay_processed", campaignId = campaignId)
@@ -90,6 +130,9 @@ class GooglePayActivity : BaseActivity() {
                                     currency = DonateUtil.currencyCode,
                                     recurring = binding.checkBoxRecurring.isChecked
                                 )
+                                if (viewModel.checkedRecurringDonation && DonationReminderHelper.isInWrapUpDateRange) {
+                                    DonorExperienceEvent.logDonationReminderAction("impression", "reminder_recur_confirmed")
+                                }
                                 setResult(RESULT_OK)
                                 finish()
                             }
@@ -122,10 +165,8 @@ class GooglePayActivity : BaseActivity() {
             DonorExperienceEvent.submit("donate_confirm_click", "gpay",
                 "add_transaction: ${binding.checkBoxTransactionFee.isChecked}, recurring: ${binding.checkBoxRecurring.isChecked}, email_subscribe: ${binding.checkBoxAllowEmail.isChecked}")
 
-            AutoResolveHelper.resolveTask(
-                paymentsClient.loadPaymentData(viewModel.getPaymentDataRequest()),
-                this, LOAD_PAYMENT_DATA_REQUEST_CODE
-            )
+            val task = paymentsClient.loadPaymentData(viewModel.getPaymentDataRequest())
+            task.addOnCompleteListener(paymentDataLauncher::launch)
         }
 
         binding.donateAmountText.addTextChangedListener { text ->
@@ -222,6 +263,8 @@ class GooglePayActivity : BaseActivity() {
 
         val viewIds = mutableListOf<Int>()
         val presets = donationConfig.currencyAmountPresets[DonateUtil.currencyCode]?.toMutableSet()
+        // TODO: remove this when experiment is completed in November 2026.
+        DonationReminderHelper.updateDonationPresets(presets)
         if (viewModel.filledAmount > 0f) {
             presets?.add(viewModel.filledAmount)
         }
@@ -246,6 +289,7 @@ class GooglePayActivity : BaseActivity() {
         }
         binding.amountPresetsFlow.referencedIds = viewIds.toIntArray()
         setFilledAmountToText()
+        setCheckedRecurringDonation()
         setButtonHighlighted(filledAmountButton)
     }
 
@@ -253,6 +297,10 @@ class GooglePayActivity : BaseActivity() {
         if (viewModel.filledAmount > 0f) {
             setAmountText(viewModel.filledAmount)
         }
+    }
+
+    private fun setCheckedRecurringDonation() {
+        binding.checkBoxRecurring.isChecked = viewModel.checkedRecurringDonation
     }
 
     private fun setButtonHighlighted(button: View? = null) {
@@ -280,46 +328,17 @@ class GooglePayActivity : BaseActivity() {
         shouldWatchText = true
     }
 
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-
-        if (requestCode == LOAD_PAYMENT_DATA_REQUEST_CODE) {
-            when (resultCode) {
-                RESULT_OK -> {
-                    data?.let { dataIntent ->
-                        PaymentData.getFromIntent(dataIntent)?.let { paymentData ->
-                            viewModel.submit(paymentData,
-                                binding.checkBoxTransactionFee.isChecked,
-                                binding.checkBoxRecurring.isChecked,
-                                if (viewModel.emailOptInRequired) binding.checkBoxAllowEmail.isChecked else true,
-                                intent.getStringExtra(DonateDialog.ARG_CAMPAIGN_ID).orEmpty().ifEmpty { CAMPAIGN_ID_APP_MENU })
-                        }
-                    }
-                }
-                RESULT_CANCELED -> {
-                    // The user cancelled the payment attempt
-                }
-                AutoResolveHelper.RESULT_ERROR -> {
-                    AutoResolveHelper.getStatusFromIntent(data)?.let {
-                        it.statusMessage?.let { message ->
-                            FeedbackUtil.showMessage(this, message)
-                        }
-                    }
-                }
-            }
-        }
-    }
-
     companion object {
-        private const val LOAD_PAYMENT_DATA_REQUEST_CODE = 42
         private const val CAMPAIGN_ID_APP_MENU = "appmenu"
         const val FILLED_AMOUNT = "filledAmount"
+        const val CHECKED_RECURRING_DONATION = "checkedRecurringDonation"
 
-        fun newIntent(context: Context, campaignId: String? = null, donateUrl: String? = null, filledAmount: Float = 0f): Intent {
+        fun newIntent(context: Context, campaignId: String? = null, donateUrl: String? = null, filledAmount: Float = 0f, checkedRecurringDonation: Boolean = false): Intent {
             return Intent(context, GooglePayActivity::class.java)
                 .putExtra(DonateDialog.ARG_CAMPAIGN_ID, campaignId)
                 .putExtra(DonateDialog.ARG_DONATE_URL, donateUrl)
                 .putExtra(FILLED_AMOUNT, filledAmount)
+                .putExtra(CHECKED_RECURRING_DONATION, checkedRecurringDonation)
         }
     }
 }

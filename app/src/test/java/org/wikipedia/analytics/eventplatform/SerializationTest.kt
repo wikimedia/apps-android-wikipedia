@@ -52,6 +52,22 @@ class SerializationTest {
     }
 
     @Test
+    fun testSearchResearchEventSerialization() {
+        val event: Event = SearchResearchEvent(
+            action = "click",
+            action_data = "{}",
+            source = "article",
+            session_token = "token",
+            wiki_id = "fr",
+            primary_language = "en",
+            search_type = "interleaved",
+            position = 2
+        )
+        val json = JsonUtil.encodeToString(event)
+        assertEquals($$"""{"$schema":"/analytics/mobile_apps/ios_search/2.3.2","meta":{"stream":"ios.search"},"dt":"2026-03-06T14:00:00Z","is_anon":true,"app_session_id":"12345","app_install_id":"abcde","is_temp":true,"action":"click","action_data":"{}","source":"article","session_token":"token","wiki_id":"fr","primary_language":"en","search_type":"interleaved","position":2}""", json)
+    }
+
+    @Test
     fun testLoggingEventDeserialization() {
         // For the polymorphic class discriminator ($schema) to work properly, the type must be
         // specified explicitly at compile time.

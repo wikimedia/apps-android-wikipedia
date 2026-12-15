@@ -15,6 +15,7 @@ import androidx.core.view.isVisible
 import androidx.core.widget.addTextChangedListener
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.textfield.TextInputLayout
+import kotlinx.coroutines.launch
 import org.wikipedia.R
 import org.wikipedia.WikipediaApp
 import org.wikipedia.activity.BaseActivity
@@ -23,6 +24,7 @@ import org.wikipedia.auth.AccountUtil
 import org.wikipedia.auth.AccountUtil.updateAccount
 import org.wikipedia.captcha.CaptchaHandler
 import org.wikipedia.captcha.CaptchaResult
+import org.wikipedia.captcha.HCaptchaHelper
 import org.wikipedia.concurrency.FlowEventBus
 import org.wikipedia.createaccount.CreateAccountActivity
 import org.wikipedia.databinding.ActivityLoginBinding
@@ -40,15 +42,19 @@ import org.wikipedia.util.StringUtil
 import org.wikipedia.util.UriUtil.visitInExternalBrowser
 import org.wikipedia.util.log.L
 import org.wikipedia.views.NonEmptyValidator
+import org.wikipedia.widgets.readingchallenge.ReadingChallengeWidgetRepository
+import java.time.LocalDate
 
 class LoginActivity : BaseActivity() {
     private lateinit var binding: ActivityLoginBinding
     private lateinit var captchaHandler: CaptchaHandler
+    private lateinit var nonEmptyValidator: NonEmptyValidator
     private lateinit var loginSource: String
 
     private var wiki = WikipediaApp.instance.wikiSite
     private var uiPromptResult: LoginResult? = null
     private var captchaResult: CaptchaResult? = null
+    private var hCaptchaToken: String? = null
     private var firstStepToken: String? = null
 
     private val loginClient = LoginClient()
@@ -72,6 +78,24 @@ class LoginActivity : BaseActivity() {
             onLoginSuccess()
         }
     }
+
+    private val hCaptchaHelper = HCaptchaHelper(this, object : HCaptchaHelper.Callback {
+        override fun onShow() {
+            instrument?.submitInteraction("hcaptcha_show")
+        }
+
+        override fun onSuccess(token: String) {
+            instrument?.submitInteraction("hcaptcha_success")
+            hCaptchaToken = token
+            doLogin()
+        }
+
+        override fun onError(e: Exception, code: Int) {
+            instrument?.submitInteraction("hcaptcha_error", actionContext = e.getInstrumentActionContext())
+            showProgressBar(false)
+            FeedbackUtil.showMessage(this@LoginActivity, e.message.orEmpty())
+        }
+    })
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -102,7 +126,7 @@ class LoginActivity : BaseActivity() {
         }
 
         // Don't allow user to attempt login until they've put in a username and password
-        NonEmptyValidator(binding.loginButton, binding.loginUsernameText, binding.loginPasswordInput, binding.login2faText)
+        nonEmptyValidator = NonEmptyValidator(binding.loginButton, binding.loginUsernameText, binding.loginPasswordInput, binding.login2faText)
         binding.loginPasswordInput.editText?.setOnEditorActionListener { _, actionId, _ ->
             if (actionId == EditorInfo.IME_ACTION_DONE) {
                 validateThenLogin()
@@ -146,6 +170,11 @@ class LoginActivity : BaseActivity() {
     override fun onStop() {
         binding.viewProgressBar.visibility = View.GONE
         super.onStop()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        hCaptchaHelper.cleanup()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -193,6 +222,7 @@ class LoginActivity : BaseActivity() {
         uiPromptResult = null
         captchaResult = null
         captchaHandler.hideCaptcha()
+        hCaptchaToken = null
     }
 
     private fun clearErrors() {
@@ -223,8 +253,18 @@ class LoginActivity : BaseActivity() {
     }
 
     private fun onLoginSuccess() {
-        instrument?.submitInteraction("success")
-
+        val isReadingChallenge = loginSource == SOURCE_READING_CHALLENGE
+        instrument?.submitInteraction(action = "success", actionContext = mapOf("invoke_source" to loginSource))
+        if (isReadingChallenge) {
+            Prefs.readingChallengeEnrolled = true
+            Prefs.readingChallengeEnrollmentDate = LocalDate.now().toString()
+            lifecycleScope.launch {
+                if (ReadingChallengeWidgetRepository.isWidgetInstalled()) {
+                    ReadingChallengeWidgetRepository(this@LoginActivity).updateWidgetsAndSendAnalytics()
+                }
+            }
+            intent.removeExtra(LOGIN_REQUEST_SOURCE)
+        }
         DeviceUtil.hideSoftKeyboard(this@LoginActivity)
         setResult(RESULT_LOGIN_SUCCESS)
 
@@ -250,12 +290,14 @@ class LoginActivity : BaseActivity() {
         val twoFactorCode = getText(binding.login2faText)
         showProgressBar(true)
 
-        if (uiPromptResult == null && captchaResult == null) {
+        if (uiPromptResult == null && captchaResult == null && hCaptchaToken == null) {
             loginClient.login(lifecycleScope, WikipediaApp.instance.wikiSite, username, password, cb = loginCallback)
         } else {
+            // Note about the "continuation" field:
+            // It should be set to true only when coming back from a 2FA workflow, NOT from captcha.
             loginClient.login(lifecycleScope, WikipediaApp.instance.wikiSite, username, password, token = firstStepToken,
                 captchaId = if (captchaResult != null) captchaHandler.captchaId() else null,
-                captchaWord = if (captchaResult != null) captchaHandler.captchaWord() else null,
+                captchaWord = if (hCaptchaToken != null) hCaptchaToken else if (captchaResult != null) captchaHandler.captchaWord() else null,
                 twoFactorCode = if (uiPromptResult is LoginOATHResult) twoFactorCode else null,
                 emailAuthCode = if (uiPromptResult is LoginEmailAuthResult) twoFactorCode else null,
                 isContinuation = uiPromptResult != null,
@@ -301,6 +343,14 @@ class LoginActivity : BaseActivity() {
             DeviceUtil.hideSoftKeyboard(this@LoginActivity)
         }
 
+        override fun hCaptchaPrompt(result: LoginResult, caught: Throwable, siteKey: String, token: String?) {
+            showProgressBar(true)
+            firstStepToken = token
+            hCaptchaHelper.cleanup()
+            instrument?.submitInteraction("hcaptcha_load")
+            hCaptchaHelper.show(siteKey)
+        }
+
         override fun passwordResetPrompt(token: String?) {
             resetPasswordLauncher.launch(ResetPasswordActivity.newIntent(this@LoginActivity, getText(binding.loginUsernameText), token))
         }
@@ -319,7 +369,12 @@ class LoginActivity : BaseActivity() {
 
     private fun showProgressBar(enable: Boolean) {
         binding.viewProgressBar.visibility = if (enable) View.VISIBLE else View.GONE
-        binding.loginButton.isEnabled = !enable
+        if (enable) {
+            binding.loginButton.isEnabled = false
+        } else {
+            // Let the validator decide, so that a failed attempt does not enable the button while a field is empty.
+            nonEmptyValidator.revalidate(force = true)
+        }
         binding.loginButton.setText(if (enable) R.string.login_in_progress_dialog_message else R.string.menu_login)
     }
 
@@ -340,13 +395,14 @@ class LoginActivity : BaseActivity() {
         const val SOURCE_ONBOARDING = "onboarding"
         const val SOURCE_SETTINGS = "settings"
         const val SOURCE_SUBSCRIBE = "subscribe"
-        const val SOURCE_READING_MANUAL_SYNC = "reading_lists_manual_sync"
         const val SOURCE_LOGOUT_BACKGROUND = "logout_background"
         const val SOURCE_SUGGESTED_EDITS = "suggestededits"
         const val SOURCE_TALK = "talk"
         const val SOURCE_ACTIVITY_TAB = "activity_tab"
         const val SOURCE_YEAR_IN_REVIEW = "yir"
         const val SOURCE_ON_THIS_DAY_GAME_RESULT = "on_this_day_game_result"
+        const val SOURCE_READING_CHALLENGE = "widget_challenge"
+        const val SOURCE_ENCOURAGE = "encourage"
 
         fun newIntent(context: Context, source: String, createAccountFirst: Boolean = true): Intent {
             return Intent(context, LoginActivity::class.java)

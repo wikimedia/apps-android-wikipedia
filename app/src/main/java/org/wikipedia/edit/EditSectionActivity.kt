@@ -40,6 +40,7 @@ import org.wikipedia.analytics.eventplatform.ImageRecommendationsEvent
 import org.wikipedia.auth.AccountUtil
 import org.wikipedia.captcha.CaptchaHandler
 import org.wikipedia.captcha.CaptchaResult
+import org.wikipedia.captcha.HCaptchaHelper
 import org.wikipedia.databinding.ActivityEditSectionBinding
 import org.wikipedia.databinding.DialogWithCheckboxBinding
 import org.wikipedia.databinding.ItemEditActionbarButtonBinding
@@ -144,6 +145,19 @@ class EditSectionActivity : BaseActivity(), ThemeChooserDialog.Callback, EditPre
         }
     }
 
+    private val hCaptchaHelper = HCaptchaHelper(this, object : HCaptchaHelper.Callback {
+        override fun onShow() { }
+
+        override fun onSuccess(token: String) {
+            doSave(hCaptchaToken = token)
+        }
+
+        override fun onError(e: Exception, code: Int) {
+            showProgressBar(false)
+            FeedbackUtil.showMessage(this@EditSectionActivity, e.message.orEmpty())
+        }
+    })
+
     private val movementMethod = LinkMovementMethodExt { urlStr ->
         UriUtil.visitInExternalBrowser(this, UriUtil.resolveProtocolRelativeUrl(viewModel.pageTitle.wikiSite, urlStr).toUri())
     }
@@ -167,10 +181,6 @@ class EditSectionActivity : BaseActivity(), ThemeChooserDialog.Callback, EditPre
         editSummaryFragment = supportFragmentManager.findFragmentById(R.id.edit_section_summary_fragment) as EditSummaryFragment
         editSummaryFragment.title = viewModel.pageTitle
 
-        // Only send the editing start log event if the activity is created for the first time
-        if (savedInstanceState == null) {
-            EditAttemptStepEvent.logInit(viewModel.pageTitle)
-        }
         if (savedInstanceState != null) {
             if (savedInstanceState.containsKey(EXTRA_KEY_TEMPORARY_WIKITEXT_STORED)) {
                 viewModel.sectionWikitext = Prefs.temporaryWikitext
@@ -223,6 +233,10 @@ class EditSectionActivity : BaseActivity(), ThemeChooserDialog.Callback, EditPre
             repeatOnLifecycle(Lifecycle.State.CREATED) {
                 launch {
                     viewModel.fetchSectionTextState.collectLatest {
+                        // Only send the editing start log event if the activity is created for the first time
+                        if (savedInstanceState == null && it !is Resource.Loading) {
+                            EditAttemptStepEvent.logInit(pageTitle = viewModel.pageTitle, editCount = viewModel.editCount)
+                        }
                         when (it) {
                             is Resource.Loading -> {
                                 showProgressBar(true)
@@ -244,6 +258,7 @@ class EditSectionActivity : BaseActivity(), ThemeChooserDialog.Callback, EditPre
                                 }
                             }
                             is Resource.Error -> {
+                                EditAttemptStepEvent.logAbort(pageTitle = viewModel.pageTitle, editCount = viewModel.editCount)
                                 showProgressBar(false)
                                 showError(it.throwable)
                             }
@@ -266,6 +281,11 @@ class EditSectionActivity : BaseActivity(), ThemeChooserDialog.Callback, EditPre
                                         editSucceeded -> {
                                             AnonymousNotificationHelper.onEditSubmitted()
                                             viewModel.waitForRevisionUpdate(newRevId)
+                                        }
+                                        hasHCaptchaResponse -> {
+                                            showProgressBar(true)
+                                            hCaptchaHelper.cleanup()
+                                            hCaptchaHelper.show(hCaptchaKey)
                                         }
                                         hasCaptchaResponse -> onEditSuccess(CaptchaResult(captchaId))
                                         hasSpamBlacklistResponse -> onEditFailure(MwException(MwServiceError(code, spamblacklist)))
@@ -302,6 +322,7 @@ class EditSectionActivity : BaseActivity(), ThemeChooserDialog.Callback, EditPre
     }
 
     public override fun onDestroy() {
+        hCaptchaHelper.cleanup()
         captchaHandler.dispose()
         binding.editSectionText.removeTextChangedListener(textWatcher)
         syntaxHighlighter.cleanup()
@@ -325,7 +346,7 @@ class EditSectionActivity : BaseActivity(), ThemeChooserDialog.Callback, EditPre
         editLicenseText.movementMethod = LinkMovementMethod.getInstance()
     }
 
-    private fun doSave() {
+    private fun doSave(hCaptchaToken: String? = null) {
         val sectionAnchor = StringUtil.addUnderscores(StringUtil.removeHTMLTags(viewModel.sectionAnchor.orEmpty()))
         val isMinorEdit = if (editSummaryFragment.isMinorEdit) true else null
         val watchThisPage = if (editSummaryFragment.watchThisPage) "watch" else "unwatch"
@@ -345,8 +366,8 @@ class EditSectionActivity : BaseActivity(), ThemeChooserDialog.Callback, EditPre
             watchThisPage = watchThisPage,
             summaryText = summaryText,
             editSectionText = binding.editSectionText.text.toString(),
-            captchaId = captchaHandler.captchaId().toString(),
-            captchaWord = captchaHandler.captchaWord().toString(),
+            captchaId = if (hCaptchaToken != null) null else captchaHandler.captchaId(),
+            captchaWord = hCaptchaToken ?: captchaHandler.captchaWord(),
             editTags = getEditTag()
         )
 
@@ -365,7 +386,11 @@ class EditSectionActivity : BaseActivity(), ThemeChooserDialog.Callback, EditPre
 
     private fun onEditSuccess(result: EditResult) {
         if (result is EditSuccessResult) {
-            EditAttemptStepEvent.logSaveSuccess(viewModel.pageTitle)
+            EditAttemptStepEvent.logSaveSuccess(
+                pageTitle = viewModel.pageTitle,
+                revisionId = result.revID,
+                editCount = (viewModel.editCount + 1)
+            )
             // TODO: remove the artificial delay and use the new revision
             // ID returned to request the updated version of the page once
             // revision support for mobile-sections is added to RESTBase
@@ -388,13 +413,16 @@ class EditSectionActivity : BaseActivity(), ThemeChooserDialog.Callback, EditPre
             binding.editSectionCaptchaContainer.visibility = View.VISIBLE
             captchaHandler.handleCaptcha(null, result)
         } else {
-            EditAttemptStepEvent.logSaveFailure(viewModel.pageTitle)
             // Expand to do everything.
             onEditFailure(Throwable())
         }
     }
 
     private fun onEditFailure(caught: Throwable) {
+        EditAttemptStepEvent.logSaveFailure(
+            pageTitle = viewModel.pageTitle,
+            editCount = viewModel.editCount
+        )
         showProgressBar(false)
         if (caught is MwException) {
             handleEditingException(caught)
@@ -459,7 +487,10 @@ class EditSectionActivity : BaseActivity(), ThemeChooserDialog.Callback, EditPre
                         altTextAdd = !intent.getStringExtra(InsertMediaActivity.RESULT_IMAGE_ALT).isNullOrEmpty()), addImageTitle?.wikiSite?.languageCode.orEmpty())
                 }
                 doSave()
-                EditAttemptStepEvent.logSaveAttempt(viewModel.pageTitle)
+                EditAttemptStepEvent.logSaveAttempt(
+                    pageTitle = viewModel.pageTitle,
+                    editCount = viewModel.editCount
+                )
                 supportActionBar?.title = getString(R.string.preview_edit_summarize_edit_title)
             }
             editPreviewFragment.isActive -> {
@@ -483,7 +514,10 @@ class EditSectionActivity : BaseActivity(), ThemeChooserDialog.Callback, EditPre
                 DeviceUtil.hideSoftKeyboard(this)
                 binding.editSectionScroll.isVisible = false
                 editPreviewFragment.showPreview(viewModel.pageTitle, binding.editSectionText.text.toString())
-                EditAttemptStepEvent.logSaveIntent(viewModel.pageTitle)
+                EditAttemptStepEvent.logSaveIntent(
+                    pageTitle = viewModel.pageTitle,
+                    editCount = viewModel.editCount
+                )
                 supportActionBar?.title = getString(R.string.edit_preview)
                 setNavigationBarColor(ResourceUtil.getThemedColor(this, R.attr.paper_color))
                 if (viewModel.invokeSource == Constants.InvokeSource.EDIT_ADD_IMAGE) {
@@ -765,6 +799,10 @@ class EditSectionActivity : BaseActivity(), ThemeChooserDialog.Callback, EditPre
             val alert = MaterialAlertDialogBuilder(this)
             alert.setMessage(getString(R.string.edit_abandon_confirm))
             alert.setPositiveButton(getString(R.string.edit_abandon_confirm_yes)) { dialog, _ ->
+                EditAttemptStepEvent.logAbort(
+                    pageTitle = viewModel.pageTitle,
+                    editCount = viewModel.editCount
+                )
                 dialog.dismiss()
                 action()
             }

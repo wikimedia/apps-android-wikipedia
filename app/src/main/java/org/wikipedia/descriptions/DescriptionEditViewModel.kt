@@ -12,8 +12,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import org.wikipedia.Constants
 import org.wikipedia.R
-import org.wikipedia.WikipediaApp
 import org.wikipedia.auth.AccountUtil
+import org.wikipedia.captcha.HCaptchaHelper
 import org.wikipedia.csrf.CsrfTokenClient
 import org.wikipedia.dataclient.ServiceFactory
 import org.wikipedia.dataclient.liftwing.DescriptionSuggestion
@@ -30,6 +30,7 @@ import org.wikipedia.util.L10nUtil
 import org.wikipedia.util.Resource
 import org.wikipedia.util.StringUtil
 import org.wikipedia.util.log.L
+import kotlin.time.Duration.Companion.milliseconds
 
 class DescriptionEditViewModel(savedStateHandle: SavedStateHandle) : ViewModel() {
 
@@ -54,6 +55,22 @@ class DescriptionEditViewModel(savedStateHandle: SavedStateHandle) : ViewModel()
 
     private val _waitForRevisionState = MutableStateFlow(Resource<Boolean>())
     val waitForRevisionState = _waitForRevisionState.asStateFlow()
+    private val _editCount = MutableStateFlow<Resource<Int>>(Resource.Loading())
+    val editCount = _editCount.asStateFlow()
+    var totalEditCount = 0
+    var hCaptchaPolicyMessage: String? = null
+
+    init {
+        viewModelScope.launch(CoroutineExceptionHandler { _, throwable ->
+            L.e(throwable)
+            _editCount.value = Resource.Error(throwable)
+        }) {
+            val userInfoResponse = ServiceFactory.get(pageTitle.wikiSite).localUserInfoWithMessages(messages = HCaptchaHelper.HCAPTCHA_POLICY_MESSAGE)
+            hCaptchaPolicyMessage = userInfoResponse.query?.allmessages?.find { message -> message.name == HCaptchaHelper.HCAPTCHA_POLICY_MESSAGE }?.content
+            totalEditCount = userInfoResponse.query?.userInfo?.editCount ?: 0
+            _editCount.value = Resource.Success(totalEditCount)
+        }
+    }
 
     fun loadPageSummary() {
         viewModelScope.launch(CoroutineExceptionHandler { _, throwable ->
@@ -63,7 +80,7 @@ class DescriptionEditViewModel(savedStateHandle: SavedStateHandle) : ViewModel()
             editingAllowed = false
             val summaryResponse = async { ServiceFactory.getRest(pageTitle.wikiSite).getPageSummary(pageTitle.prefixedText) }
             val infoResponse = async { ServiceFactory.get(pageTitle.wikiSite).getWikiTextForSectionWithInfo(pageTitle.prefixedText, 0) }
-
+            totalEditCount = infoResponse.await().query?.userInfo?.editCount ?: 0
             val editError = infoResponse.await().query?.firstPage()?.getErrorForAction("edit")
             var error: MwServiceError? = null
             if (editError.isNullOrEmpty()) {
@@ -82,14 +99,8 @@ class DescriptionEditViewModel(savedStateHandle: SavedStateHandle) : ViewModel()
             _requestSuggestionState.value = Resource.Error(throwable)
         }) {
             _requestSuggestionState.value = Resource.Loading()
-            val responseCall = async { ServiceFactory[pageTitle.wikiSite, LiftWingModelService.API_URL, LiftWingModelService::class.java]
-                .getDescriptionSuggestion(DescriptionSuggestion.Request(pageTitle.wikiSite.languageCode, pageTitle.prefixedText, 2)) }
-            val userInfoCall = async { ServiceFactory.get(WikipediaApp.instance.wikiSite)
-                .globalUserInfo(AccountUtil.userName) }
-
-            val response = responseCall.await()
-            val userTotalEdits = userInfoCall.await().query?.globalUserInfo?.editCount ?: 0
-
+            val response = ServiceFactory[pageTitle.wikiSite, LiftWingModelService.API_URL, LiftWingModelService::class.java]
+                .getDescriptionSuggestion(DescriptionSuggestion.Request(pageTitle.wikiSite.languageCode, pageTitle.prefixedText, 2))
             // Perform some post-processing on the predictions.
             // 1) Capitalize them, if we're dealing with enwiki.
             // 2) Remove duplicates.
@@ -97,15 +108,15 @@ class DescriptionEditViewModel(savedStateHandle: SavedStateHandle) : ViewModel()
                 response.prediction.map { StringUtil.capitalize(it)!! }
             } else response.prediction).distinct()
 
-            _requestSuggestionState.value = Resource.Success(Triple(response, userTotalEdits, list))
+            _requestSuggestionState.value = Resource.Success(Triple(response, totalEditCount, list))
         }
     }
 
     fun postDescription(currentDescription: String,
                         editComment: String?,
                         editTags: String?,
-                        captchaId: String?,
-                        captchaWord: String?) {
+                        captchaId: String? = null,
+                        captchaWord: String? = null) {
         clientJob?.cancel()
         clientJob = viewModelScope.launch(CoroutineExceptionHandler { _, throwable ->
             L.e(throwable)
@@ -127,7 +138,7 @@ class DescriptionEditViewModel(savedStateHandle: SavedStateHandle) : ViewModel()
                 // should be written directly to the article instead of Wikidata.
                 postDescriptionToArticle(csrfToken, currentDescription, editComment, editTags, captchaId, captchaWord)
             } else {
-                postDescriptionToWikidata(csrfToken, currentDescription, editComment, editTags)
+                postDescriptionToWikidata(csrfToken, currentDescription, editComment, editTags, captchaWord)
             }
 
             _postDescriptionState.value = Resource.Success(response)
@@ -144,7 +155,7 @@ class DescriptionEditViewModel(savedStateHandle: SavedStateHandle) : ViewModel()
             var retry = 0
             var revision = -1L
             while (revision < newRevision && retry < 10) {
-                delay(2000)
+                delay(2000.milliseconds)
                 val pageSummary = ServiceFactory.getRest(pageTitle.wikiSite).getPageSummary(pageTitle.prefixedText, cacheControl = OkHttpConnectionFactory.CACHE_CONTROL_FORCE_NETWORK.toString())
                 revision = pageSummary.revision
                 retry++
@@ -157,11 +168,12 @@ class DescriptionEditViewModel(savedStateHandle: SavedStateHandle) : ViewModel()
                                                  currentDescription: String,
                                                  editComment: String?,
                                                  editTags: String?,
-                                                 captchaId: String?,
-                                                 captchaWord: String?): Edit {
+                                                 captchaId: String? = null,
+                                                 captchaWord: String? = null): Edit {
         val wikiSectionInfoResponse = ServiceFactory.get(pageTitle.wikiSite)
             .getWikiTextForSectionWithInfo(pageTitle.prefixedText, 0)
         val errorForAction = wikiSectionInfoResponse.query?.firstPage()?.getErrorForAction("edit")
+        totalEditCount = wikiSectionInfoResponse.query?.userInfo?.editCount ?: 0
         if (!errorForAction.isNullOrEmpty()) {
             val error = errorForAction.first()
             throw MwException(error)
@@ -197,8 +209,10 @@ class DescriptionEditViewModel(savedStateHandle: SavedStateHandle) : ViewModel()
     private suspend fun postDescriptionToWikidata(csrfToken: String,
                                                   currentDescription: String,
                                                   editComment: String?,
-                                                  editTags: String?): EntityPostResponse {
+                                                  editTags: String?,
+                                                  captchaWord: String? = null): EntityPostResponse {
         val wikiSectionInfoResponse = ServiceFactory.get(pageTitle.wikiSite).getWikiTextForSectionWithInfo(pageTitle.prefixedText, 0)
+        totalEditCount = wikiSectionInfoResponse.query?.userInfo?.editCount ?: 0
         val errorForAction = wikiSectionInfoResponse.query?.firstPage()?.getErrorForAction("edit")
         if (!errorForAction.isNullOrEmpty()) {
             val error = errorForAction.first()
@@ -226,7 +240,8 @@ class DescriptionEditViewModel(savedStateHandle: SavedStateHandle) : ViewModel()
                 summary = editComment,
                 token = csrfToken,
                 user = AccountUtil.assertUser,
-                tags = editTags
+                tags = editTags,
+                captchaWord = captchaWord
             )
         } else {
             ServiceFactory.get(Constants.wikidataWikiSite).postDescriptionEdit(
@@ -238,7 +253,8 @@ class DescriptionEditViewModel(savedStateHandle: SavedStateHandle) : ViewModel()
                 summary = editComment,
                 token = csrfToken,
                 user = AccountUtil.assertUser,
-                tags = editTags
+                tags = editTags,
+                captchaWord = captchaWord
             )
         }
     }

@@ -9,20 +9,15 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.speech.RecognizerIntent
-import android.util.Pair
 import android.view.LayoutInflater
 import android.view.Menu
 import android.view.MenuInflater
 import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.core.view.MenuProvider
-import androidx.core.view.descendants
-import androidx.core.view.get
-import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -40,32 +35,34 @@ import org.wikipedia.activity.BaseActivity
 import org.wikipedia.activity.FragmentUtil.getCallback
 import org.wikipedia.activitytab.ActivityTabFragment
 import org.wikipedia.activitytab.ActivityTabOnboardingActivity
+import org.wikipedia.analytics.eventplatform.BreadCrumbLogEvent
 import org.wikipedia.analytics.eventplatform.ReadingListsAnalyticsHelper
-import org.wikipedia.analytics.eventplatform.WikiGamesEvent
 import org.wikipedia.auth.AccountUtil
 import org.wikipedia.commons.FilePageActivity
 import org.wikipedia.concurrency.FlowEventBus
 import org.wikipedia.databinding.FragmentMainBinding
 import org.wikipedia.dataclient.WikiSite
 import org.wikipedia.events.ImportReadingListsEvent
+import org.wikipedia.events.LoggedInEvent
 import org.wikipedia.events.LoggedOutEvent
 import org.wikipedia.events.LoggedOutInBackgroundEvent
-import org.wikipedia.events.NewRecommendedReadingListEvent
-import org.wikipedia.feed.FeedFragment
+import org.wikipedia.feed.HomeFragment
 import org.wikipedia.feed.image.FeaturedImage
-import org.wikipedia.feed.image.FeaturedImageCard
 import org.wikipedia.feed.news.NewsActivity
-import org.wikipedia.feed.news.NewsCard
-import org.wikipedia.feed.news.NewsItemView
+import org.wikipedia.feed.news.NewsItem
+import org.wikipedia.feed.readaloud.ReadAloudLeadSectionABTest
 import org.wikipedia.gallery.GalleryActivity
 import org.wikipedia.gallery.MediaDownloadReceiver
-import org.wikipedia.games.GamesHubActivity
 import org.wikipedia.history.HistoryEntry
 import org.wikipedia.history.HistoryFragment
 import org.wikipedia.login.LoginActivity
+import org.wikipedia.navtab.MainNavigation
+import org.wikipedia.navtab.MainNavigationState
+import org.wikipedia.navtab.MainNavigationType
 import org.wikipedia.navtab.MenuNavTabDialog
 import org.wikipedia.navtab.NavTab
 import org.wikipedia.navtab.NavTabFragmentPagerAdapter
+import org.wikipedia.navtab.NavTabTooltip
 import org.wikipedia.notifications.NotificationActivity
 import org.wikipedia.page.ExclusiveBottomSheetPresenter
 import org.wikipedia.page.PageActivity
@@ -73,8 +70,8 @@ import org.wikipedia.page.PageTitle
 import org.wikipedia.page.tabs.TabActivity
 import org.wikipedia.places.PlacesActivity
 import org.wikipedia.random.RandomActivity
-import org.wikipedia.readinglist.ReadingListBehaviorsUtil
 import org.wikipedia.readinglist.ReadingListsFragment
+import org.wikipedia.readinglist.SaveArticleSheetDialog
 import org.wikipedia.search.SearchActivity
 import org.wikipedia.search.SearchFragment
 import org.wikipedia.settings.Prefs
@@ -82,11 +79,11 @@ import org.wikipedia.settings.SettingsActivity
 import org.wikipedia.staticdata.MainPageNameData
 import org.wikipedia.staticdata.UserAliasData
 import org.wikipedia.staticdata.UserTalkAliasData
-import org.wikipedia.suggestededits.SuggestedEditsTasksActivity
 import org.wikipedia.suggestededits.SuggestedEditsTasksFragment
 import org.wikipedia.talk.TalkTopicsActivity
 import org.wikipedia.usercontrib.UserContribListActivity
-import org.wikipedia.util.DimenUtil
+import org.wikipedia.util.ClipboardUtil
+import org.wikipedia.util.DeviceUtil
 import org.wikipedia.util.FeedbackUtil
 import org.wikipedia.util.ShareUtil
 import org.wikipedia.util.TabUtil
@@ -94,13 +91,12 @@ import org.wikipedia.views.NotificationButtonView
 import org.wikipedia.views.TabCountsView
 import org.wikipedia.views.imageservice.ImageService
 import org.wikipedia.watchlist.WatchlistActivity
-import org.wikipedia.yearinreview.YearInReviewDialog
-import org.wikipedia.yearinreview.YearInReviewOnboardingActivity
-import org.wikipedia.yearinreview.YearInReviewViewModel
+import org.wikipedia.widgets.SearchWidgetInstallDialog
+import org.wikipedia.yearinreview.presentation.YearInReviewViewModel
 import java.io.File
 import java.util.concurrent.TimeUnit
 
-class MainFragment : Fragment(), BackPressedHandler, MenuProvider, FeedFragment.Callback, HistoryFragment.Callback, MenuNavTabDialog.Callback, ActivityTabFragment.Callback {
+class MainFragment : Fragment(), BackPressedHandler, MenuProvider, HistoryFragment.Callback, MenuNavTabDialog.Callback, ActivityTabFragment.Callback {
     interface Callback {
         fun onTabChanged(tab: NavTab)
         fun updateToolbarElevation(elevate: Boolean)
@@ -131,11 +127,20 @@ class MainFragment : Fragment(), BackPressedHandler, MenuProvider, FeedFragment.
 
     private val activityTabOnboardingLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         if (result.resultCode == Activity.RESULT_OK) {
-            onNavigateTo(NavTab.EDITS)
+            binding.root.post {
+                if (isAdded) {
+                    onNavigateTo(NavTab.EDITS)
+                }
+            }
         }
     }
 
+    private val shouldShowYearInReviewDot get() =
+        YearInReviewViewModel.canShowEntryPoint && Prefs.yearInReviewActivityTabDotSeenYear != YearInReviewViewModel.YIR_YEAR
+
     var navTabBackStack = mutableListOf<NavTab>()
+    val navigationState = MainNavigationState()
+
     val currentFragment get() = (binding.mainViewPager.adapter as NavTabFragmentPagerAdapter).getFragmentAt(binding.mainViewPager.currentItem)
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
@@ -147,16 +152,19 @@ class MainFragment : Fragment(), BackPressedHandler, MenuProvider, FeedFragment.
             repeatOnLifecycle(Lifecycle.State.CREATED) {
                 FlowEventBus.events.collectLatest { event ->
                     when (event) {
+                        is LoggedInEvent -> {
+                            refreshContents()
+                            FeedbackUtil.showMessage(this@MainFragment, R.string.login_success_toast)
+                        }
                         is LoggedOutEvent,
                         is LoggedOutInBackgroundEvent -> {
+                            requireActivity().invalidateOptionsMenu()
+                            (currentFragment as? HomeFragment)?.refreshNotification()
                             ExclusiveBottomSheetPresenter.dismiss(childFragmentManager)
                             refreshContents()
                         }
                         is ImportReadingListsEvent -> {
                             maybeShowImportReadingListsNewInstallDialog()
-                        }
-                        is NewRecommendedReadingListEvent -> {
-                            binding.mainNavTabLayout.setOverlayDot(NavTab.READING_LISTS, Prefs.isRecommendedReadingListEnabled && Prefs.isNewRecommendedReadingListGenerated)
                         }
                     }
                 }
@@ -166,38 +174,25 @@ class MainFragment : Fragment(), BackPressedHandler, MenuProvider, FeedFragment.
         binding.mainViewPager.isUserInputEnabled = false
         binding.mainViewPager.adapter = NavTabFragmentPagerAdapter(this)
         binding.mainViewPager.registerOnPageChangeCallback(pageChangeCallback)
-        binding.mainNavTabLayout.descendants.filterIsInstance<TextView>().forEach {
-            it.maxLines = 2
-        }
-        val shouldShowRedDotForRecommendedReadingList = (!Prefs.isRecommendedReadingListOnboardingShown) || (Prefs.isRecommendedReadingListEnabled && Prefs.isNewRecommendedReadingListGenerated)
-        binding.mainNavTabLayout.setOverlayDot(NavTab.READING_LISTS, shouldShowRedDotForRecommendedReadingList)
-        binding.mainNavTabLayout.setOnItemSelectedListener { item ->
-            navTabBackStack.clear()
-            if (item.order == NavTab.EDITS.code()) {
-                if (!Prefs.isActivityTabOnboardingShown) {
-                    activityTabOnboardingLauncher.launch(ActivityTabOnboardingActivity.newIntent(requireContext()))
-                    binding.mainNavTabLayout.setOverlayDot(NavTab.EDITS, false)
-                    return@setOnItemSelectedListener false
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                Prefs.observeKeys(
+                    R.string.preference_key_recommended_reading_list_onboarding_shown,
+                    R.string.preference_key_recommended_reading_list_enabled,
+                    R.string.preference_key_recommended_reading_list_new_list_generated
+                ).collect {
+                    navigationState.setDot(tab = NavTab.READING_LISTS, enabled = !Prefs.isRecommendedReadingListOnboardingShown || (Prefs.isRecommendedReadingListEnabled && Prefs.isNewRecommendedReadingListGenerated))
                 }
             }
-            if (item.order == NavTab.MORE.code()) {
-                ExclusiveBottomSheetPresenter.show(childFragmentManager, MenuNavTabDialog.newInstance())
-                return@setOnItemSelectedListener false
-            }
-            val fragment = currentFragment
-            if (item.order == NavTab.EXPLORE.code() && fragment is FeedFragment) {
-                fragment.scrollToTop()
-            }
-            if (fragment is HistoryFragment && item.order == NavTab.SEARCH.code()) {
-                openSearchActivity(InvokeSource.NAV_MENU, null, null)
-                return@setOnItemSelectedListener true
-            }
-            binding.mainViewPager.setCurrentItem(item.order, false)
-            requireActivity().invalidateOptionsMenu()
-            true
         }
 
-        binding.mainNavTabLayout.setOverlayDot(NavTab.EDITS, !Prefs.isActivityTabOnboardingShown)
+        binding.mainNavBar.setContent {
+            MainNavigation(type = MainNavigationType.BAR, state = navigationState, onTabClick = ::onNavTabClick)
+        }
+
+        maybeShowFeedNewModulesTooltip()
+        Prefs.incrementExploreFeedVisitCount()
 
         notificationButtonView = NotificationButtonView(requireActivity())
 
@@ -217,11 +212,7 @@ class MainFragment : Fragment(), BackPressedHandler, MenuProvider, FeedFragment.
         downloadReceiver.register(requireContext(), downloadReceiverCallback)
         // reset the last-page-viewed timer
         Prefs.pageLastShown = 0
-        YearInReviewDialog.maybeShowYearInReviewFeedbackDialog(requireActivity())
-        if (YearInReviewViewModel.getYearInReviewModel()?.isReadingListCreated == true) {
-            onNavigateTo(NavTab.READING_LISTS) // Navigate to reading lists only if Year in Review reading list is created
-            YearInReviewViewModel.updateYearInReviewModel { it.copy(isReadingListCreated = false) }
-        }
+        navigationState.setDot(NavTab.EDITS, !Prefs.isActivityTabOnboardingShown || shouldShowYearInReviewDot)
     }
 
     override fun onDestroyView() {
@@ -239,10 +230,6 @@ class MainFragment : Fragment(), BackPressedHandler, MenuProvider, FeedFragment.
         } else if (requestCode == Constants.ACTIVITY_REQUEST_GALLERY &&
                 resultCode == GalleryActivity.ACTIVITY_RESULT_PAGE_SELECTED && data != null) {
             startActivity(data)
-        } else if (requestCode == Constants.ACTIVITY_REQUEST_LOGIN &&
-                resultCode == LoginActivity.RESULT_LOGIN_SUCCESS) {
-            refreshContents()
-            FeedbackUtil.showMessage(this, R.string.login_success_toast)
         } else if (requestCode == Constants.ACTIVITY_REQUEST_BROWSE_TABS) {
             if (WikipediaApp.instance.tabCount == 0) {
                 // They browsed the tabs and cleared all of them, without wanting to open a new tab.
@@ -262,9 +249,6 @@ class MainFragment : Fragment(), BackPressedHandler, MenuProvider, FeedFragment.
                                 resultCode == SettingsActivity.ACTIVITY_RESULT_FEED_CONFIGURATION_CHANGED ||
                                 resultCode == SettingsActivity.ACTIVITY_RESULT_LOG_OUT))) {
             refreshContents()
-            if (resultCode == SettingsActivity.ACTIVITY_RESULT_FEED_CONFIGURATION_CHANGED) {
-                updateFeedHiddenCards()
-            }
             if (resultCode == SettingsActivity.ACTIVITY_RESULT_LOG_OUT) {
                 FeedbackUtil.showMessage(requireActivity(), R.string.toast_logout_complete)
             }
@@ -280,6 +264,12 @@ class MainFragment : Fragment(), BackPressedHandler, MenuProvider, FeedFragment.
     override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
         val fragment = currentFragment
         return when (menuItem.itemId) {
+            R.id.menu_filter_reading_lists_articles -> {
+                if (fragment is ReadingListsFragment) {
+                    fragment.showReadingListsFilterMenu()
+                }
+                true
+            }
             R.id.menu_search_lists -> {
                 if (fragment is ReadingListsFragment) {
                     fragment.startSearchActionMode()
@@ -297,10 +287,11 @@ class MainFragment : Fragment(), BackPressedHandler, MenuProvider, FeedFragment.
     }
 
     override fun onPrepareMenu(menu: Menu) {
-        requestUpdateToolbarElevation()
-
-        menu.findItem(R.id.menu_search_lists).isVisible = currentFragment is ReadingListsFragment
-        menu.findItem(R.id.menu_overflow_button).isVisible = currentFragment is ReadingListsFragment
+        val readingListsFragment = currentFragment as? ReadingListsFragment
+        menu.findItem(R.id.menu_filter_reading_lists_articles).isVisible =
+            readingListsFragment?.isAllArticlesSelected() == true
+        menu.findItem(R.id.menu_search_lists).isVisible = readingListsFragment != null
+        menu.findItem(R.id.menu_overflow_button).isVisible = readingListsFragment != null
 
         val tabsItem = menu.findItem(R.id.menu_tabs)
         if (WikipediaApp.instance.tabCount < 1 || currentFragment is SuggestedEditsTasksFragment) {
@@ -353,10 +344,8 @@ class MainFragment : Fragment(), BackPressedHandler, MenuProvider, FeedFragment.
             startActivity(PlacesActivity.newIntent(requireActivity()))
         } else if (intent.hasExtra(Constants.INTENT_EXTRA_DELETE_READING_LIST)) {
             onNavigateTo(NavTab.READING_LISTS)
-        } else if (intent.hasExtra(Constants.INTENT_EXTRA_GO_TO_MAIN_TAB) &&
-                !(binding.mainNavTabLayout.selectedItemId == NavTab.EXPLORE.code() &&
-                        intent.getIntExtra(Constants.INTENT_EXTRA_GO_TO_MAIN_TAB, NavTab.EXPLORE.code()) == NavTab.EXPLORE.code())) {
-            onNavigateTo(NavTab.of(intent.getIntExtra(Constants.INTENT_EXTRA_GO_TO_MAIN_TAB, NavTab.EXPLORE.code())))
+        } else if (intent.hasExtra(Constants.INTENT_EXTRA_GO_TO_MAIN_TAB)) {
+            onNavigateTo(NavTab.of(intent.getIntExtra(Constants.INTENT_EXTRA_GO_TO_MAIN_TAB, NavTab.HOME.code())))
         } else if (intent.hasExtra(Constants.INTENT_EXTRA_GO_TO_SE_TAB)) {
             onNavigateTo(NavTab.of(intent.getIntExtra(Constants.INTENT_EXTRA_GO_TO_SE_TAB, NavTab.EDITS.code())))
         } else if (intent.hasExtra(Constants.INTENT_EXTRA_PREVIEW_SAVED_READING_LISTS)) {
@@ -366,11 +355,7 @@ class MainFragment : Fragment(), BackPressedHandler, MenuProvider, FeedFragment.
         }
     }
 
-    override fun onFeedSearchRequested(view: View) {
-        openSearchActivity(InvokeSource.FEED_BAR, null, view)
-    }
-
-    override fun onFeedVoiceSearchRequested() {
+    fun onFeedVoiceSearchRequested() {
         val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
                 .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
         try {
@@ -380,7 +365,7 @@ class MainFragment : Fragment(), BackPressedHandler, MenuProvider, FeedFragment.
         }
     }
 
-    override fun onFeedSelectPage(entry: HistoryEntry, openInNewBackgroundTab: Boolean) {
+    fun onFeedSelectPage(entry: HistoryEntry, openInNewBackgroundTab: Boolean) {
         if (openInNewBackgroundTab) {
             TabUtil.openInNewBackgroundTab(entry)
             showTabCountsAnimation = true
@@ -390,49 +375,38 @@ class MainFragment : Fragment(), BackPressedHandler, MenuProvider, FeedFragment.
         }
     }
 
-    override fun onFeedSelectPageWithAnimation(entry: HistoryEntry, sharedElements: Array<Pair<View, String>>) {
-        val options = ActivityOptions.makeSceneTransitionAnimation(requireActivity(), *sharedElements)
-        val intent = PageActivity.newIntentForNewTab(requireContext(), entry, entry.title)
-        if (sharedElements.isNotEmpty()) {
-            intent.putExtra(Constants.INTENT_EXTRA_HAS_TRANSITION_ANIM, true)
-        }
-        startActivity(intent, if (DimenUtil.isLandscape(requireContext()) || sharedElements.isEmpty()) null else options.toBundle())
+    fun onFeedSavePage(entry: HistoryEntry) {
+        SaveArticleSheetDialog.show(childFragmentManager, entry.title)
     }
 
-    override fun onFeedAddPageToList(entry: HistoryEntry, addToDefault: Boolean) {
-        ReadingListBehaviorsUtil.addToDefaultList(requireActivity(), entry.title, addToDefault, InvokeSource.FEED)
+    fun onFeedSharePage(entry: HistoryEntry) {
+        ShareUtil.shareText(requireContext(), entry.title.displayText, entry.title.uri)
     }
 
-    override fun onFeedMovePageToList(sourceReadingListId: Long, entry: HistoryEntry) {
-        ReadingListBehaviorsUtil.moveToList(requireActivity(), sourceReadingListId, entry.title, InvokeSource.FEED)
+    fun onFeedCopyLink(entry: HistoryEntry) {
+        ClipboardUtil.setPlainText(requireContext(), text = entry.title.uri)
+        FeedbackUtil.showMessage(requireActivity(), R.string.address_copied)
     }
 
-    override fun onFeedNewsItemSelected(card: NewsCard, view: NewsItemView) {
-        val options = ActivityOptions.makeSceneTransitionAnimation(requireActivity(), view.imageView, getString(R.string.transition_news_item))
-        view.newsItem?.let {
-            startActivity(NewsActivity.newIntent(requireActivity(), it, card.wikiSite()), if (it.thumb() != null) options.toBundle() else null)
-        }
+    fun onFeedNewsItemSelected(newsItem: NewsItem, wikiSite: WikiSite) {
+        startActivity(NewsActivity.newIntent(requireActivity(), newsItem, wikiSite))
     }
 
-    override fun onFeedSeCardFooterClicked() {
-        startActivity(SuggestedEditsTasksActivity.newIntent(requireActivity()))
-    }
-
-    override fun onFeedShareImage(card: FeaturedImageCard) {
-        val thumbUrl = card.baseImage().thumbnailUrl
-        val fullSizeUrl = card.baseImage().original.source
+    fun onFeedShareImage(image: FeaturedImage, age: Int) {
+        val thumbUrl = image.thumbnailUrl
+        val fullSizeUrl = image.original.source
         ImageService.loadImage(requireContext(), thumbUrl, onSuccess = { bitmap ->
             if (!isAdded) {
                 return@loadImage
             }
             ShareUtil.shareImage(lifecycleScope, requireContext(), bitmap, File(thumbUrl).name,
-                ShareUtil.getFeaturedImageShareSubject(requireContext(), card.age()), fullSizeUrl)
+                ShareUtil.getFeaturedImageShareSubject(requireContext(), age), fullSizeUrl)
         })
     }
 
-    override fun onFeedDownloadImage(image: FeaturedImage) {
+    fun onFeedDownloadImage(image: FeaturedImage) {
         pendingDownloadImage = image
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU ||
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q ||
             ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) {
             download(image)
         } else {
@@ -440,27 +414,12 @@ class MainFragment : Fragment(), BackPressedHandler, MenuProvider, FeedFragment.
         }
     }
 
-    override fun onFeaturedImageSelected(card: FeaturedImageCard) {
-        startActivity(FilePageActivity.newIntent(requireActivity(), PageTitle(card.filename(), card.wikiSite())))
+    fun onFeaturedImageSelected(image: FeaturedImage) {
+        startActivity(FilePageActivity.newIntent(requireActivity(), image.toPageTitle()))
     }
 
-    override fun onLoginRequested() {
-        startActivityForResult(LoginActivity.newIntent(requireContext(), LoginActivity.SOURCE_NAV),
-                Constants.ACTIVITY_REQUEST_LOGIN)
-    }
-
-    override fun updateToolbarElevation(elevate: Boolean) {
-        callback()?.updateToolbarElevation(elevate)
-    }
-
-    override fun onWikiGamesCardFooterClicked() {
-        WikiGamesEvent.submit(action = "more_click", "game_feed")
-        startActivity(GamesHubActivity.newIntent(requireActivity()))
-    }
-
-    fun requestUpdateToolbarElevation() {
-        val fragment = currentFragment
-        updateToolbarElevation(fragment is FeedFragment && fragment.shouldElevateToolbar())
+    fun onLoginRequested() {
+        startActivity(LoginActivity.newIntent(requireContext(), LoginActivity.SOURCE_NAV))
     }
 
     override fun onLoadPage(entry: HistoryEntry) {
@@ -515,29 +474,20 @@ class MainFragment : Fragment(), BackPressedHandler, MenuProvider, FeedFragment.
         (requireActivity() as? BaseActivity)?.launchDonateDialog(campaignId = campaignId)
     }
 
-    override fun yearInReviewClick() {
-        startActivity(YearInReviewOnboardingActivity.newIntent(requireActivity()))
-    }
-
-    fun setBottomNavVisible(visible: Boolean) {
-        binding.mainNavTabBorder.isVisible = visible
-        binding.mainNavTabLayout.isVisible = visible
+    fun setNavigationVisible(visible: Boolean) {
+        navigationState.isVisible = visible
     }
 
     fun onGoOffline() {
         val fragment = currentFragment
-        if (fragment is FeedFragment) {
-            fragment.onGoOffline()
-        } else if (fragment is HistoryFragment) {
+        if (fragment is HistoryFragment) {
             fragment.refresh()
         }
     }
 
     fun onGoOnline() {
         val fragment = currentFragment
-        if (fragment is FeedFragment) {
-            fragment.onGoOnline()
-        } else if (fragment is HistoryFragment) {
+        if (fragment is HistoryFragment) {
             fragment.refresh()
         }
     }
@@ -576,17 +526,8 @@ class MainFragment : Fragment(), BackPressedHandler, MenuProvider, FeedFragment.
 
     private fun refreshContents() {
         when (val fragment = currentFragment) {
-            is FeedFragment -> fragment.refresh()
-            is ReadingListsFragment -> fragment.updateLists()
             is HistoryFragment -> fragment.refresh()
             is SuggestedEditsTasksFragment -> fragment.refreshContents()
-        }
-    }
-
-    private fun updateFeedHiddenCards() {
-        val fragment = currentFragment
-        if (fragment is FeedFragment) {
-            fragment.updateHiddenCards()
         }
     }
 
@@ -602,9 +543,33 @@ class MainFragment : Fragment(), BackPressedHandler, MenuProvider, FeedFragment.
         }
     }
 
+    private fun maybeShowSearchWidgetInstallPrompt() {
+        if (DeviceUtil.areWidgetsSupported && !Prefs.searchWidgetInstallPromptShown && !SearchWidgetInstallDialog.isWidgetInstalled()) {
+            ExclusiveBottomSheetPresenter.show(childFragmentManager, SearchWidgetInstallDialog())
+        }
+    }
+
+    private fun maybeShowFeedNewModulesTooltip() {
+        lifecycleScope.launch {
+            if (ReadAloudLeadSectionABTest().shouldShowToolTip()) {
+                Prefs.readAloudLeadSectionTooltipShown = true
+                binding.root.post {
+                    if (isAdded) {
+                        showNavTabTooltip(NavTab.HOME, getString(R.string.read_aloud_lead_section_tooltip_text), showDismissButton = true)
+                        // For the purposes of this experiment, explicitly clear today's cache of For You content,
+                        // so that the Audio content can be loaded when the user goes to For You.
+                        Prefs.homeForYouModulesToday = ""
+                    }
+                }
+            }
+        }
+    }
+
     private inner class PageChangeCallback : OnPageChangeCallback() {
         override fun onPageSelected(position: Int) {
-            callback()?.onTabChanged(NavTab.of(position))
+            val tab = NavTab.of(position)
+            navigationState.selectedTab = tab
+            callback()?.onTabChanged(tab)
         }
     }
 
@@ -618,9 +583,42 @@ class MainFragment : Fragment(), BackPressedHandler, MenuProvider, FeedFragment.
         return getCallback(this, Callback::class.java)
     }
 
+    fun onNavTabClick(tab: NavTab) {
+        navTabBackStack.clear()
+        if (tab == NavTab.EDITS) {
+            navigationState.setDot(NavTab.EDITS, false)
+            if (YearInReviewViewModel.canShowEntryPoint) {
+                Prefs.yearInReviewActivityTabDotSeenYear = YearInReviewViewModel.YIR_YEAR
+            }
+            if (!Prefs.isActivityTabOnboardingShown) {
+                activityTabOnboardingLauncher.launch(ActivityTabOnboardingActivity.newIntent(requireContext()))
+                return
+            }
+        }
+        if (tab == NavTab.MORE) {
+            ExclusiveBottomSheetPresenter.show(childFragmentManager, MenuNavTabDialog.newInstance())
+            return
+        }
+        if (currentFragment is HistoryFragment && tab == NavTab.SEARCH) {
+            openSearchActivity(InvokeSource.NAV_MENU, null, null)
+            return
+        }
+        navigationState.selectedTab = tab
+        binding.mainViewPager.setCurrentItem(tab.code(), false)
+        requireActivity().invalidateOptionsMenu()
+        if (tab == NavTab.SEARCH) {
+            maybeShowSearchWidgetInstallPrompt()
+        }
+    }
+
+    fun showNavTabTooltip(tab: NavTab, text: String, showDismissButton: Boolean = false) {
+        navigationState.tooltip = NavTabTooltip(tab, text, showDismissButton)
+        BreadCrumbLogEvent.logTooltipShown(requireActivity(), "nav_tab_${tab.name.lowercase()}")
+    }
+
     override fun onNavigateTo(navTab: NavTab) {
-        val lastNavTab = NavTab.entries.find { binding.mainNavTabLayout.selectedItemId == binding.mainNavTabLayout.menu[it.code()].itemId }
-        binding.mainNavTabLayout.selectedItemId = binding.mainNavTabLayout.menu[navTab.code()].itemId
+        val lastNavTab = navigationState.selectedTab
+        onNavTabClick(navTab)
         if (lastNavTab == NavTab.EDITS && navTab != NavTab.EDITS) {
             navTabBackStack.add(NavTab.EDITS)
         }

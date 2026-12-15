@@ -26,6 +26,7 @@ import org.wikipedia.analytics.eventplatform.MachineGeneratedArticleDescriptions
 import org.wikipedia.auth.AccountUtil
 import org.wikipedia.captcha.CaptchaHandler
 import org.wikipedia.captcha.CaptchaResult
+import org.wikipedia.captcha.HCaptchaHelper
 import org.wikipedia.databinding.FragmentDescriptionEditBinding
 import org.wikipedia.dataclient.Service
 import org.wikipedia.dataclient.WikiSite
@@ -59,6 +60,7 @@ class DescriptionEditFragment : Fragment() {
     val binding get() = _binding!!
 
     private lateinit var captchaHandler: CaptchaHandler
+    private lateinit var hCaptchaHelper: HCaptchaHelper
 
     private val analyticsHelper = MachineGeneratedArticleDescriptionsAnalyticsHelper()
 
@@ -107,7 +109,6 @@ class DescriptionEditFragment : Fragment() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        EditAttemptStepEvent.logInit(viewModel.pageTitle, EditAttemptStepEvent.INTERFACE_OTHER)
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
@@ -121,13 +122,39 @@ class DescriptionEditFragment : Fragment() {
         }
         captchaHandler = CaptchaHandler(requireActivity() as AppCompatActivity, viewModel.pageTitle.wikiSite, binding.fragmentDescriptionEditView.getCaptchaContainer().root,
             binding.fragmentDescriptionEditView.getDescriptionEditTextView(), "", null)
+        hCaptchaHelper = HCaptchaHelper(requireActivity(), object : HCaptchaHelper.Callback {
+            override fun onShow() { }
+
+            override fun onSuccess(token: String) {
+                postDescription(hCaptchaToken = token)
+            }
+
+            override fun onError(e: Exception, code: Int) {
+                binding.fragmentDescriptionEditView.setSaveState(false)
+                FeedbackUtil.showMessage(this@DescriptionEditFragment, e.message.orEmpty())
+            }
+        })
         return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
         viewLifecycleOwner.lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.CREATED) {
+                launch {
+                    viewModel.editCount.collect {
+                        if (it is Resource.Loading) return@collect // send only if the API request is success or failed
+                        EditAttemptStepEvent.logInit(
+                            pageTitle = viewModel.pageTitle,
+                            editorInterface = EditAttemptStepEvent.INTERFACE_OTHER,
+                            editCount = if (it is Resource.Success) it.data else 0
+                        )
+                        if (it is Resource.Success) {
+                            binding.fragmentDescriptionEditView.updateCaptchaDisclaimer(viewModel.hCaptchaPolicyMessage)
+                        }
+                    }
+                }
                 launch {
                     viewModel.loadPageSummaryState.collect {
                         when (it) {
@@ -187,12 +214,20 @@ class DescriptionEditFragment : Fragment() {
                                             editSucceeded -> {
                                                 AnonymousNotificationHelper.onEditSubmitted()
                                                 viewModel.waitForRevisionUpdate(newRevId)
-                                                EditAttemptStepEvent.logSaveSuccess(viewModel.pageTitle, EditAttemptStepEvent.INTERFACE_OTHER)
+                                                EditAttemptStepEvent.logSaveSuccess(
+                                                    pageTitle = viewModel.pageTitle,
+                                                    revisionId = newRevId,
+                                                    editorInterface = EditAttemptStepEvent.INTERFACE_OTHER,
+                                                    editCount = (viewModel.totalEditCount + 1)
+                                                )
                                                 analyticsHelper.logSuccess(requireContext(), viewModel.pageTitle, newRevId)
                                                 ImageRecommendationsEvent.logEditSuccess(viewModel.action, viewModel.pageTitle.wikiSite.languageCode, newRevId)
                                             }
+                                            hasHCaptchaResponse -> {
+                                                showHCaptcha(hCaptchaKey)
+                                            }
                                             hasEditErrorCode -> {
-                                                editFailed(MwException(MwServiceError(code, spamblacklist)), false)
+                                                editFailed(MwException(MwServiceError(code, info)), false)
                                             }
                                             hasCaptchaResponse -> {
                                                 binding.fragmentDescriptionEditView.showProgressBar(false)
@@ -200,7 +235,7 @@ class DescriptionEditFragment : Fragment() {
                                                 captchaHandler.handleCaptcha(null, CaptchaResult(captchaId))
                                             }
                                             hasSpamBlacklistResponse -> {
-                                                editFailed(MwException(MwServiceError(code, info)), false)
+                                                editFailed(MwException(MwServiceError(code, spamblacklist)), false)
                                             }
                                             else -> {
                                                 editFailed(IOException("Received unrecognized edit response"), true)
@@ -215,9 +250,14 @@ class DescriptionEditFragment : Fragment() {
                                         if (success > 0) {
                                             val revId = entity?.lastRevId ?: 0
                                             requireView().postDelayed(successRunnable, TimeUnit.SECONDS.toMillis(4))
+                                            EditAttemptStepEvent.logSaveSuccess(
+                                                pageTitle = viewModel.pageTitle,
+                                                revisionId = revId,
+                                                editorInterface = EditAttemptStepEvent.INTERFACE_OTHER,
+                                                editCount = (viewModel.totalEditCount + 1)
+                                            )
                                             analyticsHelper.logSuccess(requireContext(), viewModel.pageTitle, revId)
                                             ImageRecommendationsEvent.logEditSuccess(viewModel.action, viewModel.pageTitle.wikiSite.languageCode, revId)
-                                            EditAttemptStepEvent.logSaveSuccess(viewModel.pageTitle, EditAttemptStepEvent.INTERFACE_OTHER)
                                         } else {
                                             editFailed(RuntimeException("Received unrecognized description edit response"), true)
                                         }
@@ -225,20 +265,18 @@ class DescriptionEditFragment : Fragment() {
                                 }
                             }
                             is Resource.Error -> {
-                                if (viewModel.shouldWriteToLocalWiki() || it.throwable !is MwException) {
-                                    editFailed(it.throwable, true)
+                                // Wikibase reports a required captcha as an API error, rather than in the edit result.
+                                val throwable = it.throwable
+                                if (throwable is MwException && throwable.error.hasHCaptchaResponse) {
+                                    showHCaptcha(throwable.error.hCaptchaKey)
+                                } else if (viewModel.shouldWriteToLocalWiki() || throwable !is MwException) {
+                                    editFailed(throwable, true)
                                 } else {
-                                    val error = it.throwable.error
+                                    val error = throwable.error
                                     if (error.badLoginState() || error.badToken()) {
-                                        viewModel.postDescription(
-                                            currentDescription = binding.fragmentDescriptionEditView.description.orEmpty(),
-                                            editComment = getEditComment(),
-                                            editTags = getEditTags(),
-                                            captchaId = if (captchaHandler.isActive) captchaHandler.captchaId() else null,
-                                            captchaWord = if (captchaHandler.isActive) captchaHandler.captchaWord() else null
-                                        )
+                                        postDescription()
                                     } else {
-                                        editFailed(it.throwable, true)
+                                        editFailed(throwable, true)
                                     }
                                 }
                             }
@@ -265,6 +303,7 @@ class DescriptionEditFragment : Fragment() {
     }
 
     override fun onDestroyView() {
+        hCaptchaHelper.cleanup()
         captchaHandler.dispose()
         binding.fragmentDescriptionEditView.callback = null
         _binding = null
@@ -326,14 +365,12 @@ class DescriptionEditFragment : Fragment() {
                 binding.fragmentDescriptionEditView.loadReviewContent(true)
             } else {
                 analyticsHelper.logAttempt(requireContext(), viewModel.pageTitle)
-                EditAttemptStepEvent.logSaveAttempt(viewModel.pageTitle, EditAttemptStepEvent.INTERFACE_OTHER)
-                viewModel.postDescription(
-                    currentDescription = binding.fragmentDescriptionEditView.description.orEmpty(),
-                    editComment = getEditComment(),
-                    editTags = getEditTags(),
-                    captchaId = if (captchaHandler.isActive) captchaHandler.captchaId() else null,
-                    captchaWord = if (captchaHandler.isActive) captchaHandler.captchaWord() else null
+                EditAttemptStepEvent.logSaveAttempt(
+                    pageTitle = viewModel.pageTitle,
+                    editorInterface = EditAttemptStepEvent.INTERFACE_OTHER,
+                    editCount = viewModel.totalEditCount
                 )
+                postDescription()
             }
         }
 
@@ -364,6 +401,22 @@ class DescriptionEditFragment : Fragment() {
         override fun getAnalyticsHelper(): MachineGeneratedArticleDescriptionsAnalyticsHelper {
             return analyticsHelper
         }
+    }
+
+    private fun postDescription(hCaptchaToken: String? = null) {
+        viewModel.postDescription(
+            currentDescription = binding.fragmentDescriptionEditView.description.orEmpty(),
+            editComment = getEditComment(),
+            editTags = getEditTags(),
+            captchaId = if (hCaptchaToken == null && captchaHandler.isActive) captchaHandler.captchaId() else null,
+            captchaWord = hCaptchaToken ?: if (captchaHandler.isActive) captchaHandler.captchaWord() else null
+        )
+    }
+
+    private fun showHCaptcha(siteKey: String) {
+        binding.fragmentDescriptionEditView.setSaveState(true)
+        hCaptchaHelper.cleanup()
+        hCaptchaHelper.show(siteKey)
     }
 
     private fun getEditComment(): String? {
@@ -416,7 +469,11 @@ class DescriptionEditFragment : Fragment() {
         FeedbackUtil.showError(requireActivity(), caught, wikiSite)
         L.e(caught)
         if (logError) {
-            EditAttemptStepEvent.logSaveFailure(viewModel.pageTitle, EditAttemptStepEvent.INTERFACE_OTHER)
+            EditAttemptStepEvent.logSaveFailure(
+                pageTitle = viewModel.pageTitle,
+                editorInterface = EditAttemptStepEvent.INTERFACE_OTHER,
+                editCount = viewModel.totalEditCount
+            )
         }
     }
 

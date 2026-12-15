@@ -13,7 +13,13 @@ data class SearchResult(val pageTitle: PageTitle,
                         val type: SearchResultType,
                         val coordinates: List<MwQueryPage.Coordinates>? = null,
                         val snippet: String? = null,
-                        val indexInApiCall: Int = 0) {
+                        val indexInApiCall: Int = 0,
+                        val sectionTitle: String? = null,
+                        val editCounts: Int? = null,
+                        val referenceCounts: Int? = null,
+                        val lastUpdated: String? = null,
+                        val pageId: Int = 0,
+                        val leadText: String? = null) {
 
     @Serializable
     enum class SearchResultType {
@@ -25,7 +31,11 @@ data class SearchResult(val pageTitle: PageTitle,
         wiki: WikiSite,
         coordinates: List<MwQueryPage.Coordinates>? = null,
         type: SearchResultType = SearchResultType.PREFIX,
-        indexInApiCall: Int = 0
+        indexInApiCall: Int = 0,
+        sectionTitle: String? = null,
+        editCounts: Int? = null,
+        referenceCounts: Int? = null,
+        lastUpdated: String? = null
     ) : this(
         pageTitle = PageTitle(
             text = page.title,
@@ -38,7 +48,13 @@ data class SearchResult(val pageTitle: PageTitle,
         type = type,
         coordinates = coordinates,
         snippet = page.snippet,
-        indexInApiCall = indexInApiCall
+        indexInApiCall = indexInApiCall,
+        sectionTitle = page.sectionTitle,
+        editCounts = editCounts,
+        referenceCounts = referenceCounts,
+        lastUpdated = lastUpdated,
+        pageId = page.pageId,
+        leadText = page.extract
     )
 
     constructor(pageTitle: PageTitle, searchResultType: SearchResultType = SearchResultType.PREFIX, snippet: String? = null, indexInApiCall: Int = 0) :

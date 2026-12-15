@@ -55,6 +55,7 @@ class ArticleEditDetailsViewModel(savedStateHandle: SavedStateHandle) : ViewMode
     var hasRollbackRights = false
     var isWatched = false
     var ns = 0
+    var editCount = 0
 
     val diffSize get() = if (revisionFrom != null) revisionTo!!.size - revisionFrom!!.size else revisionTo!!.size
 
@@ -84,6 +85,7 @@ class ArticleEditDetailsViewModel(savedStateHandle: SavedStateHandle) : ViewMode
                 isWatched = page.watched
                 watchedStatus.postValue(Resource.Success(page))
                 hasRollbackRights = query.userInfo?.rights?.contains("rollback") == true
+                editCount = query.userInfo?.editCount ?: 0
                 rollbackRights.postValue(Resource.Success(hasRollbackRights))
             }
             if (revisionIdFrom >= 0) {
@@ -127,6 +129,7 @@ class ArticleEditDetailsViewModel(savedStateHandle: SavedStateHandle) : ViewMode
 
             watchedStatus.postValue(Resource.Success(page))
             hasRollbackRights = response.query?.userInfo?.rights?.contains("rollback") == true
+            editCount = response.query?.userInfo?.editCount ?: 0
             rollbackRights.postValue(Resource.Success(hasRollbackRights))
 
             revisionTo = revisions[0]
@@ -203,7 +206,7 @@ class ArticleEditDetailsViewModel(savedStateHandle: SavedStateHandle) : ViewMode
         }
     }
 
-    fun undoEdit(title: PageTitle, user: String, comment: String, revisionId: Long, revisionIdAfter: Long) {
+    fun undoEdit(title: PageTitle, user: String, comment: String, revisionId: Long, revisionIdAfter: Long, captchaWord: String? = null) {
         viewModelScope.launch(CoroutineExceptionHandler { _, throwable ->
             undoEditResponse.postValue(Resource.Error(throwable))
         }) {
@@ -212,7 +215,8 @@ class ArticleEditDetailsViewModel(savedStateHandle: SavedStateHandle) : ViewMode
             val summary = if (undoMessage != null) "$undoMessage $comment" else comment
             val token = ServiceFactory.get(title.wikiSite).getToken().query!!.csrfToken()!!
             val undoResponse = ServiceFactory.get(title.wikiSite).postUndoEdit(title.prefixedText, summary,
-                    null, token, revisionId, if (revisionIdAfter > 0) revisionIdAfter else null, tags = getEditTags(EditTags.APP_UNDO))
+                    null, token, revisionId, if (revisionIdAfter > 0) revisionIdAfter else null,
+                tags = getEditTags(EditTags.APP_UNDO), captchaWord = captchaWord)
             undoEditResponse.postValue(Resource.Success(undoResponse))
         }
     }

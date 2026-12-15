@@ -52,12 +52,13 @@ interface Service {
                              @Query("gpsoffset") gpsOffset: Int?): MwQueryResponse
 
     @GET(
-        MW_API_PREFIX + "action=query&redirects=&converttitles=&prop=description|pageimages|coordinates|info&piprop=thumbnail" +
+        MW_API_PREFIX + "action=query&redirects=&converttitles=&piprop=thumbnail" +
                 "&pilicense=any&generator=prefixsearch&gpsnamespace=0&inprop=varianttitles|displaytitle&pithumbsize=" + PREFERRED_THUMB_SIZE
     )
     suspend fun prefixSearchResponse(@Query("gpssearch") searchTerm: String?,
                              @Query("gpslimit") maxResults: Int,
-                             @Query("gpsoffset") gpsOffset: Int?): Response<MwQueryResponse>
+                             @Query("gpsoffset") gpsOffset: Int?,
+                             @Query("prop", encoded = true) prop: String = PREFIX_SEARCH_PROPS): Response<MwQueryResponse>
 
     @GET(
         MW_API_PREFIX + "action=query&converttitles=" +
@@ -75,7 +76,7 @@ interface Service {
 
     @GET(
         MW_API_PREFIX + "action=query&converttitles=" +
-                "&prop=description|pageimages|pageprops|coordinates|info&ppprop=mainpage|disambiguation" +
+                "&ppprop=mainpage|disambiguation" +
                 "&generator=search&gsrnamespace=0&gsrwhat=text" +
                 "&inprop=varianttitles|displaytitle" +
                 "&gsrinfo=&gsrprop=redirecttitle|snippet|sectiontitle&piprop=thumbnail&pilicense=any&pithumbsize=" +
@@ -85,7 +86,8 @@ interface Service {
         @Query("gsrsearch") searchTerm: String?,
         @Query("gsrlimit") gsrLimit: Int,
         @Query("gsroffset") gsrOffset: Int?,
-        @Query("cirrusSemanticSearch") isSemantic: Boolean? = null
+        @Query("cirrusSemanticSearch") semanticSearchType: String? = null,
+        @Query("prop", encoded = true) prop: String = FULL_TEXT_SEARCH_PROPS
     ): Response<MwQueryResponse>
 
     @GET(MW_API_PREFIX + "action=query&list=allusers&auwitheditsonly=1")
@@ -119,14 +121,16 @@ interface Service {
 
     @GET(
         MW_API_PREFIX + "action=query&generator=search&gsrnamespace=0&gsrqiprofile=classic_noboostlinks" +
-                "&origin=*&piprop=thumbnail&pilicense=any&prop=pageimages|description|info|pageprops" +
-                "&inprop=varianttitles&smaxage=86400&maxage=86400&pithumbsize=" + PREFERRED_THUMB_SIZE
+                "&origin=*&piprop=thumbnail&pilicense=any&prop=pageimages|description|info|pageprops|extracts&exchars=500&exintro=1&explaintext=1" +
+                "&inprop=varianttitles&pithumbsize=" + PREFERRED_THUMB_SIZE
     )
     suspend fun searchMoreLike(
         @Query("gsrsearch") searchTerm: String?,
         @Query("gsrlimit") gsrLimit: Int,
         @Query("pilimit") piLimit: Int,
         @Query("gsroffset") gsrOffset: Int? = null,
+        @Query("smaxage") sMaxAge: Int = 86400,
+        @Query("maxage") maxAge: Int = 86400
     ): MwQueryResponse
 
     // ------- Miscellaneous -------
@@ -143,11 +147,17 @@ interface Service {
     @GET(MW_API_PREFIX + "action=query&prop=info|description|pageimages&pilicense=any&inprop=varianttitles|displaytitle&redirects=1&pithumbsize=" + PREFERRED_THUMB_SIZE)
     suspend fun getInfoByPageIdsOrTitles(@Query("pageids") pageIds: String? = null, @Query("titles") titles: String? = null): MwQueryResponse
 
-    @GET(MW_API_PREFIX + "action=query&meta=globaluserinfo&guiprop=editcount&prop=info|description|pageimages&pilicense=any&inprop=varianttitles|displaytitle&redirects=1&pithumbsize=" + PREFERRED_THUMB_SIZE)
+    @GET(MW_API_PREFIX + "action=query&prop=info|description|pageimages|extracts&exchars=500&exintro=1&explaintext=1&pilicense=any&inprop=varianttitles|displaytitle&redirects=1&pithumbsize=" + PREFERRED_THUMB_SIZE)
+    suspend fun getInfoWithExtractsByPageTitles(@Query("titles") titles: String? = null): MwQueryResponse
+
+    @GET(MW_API_PREFIX + "action=query&meta=globaluserinfo&guiprop=editcount&prop=info|description|pageimages&pilicense=any&inprop=varianttitles|displaytitle&redirects=1&assert=user&pithumbsize=" + PREFERRED_THUMB_SIZE)
     suspend fun getInfoByTitlesWithGlobalUserInfo(@Query("titles") titles: String? = null): MwQueryResponse
 
-    @GET(MW_API_PREFIX + "action=query&meta=siteinfo&siprop=general|autocreatetempuser")
+    @GET(MW_API_PREFIX + "action=query&meta=siteinfo|userinfo&uiprop=editcount&siprop=general|autocreatetempuser")
     suspend fun getPageIds(@Query("titles") titles: String): MwQueryResponse
+
+    @GET(MW_API_PREFIX + "action=query&meta=siteinfo|userinfo|allmessages&uiprop=editcount&siprop=general|autocreatetempuser")
+    suspend fun getPageIdsWithMessage(@Query("titles") titles: String, @Query("ammessages") messages: String): MwQueryResponse
 
     @GET(MW_API_PREFIX + "action=query&prop=imageinfo&iiprop=timestamp|user|url|mime|metadata|extmetadata&iiurlwidth=" + PREFERRED_THUMB_SIZE)
     suspend fun getImageInfo(
@@ -214,11 +224,19 @@ interface Service {
         @Query("gcmcontinue") continueStr: String?
     ): MwQueryResponse
 
+    @Headers("Cache-Control: no-cache")
     @GET(MW_API_PREFIX + "action=query&generator=random&redirects=1&grnnamespace=0&prop=pageprops|description|info&inprop=protection")
     suspend fun getRandomPages(
         @Query("grnlimit") count: Int = 50,
     ): MwQueryResponse
 
+    @Headers("Cache-Control: no-cache")
+    @GET(MW_API_PREFIX + "action=query&generator=random&grnfilterredir=nonredirects&grnnamespace=0&prop=pageprops|pageimages|description|info|extracts&exchars=500&exintro=1&explaintext=1&piprop=thumbnail&pilicense=any&inprop=varianttitles|displaytitle&pithumbsize=" + PREFERRED_THUMB_SIZE)
+    suspend fun getRandomPagesWithExtract(
+        @Query("grnlimit") count: Int = 10,
+    ): MwQueryResponse
+
+    @Headers("Cache-Control: no-cache")
     @GET(MW_API_PREFIX + "action=query&generator=random&redirects=1&grnnamespace=6&prop=info|description|imageinfo|revisions|globalusage&inprop=protection&gunamespace=0&rvprop=ids|timestamp|flags|comment|user|content&rvslots=mediainfo&iiprop=timestamp|user|url|mime|extmetadata&iilocalonly=1&iiurlwidth=" + PREFERRED_THUMB_SIZE)
     suspend fun getRandomImages(
         @Query("grnlimit") count: Int = 10,
@@ -266,6 +284,14 @@ interface Service {
 
     @GET(MW_API_PREFIX + "action=query&generator=geosearch&prop=coordinates|description|pageimages|info&inprop=varianttitles|displaytitle&pilicense=any")
     suspend fun getGeoSearch(
+        @Query("ggscoord", encoded = true) coordinates: String,
+        @Query("ggsradius") radius: Int,
+        @Query("ggslimit") ggsLimit: Int,
+        @Query("colimit") coLimit: Int,
+    ): MwQueryResponse
+
+    @GET(MW_API_PREFIX + "action=query&generator=geosearch&prop=coordinates|description|pageimages|info|extracts&exchars=500&exintro=1&explaintext=1&inprop=varianttitles|displaytitle&pilicense=any")
+    suspend fun getGeoSearchWithExtracts(
         @Query("ggscoord", encoded = true) coordinates: String,
         @Query("ggsradius") radius: Int,
         @Query("ggslimit") ggsLimit: Int,
@@ -349,10 +375,13 @@ interface Service {
     @GET(MW_API_PREFIX + "action=query&meta=authmanagerinfo&amirequestsfor=login")
     suspend fun getAuthManagerForLogin(): MwQueryResponse
 
-    @GET(MW_API_PREFIX + "action=query&meta=userinfo&uiprop=groups|blockinfo|editcount|latestcontrib|hasmsg|options")
+    @GET(MW_API_PREFIX + "action=query&meta=userinfo&uiprop=groups|blockinfo|editcount|latestcontrib|hasmsg|options&assert=user")
     suspend fun getUserInfo(): MwQueryResponse
 
-    @GET(MW_API_PREFIX + "action=query&meta=userinfo|globaluserinfo&guiprop=editcount&uiprop=groups|blockinfo|editcount|latestcontrib|hasmsg|options")
+    @GET(MW_API_PREFIX + "action=query&meta=userinfo|allmessages&uiprop=groups|blockinfo|editcount|latestcontrib|hasmsg|options&assert=user")
+    suspend fun localUserInfoWithMessages(@Query("ammessages") messages: String): MwQueryResponse
+
+    @GET(MW_API_PREFIX + "action=query&meta=userinfo|globaluserinfo&guiprop=editcount&uiprop=groups|blockinfo|editcount|latestcontrib|hasmsg|options&assert=user")
     suspend fun getLocalAndGlobalUserInfo(): MwQueryResponse
 
     @GET(MW_API_PREFIX + "action=query&list=users&usprop=editcount|groups|registration|rights")
@@ -408,10 +437,17 @@ interface Service {
 
     // ------- Editing -------
 
-    @GET(MW_API_PREFIX + "action=query&prop=revisions|info&meta=siteinfo&siprop=general|autocreatetempuser&rvslots=main&rvprop=content|timestamp|ids&rvlimit=1&converttitles=&intestactions=edit&intestactionsdetail=full&inprop=editintro")
+    @GET(MW_API_PREFIX + "action=query&prop=revisions|info&meta=siteinfo|userinfo&uiprop=editcount|rights&siprop=general|autocreatetempuser&rvslots=main&rvprop=content|timestamp|ids&rvlimit=1&converttitles=&intestactions=edit&intestactionsdetail=full&inprop=editintro")
     suspend fun getWikiTextForSectionWithInfo(
         @Query("titles") title: String,
         @Query("rvsection") section: Int?
+    ): MwQueryResponse
+
+    @GET(MW_API_PREFIX + "action=query&prop=revisions|info&meta=siteinfo|userinfo|allmessages&uiprop=editcount|rights&siprop=general|autocreatetempuser&rvslots=main&rvprop=content|timestamp|ids&rvlimit=1&converttitles=&intestactions=edit&intestactionsdetail=full&inprop=editintro")
+    suspend fun getWikiTextForSectionWithInfoAndMessages(
+        @Query("titles") title: String,
+        @Query("rvsection") section: Int?,
+        @Query("ammessages") messages: String
     ): MwQueryResponse
 
     @FormUrlEncoded
@@ -423,7 +459,8 @@ interface Service {
             @Field("token") token: String,
             @Field("undo") undoRevId: Long,
             @Field("undoafter") undoRevAfter: Long? = null,
-            @Field("matags") tags: String? = null
+            @Field("matags") tags: String? = null,
+            @Field("captchaword") captchaWord: String? = null
     ): Edit
 
     @FormUrlEncoded
@@ -519,7 +556,7 @@ interface Service {
         @Query("uselang") resultLang: String
     ): Search
 
-    @GET(MW_API_PREFIX + "action=query&prop=entityterms")
+    @GET(MW_API_PREFIX + "action=query&prop=entityterms&meta=userinfo&uiprop=editcount")
     suspend fun getWikidataEntityTerms(
         @Query("titles") titles: String,
         @Query("wbetlanguage") lang: String
@@ -554,7 +591,8 @@ interface Service {
         @Field("summary") summary: String?,
         @Field("token") token: String,
         @Field("assert") user: String?,
-        @Field("matags") tags: String? = null
+        @Field("matags") tags: String? = null,
+        @Field("captchaword") captchaWord: String? = null
     ): EntityPostResponse
 
     @POST(MW_API_PREFIX + "action=wbsetlabel&errorlang=uselang")
@@ -568,7 +606,8 @@ interface Service {
         @Field("summary") summary: String?,
         @Field("token") token: String,
         @Field("assert") user: String?,
-        @Field("matags") tags: String? = null
+        @Field("matags") tags: String? = null,
+        @Field("captchaword") captchaWord: String? = null
     ): EntityPostResponse
 
     @POST(MW_API_PREFIX + "action=wbeditentity&errorlang=uselang")
@@ -578,7 +617,8 @@ interface Service {
         @Field("token") token: String,
         @Field("data") data: String?,
         @Field("summary") summary: String?,
-        @Field("matags") tags: String?
+        @Field("matags") tags: String?,
+        @Field("captchaword") captchaWord: String? = null
     ): EntityPostResponse
 
     // ------- Watchlist -------
@@ -592,14 +632,14 @@ interface Service {
     suspend fun getWatchedStatusWithUserOptions(@Query("titles") titles: String): MwQueryResponse
 
     @Headers("Cache-Control: no-cache")
-    @GET(MW_API_PREFIX + "action=query&prop=info&converttitles=&redirects=&inprop=watched&meta=userinfo&uiprop=rights")
+    @GET(MW_API_PREFIX + "action=query&prop=info&converttitles=&redirects=&inprop=watched&meta=userinfo&uiprop=rights|editcount")
     suspend fun getWatchedStatusWithRights(@Query("titles") titles: String): MwQueryResponse
 
     @Headers("Cache-Control: no-cache")
-    @GET(MW_API_PREFIX + "action=query&prop=info|categories&converttitles=&redirects=&inprop=watched&clshow=!hidden&cllimit=100")
+    @GET(MW_API_PREFIX + "action=query&meta=userinfo&uiprop=editcount&prop=info|categories&converttitles=&redirects=&inprop=watched&clshow=!hidden&cllimit=100")
     suspend fun getWatchedStatusWithCategories(@Query("titles") titles: String): MwQueryResponse
 
-    @GET(MW_API_PREFIX + "action=query&list=watchlist&wllimit=500&wlprop=ids|title|flags|comment|parsedcomment|timestamp|sizes|user|loginfo")
+    @GET(MW_API_PREFIX + "action=query&list=watchlist&wllimit=500&wlprop=ids|title|flags|comment|parsedcomment|timestamp|sizes|user|loginfo&assert=user")
     @Headers("Cache-Control: no-cache")
     suspend fun getWatchlist(
         @Query("wlallrev") latestRevisions: String?,
@@ -633,7 +673,7 @@ interface Service {
             @Query("rvstartid") revisionStartId: Long
     ): MwQueryResponse
 
-    @GET(MW_API_PREFIX + "action=query&prop=info|revisions&rvslots=main&rvprop=ids|timestamp|size|flags|comment|parsedcomment|user|oresscores&rvdir=older&inprop=watched&meta=userinfo&uiprop=rights")
+    @GET(MW_API_PREFIX + "action=query&prop=info|revisions&rvslots=main&rvprop=ids|timestamp|size|flags|comment|parsedcomment|user|oresscores&rvdir=older&inprop=watched&meta=userinfo&uiprop=rights|editcount")
     suspend fun getRevisionDetailsWithUserInfo(
         @Query("pageids") pageIds: String,
         @Query("rvlimit") count: Int,
@@ -742,6 +782,16 @@ interface Service {
     @GET(MW_API_PREFIX + "action=query&prop=info&converttitles=&inprop=varianttitles")
     suspend fun getVariantTitlesByTitles(@Query("titles") titles: String): MwQueryResponse
 
+    @GET(MW_API_PREFIX + "action=query&generator=search&redirects=&converttitles=&exchars=500&exintro=1&explaintext=1&piprop=thumbnail" +
+    "&pilicense=any&gsrnamespace=0&inprop=varianttitles|displaytitle&pithumbsize=" + PREFERRED_THUMB_SIZE)
+    suspend fun getArticlesByTopic(
+        @Query("gsrsearch") articleTopics: String,
+        @Query("gsrlimit") limit: Int,
+        @Query("gsrqiprofile") profile: String? = null,
+        @Query("gsrsort") sort: String? = null,
+        @Query("prop") prop: String = "description|pageimages|pageprops|info|extracts"
+    ): MwQueryResponse
+
     companion object {
         const val WIKIPEDIA_URL = "https://${WikiSite.BASE_DOMAIN}/"
         const val BASE_AUTHORITY_WIKIMEDIA = "wikimedia.org"
@@ -752,15 +802,21 @@ interface Service {
         const val URL_FRAGMENT_FROM_COMMONS = "/wikipedia/commons/"
         const val MW_API_PREFIX = "w/api.php?format=json&formatversion=2&errorformat=html&errorsuselocal=1&"
         const val PREFERRED_THUMB_SIZE = 330
+        const val PREFIX_SEARCH_PROPS = "description|pageimages|coordinates|info"
+        const val FULL_TEXT_SEARCH_PROPS = "description|pageimages|pageprops|coordinates|info"
 
         // Maximum cache time for site-specific data, and other things not likely to change very often.
         const val SITE_INFO_MAXAGE = 86400
 
         fun isWikimediaAuthority(authority: String?): Boolean {
             return !authority.isNullOrEmpty() &&
-                    (authority == WikiSite.BASE_DOMAIN || authority.endsWith(".${WikiSite.BASE_DOMAIN}") ||
-                            authority == BASE_AUTHORITY_WIKIMEDIA || authority.endsWith(".${BASE_AUTHORITY_WIKIMEDIA}") ||
-                            authority == BASE_AUTHORITY_WIKIDATA || authority.endsWith(".${BASE_AUTHORITY_WIKIDATA}"))
+                    (matchesAuthority(authority, WikiSite.BASE_DOMAIN) ||
+                            matchesAuthority(authority, BASE_AUTHORITY_WIKIMEDIA) ||
+                            matchesAuthority(authority, BASE_AUTHORITY_WIKIDATA))
+        }
+
+        fun matchesAuthority(authority: String, match: String): Boolean {
+            return authority == match || authority.endsWith(".$match")
         }
     }
 }

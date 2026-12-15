@@ -10,6 +10,11 @@ interface LiftWingModelService {
         @Body body: DescriptionSuggestion.Request,
     ): DescriptionSuggestion.Response
 
+    @POST("models/langid:predict")
+    suspend fun getLanguageIdentification(
+        @Body body: LanguagePrediction.Request,
+    ): LanguagePrediction.Response
+
     companion object {
         const val API_URL = "https://api.wikimedia.org/service/lw/inference/v1/"
     }

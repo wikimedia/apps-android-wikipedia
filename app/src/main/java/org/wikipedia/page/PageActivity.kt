@@ -30,6 +30,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.preference.PreferenceManager
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.wikipedia.Constants
@@ -40,7 +41,7 @@ import org.wikipedia.activity.BaseActivity
 import org.wikipedia.activity.SingleWebViewActivity
 import org.wikipedia.analytics.eventplatform.BreadCrumbLogEvent
 import org.wikipedia.analytics.eventplatform.DonorExperienceEvent
-import org.wikipedia.analytics.eventplatform.YearInReviewEvent
+import org.wikipedia.analytics.testkitchen.TestKitchenAdapter
 import org.wikipedia.auth.AccountUtil
 import org.wikipedia.commons.FilePageActivity
 import org.wikipedia.concurrency.FlowEventBus
@@ -52,10 +53,15 @@ import org.wikipedia.dataclient.mwapi.MwQueryPage
 import org.wikipedia.descriptions.DescriptionEditActivity
 import org.wikipedia.descriptions.DescriptionEditRevertHelpView
 import org.wikipedia.descriptions.DescriptionEditSuccessActivity
+import org.wikipedia.edit.EDITOR_CHOICE_VE
 import org.wikipedia.edit.EditHandler
 import org.wikipedia.edit.EditSectionActivity
+import org.wikipedia.edit.EditSectionViewModel
+import org.wikipedia.edit.showEditorChoiceDialog
 import org.wikipedia.events.ArticleSavedOrDeletedEvent
 import org.wikipedia.events.ChangeTextSizeEvent
+import org.wikipedia.events.LoggedInEvent
+import org.wikipedia.events.LoggedOutEvent
 import org.wikipedia.extensions.parcelableExtra
 import org.wikipedia.gallery.GalleryActivity
 import org.wikipedia.history.HistoryEntry
@@ -68,9 +74,9 @@ import org.wikipedia.page.tabs.TabActivity
 import org.wikipedia.page.tts.Tts
 import org.wikipedia.readinglist.ReadingListActivity
 import org.wikipedia.readinglist.ReadingListMode
-import org.wikipedia.search.HybridSearchAbCTest
 import org.wikipedia.search.SearchActivity
 import org.wikipedia.settings.Prefs
+import org.wikipedia.settings.RemoteConfig
 import org.wikipedia.staticdata.MainPageNameData
 import org.wikipedia.staticdata.UserTalkAliasData
 import org.wikipedia.suggestededits.PageSummaryForEdit
@@ -90,8 +96,9 @@ import org.wikipedia.views.FrameLayoutNavMenuTriggerer
 import org.wikipedia.views.ObservableWebView
 import org.wikipedia.views.ViewUtil
 import org.wikipedia.watchlist.WatchlistExpiry
-import org.wikipedia.yearinreview.YearInReviewDialog
-import org.wikipedia.yearinreview.YearInReviewViewModel
+import org.wikipedia.widgets.readingchallenge.ReadingChallengeWidgetRepository
+import org.wikipedia.yearinreview.presentation.YearInReviewViewModel
+import java.time.LocalDate
 import java.util.Locale
 
 class PageActivity : BaseActivity(), PageFragment.Callback, LinkPreviewDialog.LoadPageCallback, FrameLayoutNavMenuTriggerer.Callback {
@@ -123,11 +130,7 @@ class PageActivity : BaseActivity(), PageFragment.Callback, LinkPreviewDialog.Lo
                 }).show()
 
             // and reload the page...
-            pageFragment.model.title?.let { title ->
-                pageFragment.model.curEntry?.let { entry ->
-                    pageFragment.loadPage(title, entry, pushBackStack = false, squashBackstack = false, isRefresh = true)
-                }
-            }
+            pageFragment.refreshPage()
         }
     }
 
@@ -170,7 +173,7 @@ class PageActivity : BaseActivity(), PageFragment.Callback, LinkPreviewDialog.Lo
 
             SuggestedEditsSnackbars.show(this, action, it.resultCode != DescriptionEditSuccessActivity.RESULT_OK_FROM_EDIT_SUCCESS,
                 editLanguage, action !== DescriptionEditActivity.Action.ADD_DESCRIPTION && action !== DescriptionEditActivity.Action.TRANSLATE_DESCRIPTION) {
-                pageFragment.page?.pageProperties?.leadImageName?.let { imageName ->
+                pageFragment.page?.leadImageName?.let { imageName ->
                     val wikiSite = WikiSite.forLanguageCode(pageFragment.leadImageEditLang.orEmpty().ifEmpty { app.appOrSystemLanguageCode })
                     val imageTitle = PageTitle("File:${StringUtil.removeNamespace(imageName)}", wikiSite)
                     if (action === DescriptionEditActivity.Action.ADD_IMAGE_TAGS) {
@@ -213,6 +216,13 @@ class PageActivity : BaseActivity(), PageFragment.Callback, LinkPreviewDialog.Lo
                                 }
                             }
                         }
+                        is LoggedInEvent -> {
+                            updateForLoginState()
+                            FeedbackUtil.showMessage(this@PageActivity, R.string.login_success_toast)
+                        }
+                        is LoggedOutEvent -> {
+                            updateForLoginState()
+                        }
                     }
                 }
             }
@@ -248,7 +258,6 @@ class PageActivity : BaseActivity(), PageFragment.Callback, LinkPreviewDialog.Lo
             Prefs.showOneTimeCustomizeToolbarTooltip = false
         }
 
-        binding.pageToolbarButtonNotifications.isVisible = AccountUtil.isLoggedIn
         binding.pageToolbarButtonNotifications.setOnClickListener {
             pageFragment.articleInteractionEvent?.logNotificationClick()
             if (AccountUtil.isLoggedIn) {
@@ -292,6 +301,7 @@ class PageActivity : BaseActivity(), PageFragment.Callback, LinkPreviewDialog.Lo
             // then we must have been launched with an Intent, so... handle it!
             handleIntent(intent)
         }
+        updateForLoginState()
     }
 
     override fun onStart() {
@@ -325,7 +335,7 @@ class PageActivity : BaseActivity(), PageFragment.Callback, LinkPreviewDialog.Lo
                 if (app.haveMainActivity) {
                     onBackPressedDispatcher.onBackPressed()
                 } else {
-                    pageFragment.goToMainActivity(tab = NavTab.EXPLORE, tabExtra = Constants.INTENT_EXTRA_GO_TO_MAIN_TAB)
+                    pageFragment.goToMainActivity(tab = NavTab.HOME, tabExtra = Constants.INTENT_EXTRA_GO_TO_MAIN_TAB)
                 }
                 true
             } else -> super.onOptionsItemSelected(item)
@@ -337,7 +347,6 @@ class PageActivity : BaseActivity(), PageFragment.Callback, LinkPreviewDialog.Lo
         app.resetWikiSite()
         updateNotificationsButton(false)
         Prefs.temporaryWikitext = null
-        YearInReviewDialog.maybeShowYearInReviewFeedbackDialog(this)
     }
 
     override fun onPause() {
@@ -376,6 +385,10 @@ class PageActivity : BaseActivity(), PageFragment.Callback, LinkPreviewDialog.Lo
         super.onNewIntent(intent)
         setIntent(intent)
         handleIntent(intent)
+    }
+
+    private fun updateForLoginState() {
+        binding.pageToolbarButtonNotifications.isVisible = AccountUtil.isLoggedIn
     }
 
     private val onBackPressedCallback = object : OnBackPressedCallback(true) {
@@ -421,6 +434,9 @@ class PageActivity : BaseActivity(), PageFragment.Callback, LinkPreviewDialog.Lo
         removeTransitionAnimState()
         maybeShowThemeTooltip()
         updateSearchHint()
+        lifecycleScope.launch {
+            ReadingChallengeWidgetRepository(this@PageActivity).updateOnArticleRead(LocalDate.now())
+        }
     }
 
     override fun onPageDismissBottomSheet() {
@@ -481,7 +497,28 @@ class PageActivity : BaseActivity(), PageFragment.Callback, LinkPreviewDialog.Lo
     }
 
     override fun onPageRequestEditSection(sectionId: Int, sectionAnchor: String?, title: PageTitle, highlightText: String?) {
-        requestEditSectionLauncher.launch(EditSectionActivity.newIntent(this, sectionId, sectionAnchor, title, InvokeSource.PAGE_ACTIVITY, highlightText))
+        val isVisualEditorEnabled = RemoteConfig.config.androidv1?.visualEditorEnabled ?: false
+        val launchEditor = {
+            if (Prefs.editorModeChoice == EDITOR_CHOICE_VE && isVisualEditorEnabled) {
+                openVisualEditorInExternalBrowser(title, sectionId)
+            } else {
+                requestEditSectionLauncher.launch(EditSectionActivity.newIntent(this, sectionId, sectionAnchor, title, InvokeSource.PAGE_ACTIVITY, highlightText))
+            }
+        }
+        if (Prefs.editorModeChoiceShowDialog && isVisualEditorEnabled) {
+            showEditorChoiceDialog(this) { editorChoice, dontShowAgain ->
+                Prefs.editorModeChoice = editorChoice
+                Prefs.editorModeChoiceShowDialog = !dontShowAgain
+                launchEditor()
+            }
+        } else {
+            launchEditor()
+        }
+    }
+
+    private fun openVisualEditorInExternalBrowser(title: PageTitle, sectionId: Int) {
+        val appInstallId = WikipediaApp.instance.appInstallID
+        UriUtil.visitInExternalBrowser(this, title.getWebApiUrl("veaction=edit&section=$sectionId&returntoapp=1&appinstallid=$appInstallId").toUri())
     }
 
     override fun onPageRequestLangLinks(title: PageTitle, historyEntryId: Long) {
@@ -510,80 +547,125 @@ class PageActivity : BaseActivity(), PageFragment.Callback, LinkPreviewDialog.Lo
     }
 
     private fun handleIntent(intent: Intent) {
+        if (intent.action == Intent.ACTION_MAIN && intent.categories?.contains(Intent.CATEGORY_LAUNCHER) == true) {
+            TestKitchenAdapter.client.getInstrument("apps-open")
+                .submitInteraction(action = "app_open", actionSource = "app_icon")
+        }
         if (Intent.ACTION_VIEW == intent.action && intent.data != null) {
-            var uri = intent.data
-            if (!ReleaseUtil.isPreBetaRelease && uri?.scheme != null && uri.scheme == "http") {
+            var uri = intent.data!!
+
+            // Push back if the user is still in the Visual Editor flow.
+            uri.getQueryParameter("veaction")?.let {
+                if (it == "edit") {
+                    val title = PageTitle.titleForUri(uri, WikiSite(uri))
+                    val sectionId = uri.getQueryParameter("section")?.toIntOrNull() ?: 0
+                    // If the link is a VisualEditor edit link, then we should open it in an external browser.
+                    openVisualEditorInExternalBrowser(title, sectionId)
+                    return
+                }
+            }
+
+            TestKitchenAdapter.client.getInstrument("apps-open")
+                .submitInteraction(action = "app_open", actionSource = "external_link")
+
+            if (uri.scheme == "wikipedia") {
+                uri = uri.buildUpon().scheme(WikiSite.DEFAULT_SCHEME).build()
+                uri.getQueryParameter("saved")?.let {
+                    if (it == "true") {
+                        val revision = uri.getQueryParameter("revision")?.toLongOrNull()
+                        if (revision != null && pageFragment.title != null) {
+                            lifecycleScope.launch(CoroutineExceptionHandler { _, t ->
+                                L.e(t)
+                            }) {
+                                EditSectionViewModel.retryUntilNewRevision(pageFragment.title!!, revision)
+                                pageFragment.refreshPage()
+                                FeedbackUtil.showMessage(this@PageActivity, R.string.edit_saved_successfully)
+                            }
+                        } else {
+                            binding.root.post {
+                                if (!isDestroyed) {
+                                    FeedbackUtil.showMessage(this, R.string.edit_saved_successfully)
+                                }
+                            }
+                        }
+                    } else {
+                        L.d("Edit abandoned.")
+                    }
+                }
+            }
+
+            if (!ReleaseUtil.isPreBetaRelease && uri.scheme != null && uri.scheme == "http") {
                 // For external links, ensure that they're using https.
                 uri = uri.buildUpon().scheme(WikiSite.DEFAULT_SCHEME).build()
             }
-            uri?.let {
-                if (!Service.isWikimediaAuthority(it.authority)) {
-                    UriUtil.visitInExternalBrowser(this, it)
-                    finish()
-                    return
-                }
-                val wiki = WikiSite(it)
-                val title = PageTitle.titleForUri(it, wiki)
-                val historyEntry = HistoryEntry(title, if (intent.hasExtra(Constants.INTENT_EXTRA_NOTIFICATION_ID))
-                    HistoryEntry.SOURCE_NOTIFICATION_SYSTEM else HistoryEntry.SOURCE_EXTERNAL_LINK)
-                // Populate the referrer with the externally-referring URL, e.g. an external Browser URL, if present.
-                ActivityCompat.getReferrer(this)?.let { uri ->
-                    historyEntry.referrer = uri.toString()
-                }
-                if (title.namespace() == Namespace.SPECIAL && title.prefixedText.startsWith("Special:ReadingLists")) {
-                    L.d("Received shareable reading lists")
-                    val encodedListFromParameter = uri.getQueryParameter("limport")
-                    Prefs.importReadingListsDialogShown = false
-                    Prefs.receiveReadingListsData = encodedListFromParameter
-                    startActivity(ReadingListActivity.newIntent(this, ReadingListMode.PREVIEW).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP))
-                    finish()
-                    return
-                }
-                // Special cases:
-                // If the subdomain of the URL is not a "language" subdomain as we expect, then
-                // bounce it out to an external browser. This can be links to the "donate." or
-                // "thankyou." subdomains, or the Wikiquote "quote." subdomain, and possibly others.
-                val language = wiki.languageCode.lowercase(Locale.getDefault())
-                if (Constants.NON_LANGUAGE_SUBDOMAINS.contains(language) || (title.isSpecial && !title.isContributions)) {
-                    // ...Except if the URL came as a result of a successful donation, in which case
-                    // treat it differently:
-                    if (language == "thankyou" && uri.getQueryParameter("order_id") != null) {
-                        CampaignCollection.addDonationResult(fromWeb = true,
-                            amount = (uri.getQueryParameter("amount"))?.toFloat() ?: 0f,
-                            currency = uri.getQueryParameter("currency") ?: "",
-                            recurring = uri.getQueryParameter("recurring") == "1")
-                        // Check if the donation started from the app, but completed via web, in which case
-                        // show it in a SingleWebViewActivity.
-                        val campaign = uri.getQueryParameter("wmf_campaign")
-
-                        if (campaign != null && campaign == "Android") {
-                            var pageContentInfo = SingleWebViewActivity.PAGE_CONTENT_SOURCE_DONOR_EXPERIENCE
-                            YearInReviewViewModel.currentCampaignId?.let { campaignId ->
-                                YearInReviewEvent.submit(action = "impression", slide = "webpay_processed", campaignId = campaignId)
-                                pageContentInfo = SingleWebViewActivity.PAGE_CONTENT_SOURCE_YIR
-                            } ?: run {
-                                DonorExperienceEvent.logAction("impression", "webpay_processed", wiki.languageCode)
-                            }
-                            startActivity(SingleWebViewActivity.newIntent(this@PageActivity, uri.toString(),
-                                true, pageFragment.title, pageContentInfo))
-                            finish()
-                            return
-                        }
-                    }
-                    UriUtil.visitInExternalBrowser(this, it)
-                    finish()
-                    return
-                }
-                loadPage(title, historyEntry, TabPosition.NEW_TAB_FOREGROUND)
+            if (!Service.isWikimediaAuthority(uri.authority)) {
+                UriUtil.visitInExternalBrowser(this, uri)
+                finish()
+                return
             }
+            val wiki = WikiSite(uri)
+            val title = PageTitle.titleForUri(uri, wiki)
+            val historyEntry = HistoryEntry(title, if (intent.hasExtra(Constants.INTENT_EXTRA_NOTIFICATION_ID))
+                HistoryEntry.SOURCE_NOTIFICATION_SYSTEM else HistoryEntry.SOURCE_EXTERNAL_LINK)
+            // Populate the referrer with the externally-referring URL, e.g. an external Browser URL, if present.
+            ActivityCompat.getReferrer(this)?.let { uri ->
+                historyEntry.referrer = uri.toString()
+            }
+            if (title.namespace() == Namespace.SPECIAL && title.prefixedText.startsWith("Special:ReadingLists")) {
+                L.d("Received shareable reading lists")
+                val encodedListFromParameter = uri.getQueryParameter("limport")
+                Prefs.importReadingListsDialogShown = false
+                Prefs.receiveReadingListsData = encodedListFromParameter
+                startActivity(ReadingListActivity.newIntent(this, ReadingListMode.PREVIEW).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP))
+                finish()
+                return
+            }
+            // Special cases:
+            // If the subdomain of the URL is not a "language" subdomain as we expect, then
+            // bounce it out to an external browser. This can be links to the "donate." or
+            // "thankyou." subdomains, or the Wikiquote "quote." subdomain, and possibly others.
+            val language = wiki.languageCode.lowercase(Locale.getDefault())
+            if (Constants.NON_LANGUAGE_SUBDOMAINS.contains(language) || (title.isSpecial && !title.isContributions)) {
+                // ...Except if the URL came as a result of a successful donation, in which case
+                // treat it differently:
+                if (language == "thankyou" && uri.getQueryParameter("order_id") != null) {
+                    CampaignCollection.addDonationResult(fromWeb = true,
+                        amount = (uri.getQueryParameter("amount"))?.toFloat() ?: 0f,
+                        currency = uri.getQueryParameter("currency") ?: "",
+                        recurring = uri.getQueryParameter("recurring") == "1")
+                    // Check if the donation started from the app, but completed via web, in which case
+                    // show it in a SingleWebViewActivity.
+                    val campaign = uri.getQueryParameter("wmf_campaign")
+
+                    if (campaign != null && campaign == "Android") {
+                        var pageContentInfo = SingleWebViewActivity.PAGE_CONTENT_SOURCE_DONOR_EXPERIENCE
+                        YearInReviewViewModel.currentCampaignId?.let { campaignId ->
+                            TestKitchenAdapter.client.getInstrument("apps-year-in-review")
+                                .submitInteraction(action = "impression", actionSource = "webpay_processed", actionContext = mapOf("campaign_id" to campaignId))
+                            pageContentInfo = SingleWebViewActivity.PAGE_CONTENT_SOURCE_YIR
+                        } ?: run {
+                            DonorExperienceEvent.logAction("impression", "webpay_processed", wiki.languageCode)
+                        }
+                        startActivity(SingleWebViewActivity.newIntent(this@PageActivity, uri.toString(),
+                            true, pageFragment.title, pageContentInfo))
+                        finish()
+                        return
+                    }
+                }
+                UriUtil.visitInExternalBrowser(this, uri)
+                finish()
+                return
+            }
+            loadPage(title, historyEntry, TabPosition.NEW_TAB_FOREGROUND)
         } else if ((ACTION_LOAD_IN_NEW_TAB == intent.action || ACTION_LOAD_IN_CURRENT_TAB == intent.action ||
                     ACTION_LOAD_IN_CURRENT_TAB_SQUASH == intent.action) && intent.hasExtra(EXTRA_HISTORYENTRY)) {
             val title = intent.parcelableExtra<PageTitle>(Constants.ARG_TITLE)
             val historyEntry = intent.parcelableExtra<HistoryEntry>(EXTRA_HISTORYENTRY)
+            val highlightText = intent.getStringExtra(EXTRA_HIGHLIGHT_TEXT)
             when (intent.action) {
-                ACTION_LOAD_IN_NEW_TAB -> loadPage(title, historyEntry, TabPosition.NEW_TAB_FOREGROUND)
-                ACTION_LOAD_IN_CURRENT_TAB -> loadPage(title, historyEntry, TabPosition.CURRENT_TAB)
-                ACTION_LOAD_IN_CURRENT_TAB_SQUASH -> loadPage(title, historyEntry, TabPosition.CURRENT_TAB_SQUASH)
+                ACTION_LOAD_IN_NEW_TAB -> loadPage(title, historyEntry, TabPosition.NEW_TAB_FOREGROUND, highlightText)
+                ACTION_LOAD_IN_CURRENT_TAB -> loadPage(title, historyEntry, TabPosition.CURRENT_TAB, highlightText)
+                ACTION_LOAD_IN_CURRENT_TAB_SQUASH -> loadPage(title, historyEntry, TabPosition.CURRENT_TAB_SQUASH, highlightText)
             }
             intent.getStringExtra(Constants.INTENT_EXTRA_REVERT_QNUMBER)?.let {
                 showDescriptionEditRevertDialog(it)
@@ -613,8 +695,9 @@ class PageActivity : BaseActivity(), PageFragment.Callback, LinkPreviewDialog.Lo
      * @param entry HistoryEntry associated with this page.
      * @param position Whether to open this page in the current tab, a new background tab, or new
      * foreground tab.
+     * @param highlightText Text to highlight and scroll to once the page loads, for the current tab or a new foreground tab.
      */
-    private fun loadPage(pageTitle: PageTitle?, entry: HistoryEntry?, position: TabPosition) {
+    private fun loadPage(pageTitle: PageTitle?, entry: HistoryEntry?, position: TabPosition, highlightText: String? = null) {
         if (isDestroyed || pageTitle == null || entry == null) {
             return
         }
@@ -639,10 +722,10 @@ class PageActivity : BaseActivity(), PageFragment.Callback, LinkPreviewDialog.Lo
             hideLinkPreview()
             onPageCloseActionMode()
             when (position) {
-                TabPosition.CURRENT_TAB -> pageFragment.loadPage(pageTitle, entry, pushBackStack = true, squashBackstack = false)
-                TabPosition.CURRENT_TAB_SQUASH -> pageFragment.loadPage(pageTitle, entry, pushBackStack = true, squashBackstack = true)
+                TabPosition.CURRENT_TAB -> pageFragment.loadPage(pageTitle, entry, pushBackStack = true, squashBackstack = false, highlightText = highlightText)
+                TabPosition.CURRENT_TAB_SQUASH -> pageFragment.loadPage(pageTitle, entry, pushBackStack = true, squashBackstack = true, highlightText = highlightText)
                 TabPosition.NEW_TAB_BACKGROUND -> pageFragment.openInNewBackgroundTab(pageTitle, entry)
-                TabPosition.NEW_TAB_FOREGROUND -> pageFragment.openInNewForegroundTab(pageTitle, entry)
+                TabPosition.NEW_TAB_FOREGROUND -> pageFragment.openInNewForegroundTab(pageTitle, entry, highlightText)
                 else -> pageFragment.openFromExistingTab(pageTitle, entry)
             }
         }
@@ -820,13 +903,7 @@ class PageActivity : BaseActivity(), PageFragment.Callback, LinkPreviewDialog.Lo
     }
 
     fun updateSearchHint() {
-        if (Prefs.isHybridSearchOnboardingShown && HybridSearchAbCTest().isHybridSearchEnabled(WikipediaApp.instance.languageState.appLanguageCode) &&
-            pageFragment.title?.namespace() == Namespace.MAIN) {
-            val title = StringUtil.fromHtml(pageFragment.title?.displayText)
-            binding.pageToolbarButtonSearch.text = getString(R.string.hybrid_search_article_search_hint, title)
-        } else {
-            binding.pageToolbarButtonSearch.text = getString(R.string.search_hint)
-        }
+        binding.pageToolbarButtonSearch.text = getString(R.string.search_hint)
     }
 
     override fun onProvideAssistContent(outContent: AssistContent) {
@@ -846,6 +923,7 @@ class PageActivity : BaseActivity(), PageFragment.Callback, LinkPreviewDialog.Lo
         const val ACTION_CREATE_NEW_TAB = "org.wikipedia.create_new_tab"
         const val ACTION_RESUME_READING = "org.wikipedia.resume_reading"
         const val EXTRA_HISTORYENTRY = "org.wikipedia.history.historyentry"
+        const val EXTRA_HIGHLIGHT_TEXT = "org.wikipedia.page.highlight_text"
 
         fun newIntent(context: Context): Intent {
             return Intent(ACTION_RESUME_READING).setClass(context, PageActivity::class.java)

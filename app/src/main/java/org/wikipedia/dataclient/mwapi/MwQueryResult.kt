@@ -32,7 +32,7 @@ class MwQueryResult {
     @SerialName("allusers") val allUsers: List<UserInfo>? = null
     @SerialName("globaluserinfo") val globalUserInfo: UserInfo? = null
 
-    private val redirects: List<Redirect>? = null
+    val redirects: List<Redirect>? = null
     private val converted: List<ConvertedTitle>? = null
     private val tokens: Tokens? = null
     private val echomarkread: MarkReadResponse? = null
@@ -81,6 +81,10 @@ class MwQueryResult {
 
     fun hasHCaptchaRequest(): Boolean {
         return amInfo?.requests?.find { it.provider.orEmpty().lowercase().contains("hcaptcha") } != null
+    }
+
+    fun getHCaptchaSiteKey(): String? {
+        return amInfo?.requests?.find { it.metadata?.get("type") == "hcaptcha" }?.metadata?.get("key")
     }
 
     fun getUserResponse(userName: String): UserInfo? {
@@ -145,7 +149,7 @@ class MwQueryResult {
     }
 
     @Serializable
-    private class Redirect(@SerialName("tofragment") val toFragment: String? = null,
+    class Redirect(@SerialName("tofragment") val toFragment: String? = null,
                            private val index: Int = 0,
                            val from: String? = null,
                            val to: String? = null)
@@ -264,6 +268,7 @@ class MwQueryResult {
     class Message {
         val name: String = ""
         val content: String = ""
+        val missing: Boolean = false
     }
 
     @Serializable

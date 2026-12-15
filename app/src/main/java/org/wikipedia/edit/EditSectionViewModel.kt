@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import org.wikipedia.Constants
 import org.wikipedia.auth.AccountUtil
+import org.wikipedia.captcha.HCaptchaHelper
 import org.wikipedia.csrf.CsrfTokenClient
 import org.wikipedia.dataclient.ServiceFactory
 import org.wikipedia.dataclient.mwapi.MwServiceError
@@ -19,6 +20,7 @@ import org.wikipedia.page.PageTitle
 import org.wikipedia.util.Resource
 import org.wikipedia.util.StringUtil
 import org.wikipedia.util.log.L
+import kotlin.time.Duration.Companion.milliseconds
 
 class EditSectionViewModel(savedStateHandle: SavedStateHandle) : ViewModel() {
 
@@ -31,7 +33,10 @@ class EditSectionViewModel(savedStateHandle: SavedStateHandle) : ViewModel() {
     var sectionWikitextOriginal: String? = null
     var tempAccountsEnabled = true
     var editingAllowed = false
+    var editCount = 0
+    var canMarkMinorEdit = false
     val editNotices = mutableListOf<String>()
+    var hCaptchaPolicyMessage: String? = null
 
     // Current revision of the article, to be passed back to the server to detect possible edit conflicts.
     private var currentRevision: Long = 0
@@ -57,9 +62,15 @@ class EditSectionViewModel(savedStateHandle: SavedStateHandle) : ViewModel() {
         }) {
             _fetchSectionTextState.value = Resource.Loading()
 
-            val infoResponse = ServiceFactory.get(pageTitle.wikiSite).getWikiTextForSectionWithInfo(pageTitle.prefixedText, if (sectionID >= 0) sectionID else null)
-
+            val infoResponse = ServiceFactory.get(pageTitle.wikiSite).getWikiTextForSectionWithInfoAndMessages(
+                title = pageTitle.prefixedText,
+                section = if (sectionID >= 0) sectionID else null,
+                messages = HCaptchaHelper.HCAPTCHA_POLICY_MESSAGE
+            )
+            editCount = infoResponse.query?.userInfo?.editCount ?: 0
+            canMarkMinorEdit = infoResponse.query?.userInfo?.rights?.contains("minoredit") == true
             tempAccountsEnabled = infoResponse.query?.autoCreateTempUser?.enabled == true
+            hCaptchaPolicyMessage = infoResponse.query?.allmessages?.find { it.name == HCaptchaHelper.HCAPTCHA_POLICY_MESSAGE }?.content
 
             infoResponse.query?.firstPage()?.let { firstPage ->
                 val rev = firstPage.revisions.first()
@@ -129,17 +140,23 @@ class EditSectionViewModel(savedStateHandle: SavedStateHandle) : ViewModel() {
             L.e(throwable)
             _waitForRevisionState.value = Resource.Success(newRevision)
         }) {
+            _waitForRevisionState.value = Resource.Success(retryUntilNewRevision(pageTitle, newRevision))
+        }
+    }
+
+    companion object {
+        suspend fun retryUntilNewRevision(pageTitle: PageTitle, newRevision: Long, maxRetries: Int = 10): Long {
             // Implement a retry mechanism to wait for the revision to be available.
             var retry = 0
             var revision = -1L
-            while (revision < newRevision && retry < 10) {
-                delay(2000)
+            while (revision < newRevision && retry < maxRetries) {
+                delay(2000.milliseconds)
                 val pageSummaryResponse = ServiceFactory.getRest(pageTitle.wikiSite)
                     .getPageSummary(pageTitle.prefixedText, cacheControl = OkHttpConnectionFactory.CACHE_CONTROL_FORCE_NETWORK.toString())
                 revision = pageSummaryResponse.revision
                 retry++
             }
-            _waitForRevisionState.value = Resource.Success(revision)
+            return revision
         }
     }
 }
