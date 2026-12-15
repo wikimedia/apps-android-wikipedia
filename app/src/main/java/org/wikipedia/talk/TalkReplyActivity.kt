@@ -2,7 +2,6 @@ package org.wikipedia.talk
 
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import android.text.TextWatcher
 import android.text.method.LinkMovementMethod
@@ -11,6 +10,7 @@ import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.core.net.toUri
 import androidx.core.util.lruCache
 import androidx.core.view.isVisible
 import androidx.core.widget.doOnTextChanged
@@ -21,6 +21,7 @@ import org.wikipedia.activity.BaseActivity
 import org.wikipedia.analytics.eventplatform.EditAttemptStepEvent
 import org.wikipedia.analytics.eventplatform.PatrollerExperienceEvent
 import org.wikipedia.auth.AccountUtil
+import org.wikipedia.captcha.HCaptchaHelper
 import org.wikipedia.commons.FilePageActivity
 import org.wikipedia.databinding.ActivityTalkReplyBinding
 import org.wikipedia.dataclient.WikiSite
@@ -73,7 +74,7 @@ class TalkReplyActivity : BaseActivity(), UserMentionInputView.Listener, EditPre
             val loginIntent = LoginActivity.newIntent(this, LoginActivity.SOURCE_EDIT)
             requestLogin.launch(loginIntent)
         } else {
-            UriUtil.handleExternalLink(this, Uri.parse(url))
+            UriUtil.handleExternalLink(this, url.toUri())
         }
     }
 
@@ -83,6 +84,20 @@ class TalkReplyActivity : BaseActivity(), UserMentionInputView.Listener, EditPre
             FeedbackUtil.showMessage(this, R.string.login_success_toast)
         }
     }
+
+    private val hCaptchaHelper = HCaptchaHelper(this, object : HCaptchaHelper.Callback {
+        override fun onShow() { }
+
+        override fun onSuccess(token: String) {
+            postReply(captchaToken = token)
+        }
+
+        override fun onError(e: Exception, code: Int) {
+            binding.progressBar.isVisible = false
+            setSaveButtonEnabled(true)
+            FeedbackUtil.showMessage(this@TalkReplyActivity, e.message.orEmpty())
+        }
+    })
 
     private val requestInsertMedia = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         if (it.resultCode == InsertMediaActivity.RESULT_INSERT_MEDIA_SUCCESS) {
@@ -144,7 +159,7 @@ class TalkReplyActivity : BaseActivity(), UserMentionInputView.Listener, EditPre
 
         binding.learnMoreButton.setOnClickListener {
             sendPatrollerExperienceEvent("learn_click", "pt_warning_messages")
-            UriUtil.visitInExternalBrowser(this, Uri.parse(getString(R.string.talk_warn_learn_more_url)))
+            UriUtil.visitInExternalBrowser(this, getString(R.string.talk_warn_learn_more_url).toUri())
         }
 
         if (viewModel.isFromDiff) {
@@ -163,8 +178,14 @@ class TalkReplyActivity : BaseActivity(), UserMentionInputView.Listener, EditPre
 
         viewModel.postReplyData.observe(this) {
             if (it is Resource.Success) {
+                if (it.data.hasHCaptchaResponse) {
+                    binding.progressBar.isVisible = true
+                    hCaptchaHelper.cleanup()
+                    hCaptchaHelper.show(it.data.edit?.hCaptchaKey)
+                    return@observe
+                }
                 savedSuccess = true
-                onSaveSuccess(it.data)
+                onSaveSuccess(it.data.newRevId)
             } else if (it is Resource.Error) {
                 onSaveError(it.throwable)
             }
@@ -196,7 +217,11 @@ class TalkReplyActivity : BaseActivity(), UserMentionInputView.Listener, EditPre
                 } else {
                     binding.footerContainer.tempAccountInfoContainer.isVisible = false
                 }
+                binding.footerContainer.hCaptchaDisclaimer.isVisible = !viewModel.hCaptchaPolicyMessage.isNullOrEmpty()
+                binding.footerContainer.hCaptchaDisclaimer.movementMethod = LinkMovementMethod.getInstance()
+                binding.footerContainer.hCaptchaDisclaimer.text = StringUtil.fromHtml(StringUtil.parseWikitextExternalLinks(viewModel.hCaptchaPolicyMessage.orEmpty()))
                 maybeShowTempAccountDialog()
+                EditAttemptStepEvent.logInit(pageTitle = viewModel.pageTitle, editCount = viewModel.editCount)
             }
         }
 
@@ -227,10 +252,11 @@ class TalkReplyActivity : BaseActivity(), UserMentionInputView.Listener, EditPre
 
     public override fun onDestroy() {
         if (!savedSuccess && binding.replyInputView.editText.text.isNotBlank() && viewModel.topic != null) {
-            draftReplies.put(viewModel.topic!!.id, binding.replyInputView.editText.text)
+            draftReplies.put(viewModel.topic!!.id, binding.replyInputView.editText.text.toString())
         }
         binding.replySubjectText.removeTextChangedListener(textWatcher)
         binding.replyInputView.editText.removeTextChangedListener(textWatcher)
+        hCaptchaHelper.cleanup()
         super.onDestroy()
     }
 
@@ -256,7 +282,6 @@ class TalkReplyActivity : BaseActivity(), UserMentionInputView.Listener, EditPre
             binding.replyInputView.editText.setSelection(binding.replyInputView.editText.text.toString().length)
         }
         shouldWatchText = true
-        EditAttemptStepEvent.logInit(viewModel.pageTitle)
 
         setSaveButtonEnabled(binding.replyInputView.editText.text.isNotEmpty())
 
@@ -414,11 +439,9 @@ class TalkReplyActivity : BaseActivity(), UserMentionInputView.Listener, EditPre
         }
 
         if (messagePreviewFragment.isActive) {
-            EditAttemptStepEvent.logSaveAttempt(viewModel.pageTitle)
+            EditAttemptStepEvent.logSaveAttempt(pageTitle = viewModel.pageTitle, editCount = viewModel.editCount)
             sendPatrollerExperienceEvent("publish_message_click", "pt_warning_messages")
-            binding.progressBar.isVisible = true
-            setSaveButtonEnabled(false)
-            viewModel.postReply(subject, getWikitextBody())
+            postReply()
             return
         }
 
@@ -460,6 +483,12 @@ class TalkReplyActivity : BaseActivity(), UserMentionInputView.Listener, EditPre
         }
     }
 
+    private fun postReply(captchaToken: String? = null) {
+        binding.progressBar.isVisible = true
+        setSaveButtonEnabled(false)
+        viewModel.postReply(binding.replySubjectText.text.toString().trim(), getWikitextBody(), captchaToken)
+    }
+
     private fun showEditPreview() {
         DeviceUtil.hideSoftKeyboard(this)
         binding.talkScrollContainer.isVisible = false
@@ -468,7 +497,7 @@ class TalkReplyActivity : BaseActivity(), UserMentionInputView.Listener, EditPre
         supportActionBar?.title = getString(R.string.edit_preview)
         binding.replyNextButton.text = getString(R.string.description_edit_save)
         messagePreviewFragment.showPreview(viewModel.pageTitle, getWikitextForPreview())
-        EditAttemptStepEvent.logSaveIntent(viewModel.pageTitle)
+        EditAttemptStepEvent.logSaveIntent(pageTitle = viewModel.pageTitle, editCount = viewModel.editCount)
     }
 
     private fun getWikitextForPreview(): String {
@@ -493,7 +522,11 @@ class TalkReplyActivity : BaseActivity(), UserMentionInputView.Listener, EditPre
 
         binding.progressBar.visibility = View.GONE
         setSaveButtonEnabled(true)
-        EditAttemptStepEvent.logSaveSuccess(viewModel.pageTitle)
+        EditAttemptStepEvent.logSaveSuccess(
+            pageTitle = viewModel.pageTitle,
+            revisionId = newRevision,
+            editCount = (viewModel.editCount + 1)
+        )
 
         Intent().let {
             it.putExtra(RESULT_NEW_REVISION_ID, newRevision)
@@ -512,7 +545,7 @@ class TalkReplyActivity : BaseActivity(), UserMentionInputView.Listener, EditPre
     }
 
     private fun onSaveError(t: Throwable) {
-        EditAttemptStepEvent.logSaveFailure(viewModel.pageTitle)
+        EditAttemptStepEvent.logSaveFailure(pageTitle = viewModel.pageTitle, editCount = viewModel.editCount)
         binding.progressBar.visibility = View.GONE
         setSaveButtonEnabled(true)
         FeedbackUtil.showError(this, t)
@@ -548,7 +581,7 @@ class TalkReplyActivity : BaseActivity(), UserMentionInputView.Listener, EditPre
                     if (link.contains("#login") || link.contains("#createaccount")) {
                         launchLogin(link.contains("#createaccount"))
                     } else {
-                        UriUtil.handleExternalLink(this, Uri.parse(link))
+                        UriUtil.handleExternalLink(this, link.toUri())
                     }
                 }
             }

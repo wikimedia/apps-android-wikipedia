@@ -2,6 +2,7 @@ package org.wikipedia.bridge
 
 import android.content.Context
 import kotlinx.serialization.Serializable
+import org.json.JSONObject
 import org.wikipedia.BuildConfig
 import org.wikipedia.R
 import org.wikipedia.WikipediaApp
@@ -13,9 +14,9 @@ import org.wikipedia.page.PageTitle
 import org.wikipedia.page.PageViewModel
 import org.wikipedia.settings.Prefs
 import org.wikipedia.util.DimenUtil
-import java.util.Date
+import java.time.LocalDateTime
+import java.time.temporal.ChronoUnit
 import java.util.Locale
-import java.util.concurrent.TimeUnit
 import kotlin.math.roundToInt
 
 object JavaScriptActionHandler {
@@ -62,7 +63,7 @@ object JavaScriptActionHandler {
 
     fun scrollToAnchor(anchorLink: String): String {
         val anchor = anchorLink.substringAfter('#')
-        return "var el = document.getElementById('$anchor');" +
+        return "var el = document.getElementById(${JSONObject.quote(anchor)});" +
                 "window.scrollTo(0, el.offsetTop - (screen.height / 2));" +
                 "setTimeout(function(){ el.style.backgroundColor='#fc3';" +
                 "    setTimeout(function(){ el.style.backgroundColor=null; }, 500);" +
@@ -70,21 +71,21 @@ object JavaScriptActionHandler {
     }
 
     fun prepareToScrollTo(anchorLink: String, highlight: Boolean): String {
-        return "pcs.c1.Page.prepareForScrollToAnchor(\"${anchorLink.replace("\"", "\\\"")}\", { highlight: $highlight } )"
+        return "pcs.c1.Page.prepareForScrollToAnchor(${JSONObject.quote(anchorLink)}, { highlight: $highlight } )"
     }
 
     fun removeHighlights(): String {
         return "pcs.c1.Page.removeHighlightsFromHighlightedElements()"
     }
 
-    fun setUp(context: Context, title: PageTitle, isPreview: Boolean, toolbarMargin: Int, messageCardHeight: Int): String {
+    fun setUp(context: Context, title: PageTitle, isPreview: Boolean, toolbarMargin: Int, messageCardHeight: Float): String {
         val app = WikipediaApp.instance
         val topActionBarHeight = if (isPreview) 0 else DimenUtil.roundedPxToDp(toolbarMargin.toFloat())
         val res = context.getStrings(title, intArrayOf(R.string.description_edit_add_description,
                 R.string.table_infobox, R.string.table_other, R.string.table_close))
         var leadImageHeight = if (isPreview) 0 else
             (if (DimenUtil.isLandscape(context) || !Prefs.isImageDownloadEnabled) 0 else (DimenUtil.leadImageHeightForDevice(context) / DimenUtil.densityScalar).roundToInt() - topActionBarHeight)
-        leadImageHeight = leadImageHeight + messageCardHeight
+        leadImageHeight += DimenUtil.roundedPxToDp(messageCardHeight)
         val topMargin = topActionBarHeight + 16
 
         var fontFamily = Prefs.fontFamily
@@ -123,8 +124,8 @@ object JavaScriptActionHandler {
             return ""
         }
         val showTalkLink = model.page!!.title.namespace() !== Namespace.TALK
-        val showMapLink = model.page!!.pageProperties.geo != null
-        val editedDaysAgo = TimeUnit.MILLISECONDS.toDays(Date().time - model.page!!.pageProperties.lastModified.time)
+        val showMapLink = model.page!!.summary.coordinates != null
+        val editedDaysAgo = ChronoUnit.DAYS.between(model.page!!.lastModified, LocalDateTime.now())
         val langCode = model.title?.wikiSite?.languageCode ?: WikipediaApp.instance.appOrSystemLanguageCode
 
         // TODO: page-library also supports showing disambiguation ("similar pages") links and
@@ -198,10 +199,50 @@ object JavaScriptActionHandler {
     }
 
     fun pauseAllMedia(): String {
-        return "(function() {" +
-                "var elements = document.getElementsByTagName('audio');" +
-                "for(i=0; i<elements.length; i++) elements[i].pause();" +
-                "})();"
+        return "document.querySelectorAll('video, audio').forEach(function(media) { media.pause(); });"
+    }
+
+    // Chromium only loads cross-origin <track>s (e.g. captions from Commons) for media with a crossorigin attribute.
+    // TODO: Do this at the level of PCS, with media-src set in the service configuration.
+    fun enableMediaCaptions(): String {
+        return "document.querySelectorAll('video, audio').forEach(function(media) { " +
+                "if (media.querySelector('track') && !media.hasAttribute('crossorigin')) { media.crossOrigin = 'anonymous'; } });"
+    }
+
+    fun jumpToHighlightOrSection(headingId: String?, highlightText: String?, scroll: Boolean = true): String {
+        val highlight = highlightText?.let { JSONObject.quote(it) } ?: "null"
+        val section = headingId?.let { JSONObject.quote(it) } ?: "null"
+        return "pcs.c1.Highlight.jumpToHighlightOrSection($highlight, $section, { scroll: $scroll })"
+    }
+
+    fun clearHighlight(): String {
+        return "pcs.c1.Highlight.clearHighlight()"
+    }
+
+    fun getResourceOfFullScreenMedia(): String {
+        return """
+            (function() {
+                var element = document.fullscreenElement;
+                if (!element) {
+                    return null;
+                }
+                var media = element.matches('video, audio') ? element : element.querySelector('video, audio');
+                return { resource: media ? media.getAttribute('resource') : null };
+            })();
+        """
+    }
+
+    fun prepareScrollAfterFullScreen(scrollY: Float): String {
+        return """
+            (function() {
+                function restoreScroll() { window.scrollTo(window.scrollX, $scrollY); }
+                if (document.fullscreenElement) {
+                    document.addEventListener('fullscreenchange', restoreScroll, { once: true });
+                } else {
+                    restoreScroll();
+                }
+            })();
+        """
     }
 
     fun getSpokenFileName(): String {

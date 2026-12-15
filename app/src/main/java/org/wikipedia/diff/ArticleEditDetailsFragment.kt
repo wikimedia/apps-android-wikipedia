@@ -34,6 +34,7 @@ import org.wikipedia.activity.FragmentUtil
 import org.wikipedia.analytics.eventplatform.EditAttemptStepEvent
 import org.wikipedia.analytics.eventplatform.PatrollerExperienceEvent
 import org.wikipedia.auth.AccountUtil
+import org.wikipedia.captcha.HCaptchaHelper
 import org.wikipedia.commons.FilePageActivity
 import org.wikipedia.databinding.FragmentArticleEditDetailsBinding
 import org.wikipedia.dataclient.mwapi.MwQueryPage.Revision
@@ -77,6 +78,9 @@ class ArticleEditDetailsFragment : Fragment(), WatchlistExpiryDialog.Callback, M
     private var _binding: FragmentArticleEditDetailsBinding? = null
     private val binding get() = _binding!!
     private val viewModel: ArticleEditDetailsViewModel by viewModels()
+    private var editAttemptInitLogged = false
+    private var undoComment: String? = null
+    private lateinit var hCaptchaHelper: HCaptchaHelper
 
     private val actionBarOffsetChangedListener =
         AppBarLayout.OnOffsetChangedListener { _, verticalOffset ->
@@ -120,6 +124,18 @@ class ArticleEditDetailsFragment : Fragment(), WatchlistExpiryDialog.Callback, M
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         super.onCreateView(inflater, container, savedInstanceState)
         _binding = FragmentArticleEditDetailsBinding.inflate(inflater, container, false)
+        hCaptchaHelper = HCaptchaHelper(requireActivity(), object : HCaptchaHelper.Callback {
+            override fun onShow() { }
+
+            override fun onSuccess(token: String) {
+                postUndo(undoComment.orEmpty(), hCaptchaToken = token)
+            }
+
+            override fun onError(e: Exception, code: Int) {
+                binding.progressBar.isVisible = false
+                FeedbackUtil.showMessage(this@ArticleEditDetailsFragment, e.message.orEmpty())
+            }
+        })
         binding.diffRecyclerView.layoutManager = LinearLayoutManager(requireContext())
         FeedbackUtil.setButtonTooltip(binding.newerIdButton, binding.olderIdButton)
         return binding.root
@@ -130,10 +146,6 @@ class ArticleEditDetailsFragment : Fragment(), WatchlistExpiryDialog.Callback, M
         setUpListeners()
         setLoadingState()
         requireActivity().addMenuProvider(this, viewLifecycleOwner, Lifecycle.State.RESUMED)
-
-        if (savedInstanceState == null) {
-            EditAttemptStepEvent.logInit(viewModel.pageTitle, EditAttemptStepEvent.INTERFACE_OTHER)
-        }
 
         if (!viewModel.fromRecentEdits) {
             (requireActivity() as AppCompatActivity).supportActionBar?.title = getString(R.string.revision_diff_compare)
@@ -153,6 +165,14 @@ class ArticleEditDetailsFragment : Fragment(), WatchlistExpiryDialog.Callback, M
             if (it is Resource.Success) {
                 updateDiffCharCountView(viewModel.diffSize)
                 updateAfterRevisionFetchSuccess()
+                if (savedInstanceState == null && !editAttemptInitLogged) {
+                    editAttemptInitLogged = true
+                    EditAttemptStepEvent.logInit(
+                        pageTitle = viewModel.pageTitle,
+                        editorInterface = EditAttemptStepEvent.INTERFACE_OTHER,
+                        editCount = viewModel.editCount
+                    )
+                }
             } else if (it is Resource.Error) {
                 setErrorState(it.throwable)
             }
@@ -189,15 +209,31 @@ class ArticleEditDetailsFragment : Fragment(), WatchlistExpiryDialog.Callback, M
         viewModel.undoEditResponse.observe(viewLifecycleOwner) {
             binding.progressBar.isVisible = false
             if (it is Resource.Success) {
-                EditAttemptStepEvent.logSaveSuccess(viewModel.pageTitle, EditAttemptStepEvent.INTERFACE_OTHER)
+                val edit = it.data.edit!!
+                if (edit.hasHCaptchaResponse) {
+                    binding.progressBar.isVisible = true
+                    hCaptchaHelper.cleanup()
+                    hCaptchaHelper.show(edit.hCaptchaKey)
+                    return@observe
+                }
+                val revisionId = edit.newRevId
                 setLoadingState()
-                viewModel.getRevisionDetails(it.data.edit!!.newRevId)
+                viewModel.getRevisionDetails(revisionId)
                 sendPatrollerExperienceEvent("undo_success", "pt_edit",
-                    PatrollerExperienceEvent.getActionDataString(it.data.edit.newRevId))
+                    PatrollerExperienceEvent.getActionDataString(revisionId))
+                EditAttemptStepEvent.logSaveSuccess(
+                    pageTitle = viewModel.pageTitle, revisionId,
+                    editorInterface = EditAttemptStepEvent.INTERFACE_OTHER,
+                    editCount = (viewModel.editCount + 1)
+                )
                 showUndoSnackbar()
                 callback()?.onUndoSuccess()
             } else if (it is Resource.Error) {
-                EditAttemptStepEvent.logSaveFailure(viewModel.pageTitle, EditAttemptStepEvent.INTERFACE_OTHER)
+                EditAttemptStepEvent.logSaveFailure(
+                    pageTitle = viewModel.pageTitle,
+                    editorInterface = EditAttemptStepEvent.INTERFACE_OTHER,
+                    editCount = viewModel.editCount
+                    )
                 it.throwable.printStackTrace()
                 FeedbackUtil.showError(requireActivity(), it.throwable)
             }
@@ -216,15 +252,25 @@ class ArticleEditDetailsFragment : Fragment(), WatchlistExpiryDialog.Callback, M
         viewModel.rollbackResponse.observe(viewLifecycleOwner) {
             binding.progressBar.isVisible = false
             if (it is Resource.Success) {
-                EditAttemptStepEvent.logSaveSuccess(viewModel.pageTitle, EditAttemptStepEvent.INTERFACE_OTHER)
+                val revisionId = it.data.rollback?.revision ?: 0
                 setLoadingState()
-                viewModel.getRevisionDetails(it.data.rollback?.revision ?: 0)
+                viewModel.getRevisionDetails(revisionId)
                 sendPatrollerExperienceEvent("rollback_success", "pt_edit",
-                    PatrollerExperienceEvent.getActionDataString(it.data.rollback?.revision ?: 0))
+                    PatrollerExperienceEvent.getActionDataString(revisionId))
+                EditAttemptStepEvent.logSaveSuccess(
+                    pageTitle = viewModel.pageTitle,
+                    revisionId = revisionId,
+                    editorInterface = EditAttemptStepEvent.INTERFACE_OTHER,
+                    editCount = (viewModel.editCount + 1)
+                )
                 showRollbackSnackbar()
                 callback()?.onRollbackSuccess()
             } else if (it is Resource.Error) {
-                EditAttemptStepEvent.logSaveFailure(viewModel.pageTitle, EditAttemptStepEvent.INTERFACE_OTHER)
+                EditAttemptStepEvent.logSaveFailure(
+                    pageTitle = viewModel.pageTitle,
+                    editorInterface = EditAttemptStepEvent.INTERFACE_OTHER,
+                    editCount = viewModel.editCount
+                )
                 it.throwable.printStackTrace()
                 FeedbackUtil.showError(requireActivity(), it.throwable)
             }
@@ -258,6 +304,7 @@ class ArticleEditDetailsFragment : Fragment(), WatchlistExpiryDialog.Callback, M
     override fun onDestroyView() {
         binding.appBarLayout.removeOnOffsetChangedListener(actionBarOffsetChangedListener)
         binding.root.removeCallbacks(sequentialTooltipRunnable)
+        hCaptchaHelper.cleanup()
         _binding = null
         super.onDestroyView()
     }
@@ -303,7 +350,11 @@ class ArticleEditDetailsFragment : Fragment(), WatchlistExpiryDialog.Callback, M
         binding.undoButton.setOnClickListener {
             val canUndo = viewModel.revisionFrom != null && AccountUtil.isLoggedIn
             val canRollback = AccountUtil.isLoggedIn && viewModel.hasRollbackRights && !viewModel.canGoForward
-            EditAttemptStepEvent.logSaveIntent(viewModel.pageTitle, EditAttemptStepEvent.INTERFACE_OTHER)
+            EditAttemptStepEvent.logSaveIntent(
+                pageTitle = viewModel.pageTitle,
+                editorInterface = EditAttemptStepEvent.INTERFACE_OTHER,
+                editCount = viewModel.editCount
+            )
             if (canUndo && canRollback) {
                 PopupMenu(requireContext(), binding.undoLabel, Gravity.END).apply {
                     menuInflater.inflate(R.menu.menu_context_undo, menu)
@@ -606,11 +657,22 @@ class ArticleEditDetailsFragment : Fragment(), WatchlistExpiryDialog.Callback, M
             if (viewModel.fromRecentEdits) InvokeSource.SUGGESTED_EDITS_RECENT_EDITS else null) { text ->
                 viewModel.revisionTo?.let {
                     binding.progressBar.isVisible = true
-                    EditAttemptStepEvent.logSaveAttempt(viewModel.pageTitle, EditAttemptStepEvent.INTERFACE_OTHER)
-                    viewModel.undoEdit(viewModel.pageTitle, it.user, text.toString(), viewModel.revisionToId, 0)
+                    EditAttemptStepEvent.logSaveAttempt(
+                        pageTitle = viewModel.pageTitle,
+                        editorInterface = EditAttemptStepEvent.INTERFACE_OTHER,
+                        editCount = viewModel.editCount
+                    )
+                    postUndo(text.toString())
                 }
         }
         dialog.show()
+    }
+
+    private fun postUndo(comment: String, hCaptchaToken: String? = null) {
+        viewModel.revisionTo?.let {
+            undoComment = comment
+            viewModel.undoEdit(viewModel.pageTitle, it.user, comment, viewModel.revisionToId, 0, hCaptchaToken)
+        }
     }
 
     private fun showUndoSnackbar() {
@@ -634,7 +696,11 @@ class ArticleEditDetailsFragment : Fragment(), WatchlistExpiryDialog.Callback, M
                 sendPatrollerExperienceEvent("rollback_confirm", "pt_edit")
                 binding.progressBar.isVisible = true
                 viewModel.revisionTo?.let {
-                    EditAttemptStepEvent.logSaveAttempt(viewModel.pageTitle, EditAttemptStepEvent.INTERFACE_OTHER)
+                    EditAttemptStepEvent.logSaveAttempt(
+                        pageTitle = viewModel.pageTitle,
+                        editorInterface = EditAttemptStepEvent.INTERFACE_OTHER,
+                        editCount = viewModel.editCount
+                    )
                     viewModel.postRollback(viewModel.pageTitle, it.user)
                 }
             }

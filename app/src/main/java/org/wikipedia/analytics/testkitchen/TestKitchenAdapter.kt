@@ -25,7 +25,13 @@ import org.wikipedia.util.ReleaseUtil
 import org.wikipedia.util.log.L
 
 object TestKitchenAdapter : ClientDataCallback, EventSender {
+    const val FLUSH_DELAY_MILLIS = 30000L
     val logger = LogAdapterImpl()
+
+    val flushEventsRunnable: Runnable = {
+        client.flushEventQueue()
+        WikipediaApp.instance.mainThreadHandler.postDelayed(flushEventsRunnable, FLUSH_DELAY_MILLIS)
+    }
 
     val client = TestKitchenClient(
         eventSender = this,
@@ -33,6 +39,10 @@ object TestKitchenAdapter : ClientDataCallback, EventSender {
         clientDataCallback = this,
         logger = logger
     )
+
+    init {
+        flushEventsRunnable.run()
+    }
 
     override fun getAgentData(): AgentData {
         return AgentData(
@@ -60,7 +70,7 @@ object TestKitchenAdapter : ClientDataCallback, EventSender {
             isLoggedIn = AccountUtil.isLoggedIn,
             isTemp = AccountUtil.isTemporaryAccount,
             sessionId = client.sessionController.sessionId,
-            languageGroups = WikipediaApp.instance.languageState.appLanguageCodes.joinToString(","),
+            languageGroups = WikipediaApp.instance.languageState.appLanguageCodes.take(10).joinToString(","),
             languagePrimary = WikipediaApp.instance.appOrSystemLanguageCode
         )
     }
@@ -75,15 +85,20 @@ object TestKitchenAdapter : ClientDataCallback, EventSender {
         return ExperimentImpl(abTest.name, abTest.getGroupName(), subjectId = Prefs.appInstallId, isLoggable = { abTest.shouldInstrument() })
     }
 
+    // Without a database, the event carries the wiki of the app's primary language.
+    fun submitExperimentExposure(abTest: ABTest, mediawikiDatabase: String? = null) {
+        client.submitExperimentExposure(getExperiment(abTest), mediawikiDatabase?.let { MediawikiData(it) })
+    }
+
     fun getPageData(fragment: PageFragment?): PageData? {
-        val pageProperties = fragment?.page?.pageProperties ?: return null
+        val pageSummary = fragment?.page?.summary ?: return null
         return PageData(
-            pageProperties.pageId,
+            pageSummary.pageId,
             fragment.model.title?.prefixedText.orEmpty(),
-            pageProperties.namespace.code(),
-            Namespace.of(pageProperties.namespace.code()).toString(),
-            pageProperties.revisionId,
-            pageProperties.wikiBaseItem.orEmpty(),
+            pageSummary.ns.code(),
+            Namespace.of(pageSummary.ns.code()).toString(),
+            pageSummary.revision,
+            pageSummary.wikiBaseItem.orEmpty(),
             fragment.model.title?.wikiSite?.languageCode.orEmpty()
         )
     }

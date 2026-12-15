@@ -5,12 +5,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
-import androidx.core.net.toUri
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
@@ -22,26 +18,25 @@ import org.wikipedia.Constants
 import org.wikipedia.R
 import org.wikipedia.WikipediaApp
 import org.wikipedia.activity.FragmentUtil.getCallback
-import org.wikipedia.analytics.eventplatform.BreadCrumbLogEvent
-import org.wikipedia.analytics.testkitchen.TestKitchenAdapter
 import org.wikipedia.compose.theme.BaseTheme
+import org.wikipedia.database.AppDatabase
 import org.wikipedia.dataclient.WikiSite
+import org.wikipedia.extensions.getString
 import org.wikipedia.extensions.instrument
+import org.wikipedia.extensions.setLayoutDirectionByLang
 import org.wikipedia.history.HistoryEntry
 import org.wikipedia.readinglist.LongPressMenu
-import org.wikipedia.settings.Prefs
-import org.wikipedia.util.DeviceUtil
+import org.wikipedia.search.SearchResultLongPressHandler.LongPressMenuItem
+import org.wikipedia.search.interleave.InterleaveSearchAbTest
+import org.wikipedia.search.interleave.InterleaveSearchAnalytics.QUERY_MAX_LENGTH
 import org.wikipedia.util.FeedbackUtil
 import org.wikipedia.util.StringUtil
-import org.wikipedia.util.UiState
-import org.wikipedia.util.UriUtil
 
 class SearchResultsFragment : Fragment() {
 
     private var composeView: ComposeView? = null
     private val viewModel: SearchResultsViewModel by viewModels()
-    var showHybridSearch by mutableStateOf(false)
-
+    private val interleaveSearchAbTest = InterleaveSearchAbTest()
     val isShowing get() = composeView?.visibility == View.VISIBLE
 
     override fun onCreateView(
@@ -54,39 +49,33 @@ class SearchResultsFragment : Fragment() {
             repeatOnLifecycle(Lifecycle.State.CREATED) {
                 viewModel.searchTermForLogging.collectLatest { query ->
                     if (!query.isNullOrEmpty()) {
-                        requireActivity().instrument?.submitInteraction(
-                            "search_init", actionContext = mapOf("query" to query)
-                        )
-                    }
-                }
-            }
-        }
-        viewLifecycleOwner.lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.CREATED) {
-                viewModel.lexicalResultsForLogging.collectLatest { data ->
-                    if (data != null) {
-                        requireActivity().instrument?.submitInteraction(
-                            "show_search_result",
-                            actionContext = viewModel.getStandardEventActionContext()
-                        )
-                    }
-                }
-            }
-        }
-        viewLifecycleOwner.lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.CREATED) {
-                viewModel.hybridSearchResultState.collectLatest { state ->
-                    if (state is UiState.Success) {
-                        requireActivity().instrument?.submitInteraction(
-                            "show_hybrid_result",
-                            actionContext = viewModel.getHybridEventActionContext()
-                        )
-                        if (viewModel.languageCode.value == "el") {
-                            // In the Greek case, we log the literal list of semantic search results
-                            // to the Breadcrumbs schema, to be cross-referenced using the x-search-id field.
-                            // (This only needs to be sent once, so let's send it upon impression.)
-                            BreadCrumbLogEvent.logMap(requireContext(), viewModel.getBreadcrumbActionContext())
+                        interleaveSearchAbTest.runIfEligible(viewModel.invokeSource) {
+                            val isFromRecentSearch = viewModel.isFromRecentSearch
+                            requireActivity().instrument?.submitInteraction("init",
+                                actionSubtype = if (isFromRecentSearch) "recent_search" else null,
+                                elementId = if (isFromRecentSearch) "search_result" else null,
+                                actionContext = mapOf(
+                                    "query" to query.take(QUERY_MAX_LENGTH),
+                                    "query_trunc" to (query.length > QUERY_MAX_LENGTH)
+                                )
+                            )
                         }
+                    }
+                }
+            }
+        }
+        viewLifecycleOwner.lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.CREATED) {
+                viewModel.firstPageResultsForLogging.collect { loadedList ->
+                    submitExperimentResultsImpression(loadedList)
+                }
+            }
+        }
+        viewLifecycleOwner.lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.CREATED) {
+                viewModel.lexicalExtractsLoaded.collect { loadedExtract ->
+                    interleaveSearchAbTest.runIfEligible(viewModel.invokeSource) {
+                        viewModel.submitResearchLexicalExtractLoadedEvent(loadedExtract, searchSessionToken)
                     }
                 }
             }
@@ -96,136 +85,63 @@ class SearchResultsFragment : Fragment() {
             composeView = this
             setContent {
                 BaseTheme {
-                    if (showHybridSearch && viewModel.isHybridSearchExperimentOn) {
-                        HybridSearchResultsScreen(
-                            viewModel = viewModel,
-                            modifier = Modifier.fillMaxSize(),
-                            onNavigateToTitle = { result, inNewTab, position, location ->
-                                requireActivity().instrument?.submitInteraction("search_result_click",
-                                    elementId = "lexical_search_result",
-                                    pageData = TestKitchenAdapter.getPageData(result.pageTitle),
-                                    actionContext = viewModel.getHybridEventActionContext(result)
-                                )
-                                callback()?.navigateToTitle(result.pageTitle, inNewTab, position, location)
-                            },
-                            onSemanticCardImpression = { result ->
-                                requireActivity().instrument?.submitInteraction("impression",
-                                    elementId = "semantic_search_card",
-                                    pageData = TestKitchenAdapter.getPageData(result.pageTitle),
-                                    actionContext = viewModel.getHybridEventActionContext(result)
-                                )
-                            },
-                            onSemanticItemClick = { result, title, inNewTab, fromSnippetLink, position, location ->
-                                requireActivity().instrument?.submitInteraction("search_result_click",
-                                    elementId = if (fromSnippetLink) "semantic_search_link" else "semantic_search_result",
-                                    pageData = TestKitchenAdapter.getPageData(title),
-                                    actionContext = viewModel.getHybridEventActionContext(result)
-                                )
-                                callback()?.navigateToTitle(title, inNewTab, position, location)
-                            },
-                            onItemLongClick = { view, searchResult, position ->
-                                val entry = HistoryEntry(searchResult.pageTitle, HistoryEntry.SOURCE_SEARCH)
-                                LongPressMenu(view, callback = SearchResultLongPressHandler(callback(), position)).show(entry)
-                            },
-                            onInfoClick = {
-                                requireActivity().instrument?.submitInteraction("click", elementId = "learn_more")
+                    SearchResultsScreen(
+                        viewModel = viewModel,
+                        modifier = Modifier.fillMaxSize(),
+                        onNavigateToTitle = { result, inNewTab, position, location ->
 
-                                UriUtil.visitInExternalBrowser(requireActivity(), getString(R.string.hybrid_search_info_link).toUri())
-                            },
-                            onTurnOffExperimentClick = {
-                                requireActivity().instrument?.submitInteraction("click", elementId = "hybrid_search_opt_out")
+                            submitExperimentResultClick(result, position)
 
-                                Prefs.isHybridSearchEnabled = false
-                                showHybridSearch = false
-                                callback()?.setSearchText(StringUtil.fromHtml(it).toString())
-                            },
-                            onCloseSearch = { requireActivity().finish() },
-                            onRetrySearch = {
-                                viewModel.refreshSearchResults()
-                            },
-                            onLoading = { enabled ->
-                                callback()?.onSearchProgressBar(enabled)
-                            },
-                            onRatingClick = { isPositive, result ->
+                            callback()?.navigateToTitle(
+                                item = result.pageTitle,
+                                inNewTab = inNewTab,
+                                position = position,
+                                location = location,
+                                highlightText = getHighlightText(result)
+                            )
+                        },
+                        onItemLongClick = { view, searchResult, position ->
+                            val entry =
+                                HistoryEntry(searchResult.pageTitle, HistoryEntry.SOURCE_SEARCH)
+                            LongPressMenu(
+                                view,
+                                callback = SearchResultLongPressHandler(callback(), position, getHighlightText(searchResult)) { menuItem ->
+                                    submitLongPressMenuEvent(menuItem, searchResult, position)
+                                }
+                            ).show(entry)
+                        },
+                        onRelevanceClick = { result, isRelevant ->
+                            if (viewModel.rateResult(result.pageId, isRelevant)) {
+                                submitFeedbackEvent(result, isRelevant)
+                                val message = requireContext().getString(result.pageTitle, R.string.semantic_search_results_feedback_submitted_message)
+                                FeedbackUtil.makeSnackbar(requireActivity(), message)
+                                    .apply { view.setLayoutDirectionByLang(result.pageTitle.wikiSite.languageCode) }
+                                    .show()
+                            }
+                        },
+                        onCloseSearch = { requireActivity().finish() },
+                        onRetrySearch = {
+                            viewModel.refreshSearchResults()
+                        },
+                        onLanguageClick = { position ->
+                            if (isAdded && position >= 0) {
+                                (requireParentFragment() as SearchFragment).setUpLanguageScroll(
+                                    position
+                                )
+                            }
+                        },
+                        onLoading = { enabled ->
+                            callback()?.onSearchProgressBar(enabled)
+                        },
+                        onSemanticSearchInfoClick = {
+                            interleaveSearchAbTest.runIfEligible(viewModel.invokeSource) {
                                 requireActivity().instrument?.submitInteraction("click",
-                                    elementId = if (isPositive) "thumb_up" else "thumb_down",
-                                    pageData = TestKitchenAdapter.getPageData(result.pageTitle),
-                                    actionContext = viewModel.getHybridEventActionContext(result)
+                                    elementId = "info_button"
                                 )
-                            },
-                            onLexicalResultsEmpty = {
-                                requireActivity().instrument?.submitInteraction("search_error", actionSubtype = "lexical_search_error",
-                                    actionContext = mapOf("error" to getString(R.string.hybrid_lexical_search_results_empty))
-                                )
-
-                                FeedbackUtil.showMessage(requireActivity(), R.string.hybrid_lexical_search_results_empty)
-                            },
-                            onSemanticResultsEmpty = {
-                                requireActivity().instrument?.submitInteraction("search_error", actionSubtype = "semantic_search_error",
-                                    actionContext = mapOf("error" to getString(R.string.hybrid_search_results_empty))
-                                )
-
-                                FeedbackUtil.showMessage(requireActivity(), R.string.hybrid_search_results_empty)
-                            },
-                            onError = {
-                                requireActivity().instrument?.submitInteraction("search_error", actionContext = mapOf("error" to it.message.orEmpty()))
                             }
-                        )
-                    } else {
-                        SearchResultsScreen(
-                            viewModel = viewModel,
-                            modifier = Modifier.fillMaxSize(),
-                            onNavigateToTitle = { result, inNewTab, position, location ->
-
-                                requireActivity().instrument?.submitInteraction("search_result_click",
-                                    pageData = TestKitchenAdapter.getPageData(result.pageTitle),
-                                    actionContext = viewModel.getStandardEventActionContext(result)
-                                )
-
-                                callback()?.navigateToTitle(result.pageTitle, inNewTab, position, location)
-                            },
-                            onItemLongClick = { view, searchResult, position ->
-                                val entry =
-                                    HistoryEntry(searchResult.pageTitle, HistoryEntry.SOURCE_SEARCH)
-                                LongPressMenu(
-                                    view,
-                                    callback = SearchResultLongPressHandler(callback(), position)
-                                ).show(entry)
-                            },
-                            onSemanticSearchClick = { result, query, isSuggestion ->
-
-                                if (isSuggestion) {
-                                    requireActivity().instrument?.submitInteraction("click",
-                                        elementId = "semantic_search_explicit", actionContext = viewModel.getStandardEventActionContext())
-                                } else {
-                                    requireActivity().instrument?.submitInteraction("search_result_click",
-                                        actionContext = viewModel.getStandardEventActionContext(result)
-                                    )
-                                }
-
-                                callback()?.setSearchText(StringUtil.fromHtml(query).toString())
-                                showHybridSearch = true
-                                DeviceUtil.hideSoftKeyboard(requireActivity())
-                            },
-                            onCloseSearch = { requireActivity().finish() },
-                            onRetrySearch = {
-                                viewModel.refreshSearchResults()
-                            },
-                            onLanguageClick = { position ->
-                                if (isAdded && position >= 0) {
-                                    (requireParentFragment() as SearchFragment).setUpLanguageScroll(
-                                        position
-                                    )
-                                }
-                            },
-                            onLoading = { enabled ->
-                                callback()?.onSearchProgressBar(enabled)
-                            },
-                            onNoResults = {
-                                DeviceUtil.showSoftKeyboard(requireActivity())
-                            }
-                        )
-                    }
+                            callback()?.showSemanticSearchInfoDialog()
+                        }
+                    )
                 }
             }
         }
@@ -237,9 +153,10 @@ class SearchResultsFragment : Fragment() {
 
     fun hide() {
         composeView?.visibility = View.GONE
+        viewModel.requestScrollToTop()
     }
 
-    fun startSearch(term: String?, force: Boolean, resetHybridSearch: Boolean = false) {
+    fun startSearch(term: String?, force: Boolean, isFromRecentSearch: Boolean) {
         if (!force && viewModel.searchTerm.value == term && viewModel.languageCode.value == searchLanguageCode) {
             return
         }
@@ -247,20 +164,91 @@ class SearchResultsFragment : Fragment() {
         requireActivity().instrument?.setDefaultMediaWikiData(WikiSite.forLanguageCode(searchLanguageCode).dbName())
         viewModel.updateLanguageCode(searchLanguageCode)
         viewModel.updateSearchTerm(if (term.isNullOrBlank()) "" else term)
+        viewModel.isFromRecentSearch = isFromRecentSearch
 
         // If user changes the language, make sure to turn off hybrid search screen.
-        showHybridSearch = !resetHybridSearch && showHybridSearch && viewModel.isHybridSearchExperimentOn
-        if (showHybridSearch) {
-            viewModel.resetHybridSearchState()
-            viewModel.loadHybridSearchResults()
-        } else if (force) {
+        if (force) {
             viewModel.refreshSearchResults()
         }
+    }
+
+    fun clearSearch() {
+        viewModel.updateSearchTerm("")
     }
 
     private fun callback(): SearchResultCallback? {
         return getCallback(this, SearchResultCallback::class.java)
     }
+
+    // The experiment events describe the interleaved list when it is shown, and the standard list otherwise.
+    private fun submitExperimentResultsImpression(loadedList: SearchResultsViewModel.LoadedResultsList) {
+        interleaveSearchAbTest.runIfEligible(viewModel.invokeSource) {
+            requireActivity().instrument?.submitInteraction("impression",
+                elementId = "search_result",
+                actionContext = loadedList.resultsActionContext
+            )
+            viewModel.submitResearchResultsEvent(loadedList, searchSessionToken)
+        }
+    }
+
+    private fun submitExperimentResultClick(result: SearchResult, index: Int, actionSubtype: String? = null) {
+        interleaveSearchAbTest.runIfEligible(viewModel.invokeSource) {
+            val position = viewModel.getExperimentPosition(result, index)
+            requireActivity().instrument?.submitInteraction("click",
+                actionSubtype = actionSubtype,
+                elementId = "search_result",
+                actionContext = viewModel.getExperimentResultActionContext(result, position)
+            )
+            viewModel.submitResearchClickEvent(result, position, searchSessionToken)
+        }
+    }
+
+    // Semantic results open scrolled to the matched passage, however the result is opened.
+    private fun getHighlightText(result: SearchResult): String? {
+        return if (result.type == SearchResult.SearchResultType.SEMANTIC)
+            StringUtil.extractStringFromStyle("searchmatch", result.snippet) else null
+    }
+
+    private fun submitLongPressMenuEvent(menuItem: LongPressMenuItem, result: SearchResult, index: Int) {
+        when (menuItem) {
+            LongPressMenuItem.OPEN -> submitExperimentResultClick(result, index, "feature_menu_open")
+            LongPressMenuItem.OPEN_IN_NEW_TAB -> submitExperimentResultClick(result, index, "feature_menu_new_tab")
+            LongPressMenuItem.SAVE -> submitSaveMenuClick(result)
+            LongPressMenuItem.SHARE -> submitFeatureMenuClick("article_share")
+            LongPressMenuItem.COPY_LINK -> submitFeatureMenuClick("article_copy_link")
+        }
+    }
+
+    // The menu has one save entry, which reads "Saved" when the article is already in a reading list.
+    private fun submitSaveMenuClick(result: SearchResult) {
+        viewLifecycleOwner.lifecycleScope.launch {
+            val isArticleSaved = AppDatabase.instance.readingListPageDao().findPageInAnyList(result.pageTitle) != null
+            submitFeatureMenuClick(if (isArticleSaved) "article_unsave" else "article_save")
+        }
+    }
+
+    private fun submitFeatureMenuClick(elementId: String) {
+        interleaveSearchAbTest.runIfEligible(viewModel.invokeSource) {
+            requireActivity().instrument?.submitInteraction("click",
+                actionSubtype = "feature_menu",
+                elementId = elementId
+            )
+        }
+    }
+
+    private fun submitFeedbackEvent(result: SearchResult, isRelevant: Boolean) {
+        interleaveSearchAbTest.runIfEligible(viewModel.invokeSource) {
+            val position = viewModel.getExperimentPosition(result)
+            requireActivity().instrument?.submitInteraction("click",
+                actionSubtype = "search_feedback",
+                elementId = "feedback_submit",
+                actionContext = viewModel.getExperimentResultActionContext(result, position, mapOf("score" to if (isRelevant) 1 else 0))
+            )
+        }
+    }
+
+    // Shared with the TestKitchen search funnel, so the research events can be joined to it.
+    private val searchSessionToken get() = requireActivity().instrument?.funnel?.token.orEmpty()
 
     fun setInvokeSource(invokeSource: Constants.InvokeSource) {
         viewModel.invokeSource = invokeSource

@@ -197,7 +197,7 @@ class FilePageFragment : Fragment(), FilePageView.Callback, MenuProvider {
     }
 
     private fun handleImageSaveRequest() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU ||
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q ||
             ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) {
             downloadImage()
         } else {
