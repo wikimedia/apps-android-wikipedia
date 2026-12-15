@@ -75,13 +75,6 @@ class SearchResultCardContentTest {
     }
 
     @Test
-    fun testRedirectFrom() {
-        assertEquals("JFK", result(SearchResult.SearchResultType.PREFIX, redirectFrom = " JFK ").cardRedirectFrom())
-        assertNull(result(SearchResult.SearchResultType.PREFIX, redirectFrom = " ").cardRedirectFrom())
-        assertNull(result(SearchResult.SearchResultType.SEMANTIC).cardRedirectFrom())
-    }
-
-    @Test
     fun testTrail() {
         assertEquals("History", result(SearchResult.SearchResultType.SEMANTIC, sectionTitle = "<b>History</b>").cardTrail())
         assertNull(result(SearchResult.SearchResultType.SEMANTIC, sectionTitle = " ").cardTrail())
@@ -144,8 +137,8 @@ class SearchResultCardContentTest {
         assertEquals("lex_extract", result(SearchResult.SearchResultType.PREFIX, leadText = "The lead.", description = "A city").cardResultState())
         assertEquals("lex_description_only", result(SearchResult.SearchResultType.PREFIX, leadText = "", description = "A city").cardResultState())
         assertEquals("lex_none", result(SearchResult.SearchResultType.PREFIX, leadText = "").cardResultState())
-        // A redirect replaces the description on the card.
-        assertEquals("lex_none", result(SearchResult.SearchResultType.PREFIX, leadText = "", description = "A city", redirectFrom = "JFK").cardResultState())
+        // A redirect still shows the description on the card.
+        assertEquals("lex_description_only", result(SearchResult.SearchResultType.PREFIX, leadText = "", description = "A city", redirectFrom = "JFK").cardResultState())
     }
 
     @Test
