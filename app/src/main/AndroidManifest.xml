@@ -237,6 +237,8 @@
 
         <activity android:name=".feed.didyouknow.DidYouKnowActivity"/>
 
+        <activity android:name=".comics.ComicsActivity"/>
+
         <activity android:name=".feed.onthisday.OnThisDayActivity"
             android:configChanges="orientation|screenSize"/>
 
