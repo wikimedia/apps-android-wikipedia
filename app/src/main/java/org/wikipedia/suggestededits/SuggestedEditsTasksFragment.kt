@@ -309,7 +309,10 @@ class SuggestedEditsTasksFragment : Fragment(), MenuProvider {
             tasksContainer.showOnboardingMessage.isVisible = false
         }
         tasksContainer.showIPBlockedMessage.setOnClickListener { setIPBlockedStatus() }
-        tasksContainer.showOnboardingMessage.setOnClickListener { viewModel.totalContributions = 0; setFinalUIState() }
+        tasksContainer.showOnboardingMessage.setOnClickListener {
+            viewModel.totalContributions = 0
+            setFinalUIState()
+        }
     }
 
     private fun setUpTasks() {

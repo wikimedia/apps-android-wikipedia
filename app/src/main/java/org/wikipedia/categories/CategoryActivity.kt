@@ -43,8 +43,8 @@ class CategoryActivity : BaseActivity() {
     private lateinit var binding: ActivityCategoryBinding
 
     private val categoryMembersAdapter = CategoryMembersAdapter()
-    private val categoryMembersLoadHeader = LoadingItemAdapter { categoryMembersAdapter.retry(); }
-    private val categoryMembersLoadFooter = LoadingItemAdapter { categoryMembersAdapter.retry(); }
+    private val categoryMembersLoadHeader = LoadingItemAdapter { categoryMembersAdapter.retry() }
+    private val categoryMembersLoadFooter = LoadingItemAdapter { categoryMembersAdapter.retry() }
     private val categoryMembersConcatAdapter = categoryMembersAdapter.withLoadStateHeaderAndFooter(categoryMembersLoadHeader, categoryMembersLoadFooter)
     private val subcategoriesAdapter = CategoryMembersAdapter()
     private val subcategoriesLoadHeader = LoadingItemAdapter { subcategoriesAdapter.retry() }
