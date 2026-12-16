@@ -41,7 +41,8 @@ class ReadingListsTest : BaseTest<MainActivity>(
             .openAllArticlesTab()
             .assertArticleIsListed(GENERAL_RELATIVITY)
             .assertArticleIsListed(ALBERT_EINSTEIN)
-            .assertListTagCount(savedListTitle, 2)
+            // Every saved article is in Saved, so it gets no tag.
+            .assertListTagCount(savedListTitle, 0)
             .assertListTagCount(PHYSICS, 1)
             .assertListTagCount(HISTORY, 0)
     }

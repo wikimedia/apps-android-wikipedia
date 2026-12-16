@@ -6,6 +6,9 @@ import android.view.View
 import androidx.annotation.StringRes
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasScrollToIndexAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.ComposeTestRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onAllNodesWithText
@@ -56,9 +59,13 @@ class ReadingListRobot(
         composeTestRule.onNodeWithText(articleTitle).assertIsDisplayed()
     }
 
-    /** On the All articles tab, each article row shows one tag per list it is in. */
+    /**
+     * On the All articles tab, each article row shows one tag per list it is in, except Saved.
+     * Only counts text inside the scrolling list, so the bottom nav's "Saved" tab isn't counted.
+     */
     fun assertListTagCount(listTitle: String, count: Int) = apply {
-        composeTestRule.onAllNodesWithText(listTitle).assertCountEquals(count)
+        composeTestRule.onAllNodes(hasText(listTitle) and hasAnyAncestor(hasScrollToIndexAction()))
+            .assertCountEquals(count)
     }
 
     // Presses the title itself: the middle of the whole row can land on one of its list tags.
