@@ -2658,4 +2658,19 @@
   <string name="notifications_experiment_weekly_most_read_channel_description">Channel description for the most read articles notification</string>
   <string name="notifications_experiment_weekly_most_read_notification_title">Title of notification that says which article is trending this week.</string>
   <string name="notifications_experiment_weekly_most_read_notification_description">Body of notification that says which article is trending this week. %s is the title of the article.</string>
+  <string name="wiki_comics_menu_label">Label of the item in the main \"More\" menu that opens the Wikipedia comic series.\n{{Identical|Comic}}</string>
+  <string name="wiki_comics_original_series_label">Label shown in a banner below the cover image of the comic series, indicating that the comic is an original series of the Wikipedia app.</string>
+  <string name="wiki_comics_header_subtitle">Subtitle of the comic series, shown below its title. %1$s is a short tagline of the series (for example \"A love story\"), and %2$s is the number of episodes, as given by {{msg-wm|Wikipedia-android-strings-wiki comics episode count}}.</string>
+  <plurals name="wiki_comics_episode_count">
+    <item quantity="one">Number of episodes in the comic series, shown in its subtitle. %d is the number of episodes (one).</item>
+    <item quantity="other">Number of episodes in the comic series, shown in its subtitle. %d is the number of episodes.</item>
+  </plurals>
+  <string name="wiki_comics_episode_title">Title of an episode of the comic series. %1$d is the episode number, and %2$s is the title of the episode.</string>
+  <string name="wiki_comics_share_content_description">Accessibility label of the button for sharing the comic series.\n{{Identical|Share}}</string>
+  <string name="wiki_comics_info_content_description">Accessibility label of the button that opens more information about the comic series.</string>
+  <string name="wiki_comics_close_content_description">Accessibility label of the button that closes the comic episode viewer.\n{{Identical|Close}}</string>
+  <string name="wiki_comics_page_counter">Page counter shown below the comic episode viewer. %1$d is the number of the current page, and %2$d is the total number of pages in the episode.</string>
+  <string name="wiki_comics_onboarding_title">Title of the bottom sheet shown during onboarding to users who installed the app from a link about the comic series. %s is the title of the comic series.</string>
+  <string name="wiki_comics_onboarding_read_now_button">Button in the onboarding bottom sheet that opens the comic series.</string>
+  <string name="wiki_comics_onboarding_preferences_later_label">Note at the bottom of the onboarding bottom sheet about the comic series, telling the user that they can set up the app preferences (such as languages) later.</string>
 </resources>

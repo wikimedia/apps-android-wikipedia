@@ -27,6 +27,8 @@ import org.wikipedia.settings.languages.WikipediaLanguagesActivity
 import org.wikipedia.theme.Theme
 import org.wikipedia.util.DeviceUtil
 import org.wikipedia.util.ResourceUtil
+import org.wikipedia.wikifun.WikiComics
+import org.wikipedia.wikifun.WikiComicsActivity
 
 class InitialOnboardingActivity : BaseActivity() {
 
@@ -70,6 +72,12 @@ class InitialOnboardingActivity : BaseActivity() {
                         Prefs.isExploreFeedUpdatePromptShown = true
                         startActivity(PersonalizationActivity.newIntent(this))
                         finish()
+                    },
+                    onWikiComicsReadNowClick = {
+                        Prefs.isInitialOnboardingEnabled = false
+                        Prefs.isExploreFeedUpdatePromptShown = true
+                        startActivity(WikiComicsActivity.newIntent(this))
+                        finish()
                     }
                 )
             }
@@ -99,7 +107,8 @@ fun AppOnboardingScreen(
     isNewUser: Boolean,
     onAddLanguageClick: () -> Unit,
     onUpdateTheme: () -> Unit,
-    onFinish: () -> Unit
+    onFinish: () -> Unit,
+    onWikiComicsReadNowClick: () -> Unit = {}
 ) {
     var showIntroScreen by remember { mutableStateOf(isNewUser) }
     if (showIntroScreen) {
@@ -116,7 +125,9 @@ fun AppOnboardingScreen(
             },
             onFinishClick = {
                 showIntroScreen = false
-            }
+            },
+            shouldShowWikiComicsPromo = { WikiComics.shouldShowOnboardingPromo },
+            onWikiComicsReadNowClick = onWikiComicsReadNowClick
         )
     } else {
         // TODO: interest selection

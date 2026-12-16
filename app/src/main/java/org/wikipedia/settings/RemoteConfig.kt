@@ -5,6 +5,7 @@ import kotlinx.serialization.Serializable
 import org.wikipedia.json.JsonUtil
 import org.wikipedia.json.LocalDateTimeSerializer
 import org.wikipedia.util.log.L
+import org.wikipedia.wikifun.WikiComicsSeries
 import java.time.LocalDateTime
 
 object RemoteConfig {
@@ -39,6 +40,9 @@ object RemoteConfig {
 
         val semanticSearch
             get() = androidv1?.semanticSearch ?: RemoteConfigSemanticSearch()
+
+        val wikiComics
+            get() = androidv1?.wikiComics ?: WikiComicsSeries()
     }
 
     @Suppress("unused")
@@ -63,7 +67,8 @@ object RemoteConfig {
         val notificationsExperimentLanguagesv1: List<String>? = null,
         val notificationsExperimentEnabledv2: Boolean? = null,
         val notificationsExperimentLanguagesv2: List<String>? = null,
-        val yirMinAppVersion: Int? = null
+        val yirMinAppVersion: Int? = null,
+        val wikiComics: WikiComicsSeries? = null
     )
 
     @Suppress("unused")
