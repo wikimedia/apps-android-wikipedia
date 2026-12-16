@@ -15,8 +15,7 @@ jobs:
       with:
         distribution: 'temurin'
         java-version: '25'
-        cache: 'gradle'
-    - uses: gradle/gradle-build-action@v3
+    - uses: gradle/actions/setup-gradle@v6
     - name: Check for missing qq strings
       run: ./scripts/missing-qq.py
     - name: Build, test, and lint
