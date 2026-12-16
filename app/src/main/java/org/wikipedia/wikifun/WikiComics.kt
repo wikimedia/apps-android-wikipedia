@@ -26,4 +26,20 @@ object WikiComics {
     val isEnabled get() = series.enabled && series.episodes.any { it.isAvailable }
 
     val shouldShowOnboardingPromo get() = isEnabled && series.onboardingPromoEnabled
+
+    /**
+     * Returns whether the given episode (1-based) has been released, i.e. it exists in the
+     * series and has content.
+     */
+    fun isReleased(episode: Int): Boolean {
+        return series.episodes.getOrNull(episode - 1)?.isAvailable == true
+    }
+
+    /**
+     * Returns the latest released episode (1-based), or null if no episode is released.
+     */
+    fun getLatestReleasedEpisode(): Int? {
+        val index = series.episodes.indexOfLast { it.isAvailable }
+        return if (index >= 0) index + 1 else null
+    }
 }
