@@ -61,8 +61,7 @@ import java.util.Locale
 import kotlin.coroutines.cancellation.CancellationException
 
 /**
- * All database and network access for the For you feed. Decides which slots a user gets and
- * loads every slot on its own, so no slot waits for another.
+ * All database and network access for the For you feed.
  */
 class ForYouRepository {
 
@@ -128,8 +127,7 @@ class ForYouRepository {
     }
 
     /**
-     * Loads one slot, also on its own when the user taps Retry on its error card. Except for live modules, hidden
-     * cards are dropped first and at most MAX_CARDS_PER_MODULE are kept, so what is shown is also what is saved.
+     * Loads one slot and turns it into one finished state. Also loads on when the user taps Retry on its error card.
      */
     suspend fun loadSlot(slot: Slot, wikiSite: WikiSite): ForYouModuleState {
         return try {
@@ -146,7 +144,7 @@ class ForYouRepository {
                 }
             }
         } catch (e: CancellationException) {
-            // The load was cancelled, for example by a refresh, so stop instead of marking the slot Failed.
+            // The load was cancelled, for example by a refresh, so stop instead of marking the slot as Failed.
             throw e
         } catch (e: Exception) {
             L.e(e)
@@ -221,6 +219,7 @@ class ForYouRepository {
     /**
      * Reads what the user has from the database and decides which slots they get. Experiments are
      * added only for their test group, and each one is its own slot, so it cannot slow down the others.
+     * The list's order is only the order the calls start in; the screen shows modules in the order they finish.
      */
     suspend fun getSlots(wikiSite: WikiSite): List<Slot> = withContext(Dispatchers.IO) {
         val languageCode = wikiSite.languageCode
@@ -243,8 +242,8 @@ class ForYouRepository {
             .getMostRecentSavedPagesByLang(languageCode, MAX_RECENTLY_SAVED_PAGES)
             .map { ReadingListPage.toPageTitle(it) }
 
-        // The calls start in ForYouModuleType's order, the old feed's order; the screen shows modules in the order
-        // they finish. Slots of the same type keep the order they're added in here: topics before article interests.
+        // Sorted into ForYouModuleType order and keeps slots of the same type in
+        // the order they're added here: topics before article interests.
         buildList {
             // Experiment: it needs a topic to pick articles from.
             if (canShowReadAloud && readAloudTest.isTestGroupUser()) {

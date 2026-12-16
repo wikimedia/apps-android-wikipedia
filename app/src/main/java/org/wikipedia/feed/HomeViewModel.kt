@@ -236,6 +236,7 @@ class HomeViewModel(
     private val _unreadCount = MutableStateFlow(NotificationBellState())
     val unreadCount = _unreadCount.asStateFlow()
 
+    /** everything on the ForYouScreen comes from this variable */
     private val forYouModuleStateList = MutableStateFlow(ForYouModuleStateList())
 
     /** Set when the For you load fails before any slot starts, for example when reading the inputs fails. */
@@ -257,7 +258,8 @@ class HomeViewModel(
         SettingsRepository.hiddenCards,
         forYouLoadId
     ) { moduleStateList, error, hiddenModules, hiddenCards, loadId ->
-        error?.let { ForYouUiState.Error(it) } ?: ForYouUiState.from(moduleStateList, availableForYouModules, hiddenModules, hiddenCards, loadId)
+        error?.let { ForYouUiState.Error(it) }
+            ?: ForYouUiState.from(moduleStateList, availableForYouModules, hiddenModules, hiddenCards, loadId)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(MAX_STOP_TIMEOUT_MILLIS), ForYouUiState.Loading)
 
     init {
@@ -381,6 +383,9 @@ class HomeViewModel(
         loadForYouContent(wikiSite.value, useSavedFeed = false)
     }
 
+    /**
+     * starts the load, resets the lists and builds today's module list, starts the calls
+     */
     fun loadForYouContent(wikiSite: WikiSite = this.wikiSite.value, useSavedFeed: Boolean = true) {
         forYouWikiSite = wikiSite
         forYouJobs.forEach { it.cancel() }
@@ -405,7 +410,9 @@ class HomeViewModel(
             // Live modules wait too, so the end of the feed only shows once they have finished.
             forYouModuleStateList.value = todayModuleStateList.copy(waiting = todayModuleStateList.waiting + forYouRepository.liveSlots(wikiSite))
             // Live modules aren't saved, so they load on every open.
-            launch { forYouRepository.liveModuleStates(wikiSite).collect { showForYouResult(wikiSite, it) } }
+            launch { forYouRepository.liveModuleStates(wikiSite)
+                .collect { showForYouResult(wikiSite, it) } }
+            // waiting Daily modules in the todayModuleStateList
             forYouRepository.loadFeed(wikiSite, todayModuleStateList.waiting)
                 .collect { result -> showForYouResult(wikiSite, result) }
         }
@@ -431,7 +438,7 @@ class HomeViewModel(
         }
     }
 
-    /** Puts a module's result on screen and, once the module has finished, saves the feed as the user now sees it. */
+    /** puts each result into [forYouModuleStateList] which shows on for you screen, and saves the feed as user now sees it. */
     private fun showForYouResult(wikiSite: WikiSite, result: ForYouModuleState) {
         val updated = forYouModuleStateList.updateAndGet { it.withResult(result) }
         // Live modules aren't saved, so their results don't need a write.
