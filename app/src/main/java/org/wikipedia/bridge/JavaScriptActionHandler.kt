@@ -245,6 +245,45 @@ object JavaScriptActionHandler {
         """
     }
 
+    fun getSpokenFileName(): String {
+        return "(function() {" +
+                "  let spokenDiv = document.querySelector('.spoken-wikipedia');" +
+                "  let spokenAudio = spokenDiv.querySelector('audio');" +
+                "  let spokenSources = spokenDiv.querySelectorAll('source');" +
+                "  return spokenSources[0].getAttribute('src');" +
+                "})();"
+    }
+
+    fun getSectionContents(): String {
+        return """
+            (function() {
+                const excludedTitles = ['references', 'external links', 'notes'];
+                const headingSelector = 'h1,h2,h3,h4,h5,h6';
+                function isExcluded(section) {
+                    const heading = Array.from(section.querySelectorAll(headingSelector))
+                        .find(h => h.closest('section') === section);
+                    return heading !== undefined && excludedTitles.includes(heading.textContent.trim().toLowerCase());
+                }
+                const texts = [];
+                document.querySelectorAll('section').forEach(section => {
+                    if (section.parentElement.closest('section') || isExcluded(section)) {
+                        return;
+                    }
+                    const clone = section.cloneNode(true);
+                    clone.querySelectorAll('section').forEach(subsection => {
+                        if (isExcluded(subsection)) {
+                            subsection.remove();
+                        }
+                    });
+                    clone.querySelectorAll('style,.IPA,.mw-ref,.hatnote,.pcs-collapse-table-container').forEach(el => el.remove());
+                    clone.querySelectorAll(headingSelector).forEach(h => h.append('\n'));
+                    texts.push(clone.innerText.trim());
+                });
+                return texts.filter(t => t.length > 0).join('\n\n');
+            })();
+        """
+    }
+
     @Serializable
     class ImageHitInfo(val left: Float = 0f, val top: Float = 0f, val width: Float = 0f, val height: Float = 0f,
                        val src: String = "")
