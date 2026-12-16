@@ -574,12 +574,12 @@
   <string name="reading_list_create_new">Dialog title for creating a new reading list.</string>
   <string name="reading_list_title_exists">Error text shown when a user attempts to create a new list with the same title as an existing list. The \"%s\" symbol is replaced with the title of the existing list.</string>
   <string name="reading_list_article_added_to_named">Message shown to user when an article is successfully added to a readingList.\n\nThe %1$s symbol is replaced with the name of the article and the second %2$s symbol is replaced with the name of the reading list.</string>
-  <string name="reading_list_article_added_to_default_list">Message shown to user when an article gets successfully added to a default readingList.\n\nThe %s symbol is replaced with the name of the article.</string>
+  <string name="reading_list_article_added_to_default_list">Message shown to user when an article gets successfully moved to a default readingList.\n\nThe %s symbol is replaced with the name of the article.</string>
   <string name="reading_list_article_moved_to_named">Message shown to user when an article gets suffessfully moved to a readingList.\n\nThe %1$s symbol is replaced with the name of the article and the second %2$s symbol is replaced with the name of the reading list.</string>
   <string name="reading_list_article_already_exists_message">Message shown to users when they try to add an already existing article to a reading list.The first %1$s symbol is replaced with the name of the reading list and the second %2$s symbol is replaced with the name of the article.</string>
   <string name="reading_list_articles_already_exist_message">Message shown to users when they try to add already existing articles to a reading list. The \"%s\" symbol is replaced with the name of the reading list.</string>
   <string name="reading_list_added_view_button">Button label to view the reading list to which the article was just added.</string>
-  <string name="reading_list_add_to_list_button">Button label to add the article to a reading list.</string>
+  <string name="reading_list_add_to_list_button">Button label to move the article to a reading list.</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="one">Summary shown for a reading list that contains one article which is not downloaded, and hence not taking up disk space.</item>
     <item quantity="other">Summary shown for a reading list that contains multiple articles; The %d parameter is the number of pages in the list which are not downloaded, and hence not taking up disk space.</item>
@@ -653,11 +653,6 @@
   <string name="reading_list_article_make_offline">Hint for button that makes a reading list article available for offline use.</string>
   <string name="reading_list_add_to_other_list">Menu item to add an article to another reading list (when the article already exists in one or more lists).</string>
   <string name="reading_list_move_to_other_list">Menu item to move an article to another reading list (when the article already exists in one or more lists).</string>
-  <string name="reading_list_add_to_collection">Menu item shown after long-pressing a saved article when it is not in any custom reading list. Opens the reading list selection sheet.</string>
-  <plurals name="reading_list_in_collections">
-    <item quantity="one">Menu item shown after long-pressing a saved article when it is in one custom reading list. Opens the reading list selection sheet.</item>
-    <item quantity="other">Menu item shown after long-pressing a saved article when it is in multiple custom reading lists. The \"%d\" symbol is replaced with the number of reading lists. Opens the reading list selection sheet.</item>
-  </plurals>
   <string name="reading_list_move_from_to_other_list">Menu item to move an article from a specific reading list to another reading list. The %s symbol is replaced with the name of the reading list.</string>
   <string name="reading_list_remove_from_list">Menu item to remove an article from a specific reading list. The %s symbol is replaced with the name of the reading list.</string>
   <string name="reading_list_remove_from_lists">Menu item to remove an article from multiple reading lists to which it might belong.</string>
@@ -2596,14 +2591,8 @@
   <string name="random_article_widget_name">Display name for the Random Article home screen widget.</string>
   <string name="reading_lists_tab_all_articles">Label for the tab in the Saved screen that shows every saved article across all reading lists.</string>
   <string name="reading_lists_tab_collections">Label for the tab in the Saved screen that shows the user\'s reading lists.</string>
-  <string name="reading_lists_filter_content_description">Accessibility label for the toolbar button that opens the saved-article filter menu.</string>
-  <string name="reading_lists_filter_not_in_collection">Label for filtering the All articles tab to show articles that have not been added to a custom reading list.</string>
-  <string name="reading_lists_empty_not_in_collection_title">Title shown when the Not in a reading list filter has no results because every saved article belongs to a reading list.</string>
   <string name="reading_lists_search_saved_articles">Hint text for searching saved article titles in the All articles tab.</string>
   <string name="reading_lists_search_collections">Hint text for searching reading list titles in the Reading lists tab.</string>
-  <string name="reading_lists_empty_collections_title">Title shown in the empty state of the Reading lists tab when the user has no reading lists.</string>
-  <string name="reading_lists_empty_collections_description">Description shown in the empty state of the Reading lists tab explaining how reading lists can organize saved articles.</string>
-  <string name="reading_lists_create_new_collection">Button label for creating a reading list from the empty state of the Reading lists tab.</string>
   <string name="reading_lists_remove_articles_confirm_dialog_title">Title of the confirmation dialog shown before removing saved articles from all associated reading lists.</string>
   <string name="reading_lists_remove_articles_confirm_button">Label for the button that confirms removing the selected saved articles from all associated reading lists.</string>
   <plurals name="reading_lists_remove_articles_confirm_dialog_message">
@@ -2614,9 +2603,6 @@
     <item quantity="one">Message shown after one article is removed from all associated reading lists.</item>
     <item quantity="other">Message shown after multiple articles are removed from all associated reading lists. The \"%d\" symbol is replaced with the number of articles removed.</item>
   </plurals>
-  <string name="reading_lists_save_sheet_empty_title">Title of the empty state in the bottom sheet for saving an article, shown when the user has no reading lists yet.</string>
-  <string name="reading_lists_save_sheet_empty_message">Message below the empty state title in the bottom sheet for saving an article, explaining that articles are saved into reading lists.</string>
-  <string name="reading_lists_save_sheet_create">Text of the action beside the Reading lists heading in the bottom sheet for saving an article, which creates a new reading list.</string>
   <plurals name="reading_lists_unsave_articles_confirm_dialog_message">
     <item quantity="one">Confirmation message explaining that unsaving one article will remove it from all associated reading lists.</item>
     <item quantity="other">Confirmation message explaining that unsaving multiple articles will remove them from all associated reading lists.</item>
@@ -2658,4 +2644,19 @@
   <string name="notifications_experiment_weekly_most_read_channel_description">Channel description for the most read articles notification</string>
   <string name="notifications_experiment_weekly_most_read_notification_title">Title of notification that says which article is trending this week.</string>
   <string name="notifications_experiment_weekly_most_read_notification_description">Body of notification that says which article is trending this week. %s is the title of the article.</string>
+  <string name="wiki_comics_menu_label">Label of the item in the main \"More\" menu that opens the Wikipedia comic series.\n{{Identical|Comic}}</string>
+  <string name="wiki_comics_original_series_label">Label shown in a banner below the cover image of the comic series, indicating that the comic is an original series of the Wikipedia app.</string>
+  <string name="wiki_comics_header_subtitle">Subtitle of the comic series, shown below its title. %1$s is a short tagline of the series (for example \"A love story\"), and %2$s is the number of episodes, as given by {{msg-wm|Wikipedia-android-strings-wiki comics episode count}}.</string>
+  <plurals name="wiki_comics_episode_count">
+    <item quantity="one">Number of episodes in the comic series, shown in its subtitle. %d is the number of episodes (one).</item>
+    <item quantity="other">Number of episodes in the comic series, shown in its subtitle. %d is the number of episodes.</item>
+  </plurals>
+  <string name="wiki_comics_episode_title">Title of an episode of the comic series. %1$d is the episode number, and %2$s is the title of the episode.</string>
+  <string name="wiki_comics_share_content_description">Accessibility label of the button for sharing the comic series.\n{{Identical|Share}}</string>
+  <string name="wiki_comics_info_content_description">Accessibility label of the button that opens more information about the comic series.</string>
+  <string name="wiki_comics_close_content_description">Accessibility label of the button that closes the comic episode viewer.\n{{Identical|Close}}</string>
+  <string name="wiki_comics_page_counter">Page counter shown below the comic episode viewer. %1$d is the number of the current page, and %2$d is the total number of pages in the episode.</string>
+  <string name="wiki_comics_onboarding_title">Title of the bottom sheet shown during onboarding to users who installed the app from a link about the comic series. %s is the title of the comic series.</string>
+  <string name="wiki_comics_onboarding_read_now_button">Button in the onboarding bottom sheet that opens the comic series.</string>
+  <string name="wiki_comics_onboarding_preferences_later_label">Note at the bottom of the onboarding bottom sheet about the comic series, telling the user that they can set up the app preferences (such as languages) later.</string>
 </resources>

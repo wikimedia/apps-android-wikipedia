@@ -1080,4 +1080,8 @@ object Prefs {
     var isInterleaveSearchSourceLabelEnabled
         get() = PrefsIoUtil.getBoolean(R.string.preference_key_interleave_search_show_source_label, false)
         set(value) = PrefsIoUtil.setBoolean(R.string.preference_key_interleave_search_show_source_label, value)
+
+    var isWikiComicsVisited
+        get() = PrefsIoUtil.getBoolean(R.string.preference_key_wiki_comics_visited, false)
+        set(value) = PrefsIoUtil.setBoolean(R.string.preference_key_wiki_comics_visited, value)
 }

@@ -39,6 +39,9 @@ object RemoteConfig {
 
         val semanticSearch
             get() = androidv1?.semanticSearch ?: RemoteConfigSemanticSearch()
+
+        val wikiComics
+            get() = androidv1?.wikiComics ?: RemoteConfigWikiComics()
     }
 
     @Suppress("unused")
@@ -63,7 +66,8 @@ object RemoteConfig {
         val notificationsExperimentLanguagesv1: List<String>? = null,
         val notificationsExperimentEnabledv2: Boolean? = null,
         val notificationsExperimentLanguagesv2: List<String>? = null,
-        val yirMinAppVersion: Int? = null
+        val yirMinAppVersion: Int? = null,
+        val wikiComics: RemoteConfigWikiComics? = null
     )
 
     @Suppress("unused")
@@ -91,6 +95,29 @@ object RemoteConfig {
         val enrollmentPercentage: Double = 0.0,
         val generation: Int = 0
     )
+
+    @Suppress("unused")
+    @Serializable
+    class RemoteConfigWikiComics(
+        val enabled: Boolean = false,
+        val title: String = "",
+        val subtitle: String = "",
+        val description: String = "",
+        val coverImageUrl: String = "",
+        val onboardingPromoEnabled: Boolean = false,
+        val episodes: List<RemoteConfigWikiComicsEpisode> = emptyList()
+    )
+
+    @Suppress("unused")
+    @Serializable
+    class RemoteConfigWikiComicsEpisode(
+        val title: String = "",
+        val description: String = "",
+        val thumbnailUrl: String = "",
+        val pages: List<String> = emptyList()
+    ) {
+        val isAvailable get() = pages.isNotEmpty()
+    }
 
     // TODO: remove this comment once remote config yir date names are confirmed
     @Suppress("unused")

@@ -384,6 +384,12 @@
             android:name=".games.GamesHubActivity"/>
 
         <activity
+            android:name=".wikifun.WikiComicsActivity"/>
+
+        <activity
+            android:name=".wikifun.WikiComicsViewerActivity"/>
+
+        <activity
             android:name=".readinglist.recommended.RecommendedReadingListOnboardingActivity"/>
 
         <activity
