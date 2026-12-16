@@ -2017,7 +2017,7 @@
   <string name="yir_non_contributor_supporting">ويکي‌پېډيا ستاسو په څېر رښتينو خلکو له کبله شتون لري، چې  د هغې د هرمختگ لپاره هر څه چې کولی شي، ونډه اخلي. که ويکي مېډيا ستاسو لپاره ارزښتناکه وي؛ نو مهرباني وکړئ بسپنې ورکولو يا سمولو له لارې يې ملاتړ وکړئ.</string>
   <string name="yir_community_intro_headline">زموږ د کال بياکتنه دلته ده</string>
   <string name="yir_community_intro_supporting">دا ځل دومره کارندتيا نه وه چې ستاسو د کال بياکتنه جوړه کړي؛ خو تاسو لا هم کولی شئ هغه څه وپلټئ چې نړۍ يوځای وموندل.</string>
-  <string name="yir_community_reading_hours_headline">%1$d کې موږ د ويکي‌پېډيا په لوستلو تېرې کړې گړئ:</string>
+  <string name="yir_community_reading_hours_headline">%1$d کې موږ د ويکي‌پېډيا په لوستلو تېرې کړې:</string>
   <plurals name="yir_community_reading_hours_supporting">
     <item quantity="one">په ټوله کې په ټولو ژبو کې د اټکل له مخې ستاسو په څېر لوستونکو د ويکي‌پېډيا لوستلو کې %1$,d کال تېر کړی.</item>
     <item quantity="other">په ټوله کې په ټولو ژبو کې د اټکل له مخې ستاسو په څېر لوستونکو د ويکي‌پېډيا لوستلو کې %1$,d کاله تېر کړي.</item>
@@ -2774,8 +2774,8 @@
     <item quantity="other">%d سرچينې</item>
   </plurals>
   <string name="semantic_search_results_last_updated_label">وروستۍ هممهالېدنه %s</string>
-  <string name="semantic_search_results_feedback_thumb_up_content_description">ملاتړ گوته</string>
-  <string name="semantic_search_results_feedback_thumb_down_content_description">نه ملاتړ گوته</string>
+  <string name="semantic_search_results_feedback_thumb_up_content_description" fuzzy="true">ملاتړ گوته</string>
+  <string name="semantic_search_results_feedback_thumb_down_content_description" fuzzy="true">نه ملاتړ گوته</string>
   <string name="semantic_search_results_feedback_submitted_message">له غبرگون مو مننه</string>
   <string name="preference_heading_semantic_search">پلټل</string>
   <string name="preference_title_semantic_search_within_articles">د ليکنونه دننه يې وپلټئ</string>

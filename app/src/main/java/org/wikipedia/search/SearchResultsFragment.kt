@@ -49,7 +49,7 @@ class SearchResultsFragment : Fragment() {
             repeatOnLifecycle(Lifecycle.State.CREATED) {
                 viewModel.searchTermForLogging.collectLatest { query ->
                     if (!query.isNullOrEmpty()) {
-                        interleaveSearchAbTest.runIfEligible {
+                        interleaveSearchAbTest.runIfEligible(viewModel.invokeSource) {
                             val isFromRecentSearch = viewModel.isFromRecentSearch
                             requireActivity().instrument?.submitInteraction("init",
                                 actionSubtype = if (isFromRecentSearch) "recent_search" else null,
@@ -74,7 +74,7 @@ class SearchResultsFragment : Fragment() {
         viewLifecycleOwner.lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.CREATED) {
                 viewModel.lexicalExtractsLoaded.collect { loadedExtract ->
-                    interleaveSearchAbTest.runIfEligible {
+                    interleaveSearchAbTest.runIfEligible(viewModel.invokeSource) {
                         viewModel.submitResearchLexicalExtractLoadedEvent(loadedExtract, searchSessionToken)
                     }
                 }
@@ -134,7 +134,7 @@ class SearchResultsFragment : Fragment() {
                             callback()?.onSearchProgressBar(enabled)
                         },
                         onSemanticSearchInfoClick = {
-                            interleaveSearchAbTest.runIfEligible {
+                            interleaveSearchAbTest.runIfEligible(viewModel.invokeSource) {
                                 requireActivity().instrument?.submitInteraction("click",
                                     elementId = "info_button"
                                 )
@@ -172,13 +172,17 @@ class SearchResultsFragment : Fragment() {
         }
     }
 
+    fun clearSearch() {
+        viewModel.updateSearchTerm("")
+    }
+
     private fun callback(): SearchResultCallback? {
         return getCallback(this, SearchResultCallback::class.java)
     }
 
     // The experiment events describe the interleaved list when it is shown, and the standard list otherwise.
     private fun submitExperimentResultsImpression(loadedList: SearchResultsViewModel.LoadedResultsList) {
-        interleaveSearchAbTest.runIfEligible {
+        interleaveSearchAbTest.runIfEligible(viewModel.invokeSource) {
             requireActivity().instrument?.submitInteraction("impression",
                 elementId = "search_result",
                 actionContext = loadedList.resultsActionContext
@@ -188,7 +192,7 @@ class SearchResultsFragment : Fragment() {
     }
 
     private fun submitExperimentResultClick(result: SearchResult, index: Int, actionSubtype: String? = null) {
-        interleaveSearchAbTest.runIfEligible {
+        interleaveSearchAbTest.runIfEligible(viewModel.invokeSource) {
             val position = viewModel.getExperimentPosition(result, index)
             requireActivity().instrument?.submitInteraction("click",
                 actionSubtype = actionSubtype,
@@ -224,7 +228,7 @@ class SearchResultsFragment : Fragment() {
     }
 
     private fun submitFeatureMenuClick(elementId: String) {
-        interleaveSearchAbTest.runIfEligible {
+        interleaveSearchAbTest.runIfEligible(viewModel.invokeSource) {
             requireActivity().instrument?.submitInteraction("click",
                 actionSubtype = "feature_menu",
                 elementId = elementId
@@ -233,7 +237,7 @@ class SearchResultsFragment : Fragment() {
     }
 
     private fun submitFeedbackEvent(result: SearchResult, isRelevant: Boolean) {
-        interleaveSearchAbTest.runIfEligible {
+        interleaveSearchAbTest.runIfEligible(viewModel.invokeSource) {
             val position = viewModel.getExperimentPosition(result)
             requireActivity().instrument?.submitInteraction("click",
                 actionSubtype = "search_feedback",

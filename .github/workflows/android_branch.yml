@@ -14,8 +14,7 @@ jobs:
       with:
         distribution: 'temurin'
         java-version: '25'
-        cache: 'gradle'
-    - uses: gradle/gradle-build-action@v3
+    - uses: gradle/actions/setup-gradle@v6
     - name: Checkout submodules
       run: git submodule update --init --recursive
     - name: Build, test, and lint

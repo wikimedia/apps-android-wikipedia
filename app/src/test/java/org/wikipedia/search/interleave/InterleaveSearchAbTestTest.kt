@@ -6,6 +6,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.wikipedia.analytics.ABTest
 import org.wikipedia.settings.Prefs
 import org.wikipedia.settings.PrefsIoUtil
 import org.wikipedia.settings.RemoteConfig
@@ -96,6 +97,29 @@ class InterleaveSearchAbTestTest {
         val abTest = abTest(enrollmentValue = 0.1f)
 
         assertFalse(abTest.isInterleaveSearchEligible("en"))
+    }
+
+    @Test
+    fun testSettingVisibilityCheckDoesNotEnrollUser() {
+        val abTest = abTest(enrollmentValue = 0.1f)
+
+        assertFalse(abTest.isInterleaveSearchSettingVisible())
+        assertEquals(-1, assignedGroup(abTest))
+    }
+
+    @Test
+    fun testSettingIsVisibleOnlyToTreatmentGroupWhileTestIsActive() {
+        val abTest = abTest(enrollmentValue = 0.1f)
+
+        PrefsIoUtil.setInt(abTest.preferenceKey, ABTest.GROUP_2)
+        assertTrue(abTest.isInterleaveSearchSettingVisible())
+
+        PrefsIoUtil.setInt(abTest.preferenceKey, ABTest.GROUP_1)
+        assertFalse(abTest.isInterleaveSearchSettingVisible())
+
+        PrefsIoUtil.setInt(abTest.preferenceKey, ABTest.GROUP_2)
+        isEnabled = false
+        assertFalse(abTest.isInterleaveSearchSettingVisible())
     }
 
     @Test
