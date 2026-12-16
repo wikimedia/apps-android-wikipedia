@@ -15,12 +15,14 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import org.wikipedia.Constants
+import org.wikipedia.R
 import org.wikipedia.database.AppDatabase
 import org.wikipedia.dataclient.ServiceFactory
 import org.wikipedia.page.PageTitle
 import org.wikipedia.readinglist.database.ReadingList
 import org.wikipedia.readinglist.database.ReadingListPage
 import org.wikipedia.readinglist.database.ReadingListWithPages
+import org.wikipedia.settings.Prefs
 import org.wikipedia.util.log.L
 import java.io.IOException
 
@@ -32,8 +34,9 @@ class SaveArticleSheetViewModel(savedStateHandle: SavedStateHandle) : ViewModel(
 
     val uiState: StateFlow<SaveArticleSheetUiState> = combine(
         AppDatabase.instance.readingListDao().getListsWithPagesFlow(),
-        savedArticleState
-    ) { lists, articleState ->
+        savedArticleState,
+        Prefs.observeKeys(R.string.preference_key_reading_list_sort_mode)
+    ) { lists, articleState, _ ->
         buildUiState(lists, articleState)
     }.stateIn(
         scope = viewModelScope,
@@ -65,7 +68,8 @@ class SaveArticleSheetViewModel(savedStateHandle: SavedStateHandle) : ViewModel(
         articleState: SavedArticleState
     ): SaveArticleSheetUiState {
         val title = articleState.pageTitle
-        val readingLists = relations.map { it.toReadingList() }
+        val readingLists = relations.map { it.toReadingList() }.toMutableList()
+        ReadingList.sort(readingLists, Prefs.getReadingListSortMode(ReadingList.SORT_BY_NAME_ASC))
         return SaveArticleSheetUiState(
             article = SaveArticleUiModel(
                 title = title.displayText,
@@ -75,7 +79,6 @@ class SaveArticleSheetViewModel(savedStateHandle: SavedStateHandle) : ViewModel(
             ),
             collections = readingLists
                 .filterNot { it.isDefault }
-                .sortedWith(compareByDescending<ReadingList> { it.mtime }.thenByDescending { it.id })
                 .map { list -> list.toCollectionUiModel(title) }
         )
     }
