@@ -604,10 +604,6 @@
   <string name="reading_list_add_to_other_list">Zonta a n’altra łista de łetura</string>
   <string name="reading_list_move_to_other_list">Sposta inte n’altra łista de łetura</string>
   <string name="reading_list_add_to_collection">Zonta a na łista de łetura</string>
-  <plurals name="reading_list_in_collections">
-    <item quantity="one">In 1 łista de łetura</item>
-    <item quantity="other">In %d łiste de łetura</item>
-  </plurals>
   <string name="reading_list_move_from_to_other_list">Sposta da %s a n’altra łista de łetura</string>
   <string name="reading_list_remove_from_list">Cava da %s</string>
   <string name="reading_list_remove_from_lists">Cava da łe łiste de łetura</string>
