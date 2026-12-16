@@ -20,26 +20,24 @@ object WikiComics {
 
     val series: RemoteConfig.RemoteConfigWikiComics get() {
         val remoteSeries = RemoteConfig.config.wikiComics
-        return if (remoteSeries.episodes.isEmpty() && ReleaseUtil.isDevRelease) devTestSeries ?: remoteSeries else remoteSeries
+        return if (remoteSeries.sortedEpisodes.isEmpty() && ReleaseUtil.isDevRelease) devTestSeries ?: remoteSeries else remoteSeries
     }
 
-    val isEnabled get() = series.enabled && series.episodes.any { it.isAvailable }
-
-    val shouldShowOnboardingPromo get() = isEnabled && series.onboardingPromoEnabled
+    val isEnabled get() = series.enabled && series.sortedEpisodes.any { it.isAvailable }
 
     /**
-     * Returns whether the given episode (1-based) has been released, i.e. it exists in the
-     * series and has content.
+     * Returns whether the given episode (1-based, in release order) has been released,
+     * i.e. it exists in the series and is available.
      */
     fun isReleased(episode: Int): Boolean {
-        return series.episodes.getOrNull(episode - 1)?.isAvailable == true
+        return series.sortedEpisodes.getOrNull(episode - 1)?.isAvailable == true
     }
 
     /**
-     * Returns the latest released episode (1-based), or null if no episode is released.
+     * Returns the latest released episode (1-based, in release order), or null if no episode is released.
      */
     fun getLatestReleasedEpisode(): Int? {
-        val index = series.episodes.indexOfLast { it.isAvailable }
+        val index = series.sortedEpisodes.indexOfLast { it.isAvailable }
         return if (index >= 0) index + 1 else null
     }
 }

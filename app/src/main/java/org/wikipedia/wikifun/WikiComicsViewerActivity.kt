@@ -47,7 +47,7 @@ class WikiComicsViewerActivity : BaseActivity() {
         DeviceUtil.setEdgeToEdge(this)
         val series = WikiComics.series
         val episodeIndex = intent.getIntExtra(EXTRA_EPISODE_INDEX, 0)
-        val episode = series.episodes.getOrNull(episodeIndex)
+        val episode = series.sortedEpisodes.getOrNull(episodeIndex)
         if (episode == null || !episode.isAvailable) {
             finish()
             return
