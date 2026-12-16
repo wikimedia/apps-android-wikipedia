@@ -81,7 +81,7 @@ fun WikiComicsScreen(
                     }
                 )
             }
-            itemsIndexed(series.episodes) { index, episode ->
+            itemsIndexed(series.sortedEpisodes) { index, episode ->
                 CollectionItemRow(
                     title = stringResource(R.string.wiki_comics_episode_title, index + 1, episode.title),
                     description = episode.description,
@@ -135,7 +135,7 @@ fun WikiComicsOriginalSeriesBadge(modifier: Modifier = Modifier) {
 
 @Composable
 fun wikiComicsSubtitle(series: RemoteConfigWikiComics): String {
-    val episodeCount = pluralStringResource(R.plurals.wiki_comics_episode_count, series.episodes.size, series.episodes.size)
+    val episodeCount = pluralStringResource(R.plurals.wiki_comics_episode_count, series.sortedEpisodes.size, series.sortedEpisodes.size)
     return if (series.subtitle.isEmpty()) episodeCount else stringResource(R.string.wiki_comics_header_subtitle, series.subtitle, episodeCount)
 }
 
@@ -149,9 +149,9 @@ private fun WikiComicsScreenPreview() {
                 title = "Revision History",
                 subtitle = "A love story",
                 description = "New episodes every Wednesday",
-                episodes = listOf(
-                    RemoteConfigWikiComicsEpisode(title = "Fact", description = "We meet Nora Davis.", pages = listOf("page1")),
-                    RemoteConfigWikiComicsEpisode(title = "Subjectivity", description = "Jude's perspective.")
+                episodes = mapOf(
+                    "2026-01-07" to listOf(RemoteConfigWikiComicsEpisode(title = "Fact", description = "We meet Nora Davis.", pages = listOf("page1"))),
+                    "2099-01-14" to listOf(RemoteConfigWikiComicsEpisode(title = "Subjectivity", description = "Jude's perspective.", pages = listOf("page1")))
                 )
             ),
             onBackClick = {},

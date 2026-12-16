@@ -20,10 +20,8 @@ object WikiComics {
 
     val series: RemoteConfig.RemoteConfigWikiComics get() {
         val remoteSeries = RemoteConfig.config.wikiComics
-        return if (remoteSeries.episodes.isEmpty() && ReleaseUtil.isDevRelease) devTestSeries ?: remoteSeries else remoteSeries
+        return if (remoteSeries.sortedEpisodes.isEmpty() && ReleaseUtil.isDevRelease) devTestSeries ?: remoteSeries else remoteSeries
     }
 
-    val isEnabled get() = series.enabled && series.episodes.any { it.isAvailable }
-
-    val shouldShowOnboardingPromo get() = isEnabled && series.onboardingPromoEnabled
+    val isEnabled get() = series.enabled && series.sortedEpisodes.any { it.isAvailable }
 }

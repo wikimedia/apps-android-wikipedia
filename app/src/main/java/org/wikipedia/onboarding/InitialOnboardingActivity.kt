@@ -126,7 +126,7 @@ fun AppOnboardingScreen(
             onFinishClick = {
                 showIntroScreen = false
             },
-            shouldShowWikiComicsPromo = { WikiComics.shouldShowOnboardingPromo },
+            shouldShowWikiComicsPromo = { WikiComics.isEnabled },
             onWikiComicsReadNowClick = onWikiComicsReadNowClick
         )
     } else {

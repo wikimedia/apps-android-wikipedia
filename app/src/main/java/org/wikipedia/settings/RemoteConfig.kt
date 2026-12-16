@@ -2,9 +2,11 @@ package org.wikipedia.settings
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.Transient
 import org.wikipedia.json.JsonUtil
 import org.wikipedia.json.LocalDateTimeSerializer
 import org.wikipedia.util.log.L
+import java.time.LocalDate
 import java.time.LocalDateTime
 
 object RemoteConfig {
@@ -104,9 +106,18 @@ object RemoteConfig {
         val subtitle: String = "",
         val description: String = "",
         val coverImageUrl: String = "",
-        val onboardingPromoEnabled: Boolean = false,
-        val episodes: List<RemoteConfigWikiComicsEpisode> = emptyList()
-    )
+        val episodes: Map<String, List<RemoteConfigWikiComicsEpisode>> = emptyMap()
+    ) {
+        val sortedEpisodes by lazy {
+            episodes.mapNotNull { (releaseDate, episodes) ->
+                runCatching { LocalDate.parse(releaseDate) }.getOrNull()?.let { it to episodes }
+            }
+                .sortedBy { (releaseDate, _) -> releaseDate }
+                .flatMap { (releaseDate, episodes) ->
+                    episodes.map { RemoteConfigWikiComicsEpisode(it.title, it.description, it.thumbnailUrl, it.pages, releaseDate) }
+                }
+        }
+    }
 
     @Suppress("unused")
     @Serializable
@@ -114,9 +125,10 @@ object RemoteConfig {
         val title: String = "",
         val description: String = "",
         val thumbnailUrl: String = "",
-        val pages: List<String> = emptyList()
+        val pages: List<String> = emptyList(),
+        @Transient val releaseDate: LocalDate? = null
     ) {
-        val isAvailable get() = pages.isNotEmpty()
+        val isAvailable get() = pages.isNotEmpty() && releaseDate?.isAfter(LocalDate.now()) == false
     }
 
     // TODO: remove this comment once remote config yir date names are confirmed
