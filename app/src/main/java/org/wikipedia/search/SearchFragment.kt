@@ -62,7 +62,7 @@ class SearchFragment : Fragment(), SearchResultCallback, RecentSearchesFragment.
 
     private val searchCloseListener = View.OnClickListener {
         requireActivity().instrument?.submitInteraction("click", elementId = "search_close")
-        InterleaveSearchAbTest().runIfEligible {
+        InterleaveSearchAbTest().runIfEligible(invokeSource) {
             requireActivity().instrument?.submitInteraction("click", elementId = "close_result_button")
         }
         closeSearch()
@@ -142,7 +142,7 @@ class SearchFragment : Fragment(), SearchResultCallback, RecentSearchesFragment.
         val initialSearchLanguageCode = app.languageState.appLanguageCodes.getOrNull(Prefs.selectedLanguagePositionInSearch) ?: searchLanguageCode
         requireActivity().instrument?.setDefaultMediaWikiData(WikiSite.forLanguageCode(initialSearchLanguageCode).dbName())
 
-        InterleaveSearchAbTest().runIfEligible {
+        InterleaveSearchAbTest().runIfEligible(invokeSource) {
             requireActivity().instrument?.submitInteraction("impression",
                 actionSubtype = invokeSource.value
             )
@@ -278,6 +278,7 @@ class SearchFragment : Fragment(), SearchResultCallback, RecentSearchesFragment.
         }
         if (term.isNullOrBlank()) {
             showPanel(PANEL_RECENT_SEARCHES)
+            searchResultsFragment.clearSearch()
         } else if (activePanel == PANEL_RECENT_SEARCHES) {
             // start with title search...
             showPanel(PANEL_SEARCH_RESULTS)
