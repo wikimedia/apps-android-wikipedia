@@ -237,20 +237,7 @@
 
         <activity android:name=".feed.didyouknow.DidYouKnowActivity"/>
 
-        <activity
-            android:name=".comics.ComicsActivity"
-            android:exported="true">
-            <!-- TODO: Confirm the deep link structure. /comics/{episode} is an assumption
-                 until the link format is decided for both Android and iOS. -->
-            <intent-filter android:autoVerify="true">
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="https" />
-                <data android:host="*.wikipedia.org" />
-                <data android:pathPrefix="/comics/" />
-            </intent-filter>
-        </activity>
+        <activity android:name=".comics.ComicsActivity"/>
 
         <activity android:name=".feed.onthisday.OnThisDayActivity"
             android:configChanges="orientation|screenSize"/>
@@ -384,7 +371,19 @@
             android:name=".games.GamesHubActivity"/>
 
         <activity
-            android:name=".wikifun.WikiComicsActivity"/>
+            android:name=".wikifun.WikiComicsActivity"
+            android:exported="true">
+            <!-- TODO: Confirm the deep link structure. /comics/{episode} is an assumption
+                 until the link format is decided for both Android and iOS. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="*.wikipedia.org" />
+                <data android:pathPrefix="/comics/" />
+            </intent-filter>
+        </activity>
 
         <activity
             android:name=".wikifun.WikiComicsViewerActivity"/>

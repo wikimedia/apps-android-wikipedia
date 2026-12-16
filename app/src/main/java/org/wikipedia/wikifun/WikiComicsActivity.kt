@@ -14,6 +14,14 @@ class WikiComicsActivity : SingleFragmentActivity<WikiComicsFragment>() {
         super.onCreate(savedInstanceState)
         DeviceUtil.setEdgeToEdge(this)
         disableFitsSystemWindows()
+
+        // Only on first creation, so a configuration change doesn't open the viewer again.
+        if (savedInstanceState == null) {
+            getEpisode(intent)?.let { episode ->
+                // The viewer uses a 0-based index; episode numbers are 1-based.
+                startActivity(WikiComicsViewerActivity.newIntent(this, episode - 1))
+            }
+        }
     }
 
     override fun createFragment(): WikiComicsFragment {
