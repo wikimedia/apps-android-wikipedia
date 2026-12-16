@@ -33,11 +33,13 @@ import org.wikipedia.compose.components.CollectionHeader
 import org.wikipedia.compose.components.CollectionItemRow
 import org.wikipedia.compose.theme.BaseTheme
 import org.wikipedia.compose.theme.LocalWikipediaColor
+import org.wikipedia.settings.RemoteConfig.RemoteConfigWikiComics
+import org.wikipedia.settings.RemoteConfig.RemoteConfigWikiComicsEpisode
 import org.wikipedia.theme.Theme
 
 @Composable
 fun WikiComicsScreen(
-    series: WikiComicsSeries,
+    series: RemoteConfigWikiComics,
     onBackClick: () -> Unit,
     onShareClick: () -> Unit,
     onInfoClick: () -> Unit,
@@ -62,23 +64,19 @@ fun WikiComicsScreen(
                     description = series.description,
                     imageFooter = { WikiComicsOriginalSeriesBadge() },
                     actions = {
-                        if (series.shareUrl.isNotEmpty()) {
-                            IconButton(onClick = onShareClick) {
-                                Icon(
-                                    painter = painterResource(R.drawable.ic_share),
-                                    tint = colors.primaryColor,
-                                    contentDescription = stringResource(R.string.wiki_comics_share_content_description)
-                                )
-                            }
+                        IconButton(onClick = onShareClick) {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_share),
+                                tint = colors.primaryColor,
+                                contentDescription = stringResource(R.string.wiki_comics_share_content_description)
+                            )
                         }
-                        if (series.infoUrl.isNotEmpty()) {
-                            IconButton(onClick = onInfoClick) {
-                                Icon(
-                                    painter = painterResource(R.drawable.ic_info_outline_black_24dp),
-                                    tint = colors.primaryColor,
-                                    contentDescription = stringResource(R.string.wiki_comics_info_content_description)
-                                )
-                            }
+                        IconButton(onClick = onInfoClick) {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_info_outline_black_24dp),
+                                tint = colors.primaryColor,
+                                contentDescription = stringResource(R.string.wiki_comics_info_content_description)
+                            )
                         }
                     }
                 )
@@ -136,7 +134,7 @@ fun WikiComicsOriginalSeriesBadge(modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun wikiComicsSubtitle(series: WikiComicsSeries): String {
+fun wikiComicsSubtitle(series: RemoteConfigWikiComics): String {
     val episodeCount = pluralStringResource(R.plurals.wiki_comics_episode_count, series.episodes.size, series.episodes.size)
     return if (series.subtitle.isEmpty()) episodeCount else stringResource(R.string.wiki_comics_header_subtitle, series.subtitle, episodeCount)
 }
@@ -146,16 +144,14 @@ fun wikiComicsSubtitle(series: WikiComicsSeries): String {
 private fun WikiComicsScreenPreview() {
     BaseTheme(currentTheme = Theme.LIGHT) {
         WikiComicsScreen(
-            series = WikiComicsSeries(
+            series = RemoteConfigWikiComics(
                 enabled = true,
                 title = "Revision History",
                 subtitle = "A love story",
                 description = "New episodes every Wednesday",
-                shareUrl = "https://example.org",
-                infoUrl = "https://example.org",
                 episodes = listOf(
-                    WikiComicsEpisode(title = "Fact", description = "We meet Nora Davis.", pages = listOf("page1")),
-                    WikiComicsEpisode(title = "Subjectivity", description = "Jude's perspective.")
+                    RemoteConfigWikiComicsEpisode(title = "Fact", description = "We meet Nora Davis.", pages = listOf("page1")),
+                    RemoteConfigWikiComicsEpisode(title = "Subjectivity", description = "Jude's perspective.")
                 )
             ),
             onBackClick = {},

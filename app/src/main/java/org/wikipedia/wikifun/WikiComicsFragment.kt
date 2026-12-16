@@ -11,6 +11,7 @@ import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.core.net.toUri
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import org.wikipedia.R
 import org.wikipedia.compose.theme.BaseTheme
 import org.wikipedia.settings.Prefs
 import org.wikipedia.util.ShareUtil
@@ -30,8 +31,8 @@ class WikiComicsFragment : Fragment() {
                     WikiComicsScreen(
                         series = series,
                         onBackClick = { requireActivity().finish() },
-                        onShareClick = { ShareUtil.shareText(requireContext(), series.title, series.shareUrl) },
-                        onInfoClick = { UriUtil.visitInExternalBrowser(requireContext(), series.infoUrl.toUri()) },
+                        onShareClick = { ShareUtil.shareText(requireContext(), series.title, getString(R.string.wiki_comics_share_url)) },
+                        onInfoClick = { UriUtil.visitInExternalBrowser(requireContext(), getString(R.string.wiki_comics_info_url).toUri()) },
                         onEpisodeClick = { episodeIndex ->
                             startActivity(WikiComicsViewerActivity.newIntent(requireContext(), episodeIndex))
                         }

@@ -59,9 +59,7 @@ class WikiComicsViewerActivity : BaseActivity() {
                     episodeTitle = stringResource(R.string.wiki_comics_episode_title, episodeIndex + 1, episode.title),
                     pages = episode.pages,
                     onCloseClick = { finish() },
-                    onShareClick = if (series.shareUrl.isEmpty()) null else {
-                        { ShareUtil.shareText(this, series.title, series.shareUrl) }
-                    }
+                    onShareClick = { ShareUtil.shareText(this, series.title, getString(R.string.wiki_comics_share_url)) }
                 )
             }
         }
@@ -84,7 +82,7 @@ fun WikiComicsViewerScreen(
     episodeTitle: String,
     pages: List<String>,
     onCloseClick: () -> Unit,
-    onShareClick: (() -> Unit)?
+    onShareClick: () -> Unit
 ) {
     val colors = LocalWikipediaColor.current
     val pagerState = rememberPagerState(pageCount = { pages.size })
@@ -119,14 +117,12 @@ fun WikiComicsViewerScreen(
                 }
             },
             actions = {
-                if (onShareClick != null) {
-                    IconButton(onClick = onShareClick) {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_share),
-                            tint = colors.primaryColor,
-                            contentDescription = stringResource(R.string.wiki_comics_share_content_description)
-                        )
-                    }
+                IconButton(onClick = onShareClick) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_share),
+                        tint = colors.primaryColor,
+                        contentDescription = stringResource(R.string.wiki_comics_share_content_description)
+                    )
                 }
             },
             colors = TopAppBarDefaults.topAppBarColors(containerColor = colors.paperColor)

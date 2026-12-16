@@ -5,7 +5,6 @@ import kotlinx.serialization.Serializable
 import org.wikipedia.json.JsonUtil
 import org.wikipedia.json.LocalDateTimeSerializer
 import org.wikipedia.util.log.L
-import org.wikipedia.wikifun.WikiComicsSeries
 import java.time.LocalDateTime
 
 object RemoteConfig {
@@ -42,7 +41,7 @@ object RemoteConfig {
             get() = androidv1?.semanticSearch ?: RemoteConfigSemanticSearch()
 
         val wikiComics
-            get() = androidv1?.wikiComics ?: WikiComicsSeries()
+            get() = androidv1?.wikiComics ?: RemoteConfigWikiComics()
     }
 
     @Suppress("unused")
@@ -68,7 +67,7 @@ object RemoteConfig {
         val notificationsExperimentEnabledv2: Boolean? = null,
         val notificationsExperimentLanguagesv2: List<String>? = null,
         val yirMinAppVersion: Int? = null,
-        val wikiComics: WikiComicsSeries? = null
+        val wikiComics: RemoteConfigWikiComics? = null
     )
 
     @Suppress("unused")
@@ -96,6 +95,29 @@ object RemoteConfig {
         val enrollmentPercentage: Double = 0.0,
         val generation: Int = 0
     )
+
+    @Suppress("unused")
+    @Serializable
+    class RemoteConfigWikiComics(
+        val enabled: Boolean = false,
+        val title: String = "",
+        val subtitle: String = "",
+        val description: String = "",
+        val coverImageUrl: String = "",
+        val onboardingPromoEnabled: Boolean = false,
+        val episodes: List<RemoteConfigWikiComicsEpisode> = emptyList()
+    )
+
+    @Suppress("unused")
+    @Serializable
+    class RemoteConfigWikiComicsEpisode(
+        val title: String = "",
+        val description: String = "",
+        val thumbnailUrl: String = "",
+        val pages: List<String> = emptyList()
+    ) {
+        val isAvailable get() = pages.isNotEmpty()
+    }
 
     // TODO: remove this comment once remote config yir date names are confirmed
     @Suppress("unused")

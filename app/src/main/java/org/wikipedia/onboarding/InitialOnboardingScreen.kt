@@ -76,7 +76,6 @@ fun InitialOnboardingScreen(
         WikiComicsOnboardingSheet(
             series = WikiComics.series,
             onReadNowClick = {
-                context.instrument?.submitInteraction("click", elementId = "wiki_comics_read_now", actionSubtype = OnboardingScreen.DATA_PRIVACY.name)
                 showWikiComicsPromo = false
                 onWikiComicsReadNowClick()
             },
