@@ -421,12 +421,12 @@
   <string name="reading_list_create_new">Yɔ\'ɔgim paal</string>
   <string name="reading_list_title_exists">Karʋŋ laʋk \"%s\" pʋm bɛ sa.</string>
   <string name="reading_list_article_added_to_named">Zaŋŋɛ %1$s paas %2$s.</string>
-  <string name="reading_list_article_added_to_default_list">Kpɛn\'ɛsim %s. Fʋ bɔɔd ye fʋ zaŋi di paas la\'ad nii?</string>
+  <string name="reading_list_article_added_to_default_list" fuzzy="true">Kpɛn\'ɛsim %s. Fʋ bɔɔd ye fʋ zaŋi di paas la\'ad nii?</string>
   <string name="reading_list_article_moved_to_named">Vurigim %1$s paas %2$s</string>
   <string name="reading_list_article_already_exists_message">Di wʋsa an sʋm! %1$s pʋm dɛŋim mɔr %2$s</string>
   <string name="reading_list_articles_already_exist_message">Di wʋsa an sʋm! %s pʋm mɔr atikilnam wʋsa</string>
   <string name="reading_list_added_view_button">Gɔsim la\'ad</string>
-  <string name="reading_list_add_to_list_button">Zaŋim paas la\'ad la ni</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">Zaŋim paas la\'ad la ni</string>
   <string name="format_reading_list_statistical_summary_without_size">{{PLURAL\n|one=1 article|%d articles}}</string>
   <plurals name="format_reading_list_statistical_summary">
     <item quantity="one">1 article, %2$.2f MB</item>
@@ -482,7 +482,7 @@
   <string name="reading_lists_item_deleted">Ba yis %s la\'ad la ni</string>
   <string name="reading_list_item_delete_undo">Lɛbisim</string>
   <string name="reading_list_deleted">%s saaeya</string>
-  <string name="saved_list_empty_title" fuzzy="true">Lakir banɛ kpɛn\'ɛs nan kae</string>
+  <string name="saved_list_empty_title">Lakir banɛ kpɛn\'ɛs nan kae</string>
   <string name="reading_list_empty">Fʋ pʋ mɔr atikil I paas la\'akaŋa nii.</string>
   <string name="reading_list_add_to_other_list">Zaŋim paas karʋŋ la\'asieba ni</string>
   <string name="reading_list_move_to_other_list">Vurigim kpɛn\'ɛs karʋŋ la\'ad sieba ni</string>

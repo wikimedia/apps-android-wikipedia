@@ -480,12 +480,12 @@
   <string name="reading_list_create_new">Gumawa ng bago</string>
   <string name="reading_list_title_exists">Meron ka na\'ng \"%s\".</string>
   <string name="reading_list_article_added_to_named">Dinagdag na ang %1$s sa %2$s.</string>
-  <string name="reading_list_article_added_to_default_list">Na-save na ang %s. Gusto mo bang idagdag ito sa babasahin mo?</string>
+  <string name="reading_list_article_added_to_default_list" fuzzy="true">Na-save na ang %s. Gusto mo bang idagdag ito sa babasahin mo?</string>
   <string name="reading_list_article_moved_to_named">Nilipat na ang %1$s sa %2$s.</string>
   <string name="reading_list_article_already_exists_message">Okey na! May %2$s na sa %1$s.</string>
   <string name="reading_list_articles_already_exist_message">Okey na! Naglalaman na ang %s ng lahat ng mga artikulo.</string>
   <string name="reading_list_added_view_button">Tingnan</string>
-  <string name="reading_list_add_to_list_button">Idagdag</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">Idagdag</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="one">1 artikulo</item>
     <item quantity="other">%d (na) artikulo</item>
@@ -548,7 +548,7 @@
   <string name="reading_lists_item_deleted">Tinanggal na ang %s</string>
   <string name="reading_list_item_delete_undo">I-undo</string>
   <string name="reading_list_deleted">Binura na ang %s</string>
-  <string name="saved_list_empty_title" fuzzy="true">Walang pang na-save na pahina.</string>
+  <string name="saved_list_empty_title">Walang pang na-save na pahina.</string>
   <string name="reading_lists_empty_message">Magdagdag ng artikulong babasahin mamaya, kahit offline ka.</string>
   <string name="reading_list_empty">Wala kang dinagdag na artikulo dito.</string>
   <string name="reading_list_article_offline">Mababasa offline</string>

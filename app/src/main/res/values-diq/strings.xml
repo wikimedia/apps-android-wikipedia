@@ -328,7 +328,7 @@
   <string name="reading_list_article_moved_to_named">%1$s ra %2$s ya kırêşiyê.</string>
   <string name="reading_list_article_already_exists_message">Pêro wwşi! Xora  %1$s miyan de %2$s ihtiwa keno .</string>
   <string name="reading_list_added_view_button">Listi Bıvin</string>
-  <string name="reading_list_add_to_list_button">Liste cı ke</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">Liste cı ke</string>
   <plurals name="format_reading_list_statistical_summary">
     <item quantity="one">1 meqale, %2$.2f MB</item>
     <item quantity="other">%1$d meqaleyi, %2$.2f MB</item>
@@ -355,7 +355,7 @@
   <string name="reading_lists_item_deleted">%s listan ra dariya we</string>
   <string name="reading_list_item_delete_undo">Peyser bıgê</string>
   <string name="reading_list_deleted">%s esteriya</string>
-  <string name="saved_list_empty_title" fuzzy="true">Hewna qeyd bıyaye pela çıniya</string>
+  <string name="saved_list_empty_title">Hewna qeyd bıyaye pela çıniya</string>
   <string name="reading_list_empty">Na lista rê hewna şıma meqale cı nêkerdo</string>
   <string name="reading_list_article_offline">Resayışê offline</string>
   <string name="reading_list_remove_from_list">%s ra wedarne</string>

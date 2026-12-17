@@ -455,12 +455,12 @@
   <string name="reading_list_create_new">Maqola tuzmoq</string>
   <string name="reading_list_title_exists">Roʻyxatda \"%s\" oldindan mavjud.</string>
   <string name="reading_list_article_added_to_named">%1$s %2$sga qoʻshildi.</string>
-  <string name="reading_list_article_added_to_default_list">%s saqlandi. Uni roʻyxatga qoʻshishni xohlaysizmi?</string>
+  <string name="reading_list_article_added_to_default_list" fuzzy="true">%s saqlandi. Uni roʻyxatga qoʻshishni xohlaysizmi?</string>
   <string name="reading_list_article_moved_to_named">%1$s %2$sga koʻchirildi</string>
   <string name="reading_list_article_already_exists_message">Juda soz! %1$sda allaqachon %2$s bor.</string>
   <string name="reading_list_articles_already_exist_message">Juda soz! %sda barcha maqolalar bor.</string>
   <string name="reading_list_added_view_button">Koʻrmoq</string>
-  <string name="reading_list_add_to_list_button">Roʻyxatga qoʻshmoq</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">Roʻyxatga qoʻshmoq</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="one">1 ta maqola</item>
     <item quantity="other">%d ta maqola</item>
@@ -523,7 +523,7 @@
   <string name="reading_lists_item_deleted">%s roʻyxatdan oʻchirildi</string>
   <string name="reading_list_item_delete_undo">Bekor qilish</string>
   <string name="reading_list_deleted">%s oʻchirildi</string>
-  <string name="saved_list_empty_title" fuzzy="true">Saqlangan sahifalar mavjud emas</string>
+  <string name="saved_list_empty_title">Saqlangan sahifalar mavjud emas</string>
   <string name="reading_lists_empty_message">Keyinchalik, hatto oflaynda ham oʻqish uchun maqolalarni roʻyxatga qoʻshing.</string>
   <string name="reading_list_empty">Siz hali roʻyxatga maqola qoʻshmagansiz.</string>
   <string name="reading_list_article_offline">Oflayn maqola</string>

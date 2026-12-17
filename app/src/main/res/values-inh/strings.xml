@@ -451,12 +451,12 @@
   <string name="reading_list_create_new">Керда хьакхолла</string>
   <string name="reading_list_title_exists">«%s» яха цӀи йола дешара мугӀа тхьовре хьабаь болаш ба.</string>
   <string name="reading_list_article_added_to_named">%1$s → %2$s чу.</string>
-  <string name="reading_list_article_added_to_default_list">ДӀаязъяьй «%s». Листама чу тӀатоха безам бий хьа из?</string>
+  <string name="reading_list_article_added_to_default_list" fuzzy="true">ДӀаязъяьй «%s». Листама чу тӀатоха безам бий хьа из?</string>
   <string name="reading_list_article_moved_to_named">%1$s дехьаяьккхай %2$s чу.</string>
   <string name="reading_list_article_already_exists_message">Эшаш хӀама хьона! %1$s яха оагӀув тхьовре йолаш я %2$s яхача листама чу.</string>
   <string name="reading_list_articles_already_exist_message">Эшац хьона! %s яхача йолаш я хьона еррига статьяш.</string>
   <string name="reading_list_added_view_button">Листамага хьажа</string>
-  <string name="reading_list_add_to_list_button">Листамá тӀатоха</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">Листамá тӀатоха</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="one">1 лустам</item>
     <item quantity="other">%d лустам</item>
@@ -519,7 +519,7 @@
   <string name="reading_lists_item_deleted">%s дӀаяьккхай листамашкара</string>
   <string name="reading_list_item_delete_undo">Юхадаккха</string>
   <string name="reading_list_deleted">%s листам дӀабаьккхаб</string>
-  <string name="saved_list_empty_title" fuzzy="true">Дешарá дола листамаш хӀанзехьа дац</string>
+  <string name="saved_list_empty_title">Дешарá дола листамаш хӀанзехьа дац</string>
   <string name="reading_lists_empty_message">ТӀехьагӀа еша дӀаяхка статьяш, хье офлайн вале/яле а.</string>
   <string name="reading_list_empty">Укх листама чу тӀатеха оагӀонаш яц.</string>
   <string name="reading_list_article_offline">Дунен мазаца хоттам беце а дешалуш да</string>
