@@ -83,7 +83,7 @@ fun ForYouFeedTab(
 ) {
     when (state) {
         ForYouUiState.Loading -> ForYouModuleSkeleton(modifier = Modifier.fillMaxSize())
-        is ForYouUiState.Empty -> ForYouEmptyView(state.reason, topInset, wikiSite, onAction)
+        is ForYouUiState.Empty -> ForYouEmptyView(state, topInset, wikiSite, onAction)
         is ForYouUiState.Error -> {
             Box(
                 modifier = Modifier
@@ -518,7 +518,7 @@ private fun ForYouModuleError(
 
 @Composable
 private fun ForYouEmptyView(
-    reason: FeedEmptyState,
+    state: ForYouUiState.Empty,
     topInset: Int,
     wikiSite: WikiSite,
     onAction: (HomeAction) -> Unit
@@ -529,7 +529,7 @@ private fun ForYouEmptyView(
         .padding(horizontal = 16.dp)
         .padding(top = (topInset * 2 + 64).dp)
         .verticalScroll(rememberScrollState())
-    when (reason) {
+    when (state.reason) {
         FeedEmptyState.NO_DATA -> {
             val card = remember { EmptyForYouCard() }
             LaunchedEffect(card) { onAction(HomeAction.CardImpression(card, 0)) }
@@ -541,6 +541,7 @@ private fun ForYouEmptyView(
                 descriptionResId = R.string.home_feed_for_you_screen_empty_description,
                 headerResId = R.string.home_feed_for_you_screen_empty_ways_to_start,
                 customizeInterestsTextResId = R.string.home_feed_for_you_screen_empty_add_interests,
+                showCustomizeInterests = !state.isInterestModuleHidden,
                 onCustomizeClick = { onAction(HomeAction.CustomizeClick(card)) },
                 navigateToCommunityTab = { onAction(HomeAction.SelectTab(HomeTab.COMMUNITY, card)) }
             )

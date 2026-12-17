@@ -77,6 +77,12 @@ class ForYouUiStateTest {
     }
 
     @Test
+    fun `when Based on interest is hidden and nothing else has cards, the no-data message knows it`() {
+        val state = from(listOf(ForYouModuleState.Empty(random)), hiddenModules = setOf(ForYouModuleType.BASED_ON_INTEREST.name))
+        assertEquals(ForYouUiState.Empty(FeedEmptyState.NO_DATA, isInterestModuleHidden = true), state)
+    }
+
+    @Test
     fun `a hidden module type is left out, also while it waits`() {
         val state = from(listOf(ready(art)), waiting = listOf(random), hiddenModules = setOf(ForYouModuleType.RANDOM.name))
         assertEquals(ForYouUiState.Content(listOf(ready(art))), state)

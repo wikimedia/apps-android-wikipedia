@@ -112,8 +112,12 @@ class ForYouRepository {
                 emit(ForYouModuleState.Loading(slot))
                 emit(loadSlot(slot, wikiSite))
             }
-            // A change that can't be watched only stops this module's updates.
-            .catch { L.e(it) }
+            // A change that can't be watched stops only this module, and shows its error card with Retry instead
+            // of leaving it waiting forever.
+            .catch {
+                L.e(it)
+                emit(ForYouModuleState.Failed(slot, it))
+            }
     }
 
     /**

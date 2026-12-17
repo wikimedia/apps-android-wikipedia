@@ -81,6 +81,7 @@ fun FadeInAsyncImage(
             onLoadFinished()
         },
         onError = {
+            alpha = 1f
             onLoadFinished()
         }
     )

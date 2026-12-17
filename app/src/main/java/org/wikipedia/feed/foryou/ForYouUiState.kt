@@ -1,6 +1,7 @@
 package org.wikipedia.feed.foryou
 
 import org.wikipedia.feed.FeedEmptyState
+import org.wikipedia.settings.homefeed.ForYouModuleType
 
 /**
  * is the whole screen's state, it covers every module failed, all module types hidden, no data
@@ -28,7 +29,7 @@ sealed interface ForYouUiState {
         val loadId: Int = 0
     ) : ForYouUiState
 
-    data class Empty(val reason: FeedEmptyState) : ForYouUiState
+    data class Empty(val reason: FeedEmptyState, val isInterestModuleHidden: Boolean = false) : ForYouUiState
 
     /** Every module failed, for example when offline. Retry loads only the failed modules again. */
     data class Error(val error: Throwable) : ForYouUiState
@@ -71,7 +72,7 @@ sealed interface ForYouUiState {
                 endModuleStates.isNotEmpty() -> Content(shownStates, waitingCount, endModuleStates, loadId)
                 // Only Failed modules are left.
                 allStates.isNotEmpty() -> Error((allStates.first() as ForYouModuleState.Failed).error)
-                else -> Empty(FeedEmptyState.NO_DATA)
+                else -> Empty(reason = FeedEmptyState.NO_DATA, isInterestModuleHidden = hiddenModules.contains(ForYouModuleType.BASED_ON_INTEREST.name))
             }
         }
 
