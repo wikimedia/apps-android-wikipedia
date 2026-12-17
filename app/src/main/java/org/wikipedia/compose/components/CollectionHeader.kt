@@ -21,6 +21,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -121,14 +122,14 @@ fun CollectionItemRow(
                 Text(
                     text = title,
                     style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp, fontWeight = FontWeight.Medium),
-                    color = colors.primaryColor
+                    color = if (enabled) colors.primaryColor else colors.inactiveColor
                 )
                 if (description.isNotEmpty()) {
                     Text(
                         modifier = Modifier.padding(top = 4.dp),
                         text = description,
                         style = MaterialTheme.typography.bodyLarge,
-                        color = colors.secondaryColor,
+                        color = if (enabled) colors.secondaryColor else colors.inactiveColor,
                         maxLines = 3,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -138,6 +139,7 @@ fun CollectionItemRow(
                 Box(
                     modifier = Modifier
                         .size(72.dp)
+                        .alpha(if (enabled) 1f else 0.4f)
                         .clip(RoundedCornerShape(12.dp))
                         .background(colors.borderColor)
                 ) {

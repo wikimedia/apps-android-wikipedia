@@ -181,12 +181,14 @@
                     android:layout_marginStart="24dp"
                     android:text="@string/wiki_comics_menu_label" />
 
-                <View
+                <ImageView
                     android:id="@+id/main_drawer_wiki_comics_dot"
                     android:layout_width="8dp"
                     android:layout_height="8dp"
                     android:layout_marginStart="12dp"
-                    android:background="@drawable/shape_wiki_comics_dot" />
+                    android:contentDescription="@null"
+                    app:srcCompat="@drawable/shape_circle"
+                    app:tint="?attr/destructive_color" />
             </LinearLayout>
 
             <LinearLayout
