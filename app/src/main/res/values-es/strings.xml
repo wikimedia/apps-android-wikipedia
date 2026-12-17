@@ -682,7 +682,7 @@
   <string name="reading_lists_item_deleted" fuzzy="true">%s eliminado de las colecciones</string>
   <string name="reading_list_item_delete_undo">Deshacer</string>
   <string name="reading_list_deleted">%s eliminada</string>
-  <string name="saved_list_empty_title">No hay colecciones aún</string>
+  <string name="saved_list_empty_title" fuzzy="true">No hay colecciones aún</string>
   <string name="reading_lists_empty_message" fuzzy="true">Añade artículos a una colección para leer más tarde, incluso si no tienes conexión.</string>
   <string name="reading_lists_search_empty_articles_title">No se han encontrado artículos guardados</string>
   <string name="reading_lists_search_empty_articles_message">No pudimos encontrar \"%s\" en tus artículos guardados.</string>
@@ -693,7 +693,6 @@
   <string name="reading_list_article_make_offline">Permitir que este artículo esté disponible sin conexión.</string>
   <string name="reading_list_add_to_other_list" fuzzy="true">Añadir a otra colección</string>
   <string name="reading_list_move_to_other_list" fuzzy="true">Mover a otra colección</string>
-  <string name="reading_list_add_to_collection" fuzzy="true">Añadir a una colección</string>
   <string name="reading_list_move_from_to_other_list" fuzzy="true">Mover de %s a otra colección</string>
   <string name="reading_list_remove_from_list">Quitar de %s</string>
   <string name="reading_list_remove_from_lists" fuzzy="true">Quitar de las colecciones</string>
@@ -2602,14 +2601,8 @@
   <string name="random_article_widget_name">Artículo aleatorio</string>
   <string name="reading_lists_tab_all_articles">Todos los artículos</string>
   <string name="reading_lists_tab_collections" fuzzy="true">Colecciones</string>
-  <string name="reading_lists_filter_content_description">Filtrar artículos guardados</string>
-  <string name="reading_lists_filter_not_in_collection" fuzzy="true">No en una colección</string>
-  <string name="reading_lists_empty_not_in_collection_title" fuzzy="true">Todos los artículos guardados están en colecciones.</string>
   <string name="reading_lists_search_saved_articles">Buscar artículos guardados</string>
   <string name="reading_lists_search_collections" fuzzy="true">Buscar colecciones</string>
-  <string name="reading_lists_empty_collections_title" fuzzy="true">Organiza artículos guardados en colecciones</string>
-  <string name="reading_lists_empty_collections_description" fuzzy="true">Crea colecciones de lugares para viajar, temas favoritos y mucho más.</string>
-  <string name="reading_lists_create_new_collection" fuzzy="true">Crear colección nueva</string>
   <string name="reading_lists_remove_articles_confirm_dialog_title">¿Desguardar artículo?</string>
   <string name="reading_lists_remove_articles_confirm_button">No guardar</string>
 </resources>

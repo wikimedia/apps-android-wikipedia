@@ -623,7 +623,7 @@
   <string name="reading_lists_item_deleted" fuzzy="true">%s dihapus dari koleksi</string>
   <string name="reading_list_item_delete_undo">Batalkan</string>
   <string name="reading_list_deleted">%s terhapus</string>
-  <string name="saved_list_empty_title">Belum ada artikel tersimpan</string>
+  <string name="saved_list_empty_title" fuzzy="true">Belum ada artikel tersimpan</string>
   <string name="reading_lists_empty_message" fuzzy="true">Tambahkan artikel ke koleksi untuk dibaca nanti, bahkan saat Anda sedang luring.</string>
   <string name="reading_lists_search_empty_articles_title">Tidak ada artikel tersimpan ditemukan</string>
   <string name="reading_lists_search_empty_articles_message">Kami tidak dapat menemukan “%s” di artikel tersimpan.</string>
@@ -634,10 +634,6 @@
   <string name="reading_list_article_make_offline">Jadikan artikel ini tersedia secara luring</string>
   <string name="reading_list_add_to_other_list" fuzzy="true">Tambahkan ke koleksi lain</string>
   <string name="reading_list_move_to_other_list" fuzzy="true">Pindahkan ke koleksi lain</string>
-  <string name="reading_list_add_to_collection" fuzzy="true">Tambahkan ke koleksi</string>
-  <plurals name="reading_list_in_collections" fuzzy="true">
-    <item quantity="other">Dalam %d koleksi</item>
-  </plurals>
   <string name="reading_list_move_from_to_other_list" fuzzy="true">Pindahkan dari %s ke koleksi lain</string>
   <string name="reading_list_remove_from_list">Hapus dari %s</string>
   <string name="reading_list_remove_from_lists" fuzzy="true">Hapus dari koleksi</string>
@@ -2021,5 +2017,4 @@
   <string name="reading_challenge_widget_join_challenge_button">Ikuti tantangannya</string>
   <string name="read_aloud_card_play">Putar</string>
   <string name="read_aloud_lead_section_survey_title">Bagaimana Anda tertarik untuk mendengarkan Wikipedia?</string>
-  <string name="reading_lists_save_sheet_create">Buat</string>
 </resources>

@@ -295,11 +295,11 @@
   <string name="reading_list_create_new">Umunhã yepé piçaçú</string>
   <string name="reading_list_title_exists">Mũgetá kamakaçawa \"%s\" aikué wã.</string>
   <string name="reading_list_article_added_to_named">Umburipíri\'ana %1$s, %2$s upé.</string>
-  <string name="reading_list_article_added_to_default_list">%s karawata\'ana. Repurari rekarawatá yawá yepé kamakaçawa upé?</string>
+  <string name="reading_list_article_added_to_default_list" fuzzy="true">%s karawata\'ana. Repurari rekarawatá yawá yepé kamakaçawa upé?</string>
   <string name="reading_list_article_already_exists_message">Ikatú reté! %1$s urikú %2$s wã.</string>
   <string name="reading_list_articles_already_exist_message">Ikatú reté! %s urikú panhẽ kuatiara\'etá wã.</string>
   <string name="reading_list_added_view_button">Umaã kamakaçawa</string>
-  <string name="reading_list_add_to_list_button">Umburipíri kamakaçawa kití</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">Umburipíri kamakaçawa kití</string>
   <string name="reading_list_sort_by_name">Upapari rera rupí</string>
   <string name="reading_list_menu_delete">Umuçaká kamakaçawa</string>
   <string name="reading_list_action_menu_remove_from_offline">Umuçaká yumũdianaĩma çuiwara</string>
@@ -314,7 +314,7 @@
   <string name="reading_lists_item_deleted">%s umuçaka\'ana kamakaçawa\'etá çuiwara</string>
   <string name="reading_list_item_delete_undo">Muyuíri</string>
   <string name="reading_list_deleted">%s muçaka\'ana</string>
-  <string name="saved_list_empty_title" fuzzy="true">Ne yepé sowa karawata\'ana raĩ</string>
+  <string name="saved_list_empty_title">Ne yepé sowa karawata\'ana raĩ</string>
   <string name="reading_list_article_offline">Yukuawa yumũdianaĩma rupí</string>
   <string name="reading_list_add_to_other_list">Umburipíri amũ mũgetaçawa kamakaçawa upé</string>
   <string name="reading_list_remove_from_list">Umuçaká %s çui</string>

@@ -522,12 +522,12 @@
   <string name="reading_list_create_new">Criar nova</string>
   <string name="reading_list_title_exists">A lista de leitura \"%s\" já existe.</string>
   <string name="reading_list_article_added_to_named">%1$s adicionado a %2$s.</string>
-  <string name="reading_list_article_added_to_default_list">%s foi guardado. Quer adicioná-lo a uma lista?</string>
+  <string name="reading_list_article_added_to_default_list" fuzzy="true">%s foi guardado. Quer adicioná-lo a uma lista?</string>
   <string name="reading_list_article_moved_to_named">%1$s movido para %2$s.</string>
   <string name="reading_list_article_already_exists_message">Tudo bem! %1$s já contém %2$s.</string>
   <string name="reading_list_articles_already_exist_message">Tudo bem! %s já contém todos os artigos.</string>
   <string name="reading_list_added_view_button">Ver lista</string>
-  <string name="reading_list_add_to_list_button">Adicionar à lista</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">Adicionar à lista</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="one">1 artigo</item>
     <item quantity="other">%d artigos</item>
@@ -590,7 +590,7 @@
   <string name="reading_lists_item_deleted">%s removido das listas</string>
   <string name="reading_list_item_delete_undo">Anular</string>
   <string name="reading_list_deleted">%s eliminada</string>
-  <string name="saved_list_empty_title">Ainda não existem artigos guardados</string>
+  <string name="saved_list_empty_title" fuzzy="true">Ainda não existem artigos guardados</string>
   <string name="reading_lists_empty_message">Acrescente artigos a uma lista para lê-los mais tarde, mesmo quando estiver sem acesso à Internet.</string>
   <string name="reading_list_empty">Não tem nenhum artigo adicionado a esta lista.</string>
   <string name="reading_list_article_offline">Disponível off-line</string>

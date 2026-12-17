@@ -330,12 +330,12 @@
   <string name="reading_list_create_new">Khwuk a̱fai</string>
   <string name="reading_list_title_exists">Lis fang \"%s\" ku shyia̱.</string>
   <string name="reading_list_article_added_to_named">Á̱ mbeang %1$s ma̱ %2$s.</string>
-  <string name="reading_list_article_added_to_default_list">Á̱ sak %s. A cat a mbeang hu mi̱ lis ghyang a?</string>
+  <string name="reading_list_article_added_to_default_list" fuzzy="true">Á̱ sak %s. A cat a mbeang hu mi̱ lis ghyang a?</string>
   <string name="reading_list_article_moved_to_named">Á̱ shyei %1$s nat %2$s.</string>
   <string name="reading_list_article_already_exists_message">A̱mgba̱m yet a̱tan! %1$s ku byia̱ %2$s.</string>
   <string name="reading_list_articles_already_exist_message">A̱mgba̱m yet a̱tan! %s ku byia̱ a̱mgba̱m a̱yaati̱kut.</string>
   <string name="reading_list_added_view_button">Di lis</string>
-  <string name="reading_list_add_to_list_button">Mbeang mi̱ lis</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">Mbeang mi̱ lis</string>
   <plurals name="format_reading_list_statistical_summary">
     <item quantity="one">a̱ti̱kut 1, %2$.2f MB</item>
     <item quantity="other">a̱yaati̱kut %1$d, %2$.2f MB</item>
@@ -372,7 +372,7 @@
   <string name="reading_lists_item_deleted">Á̱ turung %s di̱ lís</string>
   <string name="reading_list_item_delete_undo">Bwuok ma̱ng</string>
   <string name="reading_list_deleted">Á̱ ti̱n %s</string>
-  <string name="saved_list_empty_title" fuzzy="true">Pejí nang á̱ sak a̱ni ku nshyia̱ bah</string>
+  <string name="saved_list_empty_title">Pejí nang á̱ sak a̱ni ku nshyia̱ bah</string>
   <string name="reading_lists_empty_message">Mbeang a̱yaati̱kut mi̱ lis mat fang jenjini̱shi, ku nang a shyia̱ ma̱ntalang wa.</string>
   <string name="reading_list_empty">A sang a̱yaati̱kut nang á̱ mbeang a̱ni mi̱ lis huni.</string>
   <string name="reading_list_article_offline">A̱ nshyia̱ ma̱ntalang</string>

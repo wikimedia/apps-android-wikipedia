@@ -372,12 +372,12 @@
   <string name="reading_list_create_new">Nije oanmeitsje</string>
   <string name="reading_list_title_exists">De lêslist \"%s\" bestiet al.</string>
   <string name="reading_list_article_added_to_named">%1$s tafoege oan %2$s.</string>
-  <string name="reading_list_article_added_to_default_list">%s bewarre. Wolle jo it oan in list tafoegje?</string>
+  <string name="reading_list_article_added_to_default_list" fuzzy="true">%s bewarre. Wolle jo it oan in list tafoegje?</string>
   <string name="reading_list_article_moved_to_named">%1$s ferplakt nei %2$s.</string>
   <string name="reading_list_article_already_exists_message">Yn oarder! %1$s befettet %2$s al.</string>
   <string name="reading_list_articles_already_exist_message">Yn oarder! %s befettet alle artikels al.</string>
   <string name="reading_list_added_view_button">List besjen</string>
-  <string name="reading_list_add_to_list_button">Oan list tafoegje</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">Oan list tafoegje</string>
   <plurals name="format_reading_list_statistical_summary">
     <item quantity="one">1 artikel, %2$.2f MB</item>
     <item quantity="other">%1$d artikels, %2$.2f MB</item>
@@ -414,7 +414,7 @@
   <string name="reading_lists_item_deleted">%s fan \'e listen ôfhelle</string>
   <string name="reading_list_item_delete_undo">Weromsette</string>
   <string name="reading_list_deleted">%s wiske</string>
-  <string name="saved_list_empty_title" fuzzy="true">Noch gjin bewarre siden</string>
+  <string name="saved_list_empty_title">Noch gjin bewarre siden</string>
   <string name="reading_lists_empty_message">Set artikels op in list om letter te lêzen, sels sûnder netwurkferbining.</string>
   <string name="reading_list_empty">Jo hawwe gjin artikels oan dizze list tafoege.</string>
   <string name="reading_list_article_offline">Ofline beskikber</string>

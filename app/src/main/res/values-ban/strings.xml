@@ -502,7 +502,7 @@
   <string name="reading_lists_item_deleted" fuzzy="true">%s kaicalang saking koléksi</string>
   <string name="reading_list_item_delete_undo">Ulihang</string>
   <string name="reading_list_deleted">%s kausap</string>
-  <string name="saved_list_empty_title">Suratan durung karaksa</string>
+  <string name="saved_list_empty_title" fuzzy="true">Suratan durung karaksa</string>
   <string name="reading_list_article_offline">Kasedia luring</string>
   <string name="reading_list_remove_from_list">Usap saking %s</string>
   <string name="reading_list_remove_from_lists" fuzzy="true">Icalang saking lis wacénan</string>

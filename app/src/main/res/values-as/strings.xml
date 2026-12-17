@@ -391,12 +391,12 @@
   <string name="reading_list_create_new">নতুন সৃষ্টি কৰক</string>
   <string name="reading_list_title_exists">পঢ়াৰ তালিকা \"%s\" ইতিমধ্যে বিদ্যমান।</string>
   <string name="reading_list_article_added_to_named">%1$s %2$s-ত যোগ কৰা হ\'ল।</string>
-  <string name="reading_list_article_added_to_default_list">%s সাঁচি থোৱা হ\'ল। আপুনি ইয়াক কোনো সূচীত যোগ কৰিব বিচাৰেনে?</string>
+  <string name="reading_list_article_added_to_default_list" fuzzy="true">%s সাঁচি থোৱা হ\'ল। আপুনি ইয়াক কোনো সূচীত যোগ কৰিব বিচাৰেনে?</string>
   <string name="reading_list_article_moved_to_named">%1$s %2$s-লৈ নিয়া হ\'ল।</string>
   <string name="reading_list_article_already_exists_message">সকলো ঠিক আছে! %1$s-ত ইতিমধ্যে %2$s আছেই।</string>
   <string name="reading_list_articles_already_exist_message">সকলো ঠিক আছে! %s-ত ইতিমধ্যে সকলো প্ৰবন্ধ আছেই।</string>
   <string name="reading_list_added_view_button">তালিকা চাওক</string>
-  <string name="reading_list_add_to_list_button">সূচীত যোগ কৰক</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">সূচীত যোগ কৰক</string>
   <plurals name="format_reading_list_statistical_summary">
     <item quantity="one">এটা প্ৰবন্ধ, %2$.2f MB</item>
     <item quantity="other">%1$dটা প্ৰবন্ধ, %2$.2f MB</item>

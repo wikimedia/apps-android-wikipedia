@@ -395,11 +395,11 @@
   <string name="reading_list_create_new">Rnu tura</string>
   <string name="reading_list_title_exists">Tabdart n tquri \"%s\" tella yakan.</string>
   <string name="reading_list_article_added_to_named">%1$s yettwarna ɣer%2$s.</string>
-  <string name="reading_list_article_added_to_default_list">%s yettwaḥrez. Tebɣiḍ ad t-ternuḍ ɣer tebdart?</string>
+  <string name="reading_list_article_added_to_default_list" fuzzy="true">%s yettwaḥrez. Tebɣiḍ ad t-ternuḍ ɣer tebdart?</string>
   <string name="reading_list_article_already_exists_message">Kullec igerrez! %1$s igber yakan %2$s.</string>
   <string name="reading_list_articles_already_exist_message">Kullec igerrez! %s igber yakan akk imagraden.</string>
   <string name="reading_list_added_view_button">Sken tabdart</string>
-  <string name="reading_list_add_to_list_button">Rnu ɣer wumuɣ</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">Rnu ɣer wumuɣ</string>
   <string name="reading_list_sort">Smizzwer</string>
   <string name="reading_list_sort_ellipsis">Fren s...</string>
   <string name="reading_list_sort_by_name">Smizzwer s yisem</string>
@@ -430,7 +430,6 @@
   <string name="reading_list_article_offline">Yella s war tuqqna</string>
   <string name="reading_list_article_make_offline">ECred afaris-agi yella di war tuqqna</string>
   <string name="reading_list_add_to_other_list">Rnu tabdart-nniḍen n tɣuri</string>
-  <string name="reading_list_add_to_collection" fuzzy="true">Rnu ar telkensit</string>
   <string name="reading_list_remove_from_list">Kkes seg %s</string>
   <string name="reading_list_remove_from_lists">Kkes seg tebdarin n tɣuri</string>
   <string name="reading_list_select_item">Fren</string>
@@ -800,5 +799,4 @@
   <string name="recommended_reading_list_settings_updates_base_snackbar_action">Err-d</string>
   <string name="reading_lists_tab_collections" fuzzy="true">Tilkensa</string>
   <string name="reading_lists_search_collections" fuzzy="true">Nadi tilkensa</string>
-  <string name="reading_lists_save_sheet_empty_message" fuzzy="true">Sekles imagraden ar tilkensa.</string>
 </resources>

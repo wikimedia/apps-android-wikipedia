@@ -449,12 +449,12 @@
   <string name="reading_list_create_new">Ƙirƙiri sabo</string>
   <string name="reading_list_title_exists">Jerin wanda ake karantawa \"%s\" akwai shi.</string>
   <string name="reading_list_article_added_to_named">Ƙara %1$s to %2$s.</string>
-  <string name="reading_list_article_added_to_default_list">Ajiye %s . Kuna son ƙara shi zuwa jeri?</string>
+  <string name="reading_list_article_added_to_default_list" fuzzy="true">Ajiye %s . Kuna son ƙara shi zuwa jeri?</string>
   <string name="reading_list_article_moved_to_named">An ƙaura %1$s zuwa %2$s.</string>
   <string name="reading_list_article_already_exists_message">Duk mai kyau! %1$s ya riga ya ƙunshi %2$s.</string>
   <string name="reading_list_articles_already_exist_message">Dukkanin suna da kyau! %s ya riga ya ƙunshi dukkan labarai.</string>
   <string name="reading_list_added_view_button">Duba jerin</string>
-  <string name="reading_list_add_to_list_button">Ƙara a jerin</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">Ƙara a jerin</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="one">1 article</item>
     <item quantity="other">%d maƙaloli</item>
@@ -517,7 +517,7 @@
   <string name="reading_lists_item_deleted">%s an cire daga jerin</string>
   <string name="reading_list_item_delete_undo">Fasa</string>
   <string name="reading_list_deleted">%s an share</string>
-  <string name="saved_list_empty_title" fuzzy="true">Babu shafuka da aka adana har yanzu</string>
+  <string name="saved_list_empty_title">Babu shafuka da aka adana har yanzu</string>
   <string name="reading_lists_empty_message">Ƙara maƙala a cikin jerin don karatu daga baya, koda kuwa kana kan layi.</string>
   <string name="reading_list_empty">Ba ku da wani labarin da aka kara a cikin wannan jerin.</string>
   <string name="reading_list_article_offline">Ana samunsa a waje</string>
