@@ -442,12 +442,12 @@
   <string name="reading_list_create_new">Búa til nýjan</string>
   <string name="reading_list_title_exists">Leslistinn „%s“ er þegar til.</string>
   <string name="reading_list_article_added_to_named">Bætti %1$s við %2$s.</string>
-  <string name="reading_list_article_added_to_default_list">Vistaði %s. Viltu bæta því við á lista?</string>
+  <string name="reading_list_article_added_to_default_list" fuzzy="true">Vistaði %s. Viltu bæta því við á lista?</string>
   <string name="reading_list_article_moved_to_named">Færði %1$s yfir í %2$s.</string>
   <string name="reading_list_article_already_exists_message">Allt í þessu fína! %1$s inniheldur þegar %2$s.</string>
   <string name="reading_list_articles_already_exist_message">Allt í þessu fína! %s inniheldur þegar allar greinar.</string>
   <string name="reading_list_added_view_button">Skoða lista</string>
-  <string name="reading_list_add_to_list_button">Bæta við lista</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">Bæta við lista</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="one">1 grein</item>
     <item quantity="other">%d greinar</item>

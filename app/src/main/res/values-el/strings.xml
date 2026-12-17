@@ -588,7 +588,7 @@
   <string name="reading_lists_item_deleted" fuzzy="true">Το λήμμα %s αφαιρέθηκε από τις συλλογές</string>
   <string name="reading_list_item_delete_undo">Αναίρεση</string>
   <string name="reading_list_deleted">Διεγράφη η %s</string>
-  <string name="saved_list_empty_title">Δεν υπάρχουν αποθηκευμένα λήμματα ακόμη</string>
+  <string name="saved_list_empty_title" fuzzy="true">Δεν υπάρχουν αποθηκευμένα λήμματα ακόμη</string>
   <string name="reading_lists_empty_message" fuzzy="true">Προσθέτει λήμματα σε μια συλλογή για να τα διαβάσετε αργότερα, ακόμα και όταν είστε εκτός σύνδεσης.</string>
   <string name="reading_lists_search_empty_articles_title">Δεν βρέθηκαν αποθηκευμένα λήμματα</string>
   <string name="reading_lists_search_empty_collections_title" fuzzy="true">Δεν βρέθηκαν συλλογές</string>
@@ -597,7 +597,6 @@
   <string name="reading_list_article_make_offline">Κάνετε αυτό το λήμμα διαθέσιμο εκτός σύνδεσης</string>
   <string name="reading_list_add_to_other_list" fuzzy="true">Προσθήκη σε άλλη συλλογή</string>
   <string name="reading_list_move_to_other_list" fuzzy="true">Μετακίνηση σε άλλη συλλογή</string>
-  <string name="reading_list_add_to_collection" fuzzy="true">Προσθήκη σε μια συλλογή</string>
   <string name="reading_list_move_from_to_other_list" fuzzy="true">Μετακίνηση από %s σε άλλη συλλογή</string>
   <string name="reading_list_remove_from_list">Αφαίρεση από το %s</string>
   <string name="reading_list_remove_from_lists" fuzzy="true">Αφαίρεση από συλλογές</string>

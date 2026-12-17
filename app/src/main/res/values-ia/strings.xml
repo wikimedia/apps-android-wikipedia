@@ -496,12 +496,12 @@
   <string name="reading_list_create_new">Crear nove</string>
   <string name="reading_list_title_exists">Le lista de lectura \"%s\" ja existe.</string>
   <string name="reading_list_article_added_to_named">%1$s addite a %2$s.</string>
-  <string name="reading_list_article_added_to_default_list">%s salveguardate. Vole tu adder lo a un lista?</string>
+  <string name="reading_list_article_added_to_default_list" fuzzy="true">%s salveguardate. Vole tu adder lo a un lista?</string>
   <string name="reading_list_article_moved_to_named">%1$s displaciate a %2$s.</string>
   <string name="reading_list_article_already_exists_message">Toto ben! %1$s ja contine %2$s.</string>
   <string name="reading_list_articles_already_exist_message">Toto ben! %s ja contine tote le articulos.</string>
   <string name="reading_list_added_view_button">Vider lista</string>
-  <string name="reading_list_add_to_list_button">Adder al lista</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">Adder al lista</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="one">1 articulo</item>
     <item quantity="other">%d articulos</item>
@@ -564,7 +564,7 @@
   <string name="reading_lists_item_deleted">%s removite del listas</string>
   <string name="reading_list_item_delete_undo">Disfacer</string>
   <string name="reading_list_deleted">%s delite</string>
-  <string name="saved_list_empty_title" fuzzy="true">Nulle pagina salveguardate ancora</string>
+  <string name="saved_list_empty_title">Nulle pagina salveguardate ancora</string>
   <string name="reading_lists_empty_message">Adder articulos a un lista pro leger plus plus tarde, mesmo sin connexion a internet.</string>
   <string name="reading_list_empty">Tu non ha articulos addite a iste lista.</string>
   <string name="reading_list_article_offline">Disponibile foras de linea</string>

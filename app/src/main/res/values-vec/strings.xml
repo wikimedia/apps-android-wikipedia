@@ -524,12 +524,12 @@
   <string name="reading_list_create_new">Crea nova</string>
   <string name="reading_list_title_exists">Ła łista de łetura \"%s\" ła eziste za.</string>
   <string name="reading_list_article_added_to_named">Zontà %1$s a %2$s.</string>
-  <string name="reading_list_article_added_to_default_list">Salvà %s. Vuto zontar sta voze a na łista?</string>
+  <string name="reading_list_article_added_to_default_list" fuzzy="true">Salvà %s. Vuto zontar sta voze a na łista?</string>
   <string name="reading_list_article_moved_to_named">Spostà %1$s in %2$s.</string>
   <string name="reading_list_article_already_exists_message">Tuto a posto! %1$s el ga za drento %2$s.</string>
   <string name="reading_list_articles_already_exist_message">Tuto a posto! %s el ga za drento tute łe voze.</string>
   <string name="reading_list_added_view_button">Varda ła łista</string>
-  <string name="reading_list_add_to_list_button">Zonta a ła łista</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">Zonta a ła łista</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="one">1 voze</item>
     <item quantity="other">%d voze</item>
@@ -592,7 +592,7 @@
   <string name="reading_lists_item_deleted">%s cavà da łe łiste</string>
   <string name="reading_list_item_delete_undo">Desfare</string>
   <string name="reading_list_deleted">%s scançełà</string>
-  <string name="saved_list_empty_title">Ancora nisuna voze salvà</string>
+  <string name="saved_list_empty_title" fuzzy="true">Ancora nisuna voze salvà</string>
   <string name="reading_lists_empty_message">Zonta voze a na łista par łézarle pì vanti, anca fora łinea.</string>
   <string name="reading_lists_search_empty_articles_title">Nisuna voze salvà catà</string>
   <string name="reading_lists_search_empty_articles_message">No gavemo catà “%s” inte łe to voze salvàe.</string>
@@ -603,7 +603,6 @@
   <string name="reading_list_article_make_offline">Rendi sta voze disponìbiłe fora łinea</string>
   <string name="reading_list_add_to_other_list">Zonta a n’altra łista de łetura</string>
   <string name="reading_list_move_to_other_list">Sposta inte n’altra łista de łetura</string>
-  <string name="reading_list_add_to_collection">Zonta a na łista de łetura</string>
   <string name="reading_list_move_from_to_other_list">Sposta da %s a n’altra łista de łetura</string>
   <string name="reading_list_remove_from_list">Cava da %s</string>
   <string name="reading_list_remove_from_lists">Cava da łe łiste de łetura</string>
@@ -2701,14 +2700,8 @@
   <string name="random_article_widget_name">Voze a caxo</string>
   <string name="reading_lists_tab_all_articles">Tute łe voze</string>
   <string name="reading_lists_tab_collections">Łiste de łetura</string>
-  <string name="reading_lists_filter_content_description">Filtra łe voze salvàe</string>
-  <string name="reading_lists_filter_not_in_collection">Mìa inte na łista de łetura</string>
-  <string name="reading_lists_empty_not_in_collection_title">Tute łe voze salvàe łe xe inte łe łiste de łetura.</string>
   <string name="reading_lists_search_saved_articles">Serca inte łe voze salvàe</string>
   <string name="reading_lists_search_collections">Serca inte łe łiste de łetura</string>
-  <string name="reading_lists_empty_collections_title">Organiza łe voze salvàe co łe łiste de łetura</string>
-  <string name="reading_lists_empty_collections_description">Crea łiste de łetura par i posti da vizitar, i argomenti preferìi e altro.</string>
-  <string name="reading_lists_create_new_collection">Crea na łista de łetura nova</string>
   <string name="reading_lists_remove_articles_confirm_dialog_title">Cavar ła voze da łe salvàe?</string>
   <string name="reading_lists_remove_articles_confirm_button">Cava da łe salvàe</string>
   <plurals name="reading_lists_remove_articles_confirm_dialog_message">
@@ -2719,9 +2712,6 @@
     <item quantity="one">Voze cavà da tute łe łiste de łetura corispondenti.</item>
     <item quantity="other">%d voze cavàe da tute łe łiste de łetura corispondenti.</item>
   </plurals>
-  <string name="reading_lists_save_sheet_empty_title">Racoji łe voze che te piaze</string>
-  <string name="reading_lists_save_sheet_empty_message">Salva łe voze inte łe łiste de łetura.</string>
-  <string name="reading_lists_save_sheet_create">Crea</string>
   <plurals name="reading_lists_unsave_articles_confirm_dialog_message">
     <item quantity="one">Cavando sta voze da łe salvàe, ła ven cavà da tute łe łiste de łetura corispondenti.</item>
     <item quantity="other">Cavando ste voze da łe salvàe, łe vien cavàe da tute łe łiste de łetura corispondenti.</item>

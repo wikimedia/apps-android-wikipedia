@@ -521,12 +521,12 @@
   <string name="reading_list_create_new">Neier uleeën</string>
   <string name="reading_list_title_exists">D\'Lieslëscht „%s“ gëtt et schonn.</string>
   <string name="reading_list_article_added_to_named">%1$s op %2$s gesat.</string>
-  <string name="reading_list_article_added_to_default_list">%s gespäichert. Wëllt Dir en op eng Lieslëscht setzen?</string>
+  <string name="reading_list_article_added_to_default_list" fuzzy="true">%s gespäichert. Wëllt Dir en op eng Lieslëscht setzen?</string>
   <string name="reading_list_article_moved_to_named">%1$s op %2$s geréckelt.</string>
   <string name="reading_list_article_already_exists_message">Alles an der Rei! %2$s ass schonn op %1$s.</string>
   <string name="reading_list_articles_already_exist_message">Alles an der Rei! %s enthält schonn all Artikelen.</string>
   <string name="reading_list_added_view_button">Lëscht weisen</string>
-  <string name="reading_list_add_to_list_button">Op d\'Lëscht setzen</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">Op d\'Lëscht setzen</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="one">1 Artikel</item>
     <item quantity="other">%d Artikelen</item>
@@ -588,7 +588,7 @@
   <string name="reading_lists_item_deleted">%s vun de Lëschten erofgeholl</string>
   <string name="reading_list_item_delete_undo">Réckgängeg maachen</string>
   <string name="reading_list_deleted">%s geläscht</string>
-  <string name="saved_list_empty_title">Nach keng gespäichert Artikelen</string>
+  <string name="saved_list_empty_title" fuzzy="true">Nach keng gespäichert Artikelen</string>
   <string name="reading_lists_empty_message">Setzt Artikelen op eng Lieslëscht, fir se spéider liesen ze kënnen, esouguer dann, wann Dir offline sidd.</string>
   <string name="reading_lists_search_empty_articles_title">Keng gespäichert Artikele fonnt</string>
   <string name="reading_lists_search_empty_articles_message">Mir konnten „%s“ an Äre gespäicherten Artikelen net fannen.</string>
@@ -599,7 +599,6 @@
   <string name="reading_list_article_make_offline">Dësen Artikel offline disponibel maachen</string>
   <string name="reading_list_add_to_other_list">Op eng aner Lieslëscht setzen</string>
   <string name="reading_list_move_to_other_list">Op eng aner Lieslëscht réckelen</string>
-  <string name="reading_list_add_to_collection">Op eng Lieslëscht setzen</string>
   <string name="reading_list_move_from_to_other_list">Vu(n) %s op eng aner Lieslëscht réckelen</string>
   <string name="reading_list_remove_from_list">Vu(n) %s erofhuelen</string>
   <string name="reading_list_remove_from_lists">Vu Lieslëschten erofhuelen</string>
@@ -2660,14 +2659,8 @@
   <string name="random_article_widget_name">Zoufällegen Artikel</string>
   <string name="reading_lists_tab_all_articles">All d\'Artikelen</string>
   <string name="reading_lists_tab_collections">Lieslëschten</string>
-  <string name="reading_lists_filter_content_description">Gespäichert Artikele filteren</string>
-  <string name="reading_lists_filter_not_in_collection">Net an enger Lieslëscht</string>
-  <string name="reading_lists_empty_not_in_collection_title">All gespäichert Artikele sinn op Lieslëschten.</string>
   <string name="reading_lists_search_saved_articles">An de gespäicherten Artikele sichen</string>
   <string name="reading_lists_search_collections">An de Lieslëschte sichen</string>
-  <string name="reading_lists_empty_collections_title">Organiséiert gespäichert Artikelen mat Lieslëschten</string>
-  <string name="reading_lists_empty_collections_description">Leet Lieslëschte fir Reesziler, Liblingstheemen a villes méi un.</string>
-  <string name="reading_lists_create_new_collection">Eng nei Lieslëscht uleeën</string>
   <string name="reading_lists_remove_articles_confirm_dialog_title">Artikelen net méi ofspäicheren?</string>
   <string name="reading_lists_remove_articles_confirm_button">Net méi späicheren</string>
   <plurals name="reading_lists_remove_articles_confirm_dialog_message">
@@ -2678,9 +2671,6 @@
     <item quantity="one">Artikel vun allen zougehéierege Lieslëschten erofgeholl.</item>
     <item quantity="other">%d Artikele vun allen zougehéierege Lieslëschten erofgeholl.</item>
   </plurals>
-  <string name="reading_lists_save_sheet_empty_title">Sammelt d\'Artikelen, déi Dir gär hutt</string>
-  <string name="reading_lists_save_sheet_empty_message">Späichert Artikelen op Lieslëschten.</string>
-  <string name="reading_lists_save_sheet_create">Uleeën</string>
   <plurals name="reading_lists_unsave_articles_confirm_dialog_message">
     <item quantity="one">Wann Dir dësen Artikel net méi späichert, da gëtt e vun allen zougehéierege Lieslëschten erofgeholl.</item>
     <item quantity="other">Wann Dir dës Artikelen net méi späichert, da gi se vun allen zougehéierege Lieslëschten erofgeholl.</item>
@@ -2703,8 +2693,8 @@
     <item quantity="other">%d Referenzen</item>
   </plurals>
   <string name="semantic_search_results_last_updated_label">Fir d\'lescht aktualiséiert %s</string>
-  <string name="semantic_search_results_feedback_thumb_up_content_description" fuzzy="true">Daum no uewen</string>
-  <string name="semantic_search_results_feedback_thumb_down_content_description" fuzzy="true">Daum no ënnen</string>
+  <string name="semantic_search_results_feedback_thumb_up_content_description">Jo</string>
+  <string name="semantic_search_results_feedback_thumb_down_content_description">Nee</string>
   <string name="semantic_search_results_feedback_submitted_message">Merci fir Äre Feedback</string>
   <string name="preference_heading_semantic_search">Sich</string>
   <string name="preference_title_semantic_search_within_articles">An Artikele sichen</string>

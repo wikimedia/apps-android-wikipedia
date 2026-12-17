@@ -537,7 +537,7 @@
   <string name="reading_list_article_already_exists_message">سب ٹھیک اے! %1$s پہلے توں %2$s رکھدی اے۔</string>
   <string name="reading_list_articles_already_exist_message">سب ٹھیک اے! %s پہلے توں سارے مضمون رکھدی اے۔</string>
   <string name="reading_list_added_view_button">فہرست ݙیکھو</string>
-  <string name="reading_list_add_to_list_button">تندیر وچ رلاؤ</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">تندیر وچ رلاؤ</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="one">1 مضمون</item>
     <item quantity="other">%d مضمون</item>
@@ -600,7 +600,7 @@
   <string name="reading_lists_item_deleted" fuzzy="true">%s مجموعیاں توں ہٹا ݙتا ڳیا</string>
   <string name="reading_list_item_delete_undo">واپس</string>
   <string name="reading_list_deleted">%s مٹایا ہویا</string>
-  <string name="saved_list_empty_title">ہݨ تائیں کوئی محفوظ مضمون نئیں</string>
+  <string name="saved_list_empty_title" fuzzy="true">ہݨ تائیں کوئی محفوظ مضمون نئیں</string>
   <string name="reading_lists_empty_message" fuzzy="true">بعد وچ پڑھݨ کیتے ہک مجموعے وچ مضمون شامل کرو، جݙاں تساں آف لائن ہووے تاں وی۔</string>
   <string name="reading_lists_search_empty_articles_title">کوئی محفوظ مضمون نئیں ملیا</string>
   <string name="reading_lists_search_empty_articles_message">اساں کوں “%s” تہاݙے محفوظ مضموناں وچ نئیں ملیا۔</string>
@@ -611,7 +611,6 @@
   <string name="reading_list_article_make_offline">ایں مضمون کوں آف لائن دستیاب بݨاؤ</string>
   <string name="reading_list_add_to_other_list">ٻئی پڑھݨ تندیر وچ شامل کرو</string>
   <string name="reading_list_move_to_other_list" fuzzy="true">ٻئے مجموعے وچ منتقل کرو</string>
-  <string name="reading_list_add_to_collection">پڑھݨ تندیر وچ شامل کرو</string>
   <string name="reading_list_move_from_to_other_list" fuzzy="true">%s توں ٻئے مجموعے وچ منتقل کرو</string>
   <string name="reading_list_remove_from_list">%s کنوں ہٹاؤ</string>
   <string name="reading_list_remove_from_lists" fuzzy="true">مجموعیاں توں ہٹاؤ</string>

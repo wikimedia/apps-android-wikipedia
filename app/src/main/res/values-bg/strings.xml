@@ -579,7 +579,6 @@
   <string name="reading_list_article_make_offline">Правене на статията достъпна офлайн</string>
   <string name="reading_list_add_to_other_list" fuzzy="true">Добавяне в друа сбирка</string>
   <string name="reading_list_move_to_other_list" fuzzy="true">Преместване в друга сбирка</string>
-  <string name="reading_list_add_to_collection" fuzzy="true">Добавяне към сбирка</string>
   <string name="reading_list_move_from_to_other_list" fuzzy="true">Преместване от %s към друга сбирка</string>
   <string name="reading_list_remove_from_list">Премахване от %s</string>
   <string name="reading_list_remove_from_lists" fuzzy="true">Премахване от сбирки</string>
@@ -1620,12 +1619,7 @@
   <string name="home_feed_discover_cta_button" fuzzy="true">Включване на сбирката за откриване</string>
   <string name="home_feed_discover_see_all_description" fuzzy="true">Вашата персонализирана сбирка съдържа още истории, избрани специално за вас.</string>
   <string name="reading_lists_tab_collections" fuzzy="true">Сбирки</string>
-  <string name="reading_lists_filter_not_in_collection" fuzzy="true">Не е в сбирка</string>
-  <string name="reading_lists_empty_not_in_collection_title" fuzzy="true">Всички запазени статии са в сбирки.</string>
   <string name="reading_lists_search_collections" fuzzy="true">Търсене на сбирки</string>
-  <string name="reading_lists_empty_collections_title" fuzzy="true">Организирайте запазените статии със сбирки</string>
-  <string name="reading_lists_empty_collections_description" fuzzy="true">Създавайте сбирки от места за пътуване, любими теми и други.</string>
-  <string name="reading_lists_create_new_collection" fuzzy="true">Създаване на нова сбирка</string>
   <plurals name="reading_lists_remove_articles_confirm_dialog_message" fuzzy="true">
     <item quantity="one">Тази статия ще бъде премахната от всички свързани сбирки.</item>
     <item quantity="other">Тези %d статии ще бъдат премахнати от всички свързани сбирки.</item>
@@ -1634,8 +1628,6 @@
     <item quantity="one">Статията е премахната от всички свързани сбирки.</item>
     <item quantity="other">%d статии са премахнати от всички свързани сбирки.</item>
   </plurals>
-  <string name="reading_lists_save_sheet_empty_title">Съберете статиите, които харесвате</string>
-  <string name="reading_lists_save_sheet_empty_message" fuzzy="true">Съхраняване на статии в сбирки.</string>
   <plurals name="reading_lists_unsave_articles_confirm_dialog_message" fuzzy="true">
     <item quantity="one">Премахването на тази статия от запазените ще я премахне от всички свързани сбирки.</item>
     <item quantity="other">Премахването на тези статии от запазените ще ги премахне от всички свързани сбирки.</item>
