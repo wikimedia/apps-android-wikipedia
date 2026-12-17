@@ -33,13 +33,14 @@ import org.wikipedia.compose.components.CollectionHeader
 import org.wikipedia.compose.components.CollectionItemRow
 import org.wikipedia.compose.theme.BaseTheme
 import org.wikipedia.compose.theme.LocalWikipediaColor
-import org.wikipedia.settings.RemoteConfig.RemoteConfigWikiComics
 import org.wikipedia.settings.RemoteConfig.RemoteConfigWikiComicsEpisode
+import org.wikipedia.settings.RemoteConfig.RemoteConfigWikiComicsPage
+import org.wikipedia.settings.RemoteConfig.RemoteConfigWikiComicsSeries
 import org.wikipedia.theme.Theme
 
 @Composable
 fun WikiComicsScreen(
-    series: RemoteConfigWikiComics,
+    series: RemoteConfigWikiComicsSeries,
     onBackClick: () -> Unit,
     onShareClick: () -> Unit,
     onInfoClick: () -> Unit,
@@ -134,7 +135,7 @@ fun WikiComicsOriginalSeriesBadge(modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun wikiComicsSubtitle(series: RemoteConfigWikiComics): String {
+fun wikiComicsSubtitle(series: RemoteConfigWikiComicsSeries): String {
     val episodeCount = pluralStringResource(R.plurals.wiki_comics_episode_count, series.sortedEpisodes.size, series.sortedEpisodes.size)
     return if (series.subtitle.isEmpty()) episodeCount else stringResource(R.string.wiki_comics_header_subtitle, series.subtitle, episodeCount)
 }
@@ -144,14 +145,13 @@ fun wikiComicsSubtitle(series: RemoteConfigWikiComics): String {
 private fun WikiComicsScreenPreview() {
     BaseTheme(currentTheme = Theme.LIGHT) {
         WikiComicsScreen(
-            series = RemoteConfigWikiComics(
-                enabled = true,
+            series = RemoteConfigWikiComicsSeries(
                 title = "Revision History",
                 subtitle = "A love story",
                 description = "New episodes every Wednesday",
-                episodes = mapOf(
-                    "2026-01-07" to listOf(RemoteConfigWikiComicsEpisode(title = "Fact", description = "We meet Nora Davis.", pages = listOf("page1"))),
-                    "2099-01-14" to listOf(RemoteConfigWikiComicsEpisode(title = "Subjectivity", description = "Jude's perspective.", pages = listOf("page1")))
+                episodes = listOf(
+                    RemoteConfigWikiComicsEpisode(releaseDate = "2026-01-07", title = "Fact", description = "We meet Nora Davis.", pages = listOf(RemoteConfigWikiComicsPage(imageUrl = "page1"))),
+                    RemoteConfigWikiComicsEpisode(releaseDate = "2099-01-14", title = "Subjectivity", description = "Jude's perspective.", pages = listOf(RemoteConfigWikiComicsPage(imageUrl = "page1")))
                 )
             ),
             onBackClick = {},

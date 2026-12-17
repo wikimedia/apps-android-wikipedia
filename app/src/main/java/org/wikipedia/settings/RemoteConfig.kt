@@ -2,7 +2,6 @@ package org.wikipedia.settings
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.Transient
 import org.wikipedia.json.JsonUtil
 import org.wikipedia.json.LocalDateTimeSerializer
 import org.wikipedia.util.log.L
@@ -102,34 +101,49 @@ object RemoteConfig {
     @Serializable
     class RemoteConfigWikiComics(
         val enabled: Boolean = false,
+        val series: List<RemoteConfigWikiComicsSeries> = emptyList()
+    )
+
+    @Suppress("unused")
+    @Serializable
+    class RemoteConfigWikiComicsSeries(
+        val id: String = "",
         val title: String = "",
         val subtitle: String = "",
         val description: String = "",
+        val about: String = "",
         val coverImageUrl: String = "",
-        val episodes: Map<String, List<RemoteConfigWikiComicsEpisode>> = emptyMap()
+        val episodes: List<RemoteConfigWikiComicsEpisode> = emptyList()
     ) {
         val sortedEpisodes by lazy {
-            episodes.mapNotNull { (releaseDate, episodes) ->
-                runCatching { LocalDate.parse(releaseDate) }.getOrNull()?.let { it to episodes }
-            }
-                .sortedBy { (releaseDate, _) -> releaseDate }
-                .flatMap { (releaseDate, episodes) ->
-                    episodes.map { RemoteConfigWikiComicsEpisode(it.title, it.description, it.thumbnailUrl, it.pages, releaseDate) }
-                }
+            episodes.filter { it.parsedReleaseDate != null }.sortedBy { it.parsedReleaseDate }
         }
     }
 
     @Suppress("unused")
     @Serializable
     class RemoteConfigWikiComicsEpisode(
+        val releaseDate: String = "",
         val title: String = "",
         val description: String = "",
+        val overview: String = "",
+        val transcript: String = "",
         val thumbnailUrl: String = "",
-        val pages: List<String> = emptyList(),
-        @Transient val releaseDate: LocalDate? = null
+        val pages: List<RemoteConfigWikiComicsPage> = emptyList()
     ) {
-        val isAvailable get() = pages.isNotEmpty() && releaseDate?.isAfter(LocalDate.now()) == false
+        val parsedReleaseDate by lazy { runCatching { LocalDate.parse(releaseDate) }.getOrNull() }
+
+        val availablePages get() = pages.filter { it.imageUrl.isNotEmpty() }
+
+        val isAvailable get() = availablePages.isNotEmpty() && parsedReleaseDate?.isAfter(LocalDate.now()) == false
     }
+
+    @Suppress("unused")
+    @Serializable
+    class RemoteConfigWikiComicsPage(
+        val imageUrl: String = "",
+        val altText: String = ""
+    )
 
     // TODO: remove this comment once remote config yir date names are confirmed
     @Suppress("unused")

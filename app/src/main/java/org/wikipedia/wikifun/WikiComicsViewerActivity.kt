@@ -28,7 +28,7 @@ class WikiComicsViewerActivity : BaseActivity() {
                 WikiComicsViewerScreen(
                     seriesTitle = series.title,
                     episodeTitle = stringResource(R.string.wiki_comics_episode_title, episodeIndex + 1, episode.title),
-                    pages = episode.pages,
+                    pages = episode.availablePages,
                     onCloseClick = { finish() },
                     onShareClick = { ShareUtil.shareText(this, series.title, getString(R.string.wiki_comics_share_url)) }
                 )

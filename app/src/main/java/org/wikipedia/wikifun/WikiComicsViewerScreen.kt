@@ -31,6 +31,7 @@ import org.wikipedia.R
 import org.wikipedia.compose.components.ZoomableAsyncImage
 import org.wikipedia.compose.theme.BaseTheme
 import org.wikipedia.compose.theme.LocalWikipediaColor
+import org.wikipedia.settings.RemoteConfig.RemoteConfigWikiComicsPage
 import org.wikipedia.theme.Theme
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -38,7 +39,7 @@ import org.wikipedia.theme.Theme
 fun WikiComicsViewerScreen(
     seriesTitle: String,
     episodeTitle: String,
-    pages: List<String>,
+    pages: List<RemoteConfigWikiComicsPage>,
     onCloseClick: () -> Unit,
     onShareClick: () -> Unit
 ) {
@@ -93,8 +94,8 @@ fun WikiComicsViewerScreen(
                 .fillMaxWidth()
         ) { page ->
             ZoomableAsyncImage(
-                model = pages[page],
-                contentDescription = null,
+                model = pages[page].imageUrl,
+                contentDescription = pages[page].altText.ifEmpty { null },
                 modifier = Modifier.fillMaxSize()
             )
         }
@@ -127,7 +128,7 @@ private fun WikiComicsViewerScreenPreview() {
         WikiComicsViewerScreen(
             seriesTitle = "Revision History",
             episodeTitle = "Episode 1 • Facts",
-            pages = List(33) { "page$it" },
+            pages = List(33) { RemoteConfigWikiComicsPage(imageUrl = "page$it", altText = "Page ${it + 1}") },
             onCloseClick = {},
             onShareClick = {}
         )
