@@ -22,6 +22,9 @@
     <string name="preference_key_announcement_custom_tab_test_url" translatable="false">announcementCustomTabTestUrl</string>
     <string name="preference_key_restbase_uri_format" translatable="false">RESTBaseUriFormat</string>
     <string name="preference_key_mediawiki_base_uri" translatable="false">mediaWikiBaseUri</string>
+    <string name="preference_key_web_games_base_url" translatable="false">webGamesBaseUrl</string>
+    <string name="preference_key_web_games_enabled_override" translatable="false">webGamesEnabledOverride</string>
+    <string name="preference_key_web_games_game_override" translatable="false">webGamesGameOverride</string>
     <string name="preference_key_mediawiki_base_uri_supports_lang_code" translatable="false">mediaWikiBaseUriSupportsLangCode</string>
     <string name="preference_key_retrofit_log_level" translatable="false">retrofitLog</string>
     <string name="preference_key_daily_event_time_task_name" translatable="false">dailyEventTask</string>
