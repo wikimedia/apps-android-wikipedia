@@ -11,7 +11,7 @@
       "coverImageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
       "episodes": [
         {
-          "releaseDate": "2026-11-04",
+          "releaseDate": "2026-11-04T00:00:00Z",
           "title": "Test episode 1",
           "description": "Placeholder episode 1, where every page is the same test photo.",
           "overview": "Overview of placeholder episode 1.",
@@ -41,7 +41,7 @@
           ]
         },
         {
-          "releaseDate": "2026-11-11",
+          "releaseDate": "2026-11-11T00:00:00Z",
           "title": "Test episode 2",
           "description": "Placeholder episode 2, where every page is the same test photo.",
           "overview": "Overview of placeholder episode 2.",
@@ -71,7 +71,7 @@
           ]
         },
         {
-          "releaseDate": "2026-11-18",
+          "releaseDate": "2026-11-18T00:00:00Z",
           "title": "Test episode 3",
           "description": "Placeholder episode 3, where every page is the same test photo.",
           "overview": "Overview of placeholder episode 3.",
@@ -101,7 +101,7 @@
           ]
         },
         {
-          "releaseDate": "2026-11-25",
+          "releaseDate": "2026-11-25T00:00:00Z",
           "title": "Test episode 4",
           "description": "Placeholder episode 4, where every page is the same test photo.",
           "overview": "Overview of placeholder episode 4.",
@@ -131,7 +131,7 @@
           ]
         },
         {
-          "releaseDate": "2026-12-02",
+          "releaseDate": "2026-12-02T00:00:00Z",
           "title": "Test episode 5",
           "description": "Placeholder episode 5, where every page is the same test photo.",
           "overview": "Overview of placeholder episode 5.",
@@ -161,7 +161,7 @@
           ]
         },
         {
-          "releaseDate": "2026-12-09",
+          "releaseDate": "2026-12-09T00:00:00Z",
           "title": "Test episode 6",
           "description": "Placeholder episode 6, where every page is the same test photo.",
           "overview": "Overview of placeholder episode 6.",
@@ -191,7 +191,7 @@
           ]
         },
         {
-          "releaseDate": "2026-12-16",
+          "releaseDate": "2026-12-16T00:00:00Z",
           "title": "Test episode 7",
           "description": "Placeholder episode 7, where every page is the same test photo.",
           "overview": "Overview of placeholder episode 7.",
@@ -221,7 +221,7 @@
           ]
         },
         {
-          "releaseDate": "2026-12-23",
+          "releaseDate": "2026-12-23T00:00:00Z",
           "title": "Test episode 8",
           "description": "Placeholder episode 8, where every page is the same test photo.",
           "overview": "Overview of placeholder episode 8.",
@@ -251,7 +251,7 @@
           ]
         },
         {
-          "releaseDate": "2026-12-30",
+          "releaseDate": "2026-12-30T00:00:00Z",
           "title": "Test episode 9",
           "description": "Placeholder episode 9, where every page is the same test photo.",
           "overview": "Overview of placeholder episode 9.",
@@ -281,7 +281,7 @@
           ]
         },
         {
-          "releaseDate": "2027-01-06",
+          "releaseDate": "2027-01-06T00:00:00Z",
           "title": "Test episode 10",
           "description": "Placeholder episode 10, where every page is the same test photo.",
           "overview": "Overview of placeholder episode 10.",

@@ -1,6 +1,7 @@
 package org.wikipedia.wikifun
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -20,6 +21,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -29,6 +34,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import org.wikipedia.R
 import org.wikipedia.compose.components.ZoomableAsyncImage
+import org.wikipedia.compose.components.error.WikiErrorClickEvents
+import org.wikipedia.compose.components.error.WikiErrorView
 import org.wikipedia.compose.theme.BaseTheme
 import org.wikipedia.compose.theme.LocalWikipediaColor
 import org.wikipedia.settings.RemoteConfig.RemoteConfigWikiComicsPage
@@ -44,7 +51,11 @@ fun WikiComicsViewerScreen(
     onShareClick: () -> Unit
 ) {
     val colors = LocalWikipediaColor.current
-    val pagerState = rememberPagerState(pageCount = { pages.size })
+    var failedPageIndices by remember(pages) { mutableStateOf(emptySet<Int>()) }
+    var lastPageError by remember(pages) { mutableStateOf<Throwable?>(null) }
+    val loadablePageIndices = remember(pages, failedPageIndices) { pages.indices.filterNot { it in failedPageIndices } }
+    val pagerState = rememberPagerState(pageCount = { loadablePageIndices.size })
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -86,37 +97,61 @@ fun WikiComicsViewerScreen(
             },
             colors = TopAppBarDefaults.topAppBarColors(containerColor = colors.paperColor)
         )
-        HorizontalPager(
-            state = pagerState,
-            beyondViewportPageCount = 1,
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth()
-        ) { page ->
-            ZoomableAsyncImage(
-                model = pages[page].imageUrl,
-                contentDescription = pages[page].altText.ifEmpty { null },
-                modifier = Modifier.fillMaxSize()
-            )
-        }
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-            horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            LinearProgressIndicator(
-                progress = { (pagerState.currentPage + 1).toFloat() / pages.size },
-                modifier = Modifier.width(80.dp),
-                color = colors.progressiveColor,
-                trackColor = colors.borderColor
-            )
-            Text(
-                text = stringResource(R.string.wiki_comics_page_counter, pagerState.currentPage + 1, pages.size),
-                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                color = colors.primaryColor
-            )
+        if (loadablePageIndices.isEmpty()) {
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .padding(16.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                WikiErrorView(
+                    caught = lastPageError,
+                    errorClickEvents = WikiErrorClickEvents(
+                        retryClickListener = { failedPageIndices = emptySet() }
+                    ),
+                    retryForGenericError = true
+                )
+            }
+        } else {
+            HorizontalPager(
+                state = pagerState,
+                beyondViewportPageCount = 1,
+                key = { loadablePageIndices[it] },
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+            ) { page ->
+                val pageIndex = loadablePageIndices[page]
+                ZoomableAsyncImage(
+                    model = pages[pageIndex].imageUrl,
+                    contentDescription = pages[pageIndex].altText.ifEmpty { null },
+                    modifier = Modifier.fillMaxSize(),
+                    onError = { error ->
+                        lastPageError = error
+                        failedPageIndices = failedPageIndices + pageIndex
+                    }
+                )
+            }
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
+                horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                LinearProgressIndicator(
+                    progress = { (pagerState.currentPage + 1).toFloat() / loadablePageIndices.size },
+                    modifier = Modifier.width(80.dp),
+                    color = colors.progressiveColor,
+                    trackColor = colors.borderColor
+                )
+                Text(
+                    text = stringResource(R.string.wiki_comics_page_counter, pagerState.currentPage + 1, loadablePageIndices.size),
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                    color = colors.primaryColor
+                )
+            }
         }
     }
 }

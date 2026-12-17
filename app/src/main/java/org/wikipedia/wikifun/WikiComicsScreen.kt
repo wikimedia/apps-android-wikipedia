@@ -82,7 +82,7 @@ fun WikiComicsScreen(
                     }
                 )
             }
-            itemsIndexed(series.sortedEpisodes) { index, episode ->
+            itemsIndexed(series.releasedEpisodes) { index, episode ->
                 CollectionItemRow(
                     title = stringResource(R.string.wiki_comics_episode_title, index + 1, episode.title),
                     description = episode.description,
@@ -136,7 +136,7 @@ fun WikiComicsOriginalSeriesBadge(modifier: Modifier = Modifier) {
 
 @Composable
 fun wikiComicsSubtitle(series: RemoteConfigWikiComicsSeries): String {
-    val episodeCount = pluralStringResource(R.plurals.wiki_comics_episode_count, series.sortedEpisodes.size, series.sortedEpisodes.size)
+    val episodeCount = pluralStringResource(R.plurals.wiki_comics_episode_count, series.releasedEpisodes.size, series.releasedEpisodes.size)
     return if (series.subtitle.isEmpty()) episodeCount else stringResource(R.string.wiki_comics_header_subtitle, series.subtitle, episodeCount)
 }
 

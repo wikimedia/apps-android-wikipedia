@@ -5,8 +5,9 @@ import kotlinx.serialization.Serializable
 import org.wikipedia.json.JsonUtil
 import org.wikipedia.json.LocalDateTimeSerializer
 import org.wikipedia.util.log.L
-import java.time.LocalDate
 import java.time.LocalDateTime
+import java.time.OffsetDateTime
+import java.time.ZoneId
 
 object RemoteConfig {
     private var curConfig: RemoteConfigImpl? = null
@@ -117,8 +118,10 @@ object RemoteConfig {
         val episodes: List<RemoteConfigWikiComicsEpisode> = emptyList()
     ) {
         val sortedEpisodes by lazy {
-            episodes.filter { it.parsedReleaseDate != null }.sortedBy { it.parsedReleaseDate }
+            episodes.filter { it.releaseTime != null }.sortedBy { it.releaseTime }
         }
+
+        val releasedEpisodes get() = sortedEpisodes.filter { it.isReleased }
     }
 
     @Suppress("unused")
@@ -132,11 +135,15 @@ object RemoteConfig {
         val thumbnailUrl: String = "",
         val pages: List<RemoteConfigWikiComicsPage> = emptyList()
     ) {
-        val parsedReleaseDate by lazy { runCatching { LocalDate.parse(releaseDate) }.getOrNull() }
+        val releaseTime by lazy {
+            runCatching { OffsetDateTime.parse(releaseDate).atZoneSameInstant(ZoneId.systemDefault()).toLocalDateTime() }.getOrNull()
+        }
 
         val availablePages get() = pages.filter { it.imageUrl.isNotEmpty() }
 
-        val isAvailable get() = availablePages.isNotEmpty() && parsedReleaseDate?.isAfter(LocalDate.now()) == false
+        val isReleased get() = releaseTime?.isAfter(LocalDateTime.now()) == false
+
+        val isAvailable get() = isReleased && availablePages.isNotEmpty()
     }
 
     @Suppress("unused")

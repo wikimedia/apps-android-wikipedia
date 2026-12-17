@@ -29,7 +29,8 @@ private const val DOUBLE_TAP_ZOOM = 2.5f
 fun ZoomableAsyncImage(
     model: Any?,
     contentDescription: String?,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onError: ((Throwable) -> Unit)? = null
 ) {
     var scale by remember { mutableFloatStateOf(1f) }
     var offset by remember { mutableStateOf(Offset.Zero) }
@@ -58,6 +59,7 @@ fun ZoomableAsyncImage(
         model = model,
         contentDescription = contentDescription,
         contentScale = ContentScale.Fit,
+        onError = onError,
         modifier = modifier
             .clipToBounds()
             .onSizeChanged { size = it }
