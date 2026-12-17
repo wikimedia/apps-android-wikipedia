@@ -240,8 +240,7 @@ fun ActivityTabLoggedInScreen(
                             ReadingHistoryModule(
                                 modifier = Modifier.align(Alignment.CenterHorizontally),
                                 userName = userName,
-                                showTimeSpent = ActivityTabModuleType.TIME_SPENT in modules,
-                                showInsights = ActivityTabModuleType.READING_INSIGHTS in modules,
+                                modules = modules,
                                 readingHistoryState = readingHistoryState,
                                 onArticlesReadClick = onArticlesReadClick,
                                 onArticlesSavedClick = onArticlesSavedClick,
