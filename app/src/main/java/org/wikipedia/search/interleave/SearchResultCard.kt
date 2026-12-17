@@ -146,28 +146,16 @@ fun SearchResultCard(
                     maxLines = HEADER_MAX_LINES,
                     overflow = TextOverflow.Ellipsis
                 )
-                // A redirect replaces the short description, as in the standard search row.
-                val redirectFrom = searchResult.cardRedirectFrom()
-                if (redirectFrom != null) {
+                // Unlike the standard search row, the card shows the description even when the result is a redirect.
+                searchResult.cardDescription()?.let {
                     Text(
                         modifier = Modifier.padding(top = 2.dp),
-                        text = context.getString(languageCode, R.string.search_redirect_from, redirectFrom),
+                        text = it,
                         style = MaterialTheme.typography.bodyMedium,
                         color = WikipediaTheme.colors.secondaryColor,
                         maxLines = HEADER_MAX_LINES,
                         overflow = TextOverflow.Ellipsis
                     )
-                } else {
-                    searchResult.cardDescription()?.let {
-                        Text(
-                            modifier = Modifier.padding(top = 2.dp),
-                            text = it,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = WikipediaTheme.colors.secondaryColor,
-                            maxLines = HEADER_MAX_LINES,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
                 }
                 // An article with no lead has no excerpt, so it shows no trail either, like the lexical list.
                 if (excerpt.isNotEmpty()) {

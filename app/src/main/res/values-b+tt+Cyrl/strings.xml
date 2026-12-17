@@ -577,7 +577,7 @@
   <string name="reading_lists_item_deleted" fuzzy="true">%s исемлектән бетерелгән</string>
   <string name="reading_list_item_delete_undo">Кире кайтару</string>
   <string name="reading_list_deleted">%s бетерелгән</string>
-  <string name="saved_list_empty_title">Сакланган мәкаләләр әлегә юк</string>
+  <string name="saved_list_empty_title" fuzzy="true">Сакланган мәкаләләр әлегә юк</string>
   <string name="reading_lists_empty_message" fuzzy="true">Автоном режимда булганда да сонрак уку өчен исемлеккә мәкаләләр өстәгез.</string>
   <string name="reading_lists_search_empty_articles_title">Сакланган мәкаләләр табылмады</string>
   <string name="reading_lists_search_empty_articles_message">Без сакланган мәкаләләрегездә «%s» дигәнне таба алмадык.</string>
@@ -588,11 +588,6 @@
   <string name="reading_list_article_make_offline">Бу мәкаләне автоном режимда куллана алырлык итеп ясагыз.</string>
   <string name="reading_list_add_to_other_list" fuzzy="true">Башка исемлеккә өстәү</string>
   <string name="reading_list_move_to_other_list" fuzzy="true">Башка исемлеккә күчерү</string>
-  <string name="reading_list_add_to_collection" fuzzy="true">Исемлеккә өстәү</string>
-  <plurals name="reading_list_in_collections" fuzzy="true">
-    <item quantity="one">1 исемлектә</item>
-    <item quantity="other">%d исемлектә</item>
-  </plurals>
   <string name="reading_list_move_from_to_other_list" fuzzy="true"> %s исемлегеннән башкасына күчерү</string>
   <string name="reading_list_remove_from_list">%s бетерергә</string>
   <string name="reading_list_remove_from_lists" fuzzy="true">Исемлекләрдән бетерү</string>

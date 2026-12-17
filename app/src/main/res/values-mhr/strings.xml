@@ -390,12 +390,12 @@
   <string name="reading_list_move_to">Лудашлан спискыш кусараш</string>
   <string name="reading_list_create_new">Уым ышташ</string>
   <string name="reading_list_article_added_to_named">%1$s статьям %2$s спискыш ешарыме.</string>
-  <string name="reading_list_article_added_to_default_list">%s аралалтын. Спискыш ешарынет?</string>
+  <string name="reading_list_article_added_to_default_list" fuzzy="true">%s аралалтын. Спискыш ешарынет?</string>
   <string name="reading_list_article_moved_to_named">%1$s статьям %2$s спискыш кусарыме.</string>
   <string name="reading_list_article_already_exists_message">Чыла сай! %1$s спискыште уже %2$s уло.</string>
   <string name="reading_list_articles_already_exist_message">Чыла сай! %s спискыште уже чыла статья уло.</string>
   <string name="reading_list_added_view_button">Спискым ончалаш</string>
-  <string name="reading_list_add_to_list_button">Спискыш ешараш</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">Спискыш ешараш</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="one">1 статья</item>
     <item quantity="other">%d статья</item>

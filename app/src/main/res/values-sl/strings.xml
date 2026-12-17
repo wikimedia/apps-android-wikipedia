@@ -606,7 +606,7 @@
   <string name="reading_lists_item_deleted" fuzzy="true">%s odstranjen iz zbirk</string>
   <string name="reading_list_item_delete_undo">Razveljavi</string>
   <string name="reading_list_deleted">Seznam %s izbrisan</string>
-  <string name="saved_list_empty_title">Nimate še shranjenih člankov</string>
+  <string name="saved_list_empty_title" fuzzy="true">Nimate še shranjenih člankov</string>
   <string name="reading_lists_empty_message" fuzzy="true">Dodajte članke v zbirko za poznejše branje, tudi ko ste brez povezave.</string>
   <string name="reading_lists_search_empty_articles_title">Ni najdenih shranjenih člankov</string>
   <string name="reading_lists_search_empty_collections_title" fuzzy="true">Ni najdenih zbirk</string>
@@ -616,13 +616,6 @@
   <string name="reading_list_article_make_offline">Članek naj bo na voljo brez povezave</string>
   <string name="reading_list_add_to_other_list" fuzzy="true">Dodaj v drugo zbirko</string>
   <string name="reading_list_move_to_other_list" fuzzy="true">Prestavi v drugo zbirko</string>
-  <string name="reading_list_add_to_collection" fuzzy="true">Dodaj v zbirko</string>
-  <plurals name="reading_list_in_collections" fuzzy="true">
-    <item quantity="one">V 1 zbirki</item>
-    <item quantity="two">V 2 zbirkah</item>
-    <item quantity="few">V %d zbirkah</item>
-    <item quantity="other">V %d zbirkah</item>
-  </plurals>
   <string name="reading_list_move_from_to_other_list" fuzzy="true">Prestavi s %s v drugo zbirko</string>
   <string name="reading_list_remove_from_list">Odstrani s seznama %s</string>
   <string name="reading_list_remove_from_lists" fuzzy="true">Odstrani iz zbirk</string>
@@ -2054,12 +2047,7 @@
   <string name="home_feed_for_you_screen_end_of_feed_title">Toliko za danes!</string>
   <string name="reading_lists_tab_all_articles">Vsi članki</string>
   <string name="reading_lists_tab_collections" fuzzy="true">Zbirke</string>
-  <string name="reading_lists_filter_not_in_collection" fuzzy="true">Ni v zbirki</string>
-  <string name="reading_lists_empty_not_in_collection_title" fuzzy="true">Vsi shranjeni članki so v zbirkah.</string>
   <string name="reading_lists_search_collections" fuzzy="true">Preišči zbirke</string>
-  <string name="reading_lists_empty_collections_title" fuzzy="true">Organiziranje shranjenih člankov v zbirkah</string>
-  <string name="reading_lists_empty_collections_description" fuzzy="true">Ustvarite lahko zbirke krajev, ki jih želite obiskati, priljubljenih tem in še marsičesa drugega.</string>
-  <string name="reading_lists_create_new_collection" fuzzy="true">Ustvari novo zbirko</string>
   <plurals name="reading_lists_remove_articles_confirm_dialog_message" fuzzy="true">
     <item quantity="one">Ta članek bo odstranjen iz vseh povezanih zbirk.</item>
     <item quantity="two">Ta članka bosta odstranjena iz vseh povezanih zbirk.</item>
@@ -2072,9 +2060,6 @@
     <item quantity="few">$d članki so ustvarjeni iz vseh povezanih zbirk</item>
     <item quantity="other">%d člankov je odstranjenih iz vseh povezanih zbirk.</item>
   </plurals>
-  <string name="reading_lists_save_sheet_empty_title">Zbirajte članke, ki so vam všeč</string>
-  <string name="reading_lists_save_sheet_empty_message" fuzzy="true">Shranite članke v zbirke.</string>
-  <string name="reading_lists_save_sheet_create">Ustvari</string>
   <plurals name="reading_lists_unsave_articles_confirm_dialog_message" fuzzy="true">
     <item quantity="one">Odshranitev tega članka ga bo odstranila iz vseh povezanih zbirk</item>
     <item quantity="two">Odstranitev teh člankov ju bo odstranila iz vseh povezanih zbirk</item>

@@ -569,12 +569,12 @@
   <string name="reading_list_create_new">Yeni oluştur</string>
   <string name="reading_list_title_exists">\"%s\" adlı okuma listesi zaten mevcut.</string>
   <string name="reading_list_article_added_to_named">%1$s, %2$s listesine eklendi.</string>
-  <string name="reading_list_article_added_to_default_list">%s kaydedildi. Bunu bir listeye eklemek ister misiniz?</string>
+  <string name="reading_list_article_added_to_default_list" fuzzy="true">%s kaydedildi. Bunu bir listeye eklemek ister misiniz?</string>
   <string name="reading_list_article_moved_to_named">%1$s, %2$s listesine taşındı.</string>
   <string name="reading_list_article_already_exists_message">%2$s, zaten %1$s listesinde yer alıyor.</string>
   <string name="reading_list_articles_already_exist_message">%s zaten tüm maddeleri içeriyor.</string>
   <string name="reading_list_added_view_button">Listeyi görüntüle</string>
-  <string name="reading_list_add_to_list_button">Listeye ekle</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">Listeye ekle</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="one">1 madde</item>
     <item quantity="other">%d madde</item>
@@ -637,7 +637,7 @@
   <string name="reading_lists_item_deleted">%s, listelerden çıkarıldı</string>
   <string name="reading_list_item_delete_undo">Geri al</string>
   <string name="reading_list_deleted">%s silindi</string>
-  <string name="saved_list_empty_title" fuzzy="true">Henüz kaydedilmiş sayfa yok</string>
+  <string name="saved_list_empty_title">Henüz kaydedilmiş sayfa yok</string>
   <string name="reading_lists_empty_message">Çevrimdışı olsanız bile daha sonra okumak için listenize maddeler ekleyin.</string>
   <string name="reading_list_empty">Bu listeye henüz bir madde eklemediniz.</string>
   <string name="reading_list_article_offline">Çevrimdışı olarak erişilebilir</string>
@@ -2487,5 +2487,4 @@
   <string name="home_feed_games_module_cta_prompt_button_text">Oyun merkezi</string>
   <string name="random_article_widget_name">Rastgele makale</string>
   <string name="reading_lists_remove_articles_confirm_button">Kaydetmeyi geri al</string>
-  <string name="reading_lists_save_sheet_create">Oluştur</string>
 </resources>

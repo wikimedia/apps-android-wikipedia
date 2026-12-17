@@ -351,7 +351,7 @@
   <string name="reading_list_article_already_exists_message">Пит аван! %1$s ӑшӗнче %2$s пур та ӗнтӗ.</string>
   <string name="reading_list_articles_already_exist_message">Пит аван! %s пӗтӗм статьясем пур та ӗнтӗ.</string>
   <string name="reading_list_added_view_button">Списока пӑх</string>
-  <string name="reading_list_add_to_list_button">Списока хуш</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">Списока хуш</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="one">1 статья</item>
     <item quantity="few">%d статья</item>

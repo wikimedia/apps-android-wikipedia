@@ -560,12 +560,12 @@
   <string name="reading_list_create_new">Crea nuovo</string>
   <string name="reading_list_title_exists">L\'elenco di lettura \"%s\" esiste già.</string>
   <string name="reading_list_article_added_to_named">%1$s aggiunta a %2$s.</string>
-  <string name="reading_list_article_added_to_default_list">%s salvato. Vuoi aggiungerlo a un elenco?</string>
+  <string name="reading_list_article_added_to_default_list">%s salvato. Vuoi spostarlo in un elenco?</string>
   <string name="reading_list_article_moved_to_named">Spostato %1$s in %2$s.</string>
   <string name="reading_list_article_already_exists_message">Tutto bene! %1$s contiene già %2$s.</string>
   <string name="reading_list_articles_already_exist_message">Tutto bene! %s contiene già tutte le voci.</string>
   <string name="reading_list_added_view_button">Visualizza elenco</string>
-  <string name="reading_list_add_to_list_button">Aggiungi all\'elenco</string>
+  <string name="reading_list_add_to_list_button">Sposta nell\'elenco</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="one">1 voce</item>
     <item quantity="other">%d voci</item>
@@ -628,7 +628,7 @@
   <string name="reading_lists_item_deleted">%s rimosso dagli elenchi</string>
   <string name="reading_list_item_delete_undo">Annulla</string>
   <string name="reading_list_deleted">%s cancellato</string>
-  <string name="saved_list_empty_title">Nessuna voce salvata ancora</string>
+  <string name="saved_list_empty_title">Nessuna pagina salvata ancora</string>
   <string name="reading_lists_empty_message">Aggiungi voci ad un elenco per leggerle più tardi, anche quando sei offline.</string>
   <string name="reading_lists_search_empty_collections_message">Non abbiamo trovato “%s” nei tuoi elenchi di lettura</string>
   <string name="reading_list_empty">Non hai aggiunto alcuna voce a questo elenco.</string>
@@ -636,11 +636,6 @@
   <string name="reading_list_article_make_offline">Rendi questa voce disponibile non in linea</string>
   <string name="reading_list_add_to_other_list">Aggiungi a un altro elenco di lettura</string>
   <string name="reading_list_move_to_other_list">Sposta in un altro elenco di lettura</string>
-  <string name="reading_list_add_to_collection">Aggiungi a un elenco di lettura</string>
-  <plurals name="reading_list_in_collections">
-    <item quantity="one">In 1 elenco di lettura</item>
-    <item quantity="other">In %d elenchi di lettura</item>
-  </plurals>
   <string name="reading_list_move_from_to_other_list">Sposta da %s a un altro elenco di lettura</string>
   <string name="reading_list_remove_from_list">Rimuovi da %s</string>
   <string name="reading_list_remove_from_lists">Rimuovi dagli elenchi di lettura</string>
@@ -2386,7 +2381,6 @@
   <string name="random_article_widget_name">Voce a caso</string>
   <string name="reading_lists_tab_all_articles">Tutte le voci</string>
   <string name="reading_lists_tab_collections">Elenchi di lettura</string>
-  <string name="reading_lists_empty_not_in_collection_title">Tutte le voci salvate sono negli elenchi di lettura.</string>
   <string name="reading_lists_remove_articles_confirm_button">Annulla salvataggio</string>
   <string name="semantic_search_entry_point_card_text_button">Provalo subito</string>
   <string name="semantic_search_results_last_updated_label">Ultimo aggiornamento %s</string>

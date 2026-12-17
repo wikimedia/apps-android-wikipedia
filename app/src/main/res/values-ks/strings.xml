@@ -369,12 +369,12 @@
   <string name="reading_list_create_new">نوو بنٲوِو</string>
   <string name="reading_list_title_exists">پرنٕچ فہرست \"%s\" چھُ اوسمُت موجود</string>
   <string name="reading_list_article_added_to_named">%1$s جمع کوٚرمُت %2$s منٛز</string>
-  <string name="reading_list_article_added_to_default_list">مَحفوٗظ روٗد %s. تُہہ چھوا یژھان یہِ فہرستس منٛز شأمل کرُن؟</string>
+  <string name="reading_list_article_added_to_default_list" fuzzy="true">مَحفوٗظ روٗد %s. تُہہ چھوا یژھان یہِ فہرستس منٛز شأمل کرُن؟</string>
   <string name="reading_list_article_moved_to_named">موٗوٕڈ %1$s تا %2$s</string>
   <string name="reading_list_article_already_exists_message">سورٕے ٹھیٖک! %1$s چھُ جمع تھأوتھ %2$s.</string>
   <string name="reading_list_articles_already_exist_message">سورٕے ٹھیٖک! %s چھُ جمع تھأوتھ سأری مَضموٗن.</string>
   <string name="reading_list_added_view_button">فِہرِست وُچھُو</string>
-  <string name="reading_list_add_to_list_button">فِہرِستِ منٛز کٕریٚو جمع</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">فِہرِستِ منٛز کٕریٚو جمع</string>
   <string name="reading_list_sort">چھانٛٹ دِنی</string>
   <string name="reading_list_sort_ellipsis">چھانٛٹ دِنی بمُطٲبق...</string>
   <string name="reading_list_sort_by_name">ناوٕ مُطٲبق چھانٛٹ دِنی</string>
@@ -397,7 +397,7 @@
   <string name="reading_lists_item_deleted">%s آو ہَٹاونہٕ فہرستو منٛز</string>
   <string name="reading_list_item_delete_undo">رَد کٕرو</string>
   <string name="reading_list_deleted">%s آو ہَٹاونہٕ</string>
-  <string name="saved_list_empty_title" fuzzy="true">وۄنی روٗد نہٕ کانٛہہ تہِ مَحفوٗظ صَفہٕ</string>
+  <string name="saved_list_empty_title">وۄنی روٗد نہٕ کانٛہہ تہِ مَحفوٗظ صَفہٕ</string>
   <string name="reading_list_article_offline">آفلاین چھُ مَیَسر</string>
   <string name="reading_list_select_item">مُنتَخٕب کٔرِو</string>
   <string name="reading_lists_login_button">وِکیٖپیٖڈیاہَس منٛز دٲخل گژھُن / شٲمل گژھُن</string>

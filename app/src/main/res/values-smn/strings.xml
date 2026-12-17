@@ -278,7 +278,7 @@
   <string name="reading_list_move_to">Sirde luuhâmliiston</string>
   <string name="reading_list_create_new">Räähti uđđâ</string>
   <string name="reading_list_added_view_button">Čääiti listo</string>
-  <string name="reading_list_add_to_list_button">Lasseet luuhâmliiston</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">Lasseet luuhâmliiston</string>
   <string name="reading_list_sort">Šlajâttâl</string>
   <string name="reading_list_menu_delete">Siho listo</string>
   <string name="reading_list_menu_select">Valjii</string>
