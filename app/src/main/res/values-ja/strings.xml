@@ -595,12 +595,12 @@
   <string name="reading_list_create_new">新規作成</string>
   <string name="reading_list_title_exists">あとで読むリスト「%s」は既にあります。</string>
   <string name="reading_list_article_added_to_named">%1$sを%2$sに加えました。</string>
-  <string name="reading_list_article_added_to_default_list">%s を保存しました。リストに追加しますか?</string>
+  <string name="reading_list_article_added_to_default_list">%s を保存しました。リストに移動しますか?</string>
   <string name="reading_list_article_moved_to_named">%1$sを%2$sに保存しました</string>
   <string name="reading_list_article_already_exists_message">大丈夫！%2$sは既に%1$sに含まれています。</string>
   <string name="reading_list_articles_already_exist_message">大丈夫！指定した記事はすべて既に%sに含まれています。</string>
   <string name="reading_list_added_view_button">リストを表示</string>
-  <string name="reading_list_add_to_list_button">リストに追加</string>
+  <string name="reading_list_add_to_list_button">リストに移動</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="other">%d件の記事</item>
   </plurals>
@@ -657,7 +657,7 @@
   <string name="reading_lists_item_deleted">リストから%sを除去しました</string>
   <string name="reading_list_item_delete_undo">取り消す</string>
   <string name="reading_list_deleted">%s は削除されました</string>
-  <string name="saved_list_empty_title">保存済みの記事はありません</string>
+  <string name="saved_list_empty_title">保存済みのページはありません</string>
   <string name="reading_lists_empty_message">オフラインでも後で読めるように、記事をリストに追加しましょう。</string>
   <string name="reading_lists_search_empty_articles_title">保存済みの記事が見つかりません</string>
   <string name="reading_lists_search_empty_articles_message">あなたの保存済み記事に「%s」は見つかりませんでした。</string>
@@ -668,10 +668,6 @@
   <string name="reading_list_article_make_offline">この記事をオフラインで読めるようにする</string>
   <string name="reading_list_add_to_other_list">別のあとで読むリストに追加</string>
   <string name="reading_list_move_to_other_list">別のあとで読むリストに移動</string>
-  <string name="reading_list_add_to_collection">あとで読むリストに追加</string>
-  <plurals name="reading_list_in_collections">
-    <item quantity="other">%d本の閲覧リスト</item>
-  </plurals>
   <string name="reading_list_move_from_to_other_list">%sから別のあとで読むリストに移動</string>
   <string name="reading_list_remove_from_list">%sから削除</string>
   <string name="reading_list_remove_from_lists">あとで読むリストから除去</string>
@@ -2683,14 +2679,8 @@
   <string name="random_article_widget_name">おまかせ記事</string>
   <string name="reading_lists_tab_all_articles">すべての記事</string>
   <string name="reading_lists_tab_collections">あとで読むリスト</string>
-  <string name="reading_lists_filter_content_description">保存済み記事を絞り込み</string>
-  <string name="reading_lists_filter_not_in_collection">あとで読むリストに含まれない</string>
-  <string name="reading_lists_empty_not_in_collection_title">すべての保存済み記事があとで読むリストに含まれています。</string>
   <string name="reading_lists_search_saved_articles">保存済み記事を検索</string>
   <string name="reading_lists_search_collections">あとで読むリストを検索</string>
-  <string name="reading_lists_empty_collections_title">保存済み記事をあとで読むリストで整理する</string>
-  <string name="reading_lists_empty_collections_description">旅行先の場所、好きなトピック、などについてあとで読むリストを作成します。</string>
-  <string name="reading_lists_create_new_collection">新しいあとで読むリストを作成</string>
   <string name="reading_lists_remove_articles_confirm_dialog_title">記事の保存を解除しますか？</string>
   <string name="reading_lists_remove_articles_confirm_button">保存解除</string>
   <plurals name="reading_lists_remove_articles_confirm_dialog_message">
@@ -2699,9 +2689,6 @@
   <plurals name="reading_lists_articles_removed_from_collections">
     <item quantity="other">%d記事がすべての関連付けられたあとで読むリストから除去されました。</item>
   </plurals>
-  <string name="reading_lists_save_sheet_empty_title">あなたの好きな記事を収集しましょう</string>
-  <string name="reading_lists_save_sheet_empty_message">あとで読むリストに記事を保存します。</string>
-  <string name="reading_lists_save_sheet_create">作成</string>
   <plurals name="reading_lists_unsave_articles_confirm_dialog_message">
     <item quantity="other">保存解除すると、すべての関連付けられたあとで読むリストから記事を除去します。</item>
   </plurals>
@@ -2724,7 +2711,7 @@
   </plurals>
   <string name="semantic_search_results_last_updated_label">最終更新 %s</string>
   <string name="semantic_search_results_feedback_thumb_up_content_description">はい</string>
-  <string name="semantic_search_results_feedback_thumb_down_content_description" fuzzy="true">いいえ</string>
+  <string name="semantic_search_results_feedback_thumb_down_content_description">いいえ</string>
   <string name="semantic_search_results_feedback_submitted_message">フィードバックありがとうございます</string>
   <string name="preference_heading_semantic_search">検索</string>
   <string name="preference_title_semantic_search_within_articles">記事内を検索</string>

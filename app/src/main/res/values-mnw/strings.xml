@@ -449,12 +449,12 @@
   <string name="reading_list_create_new">ခၞံကၠောန် တၟိ</string>
   <string name="reading_list_title_exists">စရင် လိက်ဗွဟ် %s ဂှ် နွံဒၟံင် တုဲတုဲ၊၊</string>
   <string name="reading_list_article_added_to_named">စုတ်လဝ် %1$s ပ္ဍဲ %2$s.</string>
-  <string name="reading_list_article_added_to_default_list">ဂိုင်သိပ် %s၊ မၞး မိက်ဂွံစုတ် ပ္ဍဲကဵု စရင်မွဲမွဲဟာ။</string>
+  <string name="reading_list_article_added_to_default_list" fuzzy="true">ဂိုင်သိပ် %s၊ မၞး မိက်ဂွံစုတ် ပ္ဍဲကဵု စရင်မွဲမွဲဟာ။</string>
   <string name="reading_list_article_moved_to_named">ပြံင်စုတ်လဝ် %1$s ပ္ဍဲ %2$s.</string>
   <string name="reading_list_article_already_exists_message">ခိုဟ် ရ! %1$s ဏအ်ဂှ် နွံဒၟံင် %2$s တုဲတုဲရ။</string>
   <string name="reading_list_articles_already_exist_message">ခိုဟ်ရ! %s အလုံမွဲ လိက်ပရေင်ဂှ် နွံဒၟံင်တုဲတုဲရ။</string>
   <string name="reading_list_added_view_button">ဗဵု စရင်</string>
-  <string name="reading_list_add_to_list_button">စုတ် ပ္ဍဲ စရင်</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">စုတ် ပ္ဍဲ စရင်</string>
   <plurals name="format_reading_list_statistical_summary">
     <item quantity="one">၁ လိက်ပရေင်, %2$.2f MB</item>
     <item quantity="other">%1$d လိက်ပရေင်ဂမၠိုင်, %2$.2f MB</item>
@@ -502,7 +502,7 @@
   <string name="reading_lists_item_deleted">%s ပတိတ်ထောအ် နူ စရင်</string>
   <string name="reading_list_item_delete_undo">ဟွံပ</string>
   <string name="reading_list_deleted">%s ဇိုတ်ထောအ်</string>
-  <string name="saved_list_empty_title" fuzzy="true">မုက်လိက် ဟွံဂွံ ဂိုင်သိပ် ဏီ</string>
+  <string name="saved_list_empty_title">မုက်လိက် ဟွံဂွံ ဂိုင်သိပ် ဏီ</string>
   <string name="reading_lists_empty_message">စုတ် လိက်ပရေင် ပ္ဍဲ စရင် မွဲ သွက်ဂွံဗှ် ဗွဲကြဴ၊ ၜိုန်ရ မၞး မၞုံ မ္ၚးလာင်ကီုလေဝ်၊၊</string>
   <string name="reading_list_empty">မၞး ဟွံစုတ်လဝ် လိက်ပရေင် ပ္ဍဲ စရင်ဏအ်၊၊</string>
   <string name="reading_list_article_offline">မ္ၚးလာင် ဗှ်ဂွံ</string>

@@ -592,12 +592,12 @@
   <string name="reading_list_create_new">Utwórz nową</string>
   <string name="reading_list_title_exists">Lista „%s” już istnieje.</string>
   <string name="reading_list_article_added_to_named">Dodano „%1$s” do „%2$s”.</string>
-  <string name="reading_list_article_added_to_default_list">Zapisano „%s”. Czy chcesz dodać tę stronę do listy zapisanych stron?</string>
+  <string name="reading_list_article_added_to_default_list" fuzzy="true">Zapisano „%s”. Czy chcesz dodać tę stronę do listy zapisanych stron?</string>
   <string name="reading_list_article_moved_to_named">Przeniesiono „%1$s” do „%2$s”.</string>
   <string name="reading_list_article_already_exists_message">Wszystko w porządku! „%1$s” zawiera już „%2$s”.</string>
   <string name="reading_list_articles_already_exist_message">Wszystko w porządku! „%s” zawiera już wszystkie artykuły.</string>
   <string name="reading_list_added_view_button">Zobacz listę</string>
-  <string name="reading_list_add_to_list_button">Dodaj do listy</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">Dodaj do listy</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="one">1 artykuł</item>
     <item quantity="few">%d artykuły</item>
@@ -674,7 +674,7 @@
   <string name="reading_lists_item_deleted">Usunięto „%s” z list</string>
   <string name="reading_list_item_delete_undo">Cofnij</string>
   <string name="reading_list_deleted">Usunięto „%s”</string>
-  <string name="saved_list_empty_title">Nie zapisano jeszcze żadnych artykułów</string>
+  <string name="saved_list_empty_title" fuzzy="true">Nie zapisano jeszcze żadnych artykułów</string>
   <string name="reading_lists_empty_message">Dodawaj artykuły do listy zapisanych stron, dostępnych nawet w trybie offline.</string>
   <string name="reading_lists_search_empty_articles_title">Nie znaleziono żadnych zapisanych artykułów</string>
   <string name="reading_lists_search_empty_articles_message">Nie znaleziono „%s” w Twoich zapisanych artykułach.</string>
@@ -685,13 +685,6 @@
   <string name="reading_list_article_make_offline">Artykuł będzie dostępny offline</string>
   <string name="reading_list_add_to_other_list">Dodaj do innej listy</string>
   <string name="reading_list_move_to_other_list">Przenieś do innej listy</string>
-  <string name="reading_list_add_to_collection">Dodaj do listy zapisanych</string>
-  <plurals name="reading_list_in_collections">
-    <item quantity="one">Na jednej liście</item>
-    <item quantity="few">Na %d listach</item>
-    <item quantity="many">Na %d listach</item>
-    <item quantity="other">Na %d listy</item>
-  </plurals>
   <string name="reading_list_move_from_to_other_list">Przenieś z „%s” do innej listy</string>
   <string name="reading_list_remove_from_list">Usuń z „%s”</string>
   <string name="reading_list_remove_from_lists">Usuń z list zapisanych</string>
@@ -964,7 +957,7 @@
   <string name="menu_feed_overflow_label">Więcej opcji</string>
   <string name="feed_featured_image_share_subject">Ilustracja na medal z Wikimedia Commons</string>
   <string name="feed">Odkrywaj</string>
-  <string name="home">Strona główna</string>
+  <string name="home">Główna</string>
   <string name="view_static_card_icon_content_description">Ikona karty</string>
   <string name="view_card_news_title">W aktualnościach</string>
   <plurals name="view_continue_reading_card_subtitle">
@@ -3010,14 +3003,8 @@
   <string name="random_article_widget_name">Losowy artykuł</string>
   <string name="reading_lists_tab_all_articles">Wszystkie artykuły</string>
   <string name="reading_lists_tab_collections">Listy zapisanych</string>
-  <string name="reading_lists_filter_content_description">Filtruj zapisane artykuły</string>
-  <string name="reading_lists_filter_not_in_collection">Nie na liście zapisanych</string>
-  <string name="reading_lists_empty_not_in_collection_title">Wszystkie zapisane artykuły znajdują się na listach zapisanych.</string>
   <string name="reading_lists_search_saved_articles">Wyszukaj zapisane artykuły</string>
   <string name="reading_lists_search_collections">Wyszukaj listy zapisanych</string>
-  <string name="reading_lists_empty_collections_title">Porządkuj zapisane artykuły na listach</string>
-  <string name="reading_lists_empty_collections_description">Twórz listy zapisanych stron dla miejsc do odwiedzenia, ulubionych tematów i nie tylko.</string>
-  <string name="reading_lists_create_new_collection">Utwórz nową listę zapisanych</string>
   <string name="reading_lists_remove_articles_confirm_dialog_title">Usunąć zapisany artykuł?</string>
   <string name="reading_lists_remove_articles_confirm_button">Usuń</string>
   <plurals name="reading_lists_remove_articles_confirm_dialog_message">
@@ -3032,9 +3019,6 @@
     <item quantity="many">Usunięto %d artykułów ze wszystkich powiązanych list.</item>
     <item quantity="other">Usunięto %d artykułu ze wszystkich powiązanych list.</item>
   </plurals>
-  <string name="reading_lists_save_sheet_empty_title">Zgromadź artykuły, które uwielbiasz</string>
-  <string name="reading_lists_save_sheet_empty_message">Zapisuj artykuły na listach zapisanych.</string>
-  <string name="reading_lists_save_sheet_create">Utwórz</string>
   <plurals name="reading_lists_unsave_articles_confirm_dialog_message">
     <item quantity="one">Usunięcie tego artykułu z zapisanych spowoduje też jego usunięcie ze wszystkich powiązanych list.</item>
     <item quantity="few">Usunięcie tych artykułów z zapisanych spowoduje też ich usunięcie ze wszystkich powiązanych list.</item>

@@ -511,12 +511,12 @@
   <string name="reading_list_create_new">Стварыць новы</string>
   <string name="reading_list_title_exists">Спіс для чытання «%s» ужо існуе.</string>
   <string name="reading_list_article_added_to_named">%1$s дададзены да %2$s.</string>
-  <string name="reading_list_article_added_to_default_list">%s захаваны. Ці хочаце вы дадаць яго ў спіс?</string>
+  <string name="reading_list_article_added_to_default_list" fuzzy="true">%s захаваны. Ці хочаце вы дадаць яго ў спіс?</string>
   <string name="reading_list_article_moved_to_named">%1$s перамешчаны ў %2$s.</string>
   <string name="reading_list_article_already_exists_message">Усё добра! %1$s ужо змяшчае %2$s.</string>
   <string name="reading_list_articles_already_exist_message">Усё добра! %s ужо ўтрымвае ўсе артыкулы.</string>
   <string name="reading_list_added_view_button">Прагляд спіса</string>
-  <string name="reading_list_add_to_list_button">Дадаць у спіс</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">Дадаць у спіс</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="one">1 артыкул</item>
     <item quantity="few">%d артыкулы</item>
@@ -593,7 +593,7 @@
   <string name="reading_lists_item_deleted">%s выдалена са спісаў</string>
   <string name="reading_list_item_delete_undo">Скасаваць</string>
   <string name="reading_list_deleted">%s выдалена</string>
-  <string name="saved_list_empty_title" fuzzy="true">Пакуль няма захаваных старонак</string>
+  <string name="saved_list_empty_title">Пакуль няма захаваных старонак</string>
   <string name="reading_lists_empty_message">Дадавайце артыкулы ў спіс, каб прачытаць іх пазней, нават калі вы па-за сеткай.</string>
   <string name="reading_list_empty">У вас няма артыкулаў, дададзеных у гэты спіс.</string>
   <string name="reading_list_article_offline">Дасяжны па-за сеткай</string>

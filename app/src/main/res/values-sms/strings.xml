@@ -222,7 +222,6 @@
   <string name="reading_lists_search_empty_collections_title" fuzzy="true">Norldõõǥǥ jie käunnʼjam</string>
   <string name="reading_list_add_to_other_list" fuzzy="true">Lââʹzzet nuuʹbb norldõʹǩǩe</string>
   <string name="reading_list_move_to_other_list" fuzzy="true">Seeʹrd nuuʹbb norldõʹǩǩe</string>
-  <string name="reading_list_add_to_collection" fuzzy="true">Lââʹzzet norldõʹǩǩe</string>
   <string name="reading_list_remove_from_lists" fuzzy="true">Jaukkâd norldõõǥǥin</string>
   <string name="reading_list_select_item">Vaʹlljed</string>
   <string name="reading_list_preference_login_to_enable_sync_dialog_cancel">Jõõsk</string>
@@ -466,5 +465,4 @@
   <string name="reading_challenge_widget_search_button">Ooʒʒ</string>
   <string name="reading_lists_tab_collections" fuzzy="true">Norldõõǥǥ</string>
   <string name="reading_lists_search_collections" fuzzy="true">Ooʒʒ norldõõǥǥid</string>
-  <string name="reading_lists_create_new_collection" fuzzy="true">Raaj ođđ norldõõǥǥ</string>
 </resources>
