@@ -101,6 +101,7 @@ object RemoteConfig {
     @Serializable
     class RemoteConfigWikiComics(
         val enabled: Boolean = false,
+        val version: Int = 0,
         val series: List<RemoteConfigWikiComicsSeries> = emptyList()
     )
 

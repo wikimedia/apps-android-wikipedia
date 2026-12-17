@@ -1,5 +1,6 @@
 {
   "enabled": true,
+  "version": 1,
   "series": [
     {
       "id": "revision-history",
