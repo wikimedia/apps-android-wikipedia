@@ -549,12 +549,12 @@
   <string name="reading_list_create_new">Opret ny</string>
   <string name="reading_list_title_exists">Læselisten \"%s\" findes allerede.</string>
   <string name="reading_list_article_added_to_named">Tilføjede %1$s til %2$s.</string>
-  <string name="reading_list_article_added_to_default_list">Gemte %s. Vil du tilføje den til en læseliste?</string>
+  <string name="reading_list_article_added_to_default_list" fuzzy="true">Gemte %s. Vil du tilføje den til en læseliste?</string>
   <string name="reading_list_article_moved_to_named">Flyttede %1$s til %2$s</string>
   <string name="reading_list_article_already_exists_message">%1$s indeholder allerede %2$s.</string>
   <string name="reading_list_articles_already_exist_message">%s indeholder allerede alle artiklerne.</string>
   <string name="reading_list_added_view_button">Vis liste</string>
-  <string name="reading_list_add_to_list_button">Tilføj til liste</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">Tilføj til liste</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="one">1 artikel</item>
     <item quantity="other">%d artikler</item>
@@ -617,7 +617,7 @@
   <string name="reading_lists_item_deleted">%s fjernet fra lister</string>
   <string name="reading_list_item_delete_undo">Fortryd</string>
   <string name="reading_list_deleted">%s slettet</string>
-  <string name="saved_list_empty_title">Ingen gemte artikler endnu</string>
+  <string name="saved_list_empty_title" fuzzy="true">Ingen gemte artikler endnu</string>
   <string name="reading_lists_empty_message">Tilføj artikler til en liste, så du kan læse dem senere, selv når du er offline.</string>
   <string name="reading_lists_search_empty_articles_title">Ingen gemte artikler fundet</string>
   <string name="reading_lists_search_empty_articles_message">Vi kunne ikke finde \"%s\" i dine gemte artikler.</string>
@@ -628,7 +628,6 @@
   <string name="reading_list_article_make_offline">Gør denne artikel tilgængelig offline</string>
   <string name="reading_list_add_to_other_list">Tilføj til en anden læseliste</string>
   <string name="reading_list_move_to_other_list">Flyt til en anden læseliste</string>
-  <string name="reading_list_add_to_collection">Tilføj til en læseliste</string>
   <string name="reading_list_move_from_to_other_list">Flyt fra %s til en anden læseliste</string>
   <string name="reading_list_remove_from_list">Fjern fra %s</string>
   <string name="reading_list_remove_from_lists">Fjern fra læselister</string>
@@ -2734,14 +2733,8 @@
   <string name="random_article_widget_name">Tilfældig artikel</string>
   <string name="reading_lists_tab_all_articles">Alle artikler</string>
   <string name="reading_lists_tab_collections">Læselister</string>
-  <string name="reading_lists_filter_content_description">Filtrer gemte artikler</string>
-  <string name="reading_lists_filter_not_in_collection">Ikke i en læseliste</string>
-  <string name="reading_lists_empty_not_in_collection_title">Alle gemte artikler er på læselister.</string>
   <string name="reading_lists_search_saved_articles">Søg i gemte artikler</string>
   <string name="reading_lists_search_collections">Søg i læseliste</string>
-  <string name="reading_lists_empty_collections_title">Organiser gemte artikler med læselister</string>
-  <string name="reading_lists_empty_collections_description">Opret læselister af steder at rejse til, yndlingsemner og meget mere.</string>
-  <string name="reading_lists_create_new_collection">Opret en ny læseliste</string>
   <string name="reading_lists_remove_articles_confirm_dialog_title">Vil du fjerne artikler?</string>
   <string name="reading_lists_remove_articles_confirm_button">Fjern</string>
   <plurals name="reading_lists_remove_articles_confirm_dialog_message">
@@ -2752,9 +2745,6 @@
     <item quantity="one">Artikel fjernet fra alle tilknyttede læselister.</item>
     <item quantity="other">%d artikler fjernet fra alle tilknyttede læselister.</item>
   </plurals>
-  <string name="reading_lists_save_sheet_empty_title">Saml de artikler, du kan lide</string>
-  <string name="reading_lists_save_sheet_empty_message">Gem artikler i læselister.</string>
-  <string name="reading_lists_save_sheet_create">Opret</string>
   <plurals name="reading_lists_unsave_articles_confirm_dialog_message">
     <item quantity="one">Hvis du ikke gemmer denne artikel, fjernes den fra alle tilknyttede læselister.</item>
     <item quantity="other">Hvis du ikke gemmer disse artikler, fjernes den fra alle tilknyttede læselister.</item>

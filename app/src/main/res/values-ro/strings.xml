@@ -525,12 +525,12 @@
   <string name="reading_list_create_new">Creează una nouă</string>
   <string name="reading_list_title_exists">Lista de citire „%s” există deja.</string>
   <string name="reading_list_article_added_to_named">S-au adăuga %1$s la %2$s.</string>
-  <string name="reading_list_article_added_to_default_list">Salvat %s. Doriți să-l adăugați unei liste?</string>
+  <string name="reading_list_article_added_to_default_list" fuzzy="true">Salvat %s. Doriți să-l adăugați unei liste?</string>
   <string name="reading_list_article_moved_to_named">Mutat %1$s la %2$s.</string>
   <string name="reading_list_article_already_exists_message">Toate bune! %1$s conține deja %2$s.</string>
   <string name="reading_list_articles_already_exist_message">Toate bune! %s conține deja toate articolele.</string>
   <string name="reading_list_added_view_button">Vezi lista</string>
-  <string name="reading_list_add_to_list_button">Adaugă la listă</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">Adaugă la listă</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="one">1 articol</item>
     <item quantity="few">%d articole</item>
@@ -600,7 +600,7 @@
   <string name="reading_lists_item_deleted">%s eliminat din liste</string>
   <string name="reading_list_item_delete_undo">Anulează</string>
   <string name="reading_list_deleted">%s a fost ștearsă</string>
-  <string name="saved_list_empty_title">Niciun articol salvat încă</string>
+  <string name="saved_list_empty_title" fuzzy="true">Niciun articol salvat încă</string>
   <string name="reading_lists_empty_message">Adăugați articole într-o listă pentru a le citi mai târziu, chiar și atunci când sunteți offline.</string>
   <string name="reading_lists_search_empty_articles_title">Niciun articol salvat nu a fost găsit</string>
   <string name="reading_lists_search_empty_articles_message">Nu am putut găsi „%s” în articolele tale salvate.</string>

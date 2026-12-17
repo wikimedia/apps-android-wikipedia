@@ -502,12 +502,12 @@
   <string name="reading_list_create_new">Stvoriti novy</string>
   <string name="reading_list_title_exists">Spisok za čitanje «%s» uže jestvuje.</string>
   <string name="reading_list_article_added_to_named">Članok %1$s jest dodany v spisok %2$s.</string>
-  <string name="reading_list_article_added_to_default_list">Članok %s jest zapisany. Hočete li dodati go v spisok?</string>
+  <string name="reading_list_article_added_to_default_list" fuzzy="true">Članok %s jest zapisany. Hočete li dodati go v spisok?</string>
   <string name="reading_list_article_moved_to_named">Članok %1$s jest prěneseny v spisok %2$s.</string>
   <string name="reading_list_article_already_exists_message">Vse jest v poredku! Spisok %1$s uže sodrživaje %2$s.</string>
   <string name="reading_list_articles_already_exist_message">Vse jest v poredku! Spisok %s uže sodrživaje vse članky.</string>
   <string name="reading_list_added_view_button">Pokazati spisok</string>
-  <string name="reading_list_add_to_list_button">Dodati v spisok</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">Dodati v spisok</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="one">1 članok</item>
     <item quantity="few">%d članky</item>
@@ -584,7 +584,7 @@
   <string name="reading_lists_item_deleted">%s odstranjenyh iz spiskov</string>
   <string name="reading_list_item_delete_undo">Odčiniti</string>
   <string name="reading_list_deleted">Spisok %s jest odstranjeny</string>
-  <string name="saved_list_empty_title" fuzzy="true">Ješče nemaje zapisanyh stranic</string>
+  <string name="saved_list_empty_title">Ješče nemaje zapisanyh stranic</string>
   <string name="reading_lists_empty_message">Dodajte članky v spisok za pozdnějše čitanje, daže kogda vy budete oflajn.</string>
   <string name="reading_list_empty">V tutom spisku nemaje dodanyh člankov.</string>
   <string name="reading_list_article_offline">Dostupne oflajn</string>
