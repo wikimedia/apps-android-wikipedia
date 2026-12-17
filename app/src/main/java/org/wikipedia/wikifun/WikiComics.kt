@@ -24,20 +24,4 @@ object WikiComics {
     }
 
     val isEnabled get() = series.enabled && series.sortedEpisodes.any { it.isAvailable }
-
-    /**
-     * Returns whether the given episode (1-based, in release order) has been released,
-     * i.e. it exists in the series and is available.
-     */
-    fun isReleased(episode: Int): Boolean {
-        return series.sortedEpisodes.getOrNull(episode - 1)?.isAvailable == true
-    }
-
-    /**
-     * Returns the latest released episode (1-based, in release order), or null if no episode is released.
-     */
-    fun getLatestReleasedEpisode(): Int? {
-        val index = series.sortedEpisodes.indexOfLast { it.isAvailable }
-        return if (index >= 0) index + 1 else null
-    }
 }
