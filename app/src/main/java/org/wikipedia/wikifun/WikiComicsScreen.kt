@@ -18,10 +18,15 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -43,10 +48,11 @@ fun WikiComicsScreen(
     series: RemoteConfigWikiComicsSeries,
     onBackClick: () -> Unit,
     onShareClick: () -> Unit,
-    onInfoClick: () -> Unit,
+    onAboutProjectClick: () -> Unit,
     onEpisodeClick: (Int) -> Unit
 ) {
     val colors = LocalWikipediaColor.current
+    var showAboutSheet by rememberSaveable { mutableStateOf(false) }
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -72,7 +78,7 @@ fun WikiComicsScreen(
                                 contentDescription = stringResource(R.string.wiki_comics_share_content_description)
                             )
                         }
-                        IconButton(onClick = onInfoClick) {
+                        IconButton(onClick = { showAboutSheet = true }) {
                             Icon(
                                 painter = painterResource(R.drawable.ic_info_outline_black_24dp),
                                 tint = colors.primaryColor,
@@ -105,6 +111,13 @@ fun WikiComicsScreen(
             )
         }
     }
+    if (showAboutSheet) {
+        WikiComicsAboutSheet(
+            about = series.about,
+            onAboutProjectClick = onAboutProjectClick,
+            onDismissRequest = { showAboutSheet = false }
+        )
+    }
 }
 
 @Composable
@@ -119,6 +132,7 @@ fun WikiComicsOriginalSeriesBadge(modifier: Modifier = Modifier) {
         Image(
             painter = painterResource(R.drawable.ic_wikipedia_w),
             contentDescription = null,
+            colorFilter = ColorFilter.tint(Color.Black),
             modifier = Modifier
                 .size(20.dp)
                 .clip(RoundedCornerShape(2.dp))
@@ -156,7 +170,7 @@ private fun WikiComicsScreenPreview() {
             ),
             onBackClick = {},
             onShareClick = {},
-            onInfoClick = {},
+            onAboutProjectClick = {},
             onEpisodeClick = {}
         )
     }

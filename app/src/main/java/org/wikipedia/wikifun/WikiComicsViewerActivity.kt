@@ -8,6 +8,7 @@ import androidx.compose.ui.res.stringResource
 import org.wikipedia.R
 import org.wikipedia.activity.BaseActivity
 import org.wikipedia.compose.theme.BaseTheme
+import org.wikipedia.settings.Prefs
 import org.wikipedia.util.DeviceUtil
 import org.wikipedia.util.ShareUtil
 
@@ -29,8 +30,10 @@ class WikiComicsViewerActivity : BaseActivity() {
                     seriesTitle = series.title,
                     episodeTitle = stringResource(R.string.wiki_comics_episode_title, episodeIndex + 1, episode.title),
                     pages = episode.availablePages,
+                    showTutorial = !Prefs.isWikiComicsTutorialShown,
                     onCloseClick = { finish() },
-                    onShareClick = { ShareUtil.shareText(this, series.title, getString(R.string.wiki_comics_share_url)) }
+                    onShareClick = { ShareUtil.shareText(this, series.title, getString(R.string.wiki_comics_share_url)) },
+                    onTutorialComplete = { Prefs.isWikiComicsTutorialShown = true }
                 )
             }
         }

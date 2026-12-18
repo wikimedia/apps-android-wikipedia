@@ -24,6 +24,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -47,14 +48,17 @@ fun WikiComicsViewerScreen(
     seriesTitle: String,
     episodeTitle: String,
     pages: List<RemoteConfigWikiComicsPage>,
+    showTutorial: Boolean,
     onCloseClick: () -> Unit,
-    onShareClick: () -> Unit
+    onShareClick: () -> Unit,
+    onTutorialComplete: () -> Unit
 ) {
     val colors = LocalWikipediaColor.current
     var failedPageIndices by remember(pages) { mutableStateOf(emptySet<Int>()) }
     var lastPageError by remember(pages) { mutableStateOf<Throwable?>(null) }
     val loadablePageIndices = remember(pages, failedPageIndices) { pages.indices.filterNot { it in failedPageIndices } }
     val pagerState = rememberPagerState(pageCount = { loadablePageIndices.size })
+    var isTutorialVisible by rememberSaveable { mutableStateOf(showTutorial) }
 
     Column(
         modifier = Modifier
@@ -114,24 +118,37 @@ fun WikiComicsViewerScreen(
                 )
             }
         } else {
-            HorizontalPager(
-                state = pagerState,
-                beyondViewportPageCount = 1,
-                key = { loadablePageIndices[it] },
+            Box(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth()
-            ) { page ->
-                val pageIndex = loadablePageIndices[page]
-                ZoomableAsyncImage(
-                    model = pages[pageIndex].imageUrl,
-                    contentDescription = pages[pageIndex].altText.ifEmpty { null },
-                    modifier = Modifier.fillMaxSize(),
-                    onError = { error ->
-                        lastPageError = error
-                        failedPageIndices = failedPageIndices + pageIndex
-                    }
-                )
+            ) {
+                HorizontalPager(
+                    state = pagerState,
+                    beyondViewportPageCount = 1,
+                    userScrollEnabled = !isTutorialVisible,
+                    key = { loadablePageIndices[it] },
+                    modifier = Modifier.fillMaxSize()
+                ) { page ->
+                    val pageIndex = loadablePageIndices[page]
+                    ZoomableAsyncImage(
+                        model = pages[pageIndex].imageUrl,
+                        contentDescription = pages[pageIndex].altText.ifEmpty { null },
+                        modifier = Modifier.fillMaxSize(),
+                        onError = { error ->
+                            lastPageError = error
+                            failedPageIndices = failedPageIndices + pageIndex
+                        }
+                    )
+                }
+                if (isTutorialVisible) {
+                    WikiComicsTutorialOverlay(
+                        onDismiss = {
+                            isTutorialVisible = false
+                            onTutorialComplete()
+                        }
+                    )
+                }
             }
             Row(
                 modifier = Modifier
@@ -164,8 +181,10 @@ private fun WikiComicsViewerScreenPreview() {
             seriesTitle = "Revision History",
             episodeTitle = "Episode 1 • Facts",
             pages = List(33) { RemoteConfigWikiComicsPage(imageUrl = "page$it", altText = "Page ${it + 1}") },
+            showTutorial = true,
             onCloseClick = {},
-            onShareClick = {}
+            onShareClick = {},
+            onTutorialComplete = {}
         )
     }
 }

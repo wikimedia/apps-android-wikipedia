@@ -32,7 +32,7 @@ class WikiComicsFragment : Fragment() {
                         series = series,
                         onBackClick = { requireActivity().finish() },
                         onShareClick = { ShareUtil.shareText(requireContext(), series.title, getString(R.string.wiki_comics_share_url)) },
-                        onInfoClick = { UriUtil.visitInExternalBrowser(requireContext(), getString(R.string.wiki_comics_info_url).toUri()) },
+                        onAboutProjectClick = { UriUtil.visitInExternalBrowser(requireContext(), getString(R.string.wiki_comics_info_url).toUri()) },
                         onEpisodeClick = { episodeIndex ->
                             startActivity(WikiComicsViewerActivity.newIntent(requireContext(), episodeIndex))
                         }

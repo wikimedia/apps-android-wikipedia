@@ -2930,4 +2930,7 @@
     <string name="wiki_comics_onboarding_title">Here for %s?</string>
     <string name="wiki_comics_onboarding_read_now_button">Read now</string>
     <string name="wiki_comics_onboarding_preferences_later_label">You can set up your app preferences later on</string>
+    <string name="wiki_comics_about_project_button">About this project</string>
+    <string name="wiki_comics_tutorial_swipe_label">Swipe to turn the page</string>
+    <string name="wiki_comics_tutorial_double_tap_label">Double tap to zoom</string>
 </resources>

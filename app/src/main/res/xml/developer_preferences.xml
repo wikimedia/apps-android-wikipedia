@@ -529,6 +529,9 @@
         <org.wikipedia.settings.SwitchPreferenceMultiLine
             android:key="@string/preference_key_wiki_comics_visited"
             android:title="@string/preference_key_wiki_comics_visited" />
+        <org.wikipedia.settings.SwitchPreferenceMultiLine
+            android:key="@string/preference_key_wiki_comics_tutorial_shown"
+            android:title="@string/preference_key_wiki_comics_tutorial_shown" />
     </PreferenceCategory>
 
     <PreferenceCategory android:title="Donation Reminder">

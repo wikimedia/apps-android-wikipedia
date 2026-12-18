@@ -2659,4 +2659,7 @@
   <string name="wiki_comics_onboarding_title">Title of the bottom sheet shown during onboarding to users who installed the app from a link about the comic series. %s is the title of the comic series.</string>
   <string name="wiki_comics_onboarding_read_now_button">Button in the onboarding bottom sheet that opens the comic series.</string>
   <string name="wiki_comics_onboarding_preferences_later_label">Note at the bottom of the onboarding bottom sheet about the comic series, telling the user that they can set up the app preferences (such as languages) later.</string>
+  <string name="wiki_comics_about_project_button">Button in the bottom sheet describing the comic series, which opens the web page about the comic project.</string>
+  <string name="wiki_comics_tutorial_swipe_label">Tutorial hint shown over the first page of a comic episode the first time the user opens it, telling them to swipe sideways to go to the next page.</string>
+  <string name="wiki_comics_tutorial_double_tap_label">Tutorial hint shown over a page of a comic episode the first time the user opens it, telling them to tap twice quickly on the page to zoom in.</string>
 </resources>
