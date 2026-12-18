@@ -5,9 +5,9 @@ import kotlinx.serialization.Serializable
 import org.wikipedia.json.JsonUtil
 import org.wikipedia.json.LocalDateTimeSerializer
 import org.wikipedia.util.log.L
+import java.time.Instant
 import java.time.LocalDateTime
 import java.time.OffsetDateTime
-import java.time.ZoneId
 
 object RemoteConfig {
     private var curConfig: RemoteConfigImpl? = null
@@ -131,6 +131,7 @@ object RemoteConfig {
     @Suppress("unused")
     @Serializable
     class RemoteConfigWikiComicsEpisode(
+        val id: String = "",
         val releaseDate: String = "",
         val title: String = "",
         val description: String = "",
@@ -140,12 +141,12 @@ object RemoteConfig {
         val pages: List<RemoteConfigWikiComicsPage> = emptyList()
     ) {
         val releaseTime by lazy {
-            runCatching { OffsetDateTime.parse(releaseDate).atZoneSameInstant(ZoneId.systemDefault()).toLocalDateTime() }.getOrNull()
+            runCatching { OffsetDateTime.parse(releaseDate).toInstant() }.getOrNull()
         }
 
         val availablePages get() = pages.filter { it.imageUrl.isNotEmpty() }
 
-        val isReleased get() = releaseTime?.isAfter(LocalDateTime.now()) == false
+        val isReleased get() = releaseTime?.isAfter(Instant.now()) == false
 
         val isAvailable get() = isReleased && availablePages.isNotEmpty()
     }

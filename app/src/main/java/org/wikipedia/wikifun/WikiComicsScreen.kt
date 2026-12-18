@@ -43,6 +43,7 @@ import org.wikipedia.settings.RemoteConfig.RemoteConfigWikiComicsPage
 import org.wikipedia.settings.RemoteConfig.RemoteConfigWikiComicsSeries
 import org.wikipedia.theme.Theme
 import org.wikipedia.util.DateUtil
+import java.time.ZoneId
 
 @Composable
 fun WikiComicsScreen(
@@ -162,7 +163,7 @@ private fun WikiComicsUpcomingEpisodeRow(
     episodeNumber: Int,
     episode: RemoteConfigWikiComicsEpisode
 ) {
-    val releaseDate = episode.releaseTime?.let { DateUtil.getShortDateString(it.toLocalDate()) }
+    val releaseDate = episode.releaseTime?.let { DateUtil.getShortDateString(it.atZone(ZoneId.systemDefault()).toLocalDate()) }
     CollectionItemRow(
         title = stringResource(R.string.wiki_comics_episode_title, episodeNumber, episode.title),
         description = releaseDate?.let { stringResource(R.string.wiki_comics_upcoming_episode_release_date, it) }.orEmpty(),
