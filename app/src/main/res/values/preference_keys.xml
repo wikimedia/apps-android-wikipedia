@@ -115,6 +115,7 @@
     <string name="preference_key_event_platform_intake_base_uri" translatable="false">eventPlatformIntakeBaseUri</string>
     <string name="preference_key_event_platform_intake_base_uri_list" translatable="false">eventPlatformIntakeBaseUriList</string>
     <string name="preference_key_event_platform_stored_stream_configs" translatable="false">eventPlatformStoredStreamConfigs</string>
+    <string name="preference_key_test_kitchen_immediate_mode" translatable="false">testKitchenImmediateMode</string>
     <string name="preference_key_crash_report_local_class_name" translatable="false">crashReportLocalClassName</string>
     <string name="preference_key_watchlist_disabled_langs" translatable="false">watchlistDisabledLangs</string>
     <string name="preference_key_excluded_wiki_codes_notification" translatable="false">filterNotificationExcludedWikiCodes</string>
