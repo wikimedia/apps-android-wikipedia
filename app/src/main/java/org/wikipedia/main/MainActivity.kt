@@ -31,6 +31,7 @@ import org.wikipedia.navtab.MainNavigationType
 import org.wikipedia.navtab.NavTab
 import org.wikipedia.onboarding.InitialOnboardingActivity
 import org.wikipedia.page.ExclusiveBottomSheetPresenter
+import org.wikipedia.readingstreak.DailyStreakAbTest
 import org.wikipedia.settings.Prefs
 import org.wikipedia.theme.Theme
 import org.wikipedia.util.DeviceUtil
@@ -91,6 +92,9 @@ class MainActivity : SingleFragmentActivity<MainFragment>(), MainFragment.Callba
         if (Prefs.isInitialOnboardingEnabled && savedInstanceState == null &&
             !intent.hasExtra(Constants.INTENT_EXTRA_PREVIEW_SAVED_READING_LISTS)) {
             onboardingLauncher.launch(InitialOnboardingActivity.newIntent(this))
+        }
+        if (savedInstanceState == null) {
+            DailyStreakAbTest().maybeSendExposureEventIfActive()
         }
         setNavigationBarColor(Color.TRANSPARENT)
         binding.mainNavRail.setContent {
