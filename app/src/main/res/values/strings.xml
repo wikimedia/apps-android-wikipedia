@@ -2923,6 +2923,8 @@
         <item quantity="other">%d episodes</item>
     </plurals>
     <string name="wiki_comics_episode_title">Episode %1$d • %2$s</string>
+    <string name="wiki_comics_upcoming_episode_release_date">Available on %s</string>
+    <string name="wiki_comics_series_complete_subtitle">%s • Series complete</string>
     <string name="wiki_comics_share_content_description">Share</string>
     <string name="wiki_comics_info_content_description">About this series</string>
     <string name="wiki_comics_close_content_description">Close</string>

@@ -42,6 +42,7 @@ import org.wikipedia.settings.RemoteConfig.RemoteConfigWikiComicsEpisode
 import org.wikipedia.settings.RemoteConfig.RemoteConfigWikiComicsPage
 import org.wikipedia.settings.RemoteConfig.RemoteConfigWikiComicsSeries
 import org.wikipedia.theme.Theme
+import org.wikipedia.util.DateUtil
 
 @Composable
 fun WikiComicsScreen(
@@ -97,6 +98,14 @@ fun WikiComicsScreen(
                     onClick = { onEpisodeClick(index) }
                 )
             }
+            series.nextUnreleasedEpisode?.let { episode ->
+                item {
+                    WikiComicsUpcomingEpisodeRow(
+                        episodeNumber = series.releasedEpisodes.size + 1,
+                        episode = episode
+                    )
+                }
+            }
         }
         IconButton(
             modifier = Modifier
@@ -149,9 +158,25 @@ fun WikiComicsOriginalSeriesBadge(modifier: Modifier = Modifier) {
 }
 
 @Composable
+private fun WikiComicsUpcomingEpisodeRow(
+    episodeNumber: Int,
+    episode: RemoteConfigWikiComicsEpisode
+) {
+    val releaseDate = episode.releaseTime?.let { DateUtil.getShortDateString(it.toLocalDate()) }
+    CollectionItemRow(
+        title = stringResource(R.string.wiki_comics_episode_title, episodeNumber, episode.title),
+        description = releaseDate?.let { stringResource(R.string.wiki_comics_upcoming_episode_release_date, it) }.orEmpty(),
+        thumbnailPlaceholderIcon = R.drawable.ic_outline_lock_24,
+        enabled = false
+    )
+}
+
+@Composable
 fun wikiComicsSubtitle(series: RemoteConfigWikiComicsSeries): String {
-    val episodeCount = pluralStringResource(R.plurals.wiki_comics_episode_count, series.releasedEpisodes.size, series.releasedEpisodes.size)
-    return if (series.subtitle.isEmpty()) episodeCount else stringResource(R.string.wiki_comics_header_subtitle, series.subtitle, episodeCount)
+    val releasedEpisodeCount = series.releasedEpisodes.size
+    val episodeCount = pluralStringResource(R.plurals.wiki_comics_episode_count, releasedEpisodeCount, releasedEpisodeCount)
+    val episodeSummary = if (series.isComplete) stringResource(R.string.wiki_comics_series_complete_subtitle, episodeCount) else episodeCount
+    return if (series.subtitle.isEmpty()) episodeSummary else stringResource(R.string.wiki_comics_header_subtitle, series.subtitle, episodeSummary)
 }
 
 @Preview
@@ -164,9 +189,34 @@ private fun WikiComicsScreenPreview() {
                 subtitle = "A love story",
                 description = "New episodes every Wednesday",
                 episodes = listOf(
-                    RemoteConfigWikiComicsEpisode(releaseDate = "2026-01-07", title = "Fact", description = "We meet Nora Davis.", pages = listOf(RemoteConfigWikiComicsPage(imageUrl = "page1"))),
-                    RemoteConfigWikiComicsEpisode(releaseDate = "2099-01-14", title = "Subjectivity", description = "Jude's perspective.", pages = listOf(RemoteConfigWikiComicsPage(imageUrl = "page1")))
+                    RemoteConfigWikiComicsEpisode(releaseDate = "2026-01-07T00:00:00Z", title = "Fact", description = "We meet Nora Davis.", pages = listOf(RemoteConfigWikiComicsPage(imageUrl = "page1"))),
+                    RemoteConfigWikiComicsEpisode(releaseDate = "2099-01-14T00:00:00Z", title = "Subjectivity", description = "Jude's perspective.", pages = listOf(RemoteConfigWikiComicsPage(imageUrl = "page1")))
                 )
+            ),
+            onBackClick = {},
+            onShareClick = {},
+            onAboutProjectClick = {},
+            onEpisodeClick = {}
+        )
+    }
+}
+
+@Preview
+@Composable
+private fun WikiComicsScreenCompletePreview() {
+    BaseTheme(currentTheme = Theme.LIGHT) {
+        WikiComicsScreen(
+            series = RemoteConfigWikiComicsSeries(
+                title = "Revision History",
+                subtitle = "A love story",
+                description = "A five-part comic series",
+                episodes = listOf("Fact", "Subjectivity", "Citation needed", "Edit war", "Consensus").mapIndexed { index, title ->
+                    RemoteConfigWikiComicsEpisode(
+                        releaseDate = "2026-01-0${index + 1}T00:00:00Z",
+                        title = title,
+                        pages = listOf(RemoteConfigWikiComicsPage(imageUrl = "page1"))
+                    )
+                }
             ),
             onBackClick = {},
             onShareClick = {},

@@ -1,5 +1,6 @@
 package org.wikipedia.compose.components
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -104,6 +105,7 @@ fun CollectionItemRow(
     modifier: Modifier = Modifier,
     description: String = "",
     thumbnailUrl: String? = null,
+    @DrawableRes thumbnailPlaceholderIcon: Int? = null,
     showThumbnail: Boolean = true,
     enabled: Boolean = true,
     onClick: () -> Unit = {}
@@ -141,7 +143,8 @@ fun CollectionItemRow(
                         .size(72.dp)
                         .alpha(if (enabled) 1f else 0.4f)
                         .clip(RoundedCornerShape(12.dp))
-                        .background(colors.borderColor)
+                        .background(colors.borderColor),
+                    contentAlignment = Alignment.Center
                 ) {
                     if (!thumbnailUrl.isNullOrEmpty()) {
                         FadeInAsyncImage(
@@ -149,6 +152,12 @@ fun CollectionItemRow(
                             contentDescription = null,
                             contentScale = ContentScale.Crop,
                             modifier = Modifier.size(72.dp)
+                        )
+                    } else if (thumbnailPlaceholderIcon != null) {
+                        Icon(
+                            painter = painterResource(thumbnailPlaceholderIcon),
+                            tint = colors.secondaryColor,
+                            contentDescription = null
                         )
                     }
                 }

@@ -122,6 +122,10 @@ object RemoteConfig {
         }
 
         val releasedEpisodes get() = sortedEpisodes.filter { it.isReleased }
+
+        val nextUnreleasedEpisode get() = sortedEpisodes.firstOrNull { !it.isReleased }
+
+        val isComplete get() = sortedEpisodes.isNotEmpty() && nextUnreleasedEpisode == null
     }
 
     @Suppress("unused")

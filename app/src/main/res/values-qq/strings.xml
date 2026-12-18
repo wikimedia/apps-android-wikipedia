@@ -2652,6 +2652,8 @@
     <item quantity="other">Number of episodes in the comic series, shown in its subtitle. %d is the number of episodes.</item>
   </plurals>
   <string name="wiki_comics_episode_title">Title of an episode of the comic series. %1$d is the episode number, and %2$s is the title of the episode.</string>
+  <string name="wiki_comics_upcoming_episode_release_date">Description of the next, not yet released episode in the list of episodes of the comic series. The episode cannot be opened yet. %s is the date on which the episode will be released (for example \"Jan 14, 2027\").</string>
+  <string name="wiki_comics_series_complete_subtitle">Part of the subtitle of the comic series, shown once all of its episodes have been released. %s is the number of episodes, as given by {{msg-wm|Wikipedia-android-strings-wiki comics episode count}}.</string>
   <string name="wiki_comics_share_content_description">Accessibility label of the button for sharing the comic series.\n{{Identical|Share}}</string>
   <string name="wiki_comics_info_content_description">Accessibility label of the button that opens more information about the comic series.</string>
   <string name="wiki_comics_close_content_description">Accessibility label of the button that closes the comic episode viewer.\n{{Identical|Close}}</string>
