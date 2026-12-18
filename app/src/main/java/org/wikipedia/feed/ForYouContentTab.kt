@@ -94,9 +94,9 @@ fun ForYouContentTab(
         }
         state.emptyState == FeedEmptyState.NO_DATA -> {
             val card = EmptyForYouCard()
-            onAction(HomeAction.CardImpression(card, 0))
             ForYouFeedMessageView(
                 modifier = Modifier
+                    .onCardImpression { onAction(HomeAction.CardImpression(card, 0)) }
                     .fillMaxSize()
                     .background(WikipediaTheme.colors.paperColor)
                     .padding(horizontal = 16.dp)
@@ -318,9 +318,9 @@ private fun LazyListScope.forYouModuleItem(
                         }
                     }
                     !module.hasLocationPermission -> {
-                        onCardImpression(PlacesOfInterestLocationPromptCard(), index)
                         PlacesOfInterestLocationPromptModule(
                             modifier = Modifier
+                                .onCardImpression { onCardImpression(PlacesOfInterestLocationPromptCard(), index) }
                                 .fillMaxWidth()
                                 .height(viewPortHeight)
                                 .background(ComposeColors.Green800)
@@ -365,9 +365,9 @@ private fun LazyListScope.forYouModuleItem(
                         }
                     }
                     !module.isEnabled -> {
-                        onCardImpression(DiscoverEnablePromptCard(), index)
                         DiscoverEnablePromptModule(
                             modifier = Modifier
+                                .onCardImpression { onCardImpression(DiscoverEnablePromptCard(), index) }
                                 .fillMaxWidth()
                                 .height(viewPortHeight)
                                 .background(ComposeColors.Green800)

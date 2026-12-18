@@ -37,7 +37,8 @@ object TestKitchenAdapter : ClientDataCallback, EventSender {
         eventSender = this,
         sourceConfigInit = null,
         clientDataCallback = this,
-        logger = logger
+        logger = logger,
+        immediateMode = Prefs.testKitchenImmediateMode
     )
 
     init {
