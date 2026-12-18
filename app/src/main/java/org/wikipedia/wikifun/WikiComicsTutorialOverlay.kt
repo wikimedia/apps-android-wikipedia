@@ -50,14 +50,14 @@ import org.wikipedia.compose.theme.BaseTheme
 import org.wikipedia.compose.theme.WikipediaTheme
 import org.wikipedia.theme.Theme
 
-private val handWidth = 56.dp
-private val handHeight = 63.dp
-private val fingertipOffsetX = 7.dp
-private val handTop = 16.dp
-private val gestureAreaWidth = 128.dp
-private val gestureAreaHeight = 80.dp
-private val swipeDistance = 40.dp
-private val trailHeight = 16.dp
+private val handWidth = 47.dp
+private val handHeight = 53.dp
+private val fingertipOffsetX = 6.dp
+private val handTop = 13.dp
+private val gestureAreaWidth = 107.dp
+private val gestureAreaHeight = 67.dp
+private val swipeDistance = 33.dp
+private val trailHeight = 13.dp
 
 private const val SWIPE_START_MILLIS = 300f
 private const val SWIPE_END_MILLIS = 1200f
@@ -109,9 +109,9 @@ fun WikiComicsTutorialOverlay(
 private fun WikiComicsTutorialContent(timeMillis: Float) {
     Column(
         modifier = Modifier
-            .size(240.dp)
+            .size(200.dp)
             .background(WikipediaTheme.colors.primaryColor.copy(alpha = 0.85f), CircleShape)
-            .padding(horizontal = 40.dp),
+            .padding(horizontal = 33.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
@@ -125,7 +125,7 @@ private fun WikiComicsTutorialContent(timeMillis: Float) {
             label = "wikiComicsTutorialLabel"
         ) { showsDoubleTapLabel ->
             Text(
-                modifier = Modifier.padding(top = 16.dp),
+                modifier = Modifier.padding(top = 13.dp),
                 text = stringResource(if (showsDoubleTapLabel) R.string.wiki_comics_tutorial_double_tap_label else R.string.wiki_comics_tutorial_swipe_label),
                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
                 color = WikipediaTheme.colors.paperColor,
@@ -148,7 +148,7 @@ private fun TutorialGestureAnimation(timeMillis: Float) {
     val handCenterLeft = (gestureAreaWidth - handWidth) / 2
     val handLeft = handCenterLeft + swipeDistance / 2 - swipeDistance * swipeFraction + swipeDistance / 2 * returnFraction
     val fingertipX = handLeft + fingertipOffsetX
-    val fingertipY = handTop + 4.dp
+    val fingertipY = handTop + 3.dp
 
     if (trailAlpha > 0f) {
         Box(
@@ -163,8 +163,8 @@ private fun TutorialGestureAnimation(timeMillis: Float) {
         )
     }
     if (pulseFraction != null) {
-        TapRipple(color = gestureColor, centerX = fingertipX, centerY = fingertipY, diameter = 48.dp, scale = 0.6f + 0.4f * pulseFraction, alpha = 0.5f * (1f - pulseFraction))
-        TapRipple(color = gestureColor, centerX = fingertipX, centerY = fingertipY, diameter = 28.dp, scale = 0.8f + 0.2f * pulseFraction, alpha = 0.7f * (1f - pulseFraction))
+        TapRipple(color = gestureColor, centerX = fingertipX, centerY = fingertipY, diameter = 40.dp, scale = 0.6f + 0.4f * pulseFraction, alpha = 0.5f * (1f - pulseFraction))
+        TapRipple(color = gestureColor, centerX = fingertipX, centerY = fingertipY, diameter = 23.dp, scale = 0.8f + 0.2f * pulseFraction, alpha = 0.7f * (1f - pulseFraction))
     }
     TutorialHand(
         left = handLeft,

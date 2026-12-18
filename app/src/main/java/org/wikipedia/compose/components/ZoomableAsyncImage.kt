@@ -8,6 +8,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
@@ -30,8 +31,10 @@ fun ZoomableAsyncImage(
     model: Any?,
     contentDescription: String?,
     modifier: Modifier = Modifier,
-    onError: ((Throwable) -> Unit)? = null
+    onError: ((Throwable) -> Unit)? = null,
+    onTapWhenNotZoomed: ((tapPosition: Offset) -> Unit)? = null
 ) {
+    val currentOnTapWhenNotZoomed by rememberUpdatedState(onTapWhenNotZoomed)
     var scale by remember { mutableFloatStateOf(1f) }
     var offset by remember { mutableStateOf(Offset.Zero) }
     var size by remember { mutableStateOf(IntSize.Zero) }
@@ -65,6 +68,11 @@ fun ZoomableAsyncImage(
             .onSizeChanged { size = it }
             .pointerInput(Unit) {
                 detectTapGestures(
+                    onTap = { tapPosition ->
+                        if (scale == 1f) {
+                            currentOnTapWhenNotZoomed?.invoke(tapPosition)
+                        }
+                    },
                     onDoubleTap = { tapPosition ->
                         zoomTo(if (scale > 1f) 1f else DOUBLE_TAP_ZOOM, tapPosition)
                     }
