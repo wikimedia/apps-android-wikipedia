@@ -142,12 +142,12 @@ class PageFragmentLoadState(private var model: PageViewModel,
             model.page = null
             val delayLoadHtml = title.prefixedText.contains(":")
             if (!delayLoadHtml) {
-                bridge.resetHtml(title)
+                resetHtml(title)
             }
             if (title.namespace() === Namespace.SPECIAL) {
                 // Short-circuit the entire process of fetching the Summary, since Special: pages
                 // are not supported in RestBase.
-                bridge.resetHtml(title)
+                resetHtml(title)
                 leadImagesHandler.loadLeadImage()
                 fragment.requireActivity().invalidateOptionsMenu()
                 fragment.onPageMetadataLoaded()
@@ -213,7 +213,7 @@ class PageFragmentLoadState(private var model: PageViewModel,
             }
 
             if (delayLoadHtml) {
-                bridge.resetHtml(title)
+                resetHtml(title)
             }
             fragment.onPageMetadataLoaded(redirectedFrom = redirectedFrom, editCount = editCount)
 
@@ -221,6 +221,11 @@ class PageFragmentLoadState(private var model: PageViewModel,
                 checkAnonNotifications(title)
             }
         }
+    }
+
+    private fun resetHtml(title: PageTitle) {
+        leadImagesHandler.onPageContentRequested()
+        bridge.resetHtml(title)
     }
 
     private fun checkAnonNotifications(title: PageTitle) {
