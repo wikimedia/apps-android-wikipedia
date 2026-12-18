@@ -44,28 +44,11 @@ object SettingsRepository {
     }
 
     /**
-     * Until the first write to DataStore, the hidden modules come from the legacy SharedPreferences value,
-     * a JSON object of "is<Module>Enabled" booleans that only holds the ones changed from their default.
+     * Until the first write to DataStore, the hidden modules come from the legacy SharedPreferences value.
      */
     private fun legacyHiddenActivityTabModules(): Set<String> {
-        val legacyJson = PrefsIoUtil.getString(R.string.preference_key_activity_tab_modules, null)
-        val legacyEnabled = JsonUtil.decodeFromString<Map<String, Boolean>>(legacyJson)
-            ?: return ActivityTabModuleType.hiddenByDefault
-        return legacyActivityTabModuleFields
-            .filter { (field, moduleType) -> !(legacyEnabled[field] ?: moduleType.isShownByDefault) }
-            .map { (_, moduleType) -> moduleType.name }
-            .toSet()
+        return hiddenActivityTabModulesFromLegacyJson(PrefsIoUtil.getString(R.string.preference_key_activity_tab_modules, null))
     }
-
-    private val legacyActivityTabModuleFields = mapOf(
-        "isTimeSpentEnabled" to ActivityTabModuleType.TIME_SPENT,
-        "isReadingInsightsEnabled" to ActivityTabModuleType.READING_INSIGHTS,
-        "isEditingInsightsEnabled" to ActivityTabModuleType.EDITING_INSIGHTS,
-        "isImpactEnabled" to ActivityTabModuleType.IMPACT,
-        "isGamesEnabled" to ActivityTabModuleType.GAMES,
-        "isDonationsEnabled" to ActivityTabModuleType.DONATIONS,
-        "isTimelineEnabled" to ActivityTabModuleType.TIMELINE
-    )
 
     suspend fun addHiddenModule(moduleKey: String) {
         dataStore.edit { preferences ->
@@ -115,4 +98,27 @@ object SettingsRepository {
         }
         Prefs.hiddenCards = emptyList()
     }
+}
+
+private val legacyActivityTabModuleFields = mapOf(
+    "isTimeSpentEnabled" to ActivityTabModuleType.TIME_SPENT,
+    "isReadingInsightsEnabled" to ActivityTabModuleType.READING_INSIGHTS,
+    "isEditingInsightsEnabled" to ActivityTabModuleType.EDITING_INSIGHTS,
+    "isImpactEnabled" to ActivityTabModuleType.IMPACT,
+    "isGamesEnabled" to ActivityTabModuleType.GAMES,
+    "isDonationsEnabled" to ActivityTabModuleType.DONATIONS,
+    "isTimelineEnabled" to ActivityTabModuleType.TIMELINE
+)
+
+/**
+ * converts the old activity tab settings stored as JSON booleans into Set<String> containing
+ * the names of the hidden modules.
+ */
+internal fun hiddenActivityTabModulesFromLegacyJson(legacyJson: String?): Set<String> {
+    val legacyEnabled = JsonUtil.decodeFromString<Map<String, Boolean>>(legacyJson)
+        ?: return ActivityTabModuleType.hiddenByDefault
+    return legacyActivityTabModuleFields
+        .filterNot { (field, moduleType) -> (legacyEnabled[field] ?: moduleType.isShownByDefault) }
+        .map { (_, moduleType) -> moduleType.name }
+        .toSet()
 }
