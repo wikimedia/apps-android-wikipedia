@@ -61,8 +61,8 @@ import org.wikipedia.views.imageservice.ImageLoadListener
 import java.time.Duration
 import java.time.LocalDate
 import java.time.LocalDateTime
-import java.time.LocalTime
 import java.time.MonthDay
+import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
@@ -126,7 +126,8 @@ class OnThisDayGameResultFragment : OnThisDayGameBaseFragment() {
 
         timeUpdateRunnable = Runnable {
             val timeLeft = timeUntilNextDay()
-            binding.nextGameText.text = getString(R.string.on_this_day_game_next_in, String.format(Locale.getDefault(), "%02d:%02d:%02d", timeLeft.toHoursPart(), timeLeft.toMinutesPart(), timeLeft.toSecondsPart()))
+            // A daylight-saving transition can leave more than 24 hours until midnight.
+            binding.nextGameText.text = getString(R.string.on_this_day_game_next_in, String.format(Locale.getDefault(), "%02d:%02d:%02d", timeLeft.toHours(), timeLeft.toMinutesPart(), timeLeft.toSecondsPart()))
             handler.postDelayed(timeUpdateRunnable, 1000)
         }
 
@@ -399,9 +400,9 @@ class OnThisDayGameResultFragment : OnThisDayGameBaseFragment() {
             }
         }
 
-        fun timeUntilNextDay(): Duration {
-            val now = LocalDateTime.now()
-            val startOfNextDay = LocalDateTime.of(now.toLocalDate().plusDays(1), LocalTime.MIDNIGHT)
+        fun timeUntilNextDay(now: ZonedDateTime = ZonedDateTime.now()): Duration {
+            // Account for any time zone offset changes before the next local midnight.
+            val startOfNextDay = now.toLocalDate().plusDays(1).atStartOfDay(now.zone)
             return Duration.between(now, startOfNextDay)
         }
 
