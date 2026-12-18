@@ -12,7 +12,7 @@
       "episodes": [
         {
           "id": "revision-history-ep-1",
-          "releaseDate": "2026-11-04T00:00:00Z",
+          "releaseDate": "2026-12-04T00:00:00Z",
           "title": "Test episode 1",
           "description": "Placeholder episode 1, where every page is the same test photo.",
           "overview": "Overview of placeholder episode 1.",
@@ -43,7 +43,7 @@
         },
         {
           "id": "revision-history-ep-2",
-          "releaseDate": "2026-11-11T00:00:00Z",
+          "releaseDate": "2026-12-11T00:00:00Z",
           "title": "Test episode 2",
           "description": "Placeholder episode 2, where every page is the same test photo.",
           "overview": "Overview of placeholder episode 2.",
@@ -74,7 +74,7 @@
         },
         {
           "id": "revision-history-ep-3",
-          "releaseDate": "2026-11-18T00:00:00Z",
+          "releaseDate": "2026-12-18T00:00:00Z",
           "title": "Test episode 3",
           "description": "Placeholder episode 3, where every page is the same test photo.",
           "overview": "Overview of placeholder episode 3.",
@@ -105,7 +105,7 @@
         },
         {
           "id": "revision-history-ep-4",
-          "releaseDate": "2026-11-25T00:00:00Z",
+          "releaseDate": "2026-12-25T00:00:00Z",
           "title": "Test episode 4",
           "description": "Placeholder episode 4, where every page is the same test photo.",
           "overview": "Overview of placeholder episode 4.",
@@ -136,7 +136,7 @@
         },
         {
           "id": "revision-history-ep-5",
-          "releaseDate": "2026-12-02T00:00:00Z",
+          "releaseDate": "2027-01-02T00:00:00Z",
           "title": "Test episode 5",
           "description": "Placeholder episode 5, where every page is the same test photo.",
           "overview": "Overview of placeholder episode 5.",
@@ -167,7 +167,7 @@
         },
         {
           "id": "revision-history-ep-6",
-          "releaseDate": "2026-12-09T00:00:00Z",
+          "releaseDate": "2027-01-09T00:00:00Z",
           "title": "Test episode 6",
           "description": "Placeholder episode 6, where every page is the same test photo.",
           "overview": "Overview of placeholder episode 6.",
@@ -198,7 +198,7 @@
         },
         {
           "id": "revision-history-ep-7",
-          "releaseDate": "2026-12-16T00:00:00Z",
+          "releaseDate": "2027-01-16T00:00:00Z",
           "title": "Test episode 7",
           "description": "Placeholder episode 7, where every page is the same test photo.",
           "overview": "Overview of placeholder episode 7.",
@@ -229,7 +229,7 @@
         },
         {
           "id": "revision-history-ep-8",
-          "releaseDate": "2026-12-23T00:00:00Z",
+          "releaseDate": "2027-01-23T00:00:00Z",
           "title": "Test episode 8",
           "description": "Placeholder episode 8, where every page is the same test photo.",
           "overview": "Overview of placeholder episode 8.",
@@ -260,7 +260,7 @@
         },
         {
           "id": "revision-history-ep-9",
-          "releaseDate": "2026-12-30T00:00:00Z",
+          "releaseDate": "2027-01-30T00:00:00Z",
           "title": "Test episode 9",
           "description": "Placeholder episode 9, where every page is the same test photo.",
           "overview": "Overview of placeholder episode 9.",
@@ -291,7 +291,7 @@
         },
         {
           "id": "revision-history-ep-10",
-          "releaseDate": "2027-01-06T00:00:00Z",
+          "releaseDate": "2027-02-06T00:00:00Z",
           "title": "Test episode 10",
           "description": "Placeholder episode 10, where every page is the same test photo.",
           "overview": "Overview of placeholder episode 10.",
