@@ -20,10 +20,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.core.net.toUri
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
-import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.repeatOnLifecycle
-import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.wikipedia.Constants.InvokeSource
 import org.wikipedia.R
@@ -36,6 +33,7 @@ import org.wikipedia.compose.theme.BaseTheme
 import org.wikipedia.database.AppDatabase
 import org.wikipedia.dataclient.WikiSite
 import org.wikipedia.feed.didyouknow.DidYouKnowActivity
+import org.wikipedia.feed.foryou.ForYouUiState
 import org.wikipedia.feed.model.Card
 import org.wikipedia.feed.model.DidYouKnowCard
 import org.wikipedia.feed.model.DiscoverCard
@@ -109,23 +107,12 @@ class HomeFragment : Fragment(), LinkPreviewDialog.LoadPageCallback {
 
     private val customizeInterestsLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         if (it.resultCode == RESULT_INTERESTS_UPDATED) {
-            Prefs.homeForYouModulesToday = ""
             viewModel.refreshForYouContent()
         }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.CREATED) {
-                viewModel.forYouNetworkLatency.collectLatest {
-                    if (it > 0) {
-                        instrument.submitInteraction("timing", actionSource = "for_you_latency", actionContext = mapOf("latency" to it))
-                    }
-                }
-            }
-        }
 
         if (savedInstanceState == null) {
             maybeShowExploreFeedUpdatePrompt()
@@ -143,7 +130,7 @@ class HomeFragment : Fragment(), LinkPreviewDialog.LoadPageCallback {
                 val wikiSite by viewModel.wikiSite.collectAsState()
                 val tabsState by viewModel.tabsState.collectAsState()
                 val notificationState by viewModel.unreadCount.collectAsState()
-                val forYouContentState by viewModel.forYouState.collectAsState()
+                val forYouUiState by viewModel.forYouUiState.collectAsState()
                 val communityContentState by viewModel.communityState.collectAsState()
                 var swipeToExplorePromptShown by remember { mutableStateOf(Prefs.isHomeSwipeToExplorePromptShown) }
                 var showReadAloudSurveyDialog by remember { mutableStateOf(false) }
@@ -154,7 +141,7 @@ class HomeFragment : Fragment(), LinkPreviewDialog.LoadPageCallback {
                         languageState = WikipediaApp.instance.languageState,
                         selectedTab = selectedTab,
                         communityContentState = communityContentState,
-                        forYouContentState = forYouContentState,
+                        forYouUiState = forYouUiState,
                         overflowMenuState = pageOverflowMenuViewModel.pageOverflowMenuState,
                         savedInReadingListTitles = viewModel.savedInReadingListTitles.collectAsState().value,
                         resolveForYouSavedState = { title ->
@@ -171,7 +158,7 @@ class HomeFragment : Fragment(), LinkPreviewDialog.LoadPageCallback {
                         }
                     )
 
-                    if (selectedTab == HomeTab.FOR_YOU && !swipeToExplorePromptShown && forYouContentState.modules.isNotEmpty()) {
+                    if (selectedTab == HomeTab.FOR_YOU && !swipeToExplorePromptShown && forYouUiState is ForYouUiState.Content) {
                         val dismissSwipePrompt = {
                             swipeToExplorePromptShown = true
                             Prefs.isHomeSwipeToExplorePromptShown = true
@@ -257,7 +244,6 @@ class HomeFragment : Fragment(), LinkPreviewDialog.LoadPageCallback {
                 selectTab(action.tab)
             }
             is HomeAction.RefreshTab -> {
-                Prefs.homeForYouModulesToday = ""
                 if (action.tab == HomeTab.COMMUNITY) {
                     viewModel.refreshCommunityContent()
                 } else {
@@ -266,6 +252,8 @@ class HomeFragment : Fragment(), LinkPreviewDialog.LoadPageCallback {
             }
             HomeAction.LoadMoreCommunityContent -> viewModel.loadCommunityContent()
             HomeAction.LoadMoreForYouContent -> viewModel.loadForYouContent()
+            HomeAction.RetryForYouFeed -> viewModel.retryFailedForYouModules()
+            is HomeAction.RetryForYouModule -> viewModel.retryForYouModule(action.slot)
             is HomeAction.HideCommunityCard -> {
                 val card = action.card
                 instrument.submitInteraction("click", actionSource = card.javaClass.simpleName, actionSubtype = "feed_overflow", elementId = "card_hide")

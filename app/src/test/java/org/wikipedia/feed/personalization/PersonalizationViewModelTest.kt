@@ -15,6 +15,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.wikipedia.dataclient.WikiSite
+import org.wikipedia.feed.foryou.ForYouRepository
 import org.wikipedia.feed.personalization.homepreference.HomeContentState
 import org.wikipedia.feed.personalization.homepreference.HomePreferenceContent
 import org.wikipedia.feed.personalization.homepreference.HomePreferenceRepository
@@ -29,6 +30,7 @@ class PersonalizationViewModelTest {
     private val wikiSite = WikiSite(Uri.parse("https://en.wikipedia.org"), "en")
     private val interestSelectionRepository = mockk<InterestSelectionRepository>()
     private val homePreferenceRepository = mockk<HomePreferenceRepository>()
+    private val forYouRepository = mockk<ForYouRepository>()
     private val communityPreview = listOf(
         HomePreferenceContent(
             title = "Restoring urban rivers",
@@ -45,6 +47,7 @@ class PersonalizationViewModelTest {
         coEvery { interestSelectionRepository.getPersistedArticles("en") } returns emptyList()
         coEvery { interestSelectionRepository.loadInitialArticles() } returns emptyList()
         coEvery { homePreferenceRepository.getCommunityPreviewContent() } returns communityPreview
+        coJustRun { forYouRepository.clearSavedFeed() }
     }
 
     @After
@@ -214,6 +217,7 @@ class PersonalizationViewModelTest {
         return PersonalizationViewModel(
             interestSelectionRepository = interestSelectionRepository,
             homePreferenceRepository = homePreferenceRepository,
+            forYouRepository = forYouRepository,
             showInterestsOnly = showInterestsOnly
         )
     }
