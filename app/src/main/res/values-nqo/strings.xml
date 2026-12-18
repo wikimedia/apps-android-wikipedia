@@ -453,12 +453,12 @@
   <string name="reading_list_create_new">ߞߎߘߊ߫ ߛߌ߲ߘߌ߫</string>
   <string name="reading_list_title_exists">ߘߐ߬ߞߊ߬ߙߊ߲߬ߠߌ߲߬ ߛߙߍߘߍ %s ߦߋ߫ ߦߋ߲߬ ߞߘߐ߬ߡߊ߲߬.</string>
   <string name="reading_list_article_added_to_named">%1$s ߟߊߘߏ߲߬ %2$s ߘߐ߫.</string>
-  <string name="reading_list_article_added_to_default_list">%s ߓߘߊ߫ ߟߊߞߎ߲߬ߘߎ߬. ߌ ߦߴߊ߬ ߝߍ߬ ߞߵߊ߬ ߝߙߊ߬ ߛߙߍߘߍ ߘߏ߫ ߟߊ߫ ߓߊ߬؟</string>
+  <string name="reading_list_article_added_to_default_list" fuzzy="true">%s ߓߘߊ߫ ߟߊߞߎ߲߬ߘߎ߬. ߌ ߦߴߊ߬ ߝߍ߬ ߞߵߊ߬ ߝߙߊ߬ ߛߙߍߘߍ ߘߏ߫ ߟߊ߫ ߓߊ߬؟</string>
   <string name="reading_list_article_moved_to_named">%1$s ߓߘߊ߫ ߓߐ߫ %2$s ߘߐ߫</string>
   <string name="reading_list_article_already_exists_message">ߊ߬ ߓߍ߯ ߞߊߢߌ߲߬߹ %1$s ߦߋ߫ %2$s ߘߌ߫ ߞߘߐ߬ߡߊ߲߫.</string>
   <string name="reading_list_articles_already_exist_message">ߊ߬ ߓߍ߯ ߞߊߢߌ߲߬߹ ߞߎߡߘߊ ߓߍ߯ ߦߋ߫ %s ߘߐ߫ ߞߘߐ߬ߡߊ߲߫.</string>
   <string name="reading_list_added_view_button">ߛߙߍߘߍ ߦߋ߫</string>
-  <string name="reading_list_add_to_list_button">ߊ߬ ߝߙߊ߬ ߛߙߍߘߍ ߟߊ߫</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">ߊ߬ ߝߙߊ߬ ߛߙߍߘߍ ߟߊ߫</string>
   <string name="reading_list_sort">ߞߵߊ߬ ߢߊߓߐ߫</string>
   <string name="reading_list_sort_ellipsis">ߞߵߊ߬ ߢߊߓߐ߫ ߡߊ߬</string>
   <string name="reading_list_sort_by_name">ߊ߬ ߦߌ߬ߘߊ߬ ߕߐ߮ ߡߊ߬</string>
@@ -493,7 +493,7 @@
   <string name="reading_lists_item_deleted">%s ߛߋ߲߬ߓߐ߬ ߛߙߍߘߍ ߘߐ߫</string>
   <string name="reading_list_item_delete_undo">ߊ߬ ߘߐߛߊ߬</string>
   <string name="reading_list_deleted">%s ߓߘߊ߫ ߖߏ߬ߛߌ߬</string>
-  <string name="saved_list_empty_title" fuzzy="true">ߞߐߜߍ ߟߊߞߎ߲߬ߘߎ߬ߣߍ߲߬ ߕߍ߫ ߡߎߣߎ߲߬</string>
+  <string name="saved_list_empty_title">ߞߐߜߍ ߟߊߞߎ߲߬ߘߎ߬ߣߍ߲߬ ߕߍ߫ ߡߎߣߎ߲߬</string>
   <string name="reading_lists_empty_message">ߞߎߡߘߊ ߟߊߘߏ߲߬ ߞߐߝߍ߫ ߘߐߘߊߙߊ߲ߠߌ߲ ߛߙߍߘߍ ߘߐ߫߸ ߤߊߟߌ߬ ߣߴߌ ߜߊ߲߬ߞߎ߲߬ߣߍ߲߬ ߕߍ߫.</string>
   <string name="reading_list_empty">ߦߌߟߡߊ߫ ߛߌ߫ ߟߊߘߏ߲߬ߣߍ߲߬ ߕߴߌ ߓߟߏ߫ ߛߙߍߘߍ ߣߌ߲߬ ߘߐ߫.</string>
   <string name="reading_list_article_offline">ߡߍ߲ ߠߎ߬ ߦߋ߫ ߜߊ߲߬ߞߎ߲߬ߠߌ߲ ߞߐߞߊ߲߬</string>

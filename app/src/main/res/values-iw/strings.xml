@@ -532,12 +532,12 @@
   <string name="reading_list_create_new">ליצור חדשה</string>
   <string name="reading_list_title_exists">רשימת הקריאה \"%s\" כבר קיימת.</string>
   <string name="reading_list_article_added_to_named">הערך %1$s נוסף לרשימה %2$s.</string>
-  <string name="reading_list_article_added_to_default_list">הערך %s נשמר. האם להוסיף אותו לרשימה?</string>
+  <string name="reading_list_article_added_to_default_list" fuzzy="true">הערך %s נשמר. האם להוסיף אותו לרשימה?</string>
   <string name="reading_list_article_moved_to_named">הערך %1$s הועבר לרשימה %2$s.</string>
   <string name="reading_list_article_already_exists_message">הכול טוב! הרשימה %1$s כבר מכילה את הערך %2$s.</string>
   <string name="reading_list_articles_already_exist_message">הכול טוב! הרשימה %s כבר מכילה את כל הערכים.</string>
   <string name="reading_list_added_view_button">הצגת הרשימה</string>
-  <string name="reading_list_add_to_list_button">הוספה לרשימה</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">הוספה לרשימה</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="one">ערך אחד</item>
     <item quantity="two">%d ערכים</item>
@@ -614,7 +614,7 @@
   <string name="reading_lists_item_deleted">%s הוסר מהרשימות</string>
   <string name="reading_list_item_delete_undo">ביטול</string>
   <string name="reading_list_deleted">%s נמחק</string>
-  <string name="saved_list_empty_title">אין עדיין ערכים שמורים</string>
+  <string name="saved_list_empty_title" fuzzy="true">אין עדיין ערכים שמורים</string>
   <string name="reading_lists_empty_message">הוסיפו ערכים לרשימה לקריאה מאוחר יותר כשאין לכם רשת.</string>
   <string name="reading_list_empty">אין לך ערכים להוסיף לרשימה הזאת.</string>
   <string name="reading_list_article_offline">זמין ללא חיבור לרשת</string>

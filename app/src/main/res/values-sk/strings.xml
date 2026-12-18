@@ -572,12 +572,12 @@
   <string name="reading_list_create_new">Vytvoriť nový</string>
   <string name="reading_list_title_exists">Zoznam na čítanie „%s“ už existuje.</string>
   <string name="reading_list_article_added_to_named">%1$s pridané do %2$s.</string>
-  <string name="reading_list_article_added_to_default_list">Článok %s bol uložený. Chcete ho pridať do zoznamu?</string>
+  <string name="reading_list_article_added_to_default_list" fuzzy="true">Článok %s bol uložený. Chcete ho pridať do zoznamu?</string>
   <string name="reading_list_article_moved_to_named">%1$s presunuté do %2$s.</string>
   <string name="reading_list_article_already_exists_message">Všetko je v poriadku! Zoznam %1$s už obsahuje %2$s.</string>
   <string name="reading_list_articles_already_exist_message">Všetko je v poriadku! Zoznam %s už obsahuje všetky články.</string>
   <string name="reading_list_added_view_button">Zobraziť zoznam</string>
-  <string name="reading_list_add_to_list_button">Pridať do zoznamu</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">Pridať do zoznamu</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="one">1 článok</item>
     <item quantity="few">%d články</item>
@@ -654,7 +654,7 @@
   <string name="reading_lists_item_deleted">%s bol odstránený zo zoznamov</string>
   <string name="reading_list_item_delete_undo">Vrátiť</string>
   <string name="reading_list_deleted">Zoznam %s bol odstránený</string>
-  <string name="saved_list_empty_title">Zatiaľ nemáte žiadne uložené články</string>
+  <string name="saved_list_empty_title" fuzzy="true">Zatiaľ nemáte žiadne uložené články</string>
   <string name="reading_lists_empty_message">Pridajte si články do zoznamu, aby ste si ich mohli prečítať neskôr, aj keď ste offline.</string>
   <string name="reading_lists_search_empty_articles_title">Nenašli sa žiadne uložené články</string>
   <string name="reading_lists_search_empty_articles_message">Vo vašich uložených článkoch sa nepodarilo nájsť „%s“.</string>
@@ -665,7 +665,6 @@
   <string name="reading_list_article_make_offline">Urobiť dostupným offline</string>
   <string name="reading_list_add_to_other_list">Pridať do ďalšieho zoznamu na čítanie</string>
   <string name="reading_list_move_to_other_list">Presunúť do ďalšieho zoznamu na čítanie</string>
-  <string name="reading_list_add_to_collection">Pridať do zoznamu na čítanie</string>
   <string name="reading_list_move_from_to_other_list">Presunúť z %s do iného zoznamu na čítanie</string>
   <string name="reading_list_remove_from_list">Odstrániť zo zoznamu %s</string>
   <string name="reading_list_remove_from_lists">Odstrániť zo zoznamov na čítanie</string>
@@ -2985,14 +2984,8 @@
   <string name="random_article_widget_name">Náhodný článok</string>
   <string name="reading_lists_tab_all_articles">Všetky články</string>
   <string name="reading_lists_tab_collections">Zoznamy na čítanie</string>
-  <string name="reading_lists_filter_content_description">Filtrovať uložené články</string>
-  <string name="reading_lists_filter_not_in_collection">Nie je v zozname na čítanie</string>
-  <string name="reading_lists_empty_not_in_collection_title">Všetky uložené články sú v zoznamoch na čítanie.</string>
   <string name="reading_lists_search_saved_articles">Hľadať v uložených článkoch</string>
   <string name="reading_lists_search_collections">Hľadať v zoznamoch na čítanie</string>
-  <string name="reading_lists_empty_collections_title">Usporiadajte si uložené články pomocou zoznamov na čítanie</string>
-  <string name="reading_lists_empty_collections_description">Vytvárajte si zoznamy na čítanie pre miesta, kam chcete cestovať, obľúbené témy a ďalšie.</string>
-  <string name="reading_lists_create_new_collection">Vytvoriť nový zoznam na čítanie</string>
   <string name="reading_lists_remove_articles_confirm_dialog_title">Zrušiť uloženie článku?</string>
   <string name="reading_lists_remove_articles_confirm_button">Zrušiť uloženie</string>
   <plurals name="reading_lists_remove_articles_confirm_dialog_message">
@@ -3007,9 +3000,6 @@
     <item quantity="many">%d článkov bolo odstránených zo všetkých súvisiacich zoznamov na čítanie.</item>
     <item quantity="other">%d článkov bolo odstránených zo všetkých súvisiacich zoznamov na čítanie.</item>
   </plurals>
-  <string name="reading_lists_save_sheet_empty_title">Zbierajte články, ktoré máte radi</string>
-  <string name="reading_lists_save_sheet_empty_message">Ukladajte si články do zoznamov na čítanie.</string>
-  <string name="reading_lists_save_sheet_create">Vytvoriť</string>
   <plurals name="reading_lists_unsave_articles_confirm_dialog_message">
     <item quantity="one">Zrušením uloženia tohto článku sa odstráni zo všetkých súvisiacich zoznamov na čítanie.</item>
     <item quantity="few">Zrušením uloženia týchto článkov sa odstránia zo všetkých súvisiacich zoznamov na čítanie.</item>

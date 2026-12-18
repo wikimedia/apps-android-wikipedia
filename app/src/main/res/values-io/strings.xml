@@ -469,12 +469,12 @@
   <string name="reading_list_create_new">Krear nova</string>
   <string name="reading_list_title_exists">Lektebla listo \"%s\" ja existas.</string>
   <string name="reading_list_article_added_to_named">Adjuntita %1$s a(d) %2$s.</string>
-  <string name="reading_list_article_added_to_default_list">Konservita %s. Ka vu deziras adjuntar ol a listo?</string>
+  <string name="reading_list_article_added_to_default_list" fuzzy="true">Konservita %s. Ka vu deziras adjuntar ol a listo?</string>
   <string name="reading_list_article_moved_to_named">Transferita de %1$s a %2$s.</string>
   <string name="reading_list_article_already_exists_message">Bone! %1$s anke kontenas %2$s.</string>
   <string name="reading_list_articles_already_exist_message">Bone! %s ja kontenas omna artikli.</string>
   <string name="reading_list_added_view_button">Vidar listo</string>
-  <string name="reading_list_add_to_list_button">Adjuntez a listo</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">Adjuntez a listo</string>
   <plurals name="format_reading_list_statistical_summary">
     <item quantity="one">1 artiklo, %2$.2f MB</item>
     <item quantity="other">%1$d artikli, %2$.2f MB</item>
@@ -528,7 +528,7 @@
   <string name="reading_lists_item_deleted">%s efacesis de la listi</string>
   <string name="reading_list_item_delete_undo">Desfacar</string>
   <string name="reading_list_deleted">%s efacita</string>
-  <string name="saved_list_empty_title" fuzzy="true">Nula pagino konservita til nun</string>
+  <string name="saved_list_empty_title">Nula pagino konservita til nun</string>
   <string name="reading_lists_empty_message">Adjuntez artikli a listo por posa lektado, mem se tu divenos \'\'offline\'\'.</string>
   <string name="reading_list_empty">Vu adjuntis nul artikli a ca listo.</string>
   <string name="reading_list_article_offline">Disponebla \'\'offline\'\'</string>
