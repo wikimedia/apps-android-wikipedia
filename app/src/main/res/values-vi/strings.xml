@@ -533,7 +533,7 @@
   <string name="reading_list_article_already_exists_message">Rất tốt! %1$s đã chứa %2$s rồi.</string>
   <string name="reading_list_articles_already_exist_message">Rất tốt! %s đã chứa tất cả bài viết rồi.</string>
   <string name="reading_list_added_view_button">Xem danh sách</string>
-  <string name="reading_list_add_to_list_button">Thêm vào danh sách</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">Thêm vào danh sách</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="other">%d bài</item>
   </plurals>
@@ -591,7 +591,7 @@
   <string name="reading_lists_item_deleted">Đã xóa %s khỏi danh sách</string>
   <string name="reading_list_item_delete_undo">Hoàn tác</string>
   <string name="reading_list_deleted">Đã xóa %s</string>
-  <string name="saved_list_empty_title">Chưa có bài viết nào được lưu</string>
+  <string name="saved_list_empty_title" fuzzy="true">Chưa có bài viết nào được lưu</string>
   <string name="reading_lists_empty_message">Thêm các bài viết vào danh sách để bạn có thể đọc sau, ngay cả khi bạn đang ngoại tuyến!</string>
   <string name="reading_lists_search_empty_articles_title">Không tìm thấy bài viết nào đã lưu</string>
   <string name="reading_list_empty">Bạn chưa có bài viết nào được thêm vào danh sách này.</string>
@@ -599,7 +599,6 @@
   <string name="reading_list_article_make_offline">Làm bài viết này khả dụng ngoại tuyến</string>
   <string name="reading_list_add_to_other_list">Thêm vào danh sách đọc khác</string>
   <string name="reading_list_move_to_other_list">Thêm vào danh sách đọc khác.</string>
-  <string name="reading_list_add_to_collection">Thêm vào danh sách đọc</string>
   <string name="reading_list_move_from_to_other_list" fuzzy="true">Di chuyển từ %s sang bộ sưu tập khác</string>
   <string name="reading_list_remove_from_list">Xóa khỏi %s</string>
   <string name="reading_list_remove_from_lists">Xóa khỏi các danh sách đọc</string>

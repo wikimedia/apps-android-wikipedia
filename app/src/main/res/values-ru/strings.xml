@@ -603,12 +603,12 @@
   <string name="reading_list_create_new">Создать новый</string>
   <string name="reading_list_title_exists">Список для чтения «%s» уже существует.</string>
   <string name="reading_list_article_added_to_named">%1$s добавлено в %2$s.</string>
-  <string name="reading_list_article_added_to_default_list">%s сохранено. Хотите добавить в список?</string>
+  <string name="reading_list_article_added_to_default_list" fuzzy="true">%s сохранено. Хотите добавить в список?</string>
   <string name="reading_list_article_moved_to_named">%1$s перемещено в %2$s.</string>
   <string name="reading_list_article_already_exists_message">Всё хорошо! %1$s уже содержит %2$s.</string>
   <string name="reading_list_articles_already_exist_message">Всё хорошо! %s уже содержит все статьи.</string>
   <string name="reading_list_added_view_button">Посмотреть список</string>
-  <string name="reading_list_add_to_list_button">Добавить в список</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">Добавить в список</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="one">1 статья</item>
     <item quantity="few">%d статьи</item>
@@ -685,7 +685,7 @@
   <string name="reading_lists_item_deleted">%s удалено из списков</string>
   <string name="reading_list_item_delete_undo">Отменить</string>
   <string name="reading_list_deleted">%s удалено</string>
-  <string name="saved_list_empty_title">Ещё нет сохранённых статей</string>
+  <string name="saved_list_empty_title" fuzzy="true">Ещё нет сохранённых статей</string>
   <string name="reading_lists_empty_message">Добавьте статьи в список для чтения позже, даже если вы офлайн.</string>
   <string name="reading_lists_search_empty_articles_title">Сохранённые статьи не найдено</string>
   <string name="reading_list_empty">В этом списке нет добавленных статей.</string>
@@ -2932,9 +2932,5 @@
   <string name="random_article_widget_name">Случайная статья</string>
   <string name="reading_lists_tab_all_articles">Все статьи</string>
   <string name="reading_lists_tab_collections" fuzzy="true">Коллекции</string>
-  <string name="reading_lists_empty_collections_title">Распределяйте сохранённые статьи по спискам для чтения</string>
-  <string name="reading_lists_empty_collections_description">Собирайте статьи в списки о любимых темах и всём, что вас интересует.</string>
-  <string name="reading_lists_create_new_collection">Создать список для чтения</string>
   <string name="reading_lists_remove_articles_confirm_button" fuzzy="true">Удалить</string>
-  <string name="reading_lists_save_sheet_create">Создать</string>
 </resources>

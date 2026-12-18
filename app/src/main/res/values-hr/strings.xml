@@ -485,7 +485,7 @@
   <string name="reading_list_article_already_exists_message">Sve je u redu! %1$s već sadrži %2$s.</string>
   <string name="reading_list_articles_already_exist_message">Sve je u redu! %s već sadrži sve članke.</string>
   <string name="reading_list_added_view_button">Prikaz popisa</string>
-  <string name="reading_list_add_to_list_button">Dodaj na popis</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">Dodaj na popis</string>
   <string name="reading_list_sort">Poredaj</string>
   <string name="reading_list_sort_ellipsis">Poredaj...</string>
   <string name="reading_list_sort_by_name">Poredaj po nazivu</string>
@@ -508,7 +508,7 @@
   <string name="reading_list_item_deleted">%s uklonjen s popisa</string>
   <string name="reading_list_item_delete_undo">Poništi</string>
   <string name="reading_list_deleted">%s uklonjeno</string>
-  <string name="saved_list_empty_title" fuzzy="true">Zasad nema spremljenih stranica</string>
+  <string name="saved_list_empty_title">Zasad nema spremljenih stranica</string>
   <string name="reading_lists_empty_message">Dodajte članke na popis za čitanje, čak i kada niste povezani na internet.</string>
   <string name="reading_list_empty">Niste dodali članke na ovaj popis.</string>
   <string name="reading_list_article_offline">Dostupno izvan mreže</string>

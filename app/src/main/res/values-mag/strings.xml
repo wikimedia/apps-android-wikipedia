@@ -532,7 +532,7 @@
   <string name="reading_list_item_deleted_from_list">%1$s के %2$s से हटावल गेलै</string>
   <string name="reading_list_item_delete_undo">पूर्ववत</string>
   <string name="reading_list_deleted">%s हटावल गेलै</string>
-  <string name="saved_list_empty_title">अखनितक कौनो सहेजल लेख नै</string>
+  <string name="saved_list_empty_title" fuzzy="true">अखनितक कौनो सहेजल लेख नै</string>
   <string name="reading_lists_search_empty_articles_title">कौनो सहेजल लेख नै भेटलै</string>
   <string name="reading_lists_search_empty_articles_message">हमनीके अपनेके सहेजल लेखमे \"%s\" नै भेटलै ।</string>
   <string name="reading_lists_search_empty_collections_title" fuzzy="true">कौनो सङ्ग्रह नै भेटलै</string>
@@ -541,7 +541,6 @@
   <string name="reading_list_article_make_offline">ई लेखके आफलाइन उपलब्ध करावथिन</string>
   <string name="reading_list_add_to_other_list" fuzzy="true">दोसर सङ्ग्रहमे जोड़थिन</string>
   <string name="reading_list_move_to_other_list" fuzzy="true">दोसर सङ्ग्रहमे स्थानान्तरित करथिन</string>
-  <string name="reading_list_add_to_collection" fuzzy="true">एगो सङ्ग्रहमे जोड़थिन</string>
   <string name="reading_list_remove_from_list">%s से हटावथिन</string>
   <string name="reading_list_remove_from_lists" fuzzy="true">सङ्ग्रहसे हटावथिन</string>
   <string name="reading_list_select_item">चुनथिन</string>
@@ -1478,5 +1477,4 @@
   <string name="home_feed_random_title">यादृच्छिक</string>
   <string name="home_feed_settings_feed_configuration_reading_history_title">पठन इतिहास</string>
   <string name="random_article_widget_name">यादृच्छिक लेख</string>
-  <string name="reading_lists_save_sheet_create">बनावथिन</string>
 </resources>

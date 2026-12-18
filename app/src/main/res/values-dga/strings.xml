@@ -439,12 +439,12 @@
   <string name="reading_list_create_new">maale bompaalaa</string>
   <string name="reading_list_title_exists">kannoo yoe \"%s\" daŋ biebe.</string>
   <string name="reading_list_article_added_to_named">de %1$s paahi ne %2$s.</string>
-  <string name="reading_list_article_added_to_default_list">Biŋ %s soŋ. Fo boɔra ka fo de paahi gane yoe poɔ be?</string>
+  <string name="reading_list_article_added_to_default_list" fuzzy="true">Biŋ %s soŋ. Fo boɔra ka fo de paahi gane yoe poɔ be?</string>
   <string name="reading_list_article_moved_to_named">de %1$s gaa neŋ %2$s.</string>
   <string name="reading_list_article_already_exists_message">A zaa soma! %1$s daŋ taa la %2$s.</string>
   <string name="reading_list_articles_already_exist_message">A zaa soma! %s daŋ taa la aatekelehi zaa.</string>
   <string name="reading_list_added_view_button">kaabo yoe</string>
-  <string name="reading_list_add_to_list_button">Eŋ o a yoe poɔ</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">Eŋ o a yoe poɔ</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="one">1 aatekel</item>
     <item quantity="other">%d aatekelehi</item>
@@ -507,7 +507,7 @@
   <string name="reading_lists_item_deleted">%s iri yi a yoe poɔ</string>
   <string name="reading_list_item_delete_undo">Leɛ iri a toma na bare</string>
   <string name="reading_list_deleted">%s iri barɛɛŋ</string>
-  <string name="saved_list_empty_title" fuzzy="true">Gampɛle zaa ba biŋ soŋ sɛre</string>
+  <string name="saved_list_empty_title">Gampɛle zaa ba biŋ soŋ sɛre</string>
   <string name="reading_lists_empty_message">De atekele paale pɛll na kanne a puoriŋ, ka fõõ gba ba wa be saseɛŋ.</string>
   <string name="reading_list_empty">Fo ba taa atekele na poɛ a pɛll ŋa.</string>
   <string name="reading_list_article_offline">Bebe la saseɛ kpinnaa eŋɛ</string>
