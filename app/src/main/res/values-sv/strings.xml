@@ -551,12 +551,12 @@
   <string name="reading_list_create_new">Skapa ny</string>
   <string name="reading_list_title_exists">Läslistan \"%s\" finns redan.</string>
   <string name="reading_list_article_added_to_named">Lade till %1$s i %2$s.</string>
-  <string name="reading_list_article_added_to_default_list">Sparade %s. Vill du lägga till den i en lista?</string>
+  <string name="reading_list_article_added_to_default_list" fuzzy="true">Sparade %s. Vill du lägga till den i en lista?</string>
   <string name="reading_list_article_moved_to_named">Flyttade %1$s till %2$s.</string>
   <string name="reading_list_article_already_exists_message">%1$s innehåller redan %2$s.</string>
   <string name="reading_list_articles_already_exist_message">%s innehåller redan alla artiklar.</string>
   <string name="reading_list_added_view_button">Visa lista</string>
-  <string name="reading_list_add_to_list_button">Lägg till i lista</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">Lägg till i lista</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="one">1 artikel</item>
     <item quantity="other">%d artiklar</item>
@@ -619,7 +619,7 @@
   <string name="reading_lists_item_deleted">%s togs bort från lista</string>
   <string name="reading_list_item_delete_undo">Ångra</string>
   <string name="reading_list_deleted">%s raderades</string>
-  <string name="saved_list_empty_title">Inga sparade artiklar ännu</string>
+  <string name="saved_list_empty_title" fuzzy="true">Inga sparade artiklar ännu</string>
   <string name="reading_lists_empty_message">Lägg till artiklar i en lista för att läsa senare, även när du saknar uppkoppling.</string>
   <string name="reading_lists_search_empty_articles_title">Inga sparade artiklar hittades</string>
   <string name="reading_lists_search_empty_articles_message">Vi kunde inte hitta \"%s\" i dina sparade artiklar.</string>
@@ -630,11 +630,6 @@
   <string name="reading_list_article_make_offline">Gör denna artikel tillgänglig offline</string>
   <string name="reading_list_add_to_other_list">Lägg till i en annan läslista</string>
   <string name="reading_list_move_to_other_list">Flytta till en annan läslista</string>
-  <string name="reading_list_add_to_collection">Lägg till i en läslista</string>
-  <plurals name="reading_list_in_collections">
-    <item quantity="one">I 1 läslista</item>
-    <item quantity="other">I %d läslistor</item>
-  </plurals>
   <string name="reading_list_move_from_to_other_list">Flytta från %s till en annan läslista</string>
   <string name="reading_list_remove_from_list">Ta bort från %s</string>
   <string name="reading_list_remove_from_lists">Ta bort från läslistor</string>
@@ -2574,14 +2569,8 @@
   <string name="random_article_widget_name">Slumpartikel</string>
   <string name="reading_lists_tab_all_articles">Alla artiklar</string>
   <string name="reading_lists_tab_collections">Läslistor</string>
-  <string name="reading_lists_filter_content_description">Filtrera sparade artiklar</string>
-  <string name="reading_lists_filter_not_in_collection">Inte i en läslista</string>
-  <string name="reading_lists_empty_not_in_collection_title">Alla sparade artiklar finns i läslistor.</string>
   <string name="reading_lists_search_saved_articles">Sök i sparade artiklar</string>
   <string name="reading_lists_search_collections">Sök i läslistor</string>
-  <string name="reading_lists_empty_collections_title">Organisera sparade artiklar i läslistor</string>
-  <string name="reading_lists_empty_collections_description">Skapa läslistor för platser att åka till, favoritämnen och mycket mer.</string>
-  <string name="reading_lists_create_new_collection">Skapa en ny läslista</string>
   <string name="reading_lists_remove_articles_confirm_dialog_title">Ta bort sparade artiklar?</string>
   <string name="reading_lists_remove_articles_confirm_button">Ta bort</string>
   <plurals name="reading_lists_remove_articles_confirm_dialog_message">
@@ -2592,9 +2581,6 @@
     <item quantity="one">Artikel togs bort från alla associerade läslistor.</item>
     <item quantity="other">%d artiklar togs bort från alla associerade läslistor.</item>
   </plurals>
-  <string name="reading_lists_save_sheet_empty_title">Samla artiklarna du älskar</string>
-  <string name="reading_lists_save_sheet_empty_message">Spara artiklar i läslistor.</string>
-  <string name="reading_lists_save_sheet_create">Skapa</string>
   <plurals name="reading_lists_unsave_articles_confirm_dialog_message">
     <item quantity="one">Denna artikel kommer att tas bort från alla associerade läslistor.</item>
     <item quantity="other">Dessa artiklar kommer att tas bort från alla associerade läslistor.</item>

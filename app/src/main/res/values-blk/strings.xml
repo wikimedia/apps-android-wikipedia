@@ -402,12 +402,12 @@
   <string name="reading_list_create_new">ဖန်ဆင်ꩻ အတသာ</string>
   <string name="reading_list_title_exists">ဟော်ꩻလိတ်စာႏရင်ꩻကိုနဝ်ꩻ %s အဝ်ႏထွူလဲဉ်း။</string>
   <string name="reading_list_article_added_to_named">%2$sကို ထဲမ်သော့ꩻလဲဉ်း %1$s</string>
-  <string name="reading_list_article_added_to_default_list">သဲမ်ထွူလဲဉ်း %s။ နာꩻမဲဉ်ထဲမ်သော့ꩻလွေꩻနေနဝ်ꩻ စာႏရင်ꩻတဗာႏကိုဟောင်း။</string>
+  <string name="reading_list_article_added_to_default_list" fuzzy="true">သဲမ်ထွူလဲဉ်း %s။ နာꩻမဲဉ်ထဲမ်သော့ꩻလွေꩻနေနဝ်ꩻ စာႏရင်ꩻတဗာႏကိုဟောင်း။</string>
   <string name="reading_list_article_moved_to_named">%2$s ကို ခြုဲင်းလွေꩻလဲဉ်း %1$s။</string>
   <string name="reading_list_article_already_exists_message">ယံလို့ဒျာႏသြ! %1$s နဝ်ꩻ %2$s ပါထွူဒျာႏသွူ။</string>
   <string name="reading_list_articles_already_exist_message">ယံလို့ဒျာႏသြ! %s နဝ်ꩻ ရောမ်ဖြုဲင်ꩻပါလို့ထွူလဲဉ်းသြ။</string>
   <string name="reading_list_added_view_button">ထွားစာႏရင်ꩻ</string>
-  <string name="reading_list_add_to_list_button">ထဲမ်သော့ꩻစာႏရင်ꩻကို</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">ထဲမ်သော့ꩻစာႏရင်ꩻကို</string>
   <plurals name="format_reading_list_statistical_summary">
     <item quantity="one">ရောမ်ဖြုဲင်ꩻ 1 ဗာႏ၊ %2$.2f MB</item>
     <item quantity="other">ရောမ်ဖြုဲင်ꩻ %1$d ဗာႏ၊ %2$.2f MB</item>
@@ -451,7 +451,7 @@
   <string name="reading_lists_item_deleted">အဝ်ႏစာႏရင်ꩻဖိုင်ႏကို ဖုဲင်းထန်ႏထွူလဲဉ်း %s</string>
   <string name="reading_list_item_delete_undo">သဲင်ꩻဖျင်ချာ</string>
   <string name="reading_list_deleted">ယားကုဲင်ထွူလဲဉ်း %s</string>
-  <string name="saved_list_empty_title" fuzzy="true">သဲမ်ဟဝ်ခါꩻ လိတ်မဲ့ငါဖိုင်ႏ အဝ်ႏတဝ်း</string>
+  <string name="saved_list_empty_title">သဲမ်ဟဝ်ခါꩻ လိတ်မဲ့ငါဖိုင်ႏ အဝ်ႏတဝ်း</string>
   <string name="reading_list_empty">စာႏရင်ꩻယိုထျꩻနဝ်ꩻ နာꩻထဲမ်သော့ꩻခါꩻ ရောမ်ဖြုဲင်ꩻဖိုင်ႏ အဝ်ႏတဝ်း။</string>
   <string name="reading_list_article_offline">လꩻနွောင်ꩻဒျာႏ အဝ်ႏလိုႏတဝ်းလဲင်းစား</string>
   <string name="reading_list_article_make_offline">မာꩻရောမ်ဖြုဲင်ꩻယို ဖေႏကလꩻနွောင်ꩻ အဝ်ႏလိုႏတဝ်းလဲင်းစား</string>

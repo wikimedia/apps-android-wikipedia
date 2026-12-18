@@ -438,12 +438,12 @@
   <string name="reading_list_create_new">Keja baru</string>
   <string name="reading_list_title_exists">Daptar bacaan \"%s\" udah ada.</string>
   <string name="reading_list_article_added_to_named">Nambahin %1$s ke %2$s.</string>
-  <string name="reading_list_article_added_to_default_list">%s kesimpen. Apa lu pèngèn nambahin tu ke daptar?</string>
+  <string name="reading_list_article_added_to_default_list" fuzzy="true">%s kesimpen. Apa lu pèngèn nambahin tu ke daptar?</string>
   <string name="reading_list_article_moved_to_named">Mindahin %1$s ke %2$s.</string>
   <string name="reading_list_article_already_exists_message">Bèrès dah! %1$s udah ada %2$s.</string>
   <string name="reading_list_articles_already_exist_message">Bèrès dah! %s udah ada semua makalahnya.</string>
   <string name="reading_list_added_view_button">Deleng daptar</string>
-  <string name="reading_list_add_to_list_button">Tambah ke daptar</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">Tambah ke daptar</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="one">1 makalah</item>
     <item quantity="other">%d makalah</item>
@@ -506,7 +506,7 @@
   <string name="reading_lists_item_deleted">%s dibuang deri daptar</string>
   <string name="reading_list_item_delete_undo">Balikin</string>
   <string name="reading_list_deleted">%s keapus</string>
-  <string name="saved_list_empty_title" fuzzy="true">Belon ada halaman kesimpen</string>
+  <string name="saved_list_empty_title">Belon ada halaman kesimpen</string>
   <string name="reading_lists_empty_message">Tambahin makalah ke daptar bacaan bakal entarannya, hata lu lagi di luar-jala.</string>
   <string name="reading_list_empty">Lu kaga\' punya makalah nyang ditambahin ke ni daptar.</string>
   <string name="reading_list_article_offline">Derak di luar-jala</string>

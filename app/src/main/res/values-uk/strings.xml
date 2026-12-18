@@ -577,12 +577,12 @@
   <string name="reading_list_create_new">Створити новий</string>
   <string name="reading_list_title_exists">Колекція «%s» вже існує.</string>
   <string name="reading_list_article_added_to_named">Додано %1$s до %2$s.</string>
-  <string name="reading_list_article_added_to_default_list">«%s» збережено. Бажаєте додати її до колекції?</string>
+  <string name="reading_list_article_added_to_default_list" fuzzy="true">«%s» збережено. Бажаєте додати її до колекції?</string>
   <string name="reading_list_article_moved_to_named">Перенесено %1$s до %2$s.</string>
   <string name="reading_list_article_already_exists_message">Усе добре! %1$s вже містить %2$s.</string>
   <string name="reading_list_articles_already_exist_message">Усе добре! %s уже містить всі статті.</string>
   <string name="reading_list_added_view_button">Перегляд колекції</string>
-  <string name="reading_list_add_to_list_button">Додати до колекції</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">Додати до колекції</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="one">1 стаття</item>
     <item quantity="few">%d статті</item>
@@ -659,7 +659,7 @@
   <string name="reading_lists_item_deleted">%s вилучено з колекції</string>
   <string name="reading_list_item_delete_undo">Скасувати</string>
   <string name="reading_list_deleted">%s видалено</string>
-  <string name="saved_list_empty_title">Ще немає збережених статей</string>
+  <string name="saved_list_empty_title" fuzzy="true">Ще немає збережених статей</string>
   <string name="reading_lists_empty_message">Додавайте статті до колекції для пізнішого прочитання, навіть коли перебуваєте офлайн.</string>
   <string name="reading_lists_search_empty_articles_title">Збережені статті не знайдено</string>
   <string name="reading_lists_search_empty_articles_message">Нам не вдалося знайти «%s» у ваших збережених статтях.</string>
@@ -670,13 +670,6 @@
   <string name="reading_list_article_make_offline">Зробити цю статтю доступною офлайн</string>
   <string name="reading_list_add_to_other_list">Додати до іншої колекції</string>
   <string name="reading_list_move_to_other_list">Перенести до іншої колекції</string>
-  <string name="reading_list_add_to_collection">Додати до колекції</string>
-  <plurals name="reading_list_in_collections">
-    <item quantity="one">В 1 колекції</item>
-    <item quantity="few">У %d колекціях</item>
-    <item quantity="many">У %d колекціях</item>
-    <item quantity="other">У %d колекціях</item>
-  </plurals>
   <string name="reading_list_move_from_to_other_list">Перенести з %s до іншої колекції</string>
   <string name="reading_list_remove_from_list">Вилучити з %s</string>
   <string name="reading_list_remove_from_lists">Вилучити з колекцій</string>
@@ -3000,14 +2993,8 @@
   <string name="random_article_widget_name">Випадкова стаття</string>
   <string name="reading_lists_tab_all_articles">Усі статті</string>
   <string name="reading_lists_tab_collections">Читальні списки</string>
-  <string name="reading_lists_filter_content_description">Фільтрувати збережені статті</string>
-  <string name="reading_lists_filter_not_in_collection">Немає у списку читання</string>
-  <string name="reading_lists_empty_not_in_collection_title">Усі збережені статті знаходяться у списках читання.</string>
   <string name="reading_lists_search_saved_articles">Пошук збережених статей</string>
   <string name="reading_lists_search_collections">Пошук у списках читання</string>
-  <string name="reading_lists_empty_collections_title">Упорядкуйте збережені статті за допомоги списків читання</string>
-  <string name="reading_lists_empty_collections_description">Створюйте списки читання зі статей про місця подорожей, улюблені теми, тощо</string>
-  <string name="reading_lists_create_new_collection">Створити новий список читання</string>
   <string name="reading_lists_remove_articles_confirm_dialog_title">Скасувати збереження статті?</string>
   <string name="reading_lists_remove_articles_confirm_button">Скасувати збереження</string>
   <plurals name="reading_lists_remove_articles_confirm_dialog_message">
@@ -3022,9 +3009,6 @@
     <item quantity="many">%d статей видалено з усіх пов\'язаних списків читання.</item>
     <item quantity="other">%d статей видалено з усіх пов\'язаних списків читання.</item>
   </plurals>
-  <string name="reading_lists_save_sheet_empty_title">Зберіть статті, які вам подобаються</string>
-  <string name="reading_lists_save_sheet_empty_message">Зберігайте статті у списках читання.</string>
-  <string name="reading_lists_save_sheet_create">Створити</string>
   <plurals name="reading_lists_unsave_articles_confirm_dialog_message">
     <item quantity="one">Роззбереження цієї статті вилучить її з усіх пов\'язаних списків читання.</item>
     <item quantity="few">Роззбереження цих статей вилучить їх з усіх пов\'язаних списків читання.</item>

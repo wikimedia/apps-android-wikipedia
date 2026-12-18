@@ -387,12 +387,12 @@
   <string name="reading_list_create_new">Táku-awáyawa čhašówapi tȟéča káǧa</string>
   <string name="reading_list_title_exists">Waŋnáš wówapi-čhašówapi %s uŋ.</string>
   <string name="reading_list_article_added_to_named">%2$s mahél %1$s éyakignake.</string>
-  <string name="reading_list_article_added_to_default_list">%s éyakignage. Wówapi-čhašówapi waŋ ektá yeyá yačhíŋ he?</string>
+  <string name="reading_list_article_added_to_default_list" fuzzy="true">%s éyakignage. Wówapi-čhašówapi waŋ ektá yeyá yačhíŋ he?</string>
   <string name="reading_list_article_moved_to_named">%2$s ektá %1$s tȟóyakšu.</string>
   <string name="reading_list_article_already_exists_message">Wašte! Waŋnáš %2$s kiŋ %1$s yuhé.</string>
   <string name="reading_list_articles_already_exist_message">Wašte! Waŋnáš %s kiŋ wówapi iyúha yuhé.</string>
   <string name="reading_list_added_view_button">Wówapi-čhašówapi kiŋ waŋyáŋka</string>
-  <string name="reading_list_add_to_list_button">Wówapi-čhašówapi ektá he yeyá</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">Wówapi-čhašówapi ektá he yeyá</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="other">wówapi %d</item>
   </plurals>
@@ -437,7 +437,7 @@
   <string name="reading_lists_item_deleted">Wówapi-čhašówapi kiŋ %s yuȟéyab ičú</string>
   <string name="reading_list_item_delete_undo">Khigléya</string>
   <string name="reading_list_deleted">%s iháŋgya</string>
-  <string name="saved_list_empty_title">Tákuni wówapi égnake šni</string>
+  <string name="saved_list_empty_title" fuzzy="true">Tákuni wówapi égnake šni</string>
   <string name="reading_list_empty">Wówapi-čhašówapi kiŋ le mahél tákuni wówapi éyakignake šní.</string>
   <string name="reading_list_add_to_other_list">Wówapi-čhašówapi uŋmá ektá égnaka</string>
   <string name="reading_list_move_to_other_list">Wówapi-čhašówapi uŋmá ektá tȟokšú</string>

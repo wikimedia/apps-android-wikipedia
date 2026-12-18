@@ -536,12 +536,12 @@
   <string name="reading_list_create_new">Создај нов</string>
   <string name="reading_list_title_exists">Списокот за читање „%s“ веќе постои.</string>
   <string name="reading_list_article_added_to_named">Додаден %1$s во %2$s.</string>
-  <string name="reading_list_article_added_to_default_list">Зачувана %s. Дали сакате да ја додадете во список?</string>
+  <string name="reading_list_article_added_to_default_list" fuzzy="true">Зачувана %s. Дали сакате да ја додадете во список?</string>
   <string name="reading_list_article_moved_to_named">Преместена %1$s во %2$s.</string>
   <string name="reading_list_article_already_exists_message">Сè е во ред! %1$s веќе ја содржи %2$s.</string>
   <string name="reading_list_articles_already_exist_message">Сè е во ред! %s веќе ги содржи сите статии.</string>
   <string name="reading_list_added_view_button">Погл. списокот</string>
-  <string name="reading_list_add_to_list_button">Додај во список</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">Додај во список</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="one">1 статија</item>
     <item quantity="other">%d статии</item>
@@ -604,7 +604,7 @@
   <string name="reading_lists_item_deleted">%s е отстранета од списоци</string>
   <string name="reading_list_item_delete_undo">Откажи</string>
   <string name="reading_list_deleted">%s е избришана</string>
-  <string name="saved_list_empty_title">Засега нема зачувани статии</string>
+  <string name="saved_list_empty_title" fuzzy="true">Засега нема зачувани статии</string>
   <string name="reading_lists_empty_message">Додај статии во список подоцна, дури и кога немате линија.</string>
   <string name="reading_lists_search_empty_articles_title">Не најдов зачувани статии</string>
   <string name="reading_lists_search_empty_articles_message">Не го најдов „%s“ во вашите зачувани статии.</string>
@@ -615,11 +615,6 @@
   <string name="reading_list_article_make_offline">Направи ја статијава достапна вонмрежно</string>
   <string name="reading_list_add_to_other_list">Стави во друг список за читање</string>
   <string name="reading_list_move_to_other_list">Премести во друг список за читање</string>
-  <string name="reading_list_add_to_collection">Додај во список за читање</string>
-  <plurals name="reading_list_in_collections">
-    <item quantity="one">Во 1 список за читање</item>
-    <item quantity="other">Во %d списоци за читање</item>
-  </plurals>
   <string name="reading_list_move_from_to_other_list">Премести од %s во друг список за читање</string>
   <string name="reading_list_remove_from_list">Отстрани од %s</string>
   <string name="reading_list_remove_from_lists">Отстрани од списоци за читање</string>
@@ -2727,14 +2722,8 @@
   <string name="random_article_widget_name">Случајна статија</string>
   <string name="reading_lists_tab_all_articles">Сите статии</string>
   <string name="reading_lists_tab_collections">Списоци за читање</string>
-  <string name="reading_lists_filter_content_description">Филтрирај зачувани статии</string>
-  <string name="reading_lists_filter_not_in_collection">Не е во список за читање</string>
-  <string name="reading_lists_empty_not_in_collection_title">Сите зачувани статии се наоѓаат во списоци за читање.</string>
   <string name="reading_lists_search_saved_articles">Пребарај по зачувани статиии</string>
   <string name="reading_lists_search_collections">Пребарај по списоци за читање</string>
-  <string name="reading_lists_empty_collections_title">Организирајте зачувани статии во списоци за читање</string>
-  <string name="reading_lists_empty_collections_description">Направете списоци за читање за места што сакате да ги посетите, омилени теми и друго.</string>
-  <string name="reading_lists_create_new_collection">Создај нов список за читање</string>
   <string name="reading_lists_remove_articles_confirm_dialog_title">Да ја одзачувам статијата?</string>
   <string name="reading_lists_remove_articles_confirm_button">Одзачувај</string>
   <plurals name="reading_lists_remove_articles_confirm_dialog_message">
@@ -2745,9 +2734,6 @@
     <item quantity="one">Отстранета статија од сите поврзани списоци за читање.</item>
     <item quantity="other">Отстарнети %d статии од сите поврзани списоци за читање.</item>
   </plurals>
-  <string name="reading_lists_save_sheet_empty_title">Собирајте ги статиите што ги сакате</string>
-  <string name="reading_lists_save_sheet_empty_message">Зачувајте статии во списоци за читање.</string>
-  <string name="reading_lists_save_sheet_create">Создај</string>
   <plurals name="reading_lists_unsave_articles_confirm_dialog_message">
     <item quantity="one">Со одзачувување на оваа статија истата ќе ја отстраните од сите поврзани списоци за читање.</item>
     <item quantity="other">Со одзачувување на овие статии истатите ќе ги отстраните од сите поврзани списоци за читање.</item>

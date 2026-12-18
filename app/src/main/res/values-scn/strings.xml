@@ -232,7 +232,7 @@
   <string name="color_theme_black">Nigru</string>
   <string name="nav_item_saved">Sarvatu</string>
   <string name="reading_list_added_view_button">Talìa elencu</string>
-  <string name="reading_list_add_to_list_button">Agghiunci a l\'elencu</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">Agghiunci a l\'elencu</string>
   <plurals name="format_reading_list_statistical_summary">
     <item quantity="one">1 vuci, %2$.2f MB</item>
     <item quantity="other">%1$d vuci, %2$.2f MB</item>

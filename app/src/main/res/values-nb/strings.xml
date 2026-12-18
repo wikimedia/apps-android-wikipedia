@@ -516,12 +516,12 @@
   <string name="reading_list_create_new">Opprett ny</string>
   <string name="reading_list_title_exists">Leselisten «%s» finnes allerede.</string>
   <string name="reading_list_article_added_to_named">La til %1$s i %2$s.</string>
-  <string name="reading_list_article_added_to_default_list">Lagret %s. Vil du legge den til i en liste?</string>
+  <string name="reading_list_article_added_to_default_list" fuzzy="true">Lagret %s. Vil du legge den til i en liste?</string>
   <string name="reading_list_article_moved_to_named">Flyttet %1$s til %2$s.</string>
   <string name="reading_list_article_already_exists_message">%1$s inneholder allerede %2$s.</string>
   <string name="reading_list_articles_already_exist_message">%s inneholder allerede alle artiklene.</string>
   <string name="reading_list_added_view_button">Vis liste</string>
-  <string name="reading_list_add_to_list_button">Legg til i liste</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">Legg til i liste</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="one">1 artikkel</item>
     <item quantity="other">%d artikler</item>

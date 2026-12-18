@@ -374,7 +374,7 @@
   <string name="reading_list_create_new">ახლის შექმნა</string>
   <string name="reading_list_title_exists">საკითხავი სია „%s“ უკვე არსებობს.</string>
   <string name="reading_list_added_view_button">სიის ნახვა</string>
-  <string name="reading_list_add_to_list_button">სიაში ჩამატება</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">სიაში ჩამატება</string>
   <string name="reading_list_sort">დალაგება</string>
   <string name="reading_list_sort_ellipsis">დალაგების პირობა…</string>
   <string name="reading_list_sort_by_name">დალაგება სახელით</string>
@@ -394,7 +394,7 @@
   <string name="reading_list_item_deleted">%s წაიშალა სიიდან</string>
   <string name="reading_list_item_delete_undo">დაბრუნება</string>
   <string name="reading_list_deleted">„%s“ წაიშალა</string>
-  <string name="saved_list_empty_title" fuzzy="true">შენახული გვერდების გარეშე</string>
+  <string name="saved_list_empty_title">შენახული გვერდების გარეშე</string>
   <string name="reading_list_remove_from_list">%s-დან წაშლა</string>
   <string name="reading_list_remove_from_lists">საკითხავი სიებიდან წაშლა</string>
   <string name="reading_list_select_item">არჩევა</string>
