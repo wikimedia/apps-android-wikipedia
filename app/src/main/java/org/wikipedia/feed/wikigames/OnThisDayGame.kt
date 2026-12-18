@@ -56,6 +56,7 @@ import org.wikipedia.games.onthisday.OnThisDayGameProvider
 import org.wikipedia.games.onthisday.OnThisDayGameResultFragment
 import org.wikipedia.theme.Theme
 import org.wikipedia.views.imageservice.ImageService
+import java.time.ZonedDateTime
 
 @Composable
 fun OnThisDayGameCardPreview(
@@ -427,12 +428,7 @@ fun OnThisDayGameFirstEventView(
 }
 
 /**
- * Counts down the time remaining until the next day by recalculating the duration every second.
- * To avoid false triggers (e.g. user completes the game early in the morning when duration is already > 23hrs),
- * onCountDownFinished only fires after the countdown has dropped below 1 hour.
- * This ensures that an actual countdown cycle occurred.
- * Once below 1 hour, it then watches for the duration to jump back above 23 hours (3600 * 23 seconds),
- * which indicates the date has flipped to the next day.
+ * Refreshes the countdown every second and detects rollover by local date, since days can vary in length.
  */
 @Composable
 fun OnThisDayGameCountdown(
@@ -440,16 +436,15 @@ fun OnThisDayGameCountdown(
     isArchiveGame: Boolean,
     onCountDownFinished: () -> Unit
 ) {
-    var hasCountedDown = false
     var duration by remember { mutableStateOf(OnThisDayGameResultFragment.timeUntilNextDay()) }
     LaunchedEffect(Unit) {
+        val initialDate = ZonedDateTime.now().toLocalDate()
         while (true) {
             delay(1000L)
-            duration = OnThisDayGameResultFragment.timeUntilNextDay()
-            if (duration.seconds < 3600) {
-                hasCountedDown = true
-            }
-            if (hasCountedDown && duration.seconds > 3600 * 23) {
+            val now = ZonedDateTime.now()
+            duration = OnThisDayGameResultFragment.timeUntilNextDay(now)
+
+            if (now.toLocalDate() != initialDate) {
                 onCountDownFinished()
                 break
             }
@@ -462,7 +457,7 @@ fun OnThisDayGameCountdown(
         stringResource(R.string.on_this_day_game_explore_feed_card_score_message, state.score, state.totalQuestions, String.format(
             LocalLocale.current.platformLocale,
             "%02d:%02d:%02d",
-            duration.toHoursPart(),
+            duration.toHours(),
             duration.toMinutesPart(),
             duration.toSecondsPart()
         ))
