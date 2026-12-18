@@ -505,12 +505,12 @@
   <string name="reading_list_create_new">Направи нови</string>
   <string name="reading_list_title_exists">Листа за читање „%s” већ постоји.</string>
   <string name="reading_list_article_added_to_named">%1$s је додат на %2$s</string>
-  <string name="reading_list_article_added_to_default_list">Сачуван чланак %s. Да ли желите да га додате на листу?</string>
+  <string name="reading_list_article_added_to_default_list" fuzzy="true">Сачуван чланак %s. Да ли желите да га додате на листу?</string>
   <string name="reading_list_article_moved_to_named">Чланак „%1$s” је премештен на листу „%2$s”</string>
   <string name="reading_list_article_already_exists_message">Све је у реду! %1$s већ садржи %2$s.</string>
   <string name="reading_list_articles_already_exist_message">Све је у реду! %s већ садржи све чланке.</string>
   <string name="reading_list_added_view_button">Прикажи листу</string>
-  <string name="reading_list_add_to_list_button">Додај на листу</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">Додај на листу</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="one">1 чланак</item>
     <item quantity="other">%d чланака</item>
@@ -572,7 +572,7 @@
   <string name="reading_lists_item_deleted">%s уклоњено са спискова</string>
   <string name="reading_list_item_delete_undo">Опозови</string>
   <string name="reading_list_deleted">Листа „%s” је избрисана</string>
-  <string name="saved_list_empty_title">Нема сачуваних чланака</string>
+  <string name="saved_list_empty_title" fuzzy="true">Нема сачуваних чланака</string>
   <string name="reading_lists_empty_message">Додајте чланке на листу за читање касније, чак и када сте офлајн.</string>
   <string name="reading_list_empty">На овој листи нема додатих чланака.</string>
   <string name="reading_list_article_offline">Доступно офлајн</string>

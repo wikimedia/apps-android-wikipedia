@@ -571,12 +571,12 @@
   <string name="reading_list_create_new">ایجاد جدید</string>
   <string name="reading_list_title_exists">فهرست مطالعهٔ «%s» از قبل موجود است.</string>
   <string name="reading_list_article_added_to_named">مقالهٔ %1$s به فهرست %2$s افزوده شد.</string>
-  <string name="reading_list_article_added_to_default_list">%s ذخیره شد. آیا می‌خواهید آن را به یک فهرست مطالعه اضافه کنید؟</string>
+  <string name="reading_list_article_added_to_default_list" fuzzy="true">%s ذخیره شد. آیا می‌خواهید آن را به یک فهرست مطالعه اضافه کنید؟</string>
   <string name="reading_list_article_moved_to_named">%1$s به %2$s منتقل شد.</string>
   <string name="reading_list_article_already_exists_message">%2$s در حال حاضر در %1$s وجود دارد.</string>
   <string name="reading_list_articles_already_exist_message">بسیار خب! %s در حال حاضر حاوی تمام مقاله‌ها است.</string>
   <string name="reading_list_added_view_button">مشاهدهٔ فهرست</string>
-  <string name="reading_list_add_to_list_button">افزودن به فهرست</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">افزودن به فهرست</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="one">1 مقاله</item>
     <item quantity="other">%d مقاله</item>
@@ -639,7 +639,7 @@
   <string name="reading_lists_item_deleted">%s از فهرست‌ها حذف شد</string>
   <string name="reading_list_item_delete_undo">واگردانی</string>
   <string name="reading_list_deleted">فهرست %s حذف شد</string>
-  <string name="saved_list_empty_title">هنوز مقالهٔ ذخیره‌شده‌ای وجود ندارد</string>
+  <string name="saved_list_empty_title" fuzzy="true">هنوز مقالهٔ ذخیره‌شده‌ای وجود ندارد</string>
   <string name="reading_lists_empty_message">برای اینکه مقاله‌ها را بعداً بخوانید، حتی زمانی که آفلاین هستید، آن‌ها را به فهرست مطالعه اضافه کنید.</string>
   <string name="reading_lists_search_empty_articles_title">هیچ مقالهٔ ذخیره‌شده‌ای یافت نشد</string>
   <string name="reading_lists_search_empty_articles_message">ما نتوانستیم «%s» را در مقالات ذخیره شده شما پیدا کنیم.</string>
@@ -650,11 +650,6 @@
   <string name="reading_list_article_make_offline">این مقاله را در حالت آفلاین در دسترس قرار بده</string>
   <string name="reading_list_add_to_other_list">افزودن به فهرست مطالعهٔ دیگر</string>
   <string name="reading_list_move_to_other_list">انتقال به فهرست مطالعهٔ دیگر</string>
-  <string name="reading_list_add_to_collection">افزودن به فهرست مطالعه</string>
-  <plurals name="reading_list_in_collections">
-    <item quantity="one">در ۱ فهرست مطالعه</item>
-    <item quantity="other">در %d فهرست مطالعه</item>
-  </plurals>
   <string name="reading_list_move_from_to_other_list">انتقال از %s به فهرست مطالعهٔ دیگر</string>
   <string name="reading_list_remove_from_list">حذف از %s</string>
   <string name="reading_list_remove_from_lists">حذف از فهرست‌های مطالعه</string>
@@ -2758,14 +2753,8 @@
   <string name="random_article_widget_name">مقالهٔ تصادفی</string>
   <string name="reading_lists_tab_all_articles">همهٔ مقالات</string>
   <string name="reading_lists_tab_collections">فهرست‌های مطالعه</string>
-  <string name="reading_lists_filter_content_description">پالایش مقاله‌های ذخیره‌شده</string>
-  <string name="reading_lists_filter_not_in_collection">خارج از فهرست‌های مطالعه</string>
-  <string name="reading_lists_empty_not_in_collection_title">همهٔ مقاله‌های ذخیره‌شده در فهرست‌های مطالعه قرار دارند.</string>
   <string name="reading_lists_search_saved_articles">جستجو در مقالات ذخیره‌شده</string>
   <string name="reading_lists_search_collections">جستجو در فهرست‌های مطالعه</string>
-  <string name="reading_lists_empty_collections_title">مقاله‌های ذخیره‌شده را در فهرست‌های مطالعه سامان‌دهی کنید</string>
-  <string name="reading_lists_empty_collections_description">برای مقصدهای سفر، موضوعات محبوب و موارد دیگر فهرست مطالعه بسازید.</string>
-  <string name="reading_lists_create_new_collection">ایجاد یک فهرست مطالعهٔ جدید</string>
   <string name="reading_lists_remove_articles_confirm_dialog_title">مقاله از حالت ذخیره خارج شود؟</string>
   <string name="reading_lists_remove_articles_confirm_button">عدم ذخیره</string>
   <plurals name="reading_lists_remove_articles_confirm_dialog_message">
@@ -2776,9 +2765,6 @@
     <item quantity="one">مقاله از همهٔ فهرست‌های مطالعهٔ مرتبط حذف شد.</item>
     <item quantity="other">%d مقاله از همهٔ فهرست‌های مطالعهٔ مرتبط حذف شدند.</item>
   </plurals>
-  <string name="reading_lists_save_sheet_empty_title">مقالاتی را که دوست دارید جمع‌آوری کنید</string>
-  <string name="reading_lists_save_sheet_empty_message">ذخیرهٔ مقاله‌ها در فهرست‌های مطالعه.</string>
-  <string name="reading_lists_save_sheet_create">ایجاد</string>
   <plurals name="reading_lists_unsave_articles_confirm_dialog_message">
     <item quantity="one">با لغو ذخیرهٔ این مقاله، از همهٔ فهرست‌های مطالعهٔ مرتبط حذف می‌شود.</item>
     <item quantity="other">با لغو ذخیرهٔ این مقاله‌ها، از همهٔ فهرست‌های مطالعهٔ مرتبط حذف می‌شوند.</item>

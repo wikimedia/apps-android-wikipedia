@@ -614,7 +614,7 @@
   <string name="reading_lists_item_deleted" fuzzy="true">Článek %s odebrán ze sbírek</string>
   <string name="reading_list_item_delete_undo">Zpět</string>
   <string name="reading_list_deleted">Seznam %s byl smazán</string>
-  <string name="saved_list_empty_title" fuzzy="true">Žádné uložené stránky</string>
+  <string name="saved_list_empty_title">Žádné uložené stránky</string>
   <string name="reading_lists_empty_message" fuzzy="true">Přidávejte články do sbírky, abyste si je mohli přečíst později, i když nebudete připojeni k internetu.</string>
   <string name="reading_lists_search_empty_collections_title" fuzzy="true">Nenalezeny žádné sbírky</string>
   <string name="reading_lists_search_empty_collections_message" fuzzy="true">Ve vašich sbírkách jsme nenašli „%s“.</string>
@@ -1826,7 +1826,4 @@
   <string name="reading_lists_tab_all_articles">Všechny články</string>
   <string name="reading_lists_tab_collections" fuzzy="true">Sbírky</string>
   <string name="reading_lists_search_collections" fuzzy="true">Hledat sbírky</string>
-  <string name="reading_lists_empty_collections_title" fuzzy="true">Uspořádejte uložené články do sbírek</string>
-  <string name="reading_lists_empty_collections_description" fuzzy="true">Vytvořte sbírky míst pro cestování, oblíbená témata a další.</string>
-  <string name="reading_lists_create_new_collection" fuzzy="true">Vytvořit novou sbírku</string>
 </resources>

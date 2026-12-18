@@ -485,7 +485,7 @@
   <string name="reading_list_article_added_to_named">%1$s পাতাটিকে %2$s-এ যোগ করা হয়েছে।</string>
   <string name="reading_list_articles_already_exist_message">সব ভাল! %s এ সমস্ত নিবন্ধ রয়েছে।</string>
   <string name="reading_list_added_view_button">তালিকা দেখুন</string>
-  <string name="reading_list_add_to_list_button">তালিকায় যোগ করুন</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">তালিকায় যোগ করুন</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="one">১টি নিবন্ধ</item>
     <item quantity="other">%dটি নিবন্ধ</item>

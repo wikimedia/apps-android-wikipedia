@@ -625,7 +625,7 @@
   <string name="reading_lists_item_deleted" fuzzy="true">%s bainte as bailiúcháin</string>
   <string name="reading_list_item_delete_undo">Cealaigh</string>
   <string name="reading_list_deleted">Scriosadh %s</string>
-  <string name="saved_list_empty_title">Gan aon ailt sábháilte fós</string>
+  <string name="saved_list_empty_title" fuzzy="true">Gan aon ailt sábháilte fós</string>
   <string name="reading_lists_empty_message" fuzzy="true">Cuir ailt le bailiúchán le léamh níos déanaí, fiú nuair atá tú as líne.</string>
   <string name="reading_lists_search_empty_articles_title">Ní bhfuarthas aon ailt shábháilte</string>
   <string name="reading_lists_search_empty_articles_message">Ní raibh muid in ann “%s” a aimsiú i measc d’ailt shábháilte.</string>
@@ -636,14 +636,6 @@
   <string name="reading_list_article_make_offline">Cuir an t-alt seo ar fáil as líne</string>
   <string name="reading_list_add_to_other_list" fuzzy="true">Cuir le bailiúchán eile</string>
   <string name="reading_list_move_to_other_list" fuzzy="true">Bog go bailiúchán eile</string>
-  <string name="reading_list_add_to_collection" fuzzy="true">Cuir le bailiúchán</string>
-  <plurals name="reading_list_in_collections" fuzzy="true">
-    <item quantity="one">1 bhailiúchán</item>
-    <item quantity="two">%d bailiúchán</item>
-    <item quantity="few">%d bailiúchán</item>
-    <item quantity="many">%d bailiúchán</item>
-    <item quantity="other">%d bailiúchán</item>
-  </plurals>
   <string name="reading_list_move_from_to_other_list" fuzzy="true">Bog ó %s go bailiúchán eile</string>
   <string name="reading_list_remove_from_list">Bain ó %s</string>
   <string name="reading_list_remove_from_lists" fuzzy="true">Bain as bailiúcháin</string>
@@ -2753,14 +2745,8 @@
   <string name="random_article_widget_name">Airteagal randamach</string>
   <string name="reading_lists_tab_all_articles">Gach alt</string>
   <string name="reading_lists_tab_collections" fuzzy="true">Bailiúcháin</string>
-  <string name="reading_lists_filter_content_description">Scag ailt shábháilte</string>
-  <string name="reading_lists_filter_not_in_collection" fuzzy="true">Ní i mbailiúchán</string>
-  <string name="reading_lists_empty_not_in_collection_title" fuzzy="true">Tá na hailt sábháilte go léir i mbailiúcháin.</string>
   <string name="reading_lists_search_saved_articles">Cuardaigh ailt shábháilte</string>
   <string name="reading_lists_search_collections" fuzzy="true">Cuardaigh bailiúcháin</string>
-  <string name="reading_lists_empty_collections_title" fuzzy="true">Eagraigh ailt shábháilte le bailiúcháin</string>
-  <string name="reading_lists_empty_collections_description" fuzzy="true">Cruthaigh bailiúcháin d\'áiteanna le taisteal chucu, topaicí is fearr leat, agus tuilleadh.</string>
-  <string name="reading_lists_create_new_collection" fuzzy="true">Cruthaigh bailiúchán nua</string>
   <string name="reading_lists_remove_articles_confirm_dialog_title">An bhfuil tú ag iarraidh an t-alt a dhíshábháil?</string>
   <string name="reading_lists_remove_articles_confirm_button">Díshábháil</string>
   <plurals name="reading_lists_remove_articles_confirm_dialog_message" fuzzy="true">
@@ -2777,9 +2763,6 @@
     <item quantity="many">%d alt bainte as na bailiúcháin ghaolmhara go léir.</item>
     <item quantity="other">%d alt bainte as na bailiúcháin ghaolmhara go léir.</item>
   </plurals>
-  <string name="reading_lists_save_sheet_empty_title">Bailigh na hairteagail is ansa leat</string>
-  <string name="reading_lists_save_sheet_empty_message" fuzzy="true">Sábháil ailt i mbailiúcháin.</string>
-  <string name="reading_lists_save_sheet_create">Cruthaigh</string>
   <plurals name="reading_lists_unsave_articles_confirm_dialog_message" fuzzy="true">
     <item quantity="one">Má dhéantar an t-alt seo a dhíshábháil, bainfear é de na bailiúcháin ghaolmhara go léir.</item>
     <item quantity="two">Má dhéantar na hairteagail seo a dhíshábháil, bainfear é de na bailiúcháin ghaolmhara go léir.</item>

@@ -356,7 +356,7 @@
   <string name="reading_list_move_to">ოკითხირე ერკებულშა გინოღალა</string>
   <string name="reading_list_create_new">ახალიშ გოჭყაფაშ</string>
   <string name="reading_list_added_view_button">ერკებულიშ ძირაფა</string>
-  <string name="reading_list_add_to_list_button">ერკებულშა გეძინა</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">ერკებულშა გეძინა</string>
   <plurals name="format_reading_list_statistical_summary">
     <item quantity="one">სტატია: %1$d, %2$.2f MB</item>
     <item quantity="few">სტატია: %1$d, %2$.2f MB</item>

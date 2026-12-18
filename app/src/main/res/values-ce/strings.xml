@@ -320,7 +320,7 @@
   <string name="reading_list_move_to">Йешаран могӀам дехьа йаккха</string>
   <string name="reading_list_create_new">Кхоьллина керланиг</string>
   <string name="reading_list_added_view_button">Хьажа могӀаме</string>
-  <string name="reading_list_add_to_list_button">ТӀетоха могӀан чу</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">ТӀетоха могӀан чу</string>
   <string name="reading_list_sort">Къестош хьажар</string>
   <string name="reading_list_sort_ellipsis">Къастам бе...</string>
   <string name="reading_list_sort_by_name">ЦӀерашца дӀасакъастайе</string>

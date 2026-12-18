@@ -267,7 +267,7 @@
   <string name="about_translators_heading">Penterjemah</string>
   <string name="about_translators_translatewiki">Aplikasi ini diterjemah oleh para penterjemah sukarela di &lt;a href=\"https://translatewiki.net\"&gt;translatewiki.net&lt;/a&gt;.</string>
   <string name="about_app_license_heading">Lesen</string>
-  <string name="about_app_license">Kod sumber tersedia di &lt;a href=\"https://github.com/wikimedia/apps-android-wikipedia\"&gt;GitHub&lt;/a&gt; di bawah &lt;a href=\"https://www.apache.org/licenses/LICENSE-2.0\"&gt;Lesen Apache 2.0&lt;/a&gt; . Melainkan dinyatakan sebaliknya, kandungan tersedia di bawah &lt;a href=\"https://creativecommons.org/licenses/by-sa/4.0\"&gt;Lesen Atribusi-PerkongsianSerupa Creative Commons&lt;/a&gt; .</string>
+  <string name="about_app_license">Kod sumber tersedia di &lt;a href=\"https://github.com/wikimedia/apps-android-wikipedia\"&gt;GitHub&lt;/a&gt; di bawah &lt;a href=\"https://www.apache.org/licenses/LICENSE-2.0\"&gt;Lesen Apache 2.0&lt;/a&gt; . Melainkan dinyatakan sebaliknya, kandungan tersedia di bawah &lt;a href=\"https://creativecommons.org/licenses/by-sa/4.0\"&gt;Lesen Pengiktirafan-PerkongsianSerupa Creative Commons&lt;/a&gt; .</string>
   <string name="about_wmf">Keluaran &lt;a href=\"https://wikimediafoundation.org/\"&gt;Yayasan Wikimedia&lt;/a&gt;</string>
   <string name="about_activity_title">Perihal</string>
   <string name="edit_abandon_confirm">Laman ini telah disunting. Adakah anda pasti ingin keluar tanpa menyimpan suntingan?</string>
@@ -476,7 +476,7 @@
   <string name="reading_list_article_already_exists_message">Semua baik! %1$s sudah mengandungi %2$s.</string>
   <string name="reading_list_articles_already_exist_message">Semua baik! %s sudah mengandungi semua rencana.</string>
   <string name="reading_list_added_view_button">Lihat senarai</string>
-  <string name="reading_list_add_to_list_button">Tambah ke senarai</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">Tambah ke senarai</string>
   <plurals name="format_reading_list_statistical_summary">
     <item quantity="one">1 rencana, %2$.2f MB</item>
     <item quantity="other">%1$d rencana, %2$.2f MB</item>
@@ -548,7 +548,7 @@
   <string name="reading_list_prompt_turned_sync_on_dialog_do_not_show">Jangan tunjukkan saya lagi ini</string>
   <string name="reading_list_prompt_turned_sync_on_dialog_enable_syncing">Dayakan penyegerakan</string>
   <string name="reading_list_prompt_turned_sync_on_dialog_no_thanks">Tak apalah</string>
-  <string name="default_reading_list_name">Disimpan</string>
+  <string name="default_reading_list_name">Yang disimpan</string>
   <string name="default_reading_list_description">Senarai lalai untuk rencana anda yang disimpan</string>
   <string name="no_user_lists_title">Atur rencana ke dalam senarai</string>
   <string name="no_user_lists_msg">Buat senarai tempat untuk pergi ke, topik kegemaran, dan banyak lagi</string>
