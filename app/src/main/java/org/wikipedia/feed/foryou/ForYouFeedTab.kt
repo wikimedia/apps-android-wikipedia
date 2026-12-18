@@ -350,9 +350,9 @@ private fun LazyListScope.forYouModuleItem(
             item(key = key) {
                 when {
                     !module.hasLocationPermission -> {
-                        onCardImpression(PlacesOfInterestLocationPromptCard(), index)
                         PlacesOfInterestLocationPromptModule(
                             modifier = Modifier
+                                .onCardImpression { onCardImpression(PlacesOfInterestLocationPromptCard(), index) }
                                 .fillMaxWidth()
                                 .height(viewPortHeight)
                                 .background(ComposeColors.Green800)
@@ -387,9 +387,9 @@ private fun LazyListScope.forYouModuleItem(
             item(key = key) {
                 when {
                     !module.isEnabled -> {
-                        onCardImpression(DiscoverEnablePromptCard(), index)
                         DiscoverEnablePromptModule(
                             modifier = Modifier
+                                .onCardImpression { onCardImpression(DiscoverEnablePromptCard(), index) }
                                 .fillMaxWidth()
                                 .height(viewPortHeight)
                                 .background(ComposeColors.Green800)
