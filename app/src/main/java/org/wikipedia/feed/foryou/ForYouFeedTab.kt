@@ -57,6 +57,7 @@ import org.wikipedia.feed.model.Card
 import org.wikipedia.feed.model.DiscoverEnablePromptCard
 import org.wikipedia.feed.model.EmptyForYouCard
 import org.wikipedia.feed.model.PlacesOfInterestLocationPromptCard
+import org.wikipedia.feed.onCardImpression
 import org.wikipedia.feed.places.PlacesOfInterestArticlesModule
 import org.wikipedia.feed.places.PlacesOfInterestLocationPromptModule
 import org.wikipedia.feed.random.RandomModule
@@ -532,9 +533,10 @@ private fun ForYouEmptyView(
     when (state.reason) {
         FeedEmptyState.NO_DATA -> {
             val card = remember { EmptyForYouCard() }
-            LaunchedEffect(card) { onAction(HomeAction.CardImpression(card, 0)) }
             ForYouFeedMessageView(
-                modifier = modifier,
+                modifier = Modifier
+                    .onCardImpression { onAction(HomeAction.CardImpression(card, 0)) }
+                    .then(modifier),
                 wikiSite = wikiSite,
                 illustrationResId = R.drawable.empty_feed_illustration,
                 titleResId = R.string.home_feed_for_you_screen_empty_title,
