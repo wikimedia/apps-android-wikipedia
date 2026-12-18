@@ -34,6 +34,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.painterResource
@@ -45,6 +46,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import org.wikipedia.R
+import org.wikipedia.compose.theme.BaseTheme
+import org.wikipedia.compose.theme.WikipediaTheme
+import org.wikipedia.theme.Theme
 
 private val handWidth = 56.dp
 private val handHeight = 63.dp
@@ -106,7 +110,7 @@ private fun WikiComicsTutorialContent(timeMillis: Float) {
     Column(
         modifier = Modifier
             .size(240.dp)
-            .background(Color.Black.copy(alpha = 0.85f), CircleShape)
+            .background(WikipediaTheme.colors.primaryColor.copy(alpha = 0.85f), CircleShape)
             .padding(horizontal = 40.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
@@ -124,7 +128,7 @@ private fun WikiComicsTutorialContent(timeMillis: Float) {
                 modifier = Modifier.padding(top = 16.dp),
                 text = stringResource(if (showsDoubleTapLabel) R.string.wiki_comics_tutorial_double_tap_label else R.string.wiki_comics_tutorial_swipe_label),
                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-                color = Color.White,
+                color = WikipediaTheme.colors.paperColor,
                 textAlign = TextAlign.Center
             )
         }
@@ -133,6 +137,7 @@ private fun WikiComicsTutorialContent(timeMillis: Float) {
 
 @Composable
 private fun TutorialGestureAnimation(timeMillis: Float) {
+    val gestureColor = WikipediaTheme.colors.paperColor
     val swipeFraction = FastOutSlowInEasing.transform(phaseFraction(timeMillis, SWIPE_START_MILLIS, SWIPE_END_MILLIS))
     val returnFraction = FastOutSlowInEasing.transform(phaseFraction(timeMillis, TRAIL_FADE_END_MILLIS, RETURN_TO_CENTER_END_MILLIS))
     val trailAlpha = 1f - phaseFraction(timeMillis, SWIPE_END_MILLIS, TRAIL_FADE_END_MILLIS)
@@ -152,17 +157,18 @@ private fun TutorialGestureAnimation(timeMillis: Float) {
                 .size(width = trailHeight + swipeDistance * swipeFraction, height = trailHeight)
                 .alpha(trailAlpha)
                 .background(
-                    Brush.horizontalGradient(listOf(Color.White.copy(alpha = 0.9f), Color.White.copy(alpha = 0f))),
+                    Brush.horizontalGradient(listOf(gestureColor.copy(alpha = 0.9f), gestureColor.copy(alpha = 0f))),
                     RoundedCornerShape(trailHeight / 2)
                 )
         )
     }
     if (pulseFraction != null) {
-        TapRipple(centerX = fingertipX, centerY = fingertipY, diameter = 48.dp, scale = 0.6f + 0.4f * pulseFraction, alpha = 0.5f * (1f - pulseFraction))
-        TapRipple(centerX = fingertipX, centerY = fingertipY, diameter = 28.dp, scale = 0.8f + 0.2f * pulseFraction, alpha = 0.7f * (1f - pulseFraction))
+        TapRipple(color = gestureColor, centerX = fingertipX, centerY = fingertipY, diameter = 48.dp, scale = 0.6f + 0.4f * pulseFraction, alpha = 0.5f * (1f - pulseFraction))
+        TapRipple(color = gestureColor, centerX = fingertipX, centerY = fingertipY, diameter = 28.dp, scale = 0.8f + 0.2f * pulseFraction, alpha = 0.7f * (1f - pulseFraction))
     }
     TutorialHand(
         left = handLeft,
+        color = gestureColor,
         modifier = Modifier.graphicsLayer {
             val pressScale = if (pulseFraction != null) 0.95f + 0.05f * pulseFraction else 1f
             scaleX = pressScale
@@ -176,7 +182,7 @@ private fun phaseFraction(timeMillis: Float, startMillis: Float, endMillis: Floa
 }
 
 @Composable
-private fun TapRipple(centerX: Dp, centerY: Dp, diameter: Dp, scale: Float, alpha: Float) {
+private fun TapRipple(color: Color, centerX: Dp, centerY: Dp, diameter: Dp, scale: Float, alpha: Float) {
     Box(
         modifier = Modifier
             .offset(x = centerX - diameter / 2, y = centerY - diameter / 2)
@@ -186,15 +192,16 @@ private fun TapRipple(centerX: Dp, centerY: Dp, diameter: Dp, scale: Float, alph
                 scaleY = scale
                 this.alpha = alpha
             }
-            .background(Color.White, CircleShape)
+            .background(color, CircleShape)
     )
 }
 
 @Composable
-private fun TutorialHand(left: Dp, modifier: Modifier = Modifier) {
+private fun TutorialHand(left: Dp, color: Color, modifier: Modifier = Modifier) {
     Image(
         painter = painterResource(R.drawable.ic_wiki_comics_tutorial_hand),
         contentDescription = null,
+        colorFilter = ColorFilter.tint(color),
         modifier = Modifier
             .offset(x = left, y = handTop)
             .then(modifier)
@@ -205,15 +212,19 @@ private fun TutorialHand(left: Dp, modifier: Modifier = Modifier) {
 @Preview
 @Composable
 private fun WikiComicsTutorialSwipePreview() {
-    Box(modifier = Modifier.size(360.dp).background(Color(0xFFF5E6C8)), contentAlignment = Alignment.Center) {
-        WikiComicsTutorialContent(timeMillis = 900f)
+    BaseTheme(currentTheme = Theme.LIGHT) {
+        Box(modifier = Modifier.size(360.dp).background(WikipediaTheme.colors.backgroundColor), contentAlignment = Alignment.Center) {
+            WikiComicsTutorialContent(timeMillis = 900f)
+        }
     }
 }
 
 @Preview
 @Composable
 private fun WikiComicsTutorialDoubleTapPreview() {
-    Box(modifier = Modifier.size(360.dp).background(Color(0xFFF5E6C8)), contentAlignment = Alignment.Center) {
-        WikiComicsTutorialContent(timeMillis = 2200f)
+    BaseTheme(currentTheme = Theme.LIGHT) {
+        Box(modifier = Modifier.size(360.dp).background(WikipediaTheme.colors.backgroundColor), contentAlignment = Alignment.Center) {
+            WikiComicsTutorialContent(timeMillis = 2200f)
+        }
     }
 }
