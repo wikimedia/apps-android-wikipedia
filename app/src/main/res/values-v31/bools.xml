@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- @TODO: daily streak add this to widget receiver manifest enabled property -->
+    <bool name="daily_streak_widget_enabled_by_default">false</bool>
+</resources>
