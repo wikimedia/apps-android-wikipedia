@@ -20,7 +20,7 @@ import androidx.compose.ui.unit.dp
 import org.wikipedia.R
 import org.wikipedia.compose.components.AppButton
 import org.wikipedia.compose.theme.BaseTheme
-import org.wikipedia.compose.theme.LocalWikipediaColor
+import org.wikipedia.compose.theme.WikipediaTheme
 import org.wikipedia.theme.Theme
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -33,7 +33,7 @@ fun WikiComicsAboutSheet(
     ModalBottomSheet(
         onDismissRequest = onDismissRequest,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        containerColor = LocalWikipediaColor.current.paperColor
+        containerColor = WikipediaTheme.colors.paperColor
     ) {
         WikiComicsAboutContent(about = about, onAboutProjectClick = onAboutProjectClick)
     }
@@ -44,7 +44,7 @@ fun WikiComicsAboutContent(
     about: String,
     onAboutProjectClick: () -> Unit
 ) {
-    val colors = LocalWikipediaColor.current
+    val colors = WikipediaTheme.colors
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -77,7 +77,7 @@ fun WikiComicsAboutContent(
 @Composable
 private fun WikiComicsAboutContentPreview() {
     BaseTheme(currentTheme = Theme.LIGHT) {
-        Column(modifier = Modifier.background(LocalWikipediaColor.current.paperColor)) {
+        Column(modifier = Modifier.background(WikipediaTheme.colors.paperColor)) {
             WikiComicsAboutContent(
                 about = "Nora Davis and Jude Kantak are art history graduates living in neighboring apartments in San Francisco. " +
                         "For nearly a year, they've developed a sweet, anonymous friendship through coffee, sticky notes, and brief hallway encounters. " +

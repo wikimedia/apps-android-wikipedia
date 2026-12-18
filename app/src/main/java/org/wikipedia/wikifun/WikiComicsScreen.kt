@@ -37,7 +37,7 @@ import org.wikipedia.R
 import org.wikipedia.compose.components.CollectionHeader
 import org.wikipedia.compose.components.CollectionItemRow
 import org.wikipedia.compose.theme.BaseTheme
-import org.wikipedia.compose.theme.LocalWikipediaColor
+import org.wikipedia.compose.theme.WikipediaTheme
 import org.wikipedia.settings.RemoteConfig.RemoteConfigWikiComicsEpisode
 import org.wikipedia.settings.RemoteConfig.RemoteConfigWikiComicsPage
 import org.wikipedia.settings.RemoteConfig.RemoteConfigWikiComicsSeries
@@ -51,7 +51,7 @@ fun WikiComicsScreen(
     onAboutProjectClick: () -> Unit,
     onEpisodeClick: (Int) -> Unit
 ) {
-    val colors = LocalWikipediaColor.current
+    val colors = WikipediaTheme.colors
     var showAboutSheet by rememberSaveable { mutableStateOf(false) }
     Box(
         modifier = Modifier

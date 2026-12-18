@@ -34,7 +34,7 @@ import org.wikipedia.R
 import org.wikipedia.compose.components.AppButton
 import org.wikipedia.compose.components.FadeInAsyncImage
 import org.wikipedia.compose.theme.BaseTheme
-import org.wikipedia.compose.theme.LocalWikipediaColor
+import org.wikipedia.compose.theme.WikipediaTheme
 import org.wikipedia.settings.RemoteConfig.RemoteConfigWikiComicsSeries
 import org.wikipedia.theme.Theme
 
@@ -103,7 +103,7 @@ fun WikiComicsOnboardingContent(
             modifier = Modifier.padding(top = 16.dp),
             onClick = onReadNowClick,
             backgroundColor = Color.White,
-            contentColor = LocalWikipediaColor.current.progressiveColor
+            contentColor = WikipediaTheme.colors.progressiveColor
         ) {
             Icon(
                 modifier = Modifier.size(24.dp),

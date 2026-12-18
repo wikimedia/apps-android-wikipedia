@@ -38,7 +38,7 @@ import org.wikipedia.compose.components.ZoomableAsyncImage
 import org.wikipedia.compose.components.error.WikiErrorClickEvents
 import org.wikipedia.compose.components.error.WikiErrorView
 import org.wikipedia.compose.theme.BaseTheme
-import org.wikipedia.compose.theme.LocalWikipediaColor
+import org.wikipedia.compose.theme.WikipediaTheme
 import org.wikipedia.settings.RemoteConfig.RemoteConfigWikiComicsPage
 import org.wikipedia.theme.Theme
 
@@ -53,7 +53,7 @@ fun WikiComicsViewerScreen(
     onShareClick: () -> Unit,
     onTutorialComplete: () -> Unit
 ) {
-    val colors = LocalWikipediaColor.current
+    val colors = WikipediaTheme.colors
     var failedPageIndices by remember(pages) { mutableStateOf(emptySet<Int>()) }
     var lastPageError by remember(pages) { mutableStateOf<Throwable?>(null) }
     val loadablePageIndices = remember(pages, failedPageIndices) { pages.indices.filterNot { it in failedPageIndices } }

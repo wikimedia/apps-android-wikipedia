@@ -32,7 +32,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.wikipedia.R
 import org.wikipedia.compose.theme.BaseTheme
-import org.wikipedia.compose.theme.LocalWikipediaColor
+import org.wikipedia.compose.theme.WikipediaTheme
 import org.wikipedia.theme.Theme
 
 /**
@@ -49,7 +49,7 @@ fun CollectionHeader(
     imageFooter: @Composable ColumnScope.() -> Unit = {},
     actions: @Composable RowScope.() -> Unit = {}
 ) {
-    val colors = LocalWikipediaColor.current
+    val colors = WikipediaTheme.colors
     Column(modifier = modifier.fillMaxWidth()) {
         if (!imageUrl.isNullOrEmpty()) {
             FadeInAsyncImage(
@@ -108,7 +108,7 @@ fun CollectionItemRow(
     enabled: Boolean = true,
     onClick: () -> Unit = {}
 ) {
-    val colors = LocalWikipediaColor.current
+    val colors = WikipediaTheme.colors
     Column(modifier = modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier
@@ -162,7 +162,7 @@ fun CollectionItemRow(
 @Composable
 private fun CollectionHeaderPreview() {
     BaseTheme(currentTheme = Theme.LIGHT) {
-        Column(modifier = Modifier.background(LocalWikipediaColor.current.paperColor)) {
+        Column(modifier = Modifier.background(WikipediaTheme.colors.paperColor)) {
             CollectionHeader(
                 title = "Revision History",
                 subtitle = "A love story • 5 episodes",
@@ -171,7 +171,7 @@ private fun CollectionHeaderPreview() {
                     IconButton(onClick = {}) {
                         Icon(
                             painter = painterResource(R.drawable.ic_share),
-                            tint = LocalWikipediaColor.current.primaryColor,
+                            tint = WikipediaTheme.colors.primaryColor,
                             contentDescription = null
                         )
                     }
