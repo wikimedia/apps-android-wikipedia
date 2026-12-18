@@ -414,7 +414,7 @@
   <string name="reading_list_save_to">Sačuvaj na listu za čitanje</string>
   <string name="reading_list_move_to">Premjesti na listu za čitanje</string>
   <string name="reading_list_added_view_button">Prikaži listu</string>
-  <string name="reading_list_add_to_list_button">Dodaj na listu</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">Dodaj na listu</string>
   <string name="reading_list_sort">Sortiraj</string>
   <string name="reading_list_sort_ellipsis">Sortiraj po…</string>
   <string name="reading_list_sort_by_name">Sortiraj po imenu</string>

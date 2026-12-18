@@ -587,12 +587,12 @@
   <string name="reading_list_create_new">Neue erstellen</string>
   <string name="reading_list_title_exists">Die Leseliste „%s“ ist bereits vorhanden.</string>
   <string name="reading_list_article_added_to_named">%1$s zu %2$s hinzugefügt.</string>
-  <string name="reading_list_article_added_to_default_list">%s gespeichert. Möchtest du ihn zu einer Leseliste hinzufügen?</string>
+  <string name="reading_list_article_added_to_default_list" fuzzy="true">%s gespeichert. Möchtest du ihn zu einer Leseliste hinzufügen?</string>
   <string name="reading_list_article_moved_to_named">%1$s nach %2$s verschoben.</string>
   <string name="reading_list_article_already_exists_message">Alles gut! %1$s enthält bereits %2$s.</string>
   <string name="reading_list_articles_already_exist_message">Alles gut! %s enthält bereits alle Artikel.</string>
   <string name="reading_list_added_view_button">Leseliste ansehen</string>
-  <string name="reading_list_add_to_list_button">Zur Leseliste hinzufügen</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">Zur Leseliste hinzufügen</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="one">%d Artikel</item>
     <item quantity="other">%d Artikel</item>
@@ -655,7 +655,7 @@
   <string name="reading_lists_item_deleted">%s von den Leselisten entfernt</string>
   <string name="reading_list_item_delete_undo">Rückgängig</string>
   <string name="reading_list_deleted">%s gelöscht</string>
-  <string name="saved_list_empty_title">Noch keine gespeicherten Artikel</string>
+  <string name="saved_list_empty_title" fuzzy="true">Noch keine gespeicherten Artikel</string>
   <string name="reading_lists_empty_message">Füge Artikel einer Leseliste zum späteren Lesen hinzu, auch wenn du offline bist.</string>
   <string name="reading_lists_search_empty_articles_title">Keine gespeicherten Artikel gefunden</string>
   <string name="reading_lists_search_empty_articles_message">„%s“ konnte in deinen gespeicherten Artikeln nicht gefunden werden.</string>
@@ -666,11 +666,6 @@
   <string name="reading_list_article_make_offline">Diesen Artikel offline verfügbar machen</string>
   <string name="reading_list_add_to_other_list">Zu einer anderen Leseliste hinzufügen</string>
   <string name="reading_list_move_to_other_list">Zu einer anderen Leseliste verschieben</string>
-  <string name="reading_list_add_to_collection">Zu einer Leseliste hinzufügen</string>
-  <plurals name="reading_list_in_collections">
-    <item quantity="one">In 1 Leseliste</item>
-    <item quantity="other">In %d Leselisten</item>
-  </plurals>
   <string name="reading_list_move_from_to_other_list">Von %s zu einer anderen Leseliste verschieben</string>
   <string name="reading_list_remove_from_list">Von %s entfernen</string>
   <string name="reading_list_remove_from_lists">Von den Leselisten entfernen</string>
@@ -2774,14 +2769,8 @@
   <string name="random_article_widget_name">Zufallsartikel</string>
   <string name="reading_lists_tab_all_articles">Alle Artikel</string>
   <string name="reading_lists_tab_collections">Leselisten</string>
-  <string name="reading_lists_filter_content_description">Gespeicherte Artikel filtern</string>
-  <string name="reading_lists_filter_not_in_collection">In keiner Leseliste</string>
-  <string name="reading_lists_empty_not_in_collection_title">Alle gespeicherten Artikel sind in Leselisten.</string>
   <string name="reading_lists_search_saved_articles">Gespeicherte Artikel durchsuchen</string>
   <string name="reading_lists_search_collections">Leselisten durchsuchen</string>
-  <string name="reading_lists_empty_collections_title">Gespeicherte Artikel mit Leselisten organisieren</string>
-  <string name="reading_lists_empty_collections_description">Erstelle Leselisten für Reiseziele, Lieblingsthemen und mehr.</string>
-  <string name="reading_lists_create_new_collection">Neue Leseliste erstellen</string>
   <string name="reading_lists_remove_articles_confirm_dialog_title">Artikel nicht mehr speichern?</string>
   <string name="reading_lists_remove_articles_confirm_button">Nicht mehr speichern</string>
   <plurals name="reading_lists_remove_articles_confirm_dialog_message">
@@ -2792,9 +2781,6 @@
     <item quantity="one">Artikel aus allen zugehörigen Leselisten entfernt.</item>
     <item quantity="other">%d Artikel aus allen zugehörigen Leselisten entfernt.</item>
   </plurals>
-  <string name="reading_lists_save_sheet_empty_title">Sammle deine Lieblingsartikel</string>
-  <string name="reading_lists_save_sheet_empty_message">Speichere Artikel in Leselisten.</string>
-  <string name="reading_lists_save_sheet_create">Erstellen</string>
   <plurals name="reading_lists_unsave_articles_confirm_dialog_message">
     <item quantity="one">Wenn du diesen Artikel nicht mehr speicherst, wird er aus allen zugehörigen Leselisten entfernt.</item>
     <item quantity="other">Wenn du diese Artikel nicht mehr speicherst, werden sie aus allen zugehörigen Leselisten entfernt.</item>

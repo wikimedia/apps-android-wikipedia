@@ -285,7 +285,7 @@
   <string name="reading_list_move_to">زيد ل ليستة ديال لقراية</string>
   <string name="reading_list_title_exists">ليستة د لقراية \"%s\" ديجا كاينة.</string>
   <string name="reading_list_article_added_to_named">زيد %1$s ل %2$s.</string>
-  <string name="reading_list_article_added_to_default_list">تسجلات %s. واش بغيتي تزيدها ف ليستة؟</string>
+  <string name="reading_list_article_added_to_default_list" fuzzy="true">تسجلات %s. واش بغيتي تزيدها ف ليستة؟</string>
   <string name="reading_list_added_view_button">وري ليستة</string>
   <string name="reading_list_sort">كلاصي</string>
   <string name="reading_list_sort_ellipsis">كلاصي علا حساب...</string>

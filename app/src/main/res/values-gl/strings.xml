@@ -406,7 +406,7 @@
   <string name="reading_list_create_new">Crear nova</string>
   <string name="reading_list_title_exists">A lista de lectura \"%s\" xa existe.</string>
   <string name="reading_list_added_view_button">Ver lista</string>
-  <string name="reading_list_add_to_list_button">Engadir á lista</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">Engadir á lista</string>
   <string name="reading_list_sort">Ordenar</string>
   <string name="reading_list_sort_ellipsis">Ordenar por…</string>
   <string name="reading_list_sort_by_name">Ordenar por nome</string>

@@ -390,12 +390,12 @@
   <string name="reading_list_create_new">Nujə gylə soxte</string>
   <string name="reading_list_title_exists">«%s» sijohi bo hande həni heste.</string>
   <string name="reading_list_article_added_to_named">%1$s əlovə kardə byə bə %2$s.</string>
-  <string name="reading_list_article_added_to_default_list">%s ogətə byə. Pidəjone ymi bə sijohi dəǧande?</string>
+  <string name="reading_list_article_added_to_default_list" fuzzy="true">%s ogətə byə. Pidəjone ymi bə sijohi dəǧande?</string>
   <string name="reading_list_article_moved_to_named">%1$s vyrəbəvyrə byə ijo %2$s.</string>
   <string name="reading_list_article_already_exists_message">Harci coke! %1$s həni hestyše %2$s.</string>
   <string name="reading_list_articles_already_exist_message">Harci coke! %s həni həmmə məǧolon hestyše.</string>
   <string name="reading_list_added_view_button">Sijohi dijə karde</string>
-  <string name="reading_list_add_to_list_button">Bə sijohi əlovə karde</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">Bə sijohi əlovə karde</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="one">1 məǧolə</item>
     <item quantity="other">%d məǧolon</item>
@@ -447,7 +447,7 @@
   <string name="reading_lists_item_deleted">%s ce sijohijonku molə byə</string>
   <string name="reading_list_item_delete_undo">Ohaštej</string>
   <string name="reading_list_deleted">%s molə byə</string>
-  <string name="saved_list_empty_title" fuzzy="true">Hələ ki bo hande sijohijon nin</string>
+  <string name="saved_list_empty_title">Hələ ki bo hande sijohijon nin</string>
   <string name="reading_lists_empty_message">Bə sijohi məǧolon əlovə kykardən bo pešo əvoni handejro, hətto girəm šymə oflajnədəjon.</string>
   <string name="reading_list_empty">By sijohijədə əlovə kardə byə məǧolon nin.</string>
   <string name="reading_list_article_offline">Be interneti dastrəse</string>

@@ -575,12 +575,12 @@
   <string name="reading_list_create_new">Nieuwe aanmaken</string>
   <string name="reading_list_title_exists">De leeslijst “%s” bestaat al.</string>
   <string name="reading_list_article_added_to_named">%1$s toegevoegd aan %2$s.</string>
-  <string name="reading_list_article_added_to_default_list">%s is opgeslagen. Wilt u het aan een lijst toevoegen?</string>
+  <string name="reading_list_article_added_to_default_list" fuzzy="true">%s is opgeslagen. Wilt u het aan een lijst toevoegen?</string>
   <string name="reading_list_article_moved_to_named">%1$s naar %2$s verplaatst.</string>
   <string name="reading_list_article_already_exists_message">Perfect! %1$s bevat al %2$s.</string>
   <string name="reading_list_articles_already_exist_message">Perfect! %s bevat al alle pagina\'s.</string>
   <string name="reading_list_added_view_button">Lijst bekijken</string>
-  <string name="reading_list_add_to_list_button">Aan lijst toevoegen</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">Aan lijst toevoegen</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="one">1 pagina</item>
     <item quantity="other">%d pagina\'s</item>
@@ -643,7 +643,7 @@
   <string name="reading_lists_item_deleted">%s is uit de lijsten verwijderd</string>
   <string name="reading_list_item_delete_undo">Ongedaan maken</string>
   <string name="reading_list_deleted">%s verwijderd</string>
-  <string name="saved_list_empty_title">Nog geen opgeslagen pagina\'s</string>
+  <string name="saved_list_empty_title" fuzzy="true">Nog geen opgeslagen pagina\'s</string>
   <string name="reading_lists_empty_message">Voeg artikelen aan een lijst toe om ze later te lezen, ook als u offline bent.</string>
   <string name="reading_lists_search_empty_articles_title">Geen opgeslagen pagina\'s gevonden</string>
   <string name="reading_lists_search_empty_articles_message">\"%s \" is niet gevonden in uw opgeslagen pagina\'s.</string>
@@ -654,11 +654,6 @@
   <string name="reading_list_article_make_offline">Deze pagina offline beschikbaar maken</string>
   <string name="reading_list_add_to_other_list">Aan een andere leeslijst toevoegen</string>
   <string name="reading_list_move_to_other_list">Naar een andere leeslijst verplaatsen</string>
-  <string name="reading_list_add_to_collection">Aan een leeslijst toevoegen</string>
-  <plurals name="reading_list_in_collections">
-    <item quantity="one">In één leeslijst</item>
-    <item quantity="other">In %d leeslijsten</item>
-  </plurals>
   <string name="reading_list_move_from_to_other_list">Van %s naar een andere leeslijst verplaatsen</string>
   <string name="reading_list_remove_from_list">Uit %s verwijderen</string>
   <string name="reading_list_remove_from_lists">Uit leeslijsten verwijderen</string>
@@ -2764,14 +2759,8 @@
   <string name="random_article_widget_name">Willekeurige pagina</string>
   <string name="reading_lists_tab_all_articles">Alle pagina\'s</string>
   <string name="reading_lists_tab_collections">Leeslijsten</string>
-  <string name="reading_lists_filter_content_description">Opgeslagen pagina\'s filteren</string>
-  <string name="reading_lists_filter_not_in_collection">Niet in een leeslijst</string>
-  <string name="reading_lists_empty_not_in_collection_title">Alle opgeslagen artikelen bevinden zich in leeslijsten.</string>
   <string name="reading_lists_search_saved_articles">Opgeslagen pagina\'s doorzoeken</string>
   <string name="reading_lists_search_collections">Leeslijsten doorzoeken</string>
-  <string name="reading_lists_empty_collections_title">Opgeslagen artikelen in leeslijsten organiseren</string>
-  <string name="reading_lists_empty_collections_description">Maak leeslijsten met te bezoeken plaatsen, favoriete onderwerpen en meer.</string>
-  <string name="reading_lists_create_new_collection">Nieuwe leeslijst aanmaken</string>
   <string name="reading_lists_remove_articles_confirm_dialog_title">Pagina niet langer opslaan?</string>
   <string name="reading_lists_remove_articles_confirm_button">Niet langer opslaan</string>
   <plurals name="reading_lists_remove_articles_confirm_dialog_message">
@@ -2782,9 +2771,6 @@
     <item quantity="one">Artikel verwijderd uit alle bijbehorende leeslijsten.</item>
     <item quantity="other">%d artikelen verwijderd uit alle bijbehorende leeslijsten.</item>
   </plurals>
-  <string name="reading_lists_save_sheet_empty_title">Verzamel de pagina\'s die u leuk vindt</string>
-  <string name="reading_lists_save_sheet_empty_message">Artikelen in leeslijsten opslaan.</string>
-  <string name="reading_lists_save_sheet_create">Aanmaken</string>
   <plurals name="reading_lists_unsave_articles_confirm_dialog_message">
     <item quantity="one">Door niet langer op te slaan, wordt dit artikel uit alle bijbehorende leeslijsten verwijderd.</item>
     <item quantity="other">Door niet langer op te slaan, worden deze artikelen uit alle bijbehorende leeslijsten verwijderd.</item>

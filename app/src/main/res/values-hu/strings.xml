@@ -391,6 +391,7 @@
   <string name="read_more_section">További információ</string>
   <string name="about_article_section">Erről a szócikkről</string>
   <string name="menu_gallery_visit_image_page">Fájl leírólapjának megnyitása</string>
+  <string name="menu_fullscreen_media_visit_file_page">Ugrás a fájllapra</string>
   <string name="gallery_error_draw_failed">Nem sikerült megrajzolni a képet.</string>
   <string name="license_title">A(z) %s licence</string>
   <string name="gallery_menu_share">Megosztás</string>
@@ -551,12 +552,12 @@
   <string name="reading_list_create_new">Új létrehozása</string>
   <string name="reading_list_title_exists">A(z) „%s” olvasólista már létezik.</string>
   <string name="reading_list_article_added_to_named">%1$s hozzáadva ehhez: %2$s.</string>
-  <string name="reading_list_article_added_to_default_list">%s elmentve. Szeretnéd hozzáadni egy olvasólistához?</string>
+  <string name="reading_list_article_added_to_default_list">%s elmentve. Szeretnéd áthelyezni egy olvasólistába?</string>
   <string name="reading_list_article_moved_to_named">%1$s átmozgatva a(z) %2$s listára.</string>
   <string name="reading_list_article_already_exists_message">Minden rendben! A(z) %1$s már tartalmazza ezt: %2$s.</string>
   <string name="reading_list_articles_already_exist_message">Minden rendben! A(z) %s már tartalmaz minden szócikket.</string>
   <string name="reading_list_added_view_button">Olvasólista megtekintése</string>
-  <string name="reading_list_add_to_list_button">Hozzáadás olvasólistához</string>
+  <string name="reading_list_add_to_list_button">Áthelyezés olvasólistába</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="one">%d szócikk</item>
     <item quantity="other">%d szócikk</item>
@@ -619,7 +620,7 @@
   <string name="reading_lists_item_deleted">%s eltávolítva a listából</string>
   <string name="reading_list_item_delete_undo">Visszavonás</string>
   <string name="reading_list_deleted">%s törölve</string>
-  <string name="saved_list_empty_title">Még nincsenek mentett szócikkek</string>
+  <string name="saved_list_empty_title">Még nincsenek mentett lapok</string>
   <string name="reading_lists_empty_message">Adj hozzá szócikkeket egy olvasólistához későbbi elolvasáshoz, akár internetkapcsolat nélkül is.</string>
   <string name="reading_lists_search_empty_articles_title">Nem találhatók mentett szócikkek</string>
   <string name="reading_lists_search_empty_articles_message">Nem találtuk a(z) „%s” kifejezést a mentett szócikkeid között.</string>
@@ -630,11 +631,6 @@
   <string name="reading_list_article_make_offline">A szócikk elérhetővé tétele kapcsolat nélkül</string>
   <string name="reading_list_add_to_other_list">Hozzáadás egy másik olvasólistához</string>
   <string name="reading_list_move_to_other_list">Áthelyezés másik olvasólistába</string>
-  <string name="reading_list_add_to_collection">Hozzáadás egy olvasólistához</string>
-  <plurals name="reading_list_in_collections">
-    <item quantity="one">1 olvasólistában</item>
-    <item quantity="other">%d olvasólistában</item>
-  </plurals>
   <string name="reading_list_move_from_to_other_list">Áthelyezés a(z) %s olvasólistából egy másik olvasólistába</string>
   <string name="reading_list_remove_from_list">Eltávolítás a következőről: %s</string>
   <string name="reading_list_remove_from_lists">Eltávolítás az olvasólistákról</string>
@@ -2739,14 +2735,8 @@
   <string name="random_article_widget_name">Szócikk találomra</string>
   <string name="reading_lists_tab_all_articles">Minden szócikk</string>
   <string name="reading_lists_tab_collections">olvasólisták</string>
-  <string name="reading_lists_filter_content_description">Mentett szócikkek szűrése</string>
-  <string name="reading_lists_filter_not_in_collection">Nincs olvasólistában</string>
-  <string name="reading_lists_empty_not_in_collection_title">Minden mentett szócikk olvasólistában van.</string>
   <string name="reading_lists_search_saved_articles">Keresés a mentett szócikkeidben</string>
   <string name="reading_lists_search_collections">Olvasólisták keresése</string>
-  <string name="reading_lists_empty_collections_title">Rendszerezd olvasólistába a mentett szócikkeket</string>
-  <string name="reading_lists_empty_collections_description">Hozz létre olvasólistákat a felkeresendő helyeknek, kedvenc témáidnak és más dolgoknak.</string>
-  <string name="reading_lists_create_new_collection">Új olvasólista létrehozása</string>
   <string name="reading_lists_remove_articles_confirm_dialog_title">Megszünteted a szócikk mentését?</string>
   <string name="reading_lists_remove_articles_confirm_button">Mentés megszüntetése</string>
   <plurals name="reading_lists_remove_articles_confirm_dialog_message">
@@ -2757,9 +2747,6 @@
     <item quantity="one">A szócikket eltávolítottuk minden kapcsolódó olvasólistából.</item>
     <item quantity="other">A(z) %d szócikket eltávolítottuk minden kapcsolódó olvasólistából.</item>
   </plurals>
-  <string name="reading_lists_save_sheet_empty_title">Gyűjtsd össze a kedvenc szócikkeidet</string>
-  <string name="reading_lists_save_sheet_empty_message">Mentsd a szócikkeket olvasólistákba.</string>
-  <string name="reading_lists_save_sheet_create">Létrehozás</string>
   <plurals name="reading_lists_unsave_articles_confirm_dialog_message">
     <item quantity="one">A szócikk mentésének megszüntetésével az összes kapcsolódó olvasólistából eltávolítod.</item>
     <item quantity="other">A szócikkek mentésének megszüntetésével az összes kapcsolódó olvasólistából eltávolítod őket.</item>
@@ -2784,11 +2771,12 @@
     <item quantity="other">%d forrás</item>
   </plurals>
   <string name="semantic_search_results_last_updated_label">Utoljára frissítve: %s</string>
-  <string name="semantic_search_results_feedback_thumb_up_content_description" fuzzy="true">Megtaláltam</string>
-  <string name="semantic_search_results_feedback_thumb_down_content_description" fuzzy="true">Nem találtam meg</string>
+  <string name="semantic_search_results_feedback_thumb_up_content_description">Igen</string>
+  <string name="semantic_search_results_feedback_thumb_down_content_description">Nem</string>
   <string name="semantic_search_results_feedback_submitted_message">Köszönjük a visszajelzésedet</string>
   <string name="preference_heading_semantic_search">Keresés</string>
   <string name="preference_title_semantic_search_within_articles">Keresés a szócikkekben</string>
+  <string name="preference_summary_semantic_search_passages_from_articles">Egyes találatok emberek által kutatott, írt és szerkesztett szócikkekből származó szövegrészleteket tartalmaznak.</string>
   <string name="semantic_search_trail_lead">Bevezető</string>
   <string name="semantic_search_relevance_question">Releváns ez a találat?</string>
   <string name="semantic_search_learn_more_button_text">Tudj meg többet</string>

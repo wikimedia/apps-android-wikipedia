@@ -440,12 +440,12 @@
   <string name="reading_list_create_new">Yekê nû çêke</string>
   <string name="reading_list_title_exists">Lîsta xwendinê \"%s\" jixwe heye.</string>
   <string name="reading_list_article_added_to_named">%1$s tevlî %2$s kir.</string>
-  <string name="reading_list_article_added_to_default_list">%s hate qeydkirin. Tu dixwazî wê tevlî lîstekê bikî?</string>
+  <string name="reading_list_article_added_to_default_list" fuzzy="true">%s hate qeydkirin. Tu dixwazî wê tevlî lîstekê bikî?</string>
   <string name="reading_list_article_moved_to_named">%1$s neql bû %2$s.</string>
   <string name="reading_list_article_already_exists_message">Her tişt baş e! %1$s jixwe li %2$s cîh digire.</string>
   <string name="reading_list_articles_already_exist_message">Tev baş in! %s jixwe temamê gotaran dihewîne.</string>
   <string name="reading_list_added_view_button">Lîsteyê bibîne</string>
-  <string name="reading_list_add_to_list_button">Têxe lîsteyê</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">Têxe lîsteyê</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="other">%d gotar</item>
   </plurals>
@@ -499,7 +499,7 @@
   <string name="reading_lists_item_deleted">%s ji lîstan hate rakirin</string>
   <string name="reading_list_item_delete_undo">Betal bike</string>
   <string name="reading_list_deleted">%s hate jêbirin</string>
-  <string name="saved_list_empty_title" fuzzy="true">Hêj yê qeydkirî tine ye</string>
+  <string name="saved_list_empty_title">Hêj yê qeydkirî tine ye</string>
   <string name="reading_lists_empty_message">Gotaran ji bo paşê bixwînî tevlî lîstekê bike, ger derhêl bî jî karibî.</string>
   <string name="reading_list_empty">Gotarên te tevlî vê lîstê kiriye nînin.</string>
   <string name="reading_list_article_offline">Wek derhêl berdest be</string>

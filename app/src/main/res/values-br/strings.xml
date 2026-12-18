@@ -656,7 +656,7 @@
   <string name="reading_lists_item_deleted" fuzzy="true">%s dilamet diouzh ar rolloù</string>
   <string name="reading_list_item_delete_undo">Dizober</string>
   <string name="reading_list_deleted">%s dilamet</string>
-  <string name="saved_list_empty_title">Pennad enrollet ebet c\'hoazh.</string>
+  <string name="saved_list_empty_title" fuzzy="true">Pennad enrollet ebet c\'hoazh.</string>
   <string name="reading_lists_empty_message" fuzzy="true">Ouzhpennañ pennadoù d\'ur roll da lenn diwezhatoc\'h, zoken pa \'z oc\'h ezlinenn.</string>
   <string name="reading_lists_search_empty_articles_title">N\'eus bet kavet pennad ebet</string>
   <string name="reading_lists_search_empty_articles_message">N\'hon eus ket gellet kavout “%s” en ho pennadoù enrollet.</string>
@@ -667,14 +667,6 @@
   <string name="reading_list_article_make_offline">Aotren gwelet ar pennad-mañ ezlinenn</string>
   <string name="reading_list_add_to_other_list" fuzzy="true">Ouzhpennañ d\'ur roll all</string>
   <string name="reading_list_move_to_other_list" fuzzy="true">Dilec\'hiañ d\'ur roll all</string>
-  <string name="reading_list_add_to_collection" fuzzy="true">Ouzhpennañ d\'ur roll</string>
-  <plurals name="reading_list_in_collections" fuzzy="true">
-    <item quantity="one">En 1 roll</item>
-    <item quantity="two">E %d roll</item>
-    <item quantity="few">E %d roll</item>
-    <item quantity="many">E %d roll</item>
-    <item quantity="other">E %d roll</item>
-  </plurals>
   <string name="reading_list_move_from_to_other_list" fuzzy="true">Dilec\'hiañ eus %s d\'ur roll all</string>
   <string name="reading_list_remove_from_list">Dilemel diwar %s</string>
   <string name="reading_list_remove_from_lists" fuzzy="true">Dilemel diouzh ar rolloù</string>
@@ -3097,14 +3089,8 @@
   <string name="random_article_widget_name">Pennad dre zegouezh</string>
   <string name="reading_lists_tab_all_articles">An holl bennadoù</string>
   <string name="reading_lists_tab_collections" fuzzy="true">Rolloù</string>
-  <string name="reading_lists_filter_content_description">Silañ ar pennadoù enrollet</string>
-  <string name="reading_lists_filter_not_in_collection" fuzzy="true">Ket en ur roll</string>
-  <string name="reading_lists_empty_not_in_collection_title" fuzzy="true">E rolloù emañ an holl bennadoù.</string>
   <string name="reading_lists_search_saved_articles">Furchal ar pennadoù enrollet</string>
   <string name="reading_lists_search_collections" fuzzy="true">Furchal ar rolloù</string>
-  <string name="reading_lists_empty_collections_title" fuzzy="true">Renkañ ar pennadoù a-rolladoù</string>
-  <string name="reading_lists_empty_collections_description" fuzzy="true">Krouiñ rolladoù lec\'hioù da weladenniñ, dodennoù gwellañ-karet, ha muioc\'h.</string>
-  <string name="reading_lists_create_new_collection" fuzzy="true">Krouiñ ur roll nevez</string>
   <string name="reading_lists_remove_articles_confirm_dialog_title">Dienrollañ ar pennad ?</string>
   <string name="reading_lists_remove_articles_confirm_button">Dienrollañ</string>
   <plurals name="reading_lists_remove_articles_confirm_dialog_message" fuzzy="true">
@@ -3121,9 +3107,6 @@
     <item quantity="many">%d pennad dilamet diouzh an holl rolloù kevredet.</item>
     <item quantity="other">%d pennad dilamet diouzh an holl rolloù kevredet.</item>
   </plurals>
-  <string name="reading_lists_save_sheet_empty_title">Dastumit ar pennadoù a blij deoc\'h</string>
-  <string name="reading_lists_save_sheet_empty_message" fuzzy="true">Enrollit pennadoù e rolloù</string>
-  <string name="reading_lists_save_sheet_create">Krouiñ</string>
   <plurals name="reading_lists_unsave_articles_confirm_dialog_message" fuzzy="true">
     <item quantity="one">Dienrollañ ar pennad-mañ e zilamo diouzh an holl rolloù kevredet</item>
     <item quantity="two">Dienrollañ ar pennadoù-mañ o dilamo diouzh an holl rolloù kevredet.</item>

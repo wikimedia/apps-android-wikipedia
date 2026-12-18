@@ -30,6 +30,7 @@
 * MRidhaAJ
 * Maroen1990
 * Meno25
+* Micharalo
 * Michel Bakni
 * Mido
 * Mohammed Qays
@@ -93,7 +94,7 @@
   <string name="error_back">رجوع</string>
   <string name="error_next">تالٍ</string>
   <string name="menu_clear_all_history">محو تاريخ القراءة</string>
-  <string name="history_item_deleted">تمّ إزالة %s من التاريخ</string>
+  <string name="history_item_deleted">أزيلت %s من التاريخ</string>
   <string name="history_items_deleted">تمّ إزالة %d من المقالات من التاريخ</string>
   <string name="history_item_delete_undo">تراجع</string>
   <string name="notification_archive_undo">تراجع</string>
@@ -278,14 +279,14 @@
   <string name="create_account_encourage_title">ويكيبيديا أفضل مع حساب</string>
   <string name="create_account_encourage_year_in_review_title_zero">شاهدوا كيف تجتمع أيّام قراءتكم في ملخّص العام.</string>
   <string name="create_account_name_unavailable">اسم المستخدم \"%s\" غير متوفر; يُرجَى اختيار اسم مختلف.</string>
-  <string name="create_account_ip_block_message">عذرًا، تم منع عنوان الآيبي الخاص بك حاليًا من إنشاء حسابات جديدة.</string>
+  <string name="create_account_ip_block_message">عذرا، عنوان IP الخاص بك محظور حاليًا من إنشاء حسابات جديدة.</string>
   <string name="create_account_ip_block_help_url">https://en.wikipedia.org/wiki/Help:I_have_been_blocked</string>
   <string name="create_account_ip_block_details">التفاصيل</string>
   <string name="preferences_general_heading">عام</string>
   <string name="preferences_account_heading">الحساب</string>
   <string name="wikipedia_app_faq">الأسئلة المتكررة عن تطبيق ويكيبيديا</string>
   <string name="send_feedback">إرسال الملاحظات على التطبيق</string>
-  <string name="create_account_account_created_toast">تم إنشاء الحساب!</string>
+  <string name="create_account_account_created_toast">انشئ حسابك بنجاح!</string>
   <string name="preferences_heading_syncing">مزامنة</string>
   <string name="preferences_heading_data_usage">استخدام البيانات</string>
   <string name="preferences_heading_experimental">تجريبيّ</string>
@@ -301,7 +302,7 @@
   <string name="history_filter_list_hint">تصفية التاريخ</string>
   <string name="error_can_not_process_link">تعذّر عرض هذا الرابط</string>
   <string name="page_protected_autoconfirmed">تمت حماية هذه الصفحة جزئياً.</string>
-  <string name="page_protected_sysop">تمت حماية هذه الصفحة بالكامل.</string>
+  <string name="page_protected_sysop">حميت هذه الصفحة بالكامل.</string>
   <string name="page_protected_other">تمت حماية هذه الصفحة إلى المستويات التالية: %s</string>
   <string name="page_protected_can_not_edit">عذرا، حسابك لا يمتلك امتيازات كافية لتحرير هذه الصفحة في هذا الوقت.</string>
   <string name="page_protected_can_not_edit_anon">عذرا، لا يُمكن تحرير هذه الصفحة من المجهولين في هذا الوقت.</string>
@@ -594,12 +595,12 @@
   <string name="reading_list_create_new">أنشئ قائمة قراءة جديدة</string>
   <string name="reading_list_title_exists">قائمة القراءة \" %s \" موجودة بالفعل.</string>
   <string name="reading_list_article_added_to_named">أضيف %1$s إلى %2$s.</string>
-  <string name="reading_list_article_added_to_default_list">تم حفظ %s . هل تريد إضافته إلى قائمة؟</string>
+  <string name="reading_list_article_added_to_default_list" fuzzy="true">تم حفظ %s . هل تريد إضافته إلى قائمة؟</string>
   <string name="reading_list_article_moved_to_named">نُقلت %1$s إلى %2$s.</string>
   <string name="reading_list_article_already_exists_message">كل شيء على ما يرام! %1$s يحتوي مسبقا على %2$s.</string>
   <string name="reading_list_articles_already_exist_message">كل شيء جيد! %s تحتوي بالفعل على كل المقالات.</string>
   <string name="reading_list_added_view_button">عرض القائمة</string>
-  <string name="reading_list_add_to_list_button">أضف إلى القائمة</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">أضف إلى القائمة</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="zero">لا مقالة\n</item>
     <item quantity="one">مقالة واحدة\n</item>
@@ -690,7 +691,7 @@
   <string name="reading_lists_item_deleted">تمت إزالة %s من القوائم</string>
   <string name="reading_list_item_delete_undo">تراجع</string>
   <string name="reading_list_deleted">أزيلت %s</string>
-  <string name="saved_list_empty_title">لم يتم حفظ أي مقالات حتى الآن</string>
+  <string name="saved_list_empty_title" fuzzy="true">لم يتم حفظ أي مقالات حتى الآن</string>
   <string name="reading_lists_empty_message">أضف المقالات إلى قائمة لقراءتها لاحقًا، حتى عندما تكون غير متصل بالإنترنت.</string>
   <string name="reading_list_empty">لم تقم بإضافة أي مقالات إلى هذه القائمة.</string>
   <string name="reading_list_article_offline">متاح في وضع عدم الاتصال</string>
@@ -2551,12 +2552,12 @@
     <item quantity="other">%d مساهمون</item>
   </plurals>
   <plurals name="semantic_search_result_references">
-    <item quantity="zero">%d المراجع</item>
-    <item quantity="one">%d المراجع</item>
-    <item quantity="two">%d المراجع</item>
-    <item quantity="few">%d المراجع</item>
-    <item quantity="many">%d المراجع</item>
-    <item quantity="other">%d المراجع</item>
+    <item quantity="zero">%d مراجع</item>
+    <item quantity="one">%d مرجع</item>
+    <item quantity="two">%d مراجع</item>
+    <item quantity="few">%d مراجع</item>
+    <item quantity="many">%d مراجع</item>
+    <item quantity="other">%d مراجع</item>
   </plurals>
   <string name="semantic_search_results_last_updated_label">آخر تحديث %s</string>
   <string name="semantic_search_results_feedback_thumb_up_content_description">نعم</string>
