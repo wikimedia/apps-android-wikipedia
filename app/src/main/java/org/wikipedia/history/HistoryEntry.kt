@@ -33,6 +33,7 @@ class HistoryEntry(
     @Serializable(with = DateSerializer::class) var timestamp: Date = Date(),
     var source: Int = SOURCE_INTERNAL_LINK,
     var prevId: Long = -1,
+    var timeSpentSec: Int = 0,
 ) : Parcelable {
     constructor(title: PageTitle, source: Int, timestamp: Date = Date()) : this(title.wikiSite.authority(),
         title.wikiSite.languageCode, title.text, title.displayText, namespace = title.namespace,

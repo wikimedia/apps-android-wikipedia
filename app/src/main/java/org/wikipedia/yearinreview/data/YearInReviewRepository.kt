@@ -104,7 +104,7 @@ class YearInReviewRepositoryImpl(
 
         val articlesReadCount = async { historyEntryDao.getDistinctArticlesCountBetween(dateRange.startMillis, dateRange.endMillis, mainPageTitles) }
         val visitedDaysCount = async { historyEntryDao.getDistinctDaysCountBetween(dateRange.startMillis, dateRange.endMillis) }
-        val totalTimeSpentSec = async { historyEntryWithImageDao.getTimeSpentBetween(dateRange.startMillis, dateRange.endMillis) }
+        val totalTimeSpentSec = async { historyEntryDao.getTimeSpentBetween(dateRange.startMillis, dateRange.endMillis) }
         val peakMonthDeferred = async { historyEntryDao.getPeakMonthByVisitedDaysBetween(dateRange.startMillis, dateRange.endMillis) }
         val longestStreakDeferred = async {
             YearInReviewReadingStreak.longestOf(historyEntryDao.getDistinctDaysBetween(dateRange.startMillis, dateRange.endMillis).map { LocalDate.parse(it) })
@@ -114,7 +114,7 @@ class YearInReviewRepositoryImpl(
                 .map { it.first.title to it.second }
         }
         val biggestReadingDayDeferred = async {
-            historyEntryWithImageDao.getBiggestReadingDayBetween(dateRange.startMillis, dateRange.endMillis, mainPageTitles)?.let { biggestDay ->
+            historyEntryDao.getBiggestReadingDayBetween(dateRange.startMillis, dateRange.endMillis, mainPageTitles)?.let { biggestDay ->
                 biggestDay to historyEntryWithImageDao.findLongestReadEntriesOnDay(biggestDay.day, dateRange.startMillis, dateRange.endMillis, mainPageTitles, limit = 3)
                     .map { it.title }
             }

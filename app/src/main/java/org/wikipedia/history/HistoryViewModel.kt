@@ -32,7 +32,7 @@ class HistoryViewModel : ViewModel() {
         }
 
     val historyItems = MutableLiveData(Resource<List<Any>>())
-    val deleteHistoryItemsAction = SingleLiveData<Resource<Boolean>>()
+    val deleteHistoryItemsAction = SingleLiveData<Resource<List<HistoryEntry>>>()
 
     init {
         reloadHistoryItems()
@@ -59,10 +59,8 @@ class HistoryViewModel : ViewModel() {
 
     fun deleteHistoryItems(entries: List<HistoryEntry>) {
         viewModelScope.launch(handler) {
-            entries.forEach {
-                AppDatabase.instance.historyEntryDao().delete(it)
-            }
-            deleteHistoryItemsAction.postValue(Resource.Success(true))
+            val deletedVisits = AppDatabase.instance.historyEntryDao().deleteAllVisits(entries)
+            deleteHistoryItemsAction.postValue(Resource.Success(deletedVisits))
         }
     }
 

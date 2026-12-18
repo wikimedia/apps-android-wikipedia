@@ -22,20 +22,6 @@ interface PageImageDao {
     suspend fun deleteAll()
 
     @Transaction
-    suspend fun upsertForTimeSpent(entry: HistoryEntry, timeSpent: Int) {
-        val items = findItemsBy(entry.lang, entry.namespace, entry.apiTitle)
-        if (items.isNotEmpty()) {
-            items.forEach {
-                it.timeSpentSec += timeSpent
-                insertPageImage(it)
-            }
-        } else {
-            insertPageImage(PageImage(entry.lang, entry.namespace, entry.apiTitle, entry.title.thumbUrl,
-                entry.title.description, timeSpent))
-        }
-    }
-
-    @Transaction
     suspend fun upsertForMetadata(entry: HistoryEntry, imageName: String?, description: String?, geoLat: Double?, geoLon: Double?) {
         val items = findItemsBy(entry.lang, entry.namespace, entry.apiTitle)
         if (items.isNotEmpty()) {
@@ -48,7 +34,7 @@ interface PageImageDao {
             }
         } else {
             insertPageImage(PageImage(entry.lang, entry.namespace, entry.apiTitle, imageName, description,
-                0, geoLat ?: 0.0, geoLon ?: 0.0))
+                geoLat ?: 0.0, geoLon ?: 0.0))
         }
     }
 }

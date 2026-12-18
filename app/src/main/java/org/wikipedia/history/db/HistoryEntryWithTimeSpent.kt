@@ -4,6 +4,6 @@ import androidx.room.Embedded
 
 data class HistoryEntryWithTimeSpent(
     @Embedded val entryWithImage: HistoryEntryWithImage,
-    // Unlike entryWithImage.timeSpentSec, which is the article's total across all of its visits, only the part credited to the queried range.
-    val creditedTimeSpentSec: Int
+    // Unlike entryWithImage.timeSpentSec, which covers only that one visit, the total across all visits to the article in the queried range.
+    val rangeTimeSpentSec: Int
 )
