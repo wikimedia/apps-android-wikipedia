@@ -5,7 +5,9 @@ import kotlinx.serialization.Serializable
 import org.wikipedia.json.JsonUtil
 import org.wikipedia.json.LocalDateTimeSerializer
 import org.wikipedia.util.log.L
+import java.time.Instant
 import java.time.LocalDateTime
+import java.time.OffsetDateTime
 
 object RemoteConfig {
     private var curConfig: RemoteConfigImpl? = null
@@ -39,6 +41,9 @@ object RemoteConfig {
 
         val semanticSearch
             get() = androidv1?.semanticSearch ?: RemoteConfigSemanticSearch()
+
+        val wikiComics
+            get() = androidv1?.wikiComics ?: RemoteConfigWikiComics()
     }
 
     @Suppress("unused")
@@ -63,7 +68,8 @@ object RemoteConfig {
         val notificationsExperimentLanguagesv1: List<String>? = null,
         val notificationsExperimentEnabledv2: Boolean? = null,
         val notificationsExperimentLanguagesv2: List<String>? = null,
-        val yirMinAppVersion: Int? = null
+        val yirMinAppVersion: Int? = null,
+        val wikiComics: RemoteConfigWikiComics? = null
     )
 
     @Suppress("unused")
@@ -90,6 +96,66 @@ object RemoteConfig {
         // Fraction of users, from 0.0 to 1.0, enrolled in the experiment.
         val enrollmentPercentage: Double = 0.0,
         val generation: Int = 0
+    )
+
+    @Suppress("unused")
+    @Serializable
+    class RemoteConfigWikiComics(
+        val enabled: Boolean = false,
+        val version: Int = 0,
+        val series: List<RemoteConfigWikiComicsSeries> = emptyList()
+    )
+
+    @Suppress("unused")
+    @Serializable
+    class RemoteConfigWikiComicsSeries(
+        val id: String = "",
+        val title: String = "",
+        val subtitle: String = "",
+        val description: String = "",
+        val about: String = "",
+        val coverImageUrl: String = "",
+        val episodes: List<RemoteConfigWikiComicsEpisode> = emptyList()
+    ) {
+        val sortedEpisodes by lazy {
+            episodes.filter { it.releaseTime != null }.sortedBy { it.releaseTime }
+        }
+
+        val releasedEpisodes get() = sortedEpisodes.filter { it.isReleased }
+
+        val nextUnreleasedEpisode get() = sortedEpisodes.firstOrNull { !it.isReleased }
+
+        val isComplete get() = sortedEpisodes.isNotEmpty() && nextUnreleasedEpisode == null
+    }
+
+    @Suppress("unused")
+    @Serializable
+    class RemoteConfigWikiComicsEpisode(
+        val id: String = "",
+        val releaseDate: String = "",
+        val title: String = "",
+        val description: String = "",
+        val overview: String = "",
+        val transcript: String = "",
+        val thumbnailUrl: String = "",
+        val pages: List<RemoteConfigWikiComicsPage> = emptyList()
+    ) {
+        val releaseTime by lazy {
+            runCatching { OffsetDateTime.parse(releaseDate).toInstant() }.getOrNull()
+        }
+
+        val availablePages get() = pages.filter { it.imageUrl.isNotEmpty() }
+
+        val isReleased get() = releaseTime?.isAfter(Instant.now()) == false
+
+        val isAvailable get() = isReleased && availablePages.isNotEmpty()
+    }
+
+    @Suppress("unused")
+    @Serializable
+    class RemoteConfigWikiComicsPage(
+        val imageUrl: String = "",
+        val altText: String = ""
     )
 
     // TODO: remove this comment once remote config yir date names are confirmed

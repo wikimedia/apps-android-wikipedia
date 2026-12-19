@@ -21,9 +21,12 @@ import org.wikipedia.games.GamesHubActivity
 import org.wikipedia.games.WikiGames
 import org.wikipedia.page.ExtendedBottomSheetDialogFragment
 import org.wikipedia.places.PlacesActivity
+import org.wikipedia.settings.Prefs
 import org.wikipedia.suggestededits.SuggestedEditsTasksActivity
 import org.wikipedia.util.DimenUtil
 import org.wikipedia.util.ResourceUtil.getThemedColorStateList
+import org.wikipedia.wikifun.WikiComics
+import org.wikipedia.wikifun.WikiComicsActivity
 
 class MenuNavTabDialog : ExtendedBottomSheetDialogFragment() {
     interface Callback {
@@ -61,6 +64,12 @@ class MenuNavTabDialog : ExtendedBottomSheetDialogFragment() {
         binding.mainDrawerWatchlistContainer.setOnClickListener {
             BreadCrumbLogEvent.logClick(requireActivity(), binding.mainDrawerWatchlistContainer)
             callback()?.watchlistClick()
+            dismiss()
+        }
+
+        binding.mainDrawerWikiComicsContainer.setOnClickListener {
+            BreadCrumbLogEvent.logClick(requireActivity(), binding.mainDrawerWikiComicsContainer)
+            requireActivity().startActivity(WikiComicsActivity.newIntent(requireActivity()))
             dismiss()
         }
 
@@ -152,6 +161,8 @@ class MenuNavTabDialog : ExtendedBottomSheetDialogFragment() {
             binding.mainDrawerContribsContainer.isVisible = false
             binding.mainDrawerEditContainer.isVisible = false
         }
+        binding.mainDrawerWikiComicsContainer.isVisible = WikiComics.isEnabled
+        binding.mainDrawerWikiComicsDot.isVisible = !Prefs.isWikiComicsVisited
         binding.mainDrawerGamesHubContainer.isVisible = WikiGames.WHICH_CAME_FIRST.isLangSupported(*WikipediaApp.instance.languageState.appLanguageCodes.toTypedArray())
     }
 

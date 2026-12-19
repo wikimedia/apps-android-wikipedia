@@ -27,6 +27,8 @@ import org.wikipedia.settings.languages.WikipediaLanguagesActivity
 import org.wikipedia.theme.Theme
 import org.wikipedia.util.DeviceUtil
 import org.wikipedia.util.ResourceUtil
+import org.wikipedia.wikifun.WikiComics
+import org.wikipedia.wikifun.WikiComicsActivity
 
 class InitialOnboardingActivity : BaseActivity() {
 
@@ -65,6 +67,12 @@ class InitialOnboardingActivity : BaseActivity() {
                         currentTheme = WikipediaApp.instance.currentTheme
                         currentNavigationBarColor = ResourceUtil.getThemedColor(this, R.attr.paper_color)
                     },
+                    onWikiComicsReadNowClick = {
+                        Prefs.isInitialOnboardingEnabled = false
+                        Prefs.isExploreFeedUpdatePromptShown = true
+                        startActivity(WikiComicsActivity.newIntent(this))
+                        finish()
+                    },
                     onFinish = {
                         Prefs.isInitialOnboardingEnabled = false
                         Prefs.isExploreFeedUpdatePromptShown = true
@@ -99,6 +107,7 @@ fun AppOnboardingScreen(
     isNewUser: Boolean,
     onAddLanguageClick: () -> Unit,
     onUpdateTheme: () -> Unit,
+    onWikiComicsReadNowClick: () -> Unit = {},
     onFinish: () -> Unit
 ) {
     var showIntroScreen by remember { mutableStateOf(isNewUser) }
@@ -114,6 +123,8 @@ fun AppOnboardingScreen(
             onNextClick = {
                 onUpdateTheme()
             },
+            shouldShowWikiComicsBottomSheet = { WikiComics.isEnabled },
+            onWikiComicsReadNowClick = onWikiComicsReadNowClick,
             onFinishClick = {
                 showIntroScreen = false
             }

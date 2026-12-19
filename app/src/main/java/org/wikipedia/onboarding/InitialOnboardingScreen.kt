@@ -25,6 +25,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -53,6 +54,8 @@ import org.wikipedia.extensions.instrument
 import org.wikipedia.language.AppLanguageState
 import org.wikipedia.theme.Theme
 import org.wikipedia.util.FeedbackUtil
+import org.wikipedia.wikifun.WikiComics
+import org.wikipedia.wikifun.WikiComicsOnboardingSheet
 
 @Composable
 fun InitialOnboardingScreen(
@@ -62,10 +65,23 @@ fun InitialOnboardingScreen(
     appLanguageCodes: List<String>,
     onAddLanguageClick: () -> Unit,
     onNextClick: () -> Unit,
+    shouldShowWikiComicsBottomSheet: () -> Boolean = { false },
+    onWikiComicsReadNowClick: () -> Unit = {},
     onFinishClick: () -> Unit
 ) {
     val context = LocalContext.current
     var currentScreenIndex by rememberSaveable { mutableIntStateOf(0) }
+    var showWikiComicsBottomSheet by rememberSaveable { mutableStateOf(false) }
+    if (showWikiComicsBottomSheet) {
+        WikiComicsOnboardingSheet(
+            series = WikiComics.series,
+            onReadNowClick = {
+                showWikiComicsBottomSheet = false
+                onWikiComicsReadNowClick()
+            },
+            onDismissRequest = { showWikiComicsBottomSheet = false }
+        )
+    }
     Scaffold(
         modifier = modifier,
         containerColor = WikipediaTheme.colors.paperColor,
@@ -89,6 +105,9 @@ fun InitialOnboardingScreen(
                 ) {
                     IconButton(onClick = {
                         context.instrument?.submitInteraction("click", elementId = "next_button", actionSubtype = onboardingScreens[currentScreenIndex].name)
+                        if (onboardingScreens[currentScreenIndex] == OnboardingScreen.DATA_PRIVACY && shouldShowWikiComicsBottomSheet()) {
+                            showWikiComicsBottomSheet = true
+                        }
                         if (currentScreenIndex == onboardingScreens.size - 1) {
                             onFinishClick()
                         } else {
