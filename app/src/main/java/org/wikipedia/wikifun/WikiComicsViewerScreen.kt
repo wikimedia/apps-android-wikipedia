@@ -1,5 +1,6 @@
 package org.wikipedia.wikifun
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,6 +14,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -58,10 +61,13 @@ private const val EDGE_TAP_ZONE_WIDTH_FRACTION = 0.25f
 fun WikiComicsViewerScreen(
     seriesTitle: String,
     episodeTitle: String,
+    overview: String,
+    transcript: String,
     pages: List<RemoteConfigWikiComicsPage>,
     showTutorial: Boolean,
     onCloseClick: () -> Unit,
     onShareClick: () -> Unit,
+    onFeedbackClick: () -> Unit,
     onTutorialComplete: () -> Unit
 ) {
     val colors = WikipediaTheme.colors
@@ -73,6 +79,9 @@ fun WikiComicsViewerScreen(
     var pagerWidth by remember { mutableIntStateOf(0) }
     val coroutineScope = rememberCoroutineScope()
     val layoutDirection = LocalLayoutDirection.current
+    var isMenuExpanded by remember { mutableStateOf(false) }
+    var showOverviewSheet by rememberSaveable { mutableStateOf(false) }
+    var showTranscriptSheet by rememberSaveable { mutableStateOf(false) }
 
     Column(
         modifier = Modifier
@@ -81,20 +90,7 @@ fun WikiComicsViewerScreen(
             .safeDrawingPadding()
     ) {
         TopAppBar(
-            title = {
-                Column {
-                    Text(
-                        text = seriesTitle,
-                        style = MaterialTheme.typography.titleLarge,
-                        color = colors.primaryColor
-                    )
-                    Text(
-                        text = episodeTitle,
-                        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
-                        color = colors.secondaryColor
-                    )
-                }
-            },
+            title = { WikiComicsEpisodeTitle(seriesTitle = seriesTitle, episodeTitle = episodeTitle) },
             navigationIcon = {
                 IconButton(onClick = onCloseClick) {
                     Icon(
@@ -111,6 +107,50 @@ fun WikiComicsViewerScreen(
                         tint = colors.primaryColor,
                         contentDescription = stringResource(R.string.wiki_comics_share_content_description)
                     )
+                }
+                Box {
+                    IconButton(onClick = { isMenuExpanded = true }) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_more_vert_white_24dp),
+                            tint = colors.primaryColor,
+                            contentDescription = stringResource(R.string.wiki_comics_more_options_content_description)
+                        )
+                    }
+                    DropdownMenu(
+                        expanded = isMenuExpanded,
+                        onDismissRequest = { isMenuExpanded = false },
+                        containerColor = colors.paperColor
+                    ) {
+                        if (overview.isNotEmpty()) {
+                            WikiComicsMenuItem(
+                                iconRes = R.drawable.ic_short_text_24,
+                                label = stringResource(R.string.wiki_comics_episode_overview_label),
+                                onClick = {
+                                    isMenuExpanded = false
+                                    showOverviewSheet = true
+                                }
+                            )
+                        }
+                        if (transcript.isNotEmpty()) {
+                            WikiComicsMenuItem(
+                                iconRes = R.drawable.ic_description_24,
+                                label = stringResource(R.string.wiki_comics_read_as_text_label),
+                                description = stringResource(R.string.wiki_comics_read_as_text_description),
+                                onClick = {
+                                    isMenuExpanded = false
+                                    showTranscriptSheet = true
+                                }
+                            )
+                        }
+                        WikiComicsMenuItem(
+                            iconRes = R.drawable.ic_info_outline_black_24dp,
+                            label = stringResource(R.string.wiki_comics_give_feedback_label),
+                            onClick = {
+                                isMenuExpanded = false
+                                onFeedbackClick()
+                            }
+                        )
+                    }
                 }
             },
             colors = TopAppBarDefaults.topAppBarColors(containerColor = colors.paperColor)
@@ -189,6 +229,73 @@ fun WikiComicsViewerScreen(
             }
         }
     }
+    if (showOverviewSheet) {
+        WikiComicsEpisodeOverviewSheet(
+            overview = overview,
+            onDismissRequest = { showOverviewSheet = false }
+        )
+    }
+    if (showTranscriptSheet) {
+        WikiComicsTranscriptSheet(
+            seriesTitle = seriesTitle,
+            episodeTitle = episodeTitle,
+            transcript = transcript,
+            onDismissRequest = { showTranscriptSheet = false }
+        )
+    }
+}
+
+@Composable
+fun WikiComicsEpisodeTitle(seriesTitle: String, episodeTitle: String) {
+    val colors = WikipediaTheme.colors
+    Column {
+        Text(
+            text = seriesTitle,
+            style = MaterialTheme.typography.titleLarge,
+            color = colors.primaryColor
+        )
+        Text(
+            text = episodeTitle,
+            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
+            color = colors.secondaryColor
+        )
+    }
+}
+
+@Composable
+private fun WikiComicsMenuItem(
+    @DrawableRes iconRes: Int,
+    label: String,
+    onClick: () -> Unit,
+    description: String? = null
+) {
+    val colors = WikipediaTheme.colors
+    DropdownMenuItem(
+        leadingIcon = {
+            Icon(
+                painter = painterResource(iconRes),
+                tint = colors.primaryColor,
+                contentDescription = null
+            )
+        },
+        text = {
+            Column {
+                Text(
+                    text = label,
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = colors.primaryColor
+                )
+                description?.let {
+                    Text(
+                        text = it,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = colors.secondaryColor
+                    )
+                }
+            }
+        },
+        onClick = onClick
+    )
 }
 
 private fun turnPageOnEdgeTap(
@@ -218,10 +325,13 @@ private fun WikiComicsViewerScreenPreview() {
         WikiComicsViewerScreen(
             seriesTitle = "Revision History",
             episodeTitle = "Episode 1 • Facts",
+            overview = "We meet Nora Davis.",
+            transcript = "NORA (V.O)\nFacts are important.",
             pages = List(33) { RemoteConfigWikiComicsPage(imageUrl = "page$it", altText = "Page ${it + 1}") },
             showTutorial = true,
             onCloseClick = {},
             onShareClick = {},
+            onFeedbackClick = {},
             onTutorialComplete = {}
         )
     }

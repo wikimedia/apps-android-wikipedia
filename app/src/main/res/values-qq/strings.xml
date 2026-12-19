@@ -2664,4 +2664,13 @@
   <string name="wiki_comics_about_project_button">Button in the bottom sheet describing the comic series, which opens the web page about the comic project.</string>
   <string name="wiki_comics_tutorial_swipe_label">Tutorial hint shown over the first page of a comic episode the first time the user opens it, telling them to swipe sideways to go to the next page.</string>
   <string name="wiki_comics_tutorial_double_tap_label">Tutorial hint shown over a page of a comic episode the first time the user opens it, telling them to tap twice quickly on the page to zoom in.</string>
+  <string name="wiki_comics_more_options_content_description">Content description of the overflow menu button in the top bar of the comic episode viewer, which opens a menu with more options.\n{{Identical|More options}}</string>
+  <string name="wiki_comics_episode_overview_label">Label of the item in the overflow menu of the comic episode viewer that opens a summary of the episode, also used as the title of the bottom sheet showing that summary.</string>
+  <string name="wiki_comics_read_as_text_label">Label of the item in the overflow menu of the comic episode viewer that opens the full text transcript of the episode.</string>
+  <string name="wiki_comics_read_as_text_description">Description shown below {{msg-wm|Wikipedia-android-strings-wiki comics read as text label}} in the overflow menu of the comic episode viewer, explaining that it shows the transcript of the whole episode.</string>
+  <string name="wiki_comics_give_feedback_label">Label of the item in the overflow menu of the comic episode viewer that opens a dialog for sending feedback about the comic.\n{{Identical|Give feedback}}</string>
+  <string name="wiki_comics_feedback_survey_title">Title of the feedback dialog that opens from the overflow menu of the comic episode viewer.</string>
+  <string name="wiki_comics_feedback_survey_message">Question in the feedback dialog about the comic, answered by choosing one of five options from \"Very satisfied\" to \"Very unsatisfied\".</string>
+  <string name="wiki_comics_feedback_survey_optional_hint">Hint in the optional text field of the feedback dialog about the comic, where the user can write additional feedback.</string>
+  <string name="wiki_comics_feedback_survey_thank_you_message">Message shown after the user submits the feedback dialog about the comic.</string>
 </resources>

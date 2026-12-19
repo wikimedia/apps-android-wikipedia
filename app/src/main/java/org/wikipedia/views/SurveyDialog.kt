@@ -115,6 +115,54 @@ object SurveyDialog {
         dialog = dialogBuilder.show()
     }
 
+    fun showWikiComicsFeedbackDialog(
+        activity: Activity,
+        onImpression: () -> Unit,
+        onCancel: () -> Unit,
+        onSubmit: (feedbackOption: Int?, feedbackText: String) -> Unit
+    ) {
+        val maxCharacter = 250
+        var dialog: AlertDialog? = null
+        val binding = DialogFeedbackOptionsBinding.inflate(activity.layoutInflater)
+        binding.titleText.text = activity.getString(R.string.wiki_comics_feedback_survey_title)
+        binding.messageText.text = activity.getString(R.string.wiki_comics_feedback_survey_message)
+        binding.optionVerySatisfied.isVisible = true
+        binding.optionVeryUnsatisfied.isVisible = true
+        binding.feedbackInputContainer.isVisible = true
+        binding.feedbackInputContainer.isCounterEnabled = true
+        binding.feedbackInputContainer.counterMaxLength = maxCharacter
+        binding.feedbackInputContainer.hint = activity.getString(R.string.wiki_comics_feedback_survey_optional_hint)
+        binding.feedbackInput.filters = arrayOf(InputFilter.LengthFilter(maxCharacter))
+        binding.feedbackInput.setOnFocusChangeListener { _, hasFocus ->
+            if (hasFocus) {
+                binding.dialogContainer.postDelayed({
+                    if (!activity.isDestroyed) {
+                        binding.dialogContainer.fullScroll(ScrollView.FOCUS_DOWN)
+                    }
+                }, 200)
+            }
+        }
+
+        binding.cancelButton.setOnClickListener {
+            onCancel()
+            dialog?.dismiss()
+        }
+        binding.submitButton.setOnClickListener {
+            val feedbackOption = getSelectedOption(binding)
+            val feedbackText = binding.feedbackInput.text.toString()
+            onSubmit(feedbackOption, feedbackText)
+            FeedbackUtil.showMessage(activity, R.string.wiki_comics_feedback_survey_thank_you_message)
+            dialog?.dismiss()
+        }
+
+        val dialogBuilder = MaterialAlertDialogBuilder(activity, R.style.AlertDialogTheme_AdjustResize)
+            .setCancelable(false)
+            .setView(binding.root)
+
+        onImpression()
+        dialog = dialogBuilder.show()
+    }
+
     private fun getSelectedOption(binding: DialogFeedbackOptionsBinding): Int? {
         val selectedId = binding.feedbackRadioGroup.checkedRadioButtonId
         return when (selectedId) {

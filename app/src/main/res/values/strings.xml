@@ -2935,4 +2935,13 @@
     <string name="wiki_comics_about_project_button">About this project</string>
     <string name="wiki_comics_tutorial_swipe_label">Swipe to turn the page</string>
     <string name="wiki_comics_tutorial_double_tap_label">Double tap to zoom</string>
+    <string name="wiki_comics_more_options_content_description">More options</string>
+    <string name="wiki_comics_episode_overview_label">Episode overview</string>
+    <string name="wiki_comics_read_as_text_label">Read as text</string>
+    <string name="wiki_comics_read_as_text_description">Full episode transcript</string>
+    <string name="wiki_comics_give_feedback_label">Give feedback</string>
+    <string name="wiki_comics_feedback_survey_title">A quick question about the comic</string>
+    <string name="wiki_comics_feedback_survey_message">How satisfied are you with the comic?</string>
+    <string name="wiki_comics_feedback_survey_optional_hint">Anything else? (Optional)</string>
+    <string name="wiki_comics_feedback_survey_thank_you_message">Thank you for your feedback. Your answer helps us decide what to build next.</string>
 </resources>

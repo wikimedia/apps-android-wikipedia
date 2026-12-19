@@ -11,6 +11,7 @@ import org.wikipedia.compose.theme.BaseTheme
 import org.wikipedia.settings.Prefs
 import org.wikipedia.util.DeviceUtil
 import org.wikipedia.util.ShareUtil
+import org.wikipedia.views.SurveyDialog
 
 class WikiComicsViewerActivity : BaseActivity() {
 
@@ -29,10 +30,20 @@ class WikiComicsViewerActivity : BaseActivity() {
                 WikiComicsViewerScreen(
                     seriesTitle = series.title,
                     episodeTitle = stringResource(R.string.wiki_comics_episode_title, episodeIndex + 1, episode.title),
+                    overview = episode.overview,
+                    transcript = episode.transcript,
                     pages = episode.availablePages,
                     showTutorial = !Prefs.isWikiComicsTutorialShown,
                     onCloseClick = { finish() },
                     onShareClick = { ShareUtil.shareText(this, series.title, getString(R.string.wiki_comics_share_url)) },
+                    onFeedbackClick = {
+                        SurveyDialog.showWikiComicsFeedbackDialog(
+                            activity = this,
+                            onImpression = {},
+                            onCancel = {},
+                            onSubmit = { _, _ -> }
+                        )
+                    },
                     onTutorialComplete = { Prefs.isWikiComicsTutorialShown = true }
                 )
             }
