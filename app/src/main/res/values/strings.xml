@@ -2940,8 +2940,9 @@
     <string name="wiki_comics_read_as_text_label">Read as text</string>
     <string name="wiki_comics_read_as_text_description">Full episode transcript</string>
     <string name="wiki_comics_give_feedback_label">Give feedback</string>
-    <string name="wiki_comics_feedback_survey_title">A quick question about the comic</string>
-    <string name="wiki_comics_feedback_survey_message">How satisfied are you with the comic?</string>
+    <string name="wiki_comics_feedback_survey_title">%s series feedback</string>
+    <string name="wiki_comics_feedback_survey_message">Are you enjoying %s?</string>
+    <string name="wiki_comics_feedback_survey_option_not_sure">I\'m not sure yet</string>
     <string name="wiki_comics_feedback_survey_optional_hint">Anything else? (Optional)</string>
     <string name="wiki_comics_feedback_survey_thank_you_message">Thank you for your feedback. Your answer helps us decide what to build next.</string>
 </resources>

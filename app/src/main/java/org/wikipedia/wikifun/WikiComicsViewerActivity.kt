@@ -39,6 +39,7 @@ class WikiComicsViewerActivity : BaseActivity() {
                     onFeedbackClick = {
                         SurveyDialog.showWikiComicsFeedbackDialog(
                             activity = this,
+                            seriesTitle = series.title,
                             onImpression = {},
                             onCancel = {},
                             onSubmit = { _, _ -> }

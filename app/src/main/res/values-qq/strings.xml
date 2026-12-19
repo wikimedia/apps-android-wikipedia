@@ -2669,8 +2669,9 @@
   <string name="wiki_comics_read_as_text_label">Label of the item in the overflow menu of the comic episode viewer that opens the full text transcript of the episode.</string>
   <string name="wiki_comics_read_as_text_description">Description shown below {{msg-wm|Wikipedia-android-strings-wiki comics read as text label}} in the overflow menu of the comic episode viewer, explaining that it shows the transcript of the whole episode.</string>
   <string name="wiki_comics_give_feedback_label">Label of the item in the overflow menu of the comic episode viewer that opens a dialog for sending feedback about the comic.\n{{Identical|Give feedback}}</string>
-  <string name="wiki_comics_feedback_survey_title">Title of the feedback dialog that opens from the overflow menu of the comic episode viewer.</string>
-  <string name="wiki_comics_feedback_survey_message">Question in the feedback dialog about the comic, answered by choosing one of five options from \"Very satisfied\" to \"Very unsatisfied\".</string>
+  <string name="wiki_comics_feedback_survey_title">Title of the feedback dialog that opens from the overflow menu of the comic episode viewer. %s is the title of the comic series (for example \"Revision History\").</string>
+  <string name="wiki_comics_feedback_survey_message">Question in the feedback dialog about the comic, answered with \"Yes\", \"No\" or {{msg-wm|Wikipedia-android-strings-wiki comics feedback survey option not sure}}. %s is the title of the comic series (for example \"Revision History\").</string>
+  <string name="wiki_comics_feedback_survey_option_not_sure">Option in the feedback dialog about the comic, for users who have not yet decided whether they enjoy the comic series.</string>
   <string name="wiki_comics_feedback_survey_optional_hint">Hint in the optional text field of the feedback dialog about the comic, where the user can write additional feedback.</string>
   <string name="wiki_comics_feedback_survey_thank_you_message">Message shown after the user submits the feedback dialog about the comic.</string>
 </resources>

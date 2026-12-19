@@ -117,6 +117,7 @@ object SurveyDialog {
 
     fun showWikiComicsFeedbackDialog(
         activity: Activity,
+        seriesTitle: String,
         onImpression: () -> Unit,
         onCancel: () -> Unit,
         onSubmit: (feedbackOption: Int?, feedbackText: String) -> Unit
@@ -124,10 +125,11 @@ object SurveyDialog {
         val maxCharacter = 250
         var dialog: AlertDialog? = null
         val binding = DialogFeedbackOptionsBinding.inflate(activity.layoutInflater)
-        binding.titleText.text = activity.getString(R.string.wiki_comics_feedback_survey_title)
-        binding.messageText.text = activity.getString(R.string.wiki_comics_feedback_survey_message)
-        binding.optionVerySatisfied.isVisible = true
-        binding.optionVeryUnsatisfied.isVisible = true
+        binding.titleText.text = activity.getString(R.string.wiki_comics_feedback_survey_title, seriesTitle)
+        binding.messageText.text = activity.getString(R.string.wiki_comics_feedback_survey_message, seriesTitle)
+        binding.optionSatisfied.text = activity.getString(R.string.survey_dialog_general_yes)
+        binding.optionNeutral.text = activity.getString(R.string.survey_dialog_general_no)
+        binding.optionUnsatisfied.text = activity.getString(R.string.wiki_comics_feedback_survey_option_not_sure)
         binding.feedbackInputContainer.isVisible = true
         binding.feedbackInputContainer.isCounterEnabled = true
         binding.feedbackInputContainer.counterMaxLength = maxCharacter
@@ -148,7 +150,7 @@ object SurveyDialog {
             dialog?.dismiss()
         }
         binding.submitButton.setOnClickListener {
-            val feedbackOption = getSelectedOption(binding)
+            val feedbackOption = getSelectedOption(binding)?.minus(1)
             val feedbackText = binding.feedbackInput.text.toString()
             onSubmit(feedbackOption, feedbackText)
             FeedbackUtil.showMessage(activity, R.string.wiki_comics_feedback_survey_thank_you_message)
