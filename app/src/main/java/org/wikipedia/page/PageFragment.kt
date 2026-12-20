@@ -1118,7 +1118,6 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
             it.isEnabled = enabled
             it.alpha = if (enabled) 1f else 0.5f
         }
-        sidePanelHandler.setEnabled(false)
         requireActivity().invalidateOptionsMenu()
     }
 
