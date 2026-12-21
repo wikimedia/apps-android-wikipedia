@@ -506,6 +506,10 @@ object Prefs {
         get() = PrefsIoUtil.getString(R.string.preference_key_event_platform_session_id, null)
         set(sessionId) = PrefsIoUtil.setString(R.string.preference_key_event_platform_session_id, sessionId)
 
+    var testKitchenImmediateMode
+        get() = PrefsIoUtil.getBoolean(R.string.preference_key_test_kitchen_immediate_mode, false)
+        set(value) = PrefsIoUtil.setBoolean(R.string.preference_key_test_kitchen_immediate_mode, value)
+
     var notificationExcludedWikiCodes
         get() = JsonUtil.decodeFromString<Set<String>>(PrefsIoUtil.getString(R.string.preference_key_excluded_wiki_codes_notification, null))
             ?: emptySet()

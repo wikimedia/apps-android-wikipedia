@@ -20,7 +20,8 @@ class TestKitchenClient(
     sourceConfigInit: SourceConfig? = null,
     val clientDataCallback: ClientDataCallback,
     val queueCapacity: Int = QUEUE_CAPACITY,
-    val logger: LogAdapter = DefaultLogAdapterImpl()
+    val logger: LogAdapter = DefaultLogAdapterImpl(),
+    val immediateMode: Boolean = false
 ) {
 
     private var sourceConfig = AtomicReference<SourceConfig>(sourceConfigInit)
@@ -116,6 +117,9 @@ class TestKitchenClient(
         )
 
         eventProcessor.addToQueue(event)
+        if (immediateMode) {
+            eventProcessor.sendEnqueuedEvents()
+        }
     }
 
     /**
