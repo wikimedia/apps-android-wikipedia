@@ -195,7 +195,7 @@
   <string name="logged_out_in_background_title">Kijelentkezve</string>
   <string name="logged_out_in_background_dialog">Kijelentkeztél a Wikipédiából. Szeretnél újra bejelentkezni?</string>
   <string name="logged_out_in_background_login">Bejelentkezés</string>
-  <string name="logged_out_in_background_cancel">Mégsem</string>
+  <string name="logged_out_in_background_cancel">Mégse</string>
   <string name="account_vanish_request_title">Fiók eltüntetése</string>
   <string name="account_vanish_request_confirm_title">Fiókeltüntetés-figyelmeztetés</string>
   <string name="account_vanish_request_confirm">Az eltűnés egy &lt;b&gt;utolsó lehetőség&lt;/b&gt;; &lt;b&gt;csak akkor használd, ha örökre abba akarod hagyni a szerkesztést&lt;/b&gt;, és az eddigi szerkesztéseiddel való összekapcsolhatóságot is a lehető legnagyobb mértékben meg akarod szüntetni.&lt;br/&gt;&lt;br/&gt;A fióktörlés a Wikipédián a szerkesztőnév olyanra módosításával történik, amitől mások nem ismerik fel a közreműködéseidet (ez az ún. fiókeltüntetés). &lt;b&gt;Az eltűnés nem jelent se teljes anonimitást, se a közreműködéseid eltávolítását a projektekből.&lt;/b&gt;</string>

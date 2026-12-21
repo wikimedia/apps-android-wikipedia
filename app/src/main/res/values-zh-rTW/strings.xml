@@ -537,12 +537,12 @@
   <string name="reading_list_create_new">建立新的</string>
   <string name="reading_list_title_exists">已有名為「%s」的閱讀列表。</string>
   <string name="reading_list_article_added_to_named">已新增%1$s到%2$s。</string>
-  <string name="reading_list_article_added_to_default_list" fuzzy="true">已儲存%s。您要將它添加到列表裡嗎？</string>
+  <string name="reading_list_article_added_to_default_list">已儲存%s。您要將它移動到列表裡嗎？</string>
   <string name="reading_list_article_moved_to_named">已移動%1$s到%2$s。</string>
   <string name="reading_list_article_already_exists_message">一切完成！%1$s已包含%2$s。</string>
   <string name="reading_list_articles_already_exist_message">一切完成！%s已包含所有條目。</string>
   <string name="reading_list_added_view_button">檢視列表</string>
-  <string name="reading_list_add_to_list_button" fuzzy="true">新增至列表</string>
+  <string name="reading_list_add_to_list_button">移動至列表</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="one">1 個條目</item>
     <item quantity="other">%d 個條目</item>
@@ -605,7 +605,7 @@
   <string name="reading_lists_item_deleted">%s已從列表中移除</string>
   <string name="reading_list_item_delete_undo">撤銷</string>
   <string name="reading_list_deleted">%s 已刪除</string>
-  <string name="saved_list_empty_title" fuzzy="true">尚無儲存的條目</string>
+  <string name="saved_list_empty_title">尚無儲存的頁面</string>
   <string name="reading_lists_empty_message">將條目新增至供日後閱讀用的列表，讓您即使在離線時也可使用。</string>
   <string name="reading_list_empty">您尚未新增條目至此列表之中。</string>
   <string name="reading_list_article_offline">可於離線時閱讀</string>
