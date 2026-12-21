@@ -476,7 +476,7 @@
   <string name="reading_list_article_already_exists_message">Semua baik! %1$s sudah mengandungi %2$s.</string>
   <string name="reading_list_articles_already_exist_message">Semua baik! %s sudah mengandungi semua rencana.</string>
   <string name="reading_list_added_view_button">Lihat senarai</string>
-  <string name="reading_list_add_to_list_button" fuzzy="true">Tambah ke senarai</string>
+  <string name="reading_list_add_to_list_button">Pindah ke senarai</string>
   <plurals name="format_reading_list_statistical_summary">
     <item quantity="one">1 rencana, %2$.2f MB</item>
     <item quantity="other">%1$d rencana, %2$.2f MB</item>
@@ -508,7 +508,7 @@
   <string name="reading_lists_item_deleted">%s dihapus dari senarai</string>
   <string name="reading_list_item_delete_undo">Nyahbuat</string>
   <string name="reading_list_deleted">%s dipadamkan</string>
-  <string name="saved_list_empty_title" fuzzy="true">Tiada senarai bacaan lagi</string>
+  <string name="saved_list_empty_title">Belum ada laman tersimpan lagi</string>
   <string name="reading_lists_empty_message">Tambah rencana ke senarai untuk dibaca kemudian, walaupun semasa anda berada di luar talian.</string>
   <string name="reading_list_empty">Anda tidak mempunyai rencana ditambah ke senarai ini.</string>
   <string name="reading_list_article_offline">Tersedia di luar talian</string>
