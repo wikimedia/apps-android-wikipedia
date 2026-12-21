@@ -34,8 +34,8 @@ import org.wikipedia.R
 import org.wikipedia.compose.components.AppButton
 import org.wikipedia.compose.components.FadeInAsyncImage
 import org.wikipedia.compose.theme.BaseTheme
-import org.wikipedia.compose.theme.LocalWikipediaColor
-import org.wikipedia.settings.RemoteConfig.RemoteConfigWikiComics
+import org.wikipedia.compose.theme.WikipediaTheme
+import org.wikipedia.settings.RemoteConfig.RemoteConfigWikiComicsSeries
 import org.wikipedia.theme.Theme
 
 private val promoBackgroundColor = Color(0xFFC65A4B)
@@ -43,7 +43,7 @@ private val promoBackgroundColor = Color(0xFFC65A4B)
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun WikiComicsOnboardingSheet(
-    series: RemoteConfigWikiComics,
+    series: RemoteConfigWikiComicsSeries,
     onReadNowClick: () -> Unit,
     onDismissRequest: () -> Unit
 ) {
@@ -58,7 +58,7 @@ fun WikiComicsOnboardingSheet(
 
 @Composable
 fun WikiComicsOnboardingContent(
-    series: RemoteConfigWikiComics,
+    series: RemoteConfigWikiComicsSeries,
     onReadNowClick: () -> Unit
 ) {
     Column(
@@ -103,7 +103,7 @@ fun WikiComicsOnboardingContent(
             modifier = Modifier.padding(top = 16.dp),
             onClick = onReadNowClick,
             backgroundColor = Color.White,
-            contentColor = LocalWikipediaColor.current.progressiveColor
+            contentColor = WikipediaTheme.colors.progressiveColor
         ) {
             Icon(
                 modifier = Modifier.size(24.dp),
@@ -133,7 +133,7 @@ private fun WikiComicsOnboardingContentPreview() {
     BaseTheme(currentTheme = Theme.LIGHT) {
         Column(modifier = Modifier.background(promoBackgroundColor)) {
             WikiComicsOnboardingContent(
-                series = RemoteConfigWikiComics(
+                series = RemoteConfigWikiComicsSeries(
                     title = "Revision History",
                     description = "New episodes every Wednesday • created by Sunbug Studios"
                 ),

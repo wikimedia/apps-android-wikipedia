@@ -7,8 +7,9 @@ import org.wikipedia.util.ReleaseUtil
 
 object WikiComics {
     private const val DEV_TEST_DATA_ASSET = "wiki_comics.json"
+    private const val SUPPORTED_CONFIG_VERSION = 1
 
-    private val devTestSeries by lazy {
+    private val devTestConfig by lazy {
         try {
             WikipediaApp.instance.assets.open(DEV_TEST_DATA_ASSET).bufferedReader().use {
                 JsonUtil.decodeFromString<RemoteConfig.RemoteConfigWikiComics>(it.readText())
@@ -18,10 +19,13 @@ object WikiComics {
         }
     }
 
-    val series: RemoteConfig.RemoteConfigWikiComics get() {
-        val remoteSeries = RemoteConfig.config.wikiComics
-        return if (remoteSeries.sortedEpisodes.isEmpty() && ReleaseUtil.isDevRelease) devTestSeries ?: remoteSeries else remoteSeries
+    private val config: RemoteConfig.RemoteConfigWikiComics get() {
+        val remoteConfig = RemoteConfig.config.wikiComics
+        val hasRemoteEpisodes = remoteConfig.series.any { it.sortedEpisodes.isNotEmpty() }
+        return if (!hasRemoteEpisodes && ReleaseUtil.isDevRelease) devTestConfig ?: remoteConfig else remoteConfig
     }
 
-    val isEnabled get() = series.enabled && series.sortedEpisodes.any { it.isAvailable }
+    val series: RemoteConfig.RemoteConfigWikiComicsSeries get() = config.series.firstOrNull() ?: RemoteConfig.RemoteConfigWikiComicsSeries()
+
+    val isEnabled get() = config.enabled && config.version == SUPPORTED_CONFIG_VERSION && series.sortedEpisodes.any { it.isAvailable }
 }

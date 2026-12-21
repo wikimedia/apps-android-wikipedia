@@ -1,149 +1,326 @@
 {
   "enabled": true,
-  "title": "Revision History",
-  "subtitle": "A love story",
-  "description": "New episodes every Wednesday • test data with placeholder pages",
-  "coverImageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-  "episodes": {
-    "2026-11-04": [
-      {
-        "title": "Test episode 1",
-        "description": "Placeholder episode 1, where every page is the same test photo.",
-        "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-        "pages": [
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original"
-        ]
-      }
-    ],
-    "2026-11-11": [
-      {
-        "title": "Test episode 2",
-        "description": "Placeholder episode 2, where every page is the same test photo.",
-        "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-        "pages": [
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original"
-        ]
-      }
-    ],
-    "2026-11-18": [
-      {
-        "title": "Test episode 3",
-        "description": "Placeholder episode 3, where every page is the same test photo.",
-        "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-        "pages": [
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original"
-        ]
-      }
-    ],
-    "2026-11-25": [
-      {
-        "title": "Test episode 4",
-        "description": "Placeholder episode 4, where every page is the same test photo.",
-        "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-        "pages": [
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original"
-        ]
-      }
-    ],
-    "2026-12-02": [
-      {
-        "title": "Test episode 5",
-        "description": "Placeholder episode 5, where every page is the same test photo.",
-        "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-        "pages": [
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original"
-        ]
-      }
-    ],
-    "2026-12-09": [
-      {
-        "title": "Test episode 6",
-        "description": "Placeholder episode 6, where every page is the same test photo.",
-        "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-        "pages": [
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original"
-        ]
-      }
-    ],
-    "2026-12-16": [
-      {
-        "title": "Test episode 7",
-        "description": "Placeholder episode 7, where every page is the same test photo.",
-        "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-        "pages": [
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original"
-        ]
-      }
-    ],
-    "2026-12-23": [
-      {
-        "title": "Test episode 8",
-        "description": "Placeholder episode 8, where every page is the same test photo.",
-        "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-        "pages": [
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original"
-        ]
-      }
-    ],
-    "2026-12-30": [
-      {
-        "title": "Test episode 9",
-        "description": "Placeholder episode 9, where every page is the same test photo.",
-        "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-        "pages": [
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original"
-        ]
-      }
-    ],
-    "2027-01-06": [
-      {
-        "title": "Test episode 10",
-        "description": "Placeholder episode 10, where every page is the same test photo.",
-        "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-        "pages": [
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
-          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Crab-eating_Mongoose%2C_Herpestes_urva_in_Khao_Yai_National_Park_%2815327838144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original"
-        ]
-      }
-    ]
-  }
+  "version": 1,
+  "series": [
+    {
+      "id": "revision-history",
+      "title": "Revision History",
+      "subtitle": "A love story",
+      "description": "New episodes every Wednesday • test data with placeholder pages",
+      "about": "Revision History follows two Wikipedia editors who meet on a talk page. (Test data with placeholder pages.)",
+      "coverImageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+      "episodes": [
+        {
+          "id": "revision-history-ep-1",
+          "releaseDate": "2026-12-04T00:00:00Z",
+          "title": "Test episode 1",
+          "description": "Placeholder episode 1, where every page is the same test photo.",
+          "overview": "Overview of placeholder episode 1.",
+          "transcript": "Transcript of placeholder episode 1.",
+          "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+          "pages": [
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 1 of test episode 1: a German Shepherd dog."
+            },
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 2 of test episode 1: a German Shepherd dog."
+            },
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 3 of test episode 1: a German Shepherd dog."
+            },
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 4 of test episode 1: a German Shepherd dog."
+            },
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 5 of test episode 1: a German Shepherd dog."
+            }
+          ]
+        },
+        {
+          "id": "revision-history-ep-2",
+          "releaseDate": "2026-12-11T00:00:00Z",
+          "title": "Test episode 2",
+          "description": "Placeholder episode 2, where every page is the same test photo.",
+          "overview": "Overview of placeholder episode 2.",
+          "transcript": "Transcript of placeholder episode 2.",
+          "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+          "pages": [
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 1 of test episode 2: a German Shepherd dog."
+            },
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 2 of test episode 2: a German Shepherd dog."
+            },
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 3 of test episode 2: a German Shepherd dog."
+            },
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 4 of test episode 2: a German Shepherd dog."
+            },
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 5 of test episode 2: a German Shepherd dog."
+            }
+          ]
+        },
+        {
+          "id": "revision-history-ep-3",
+          "releaseDate": "2026-12-18T00:00:00Z",
+          "title": "Test episode 3",
+          "description": "Placeholder episode 3, where every page is the same test photo.",
+          "overview": "Overview of placeholder episode 3.",
+          "transcript": "Transcript of placeholder episode 3.",
+          "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+          "pages": [
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 1 of test episode 3: a German Shepherd dog."
+            },
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 2 of test episode 3: a German Shepherd dog."
+            },
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 3 of test episode 3: a German Shepherd dog."
+            },
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 4 of test episode 3: a German Shepherd dog."
+            },
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 5 of test episode 3: a German Shepherd dog."
+            }
+          ]
+        },
+        {
+          "id": "revision-history-ep-4",
+          "releaseDate": "2026-12-25T00:00:00Z",
+          "title": "Test episode 4",
+          "description": "Placeholder episode 4, where every page is the same test photo.",
+          "overview": "Overview of placeholder episode 4.",
+          "transcript": "Transcript of placeholder episode 4.",
+          "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+          "pages": [
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 1 of test episode 4: a German Shepherd dog."
+            },
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 2 of test episode 4: a German Shepherd dog."
+            },
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 3 of test episode 4: a German Shepherd dog."
+            },
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 4 of test episode 4: a German Shepherd dog."
+            },
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 5 of test episode 4: a German Shepherd dog."
+            }
+          ]
+        },
+        {
+          "id": "revision-history-ep-5",
+          "releaseDate": "2027-01-02T00:00:00Z",
+          "title": "Test episode 5",
+          "description": "Placeholder episode 5, where every page is the same test photo.",
+          "overview": "Overview of placeholder episode 5.",
+          "transcript": "Transcript of placeholder episode 5.",
+          "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+          "pages": [
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 1 of test episode 5: a German Shepherd dog."
+            },
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 2 of test episode 5: a German Shepherd dog."
+            },
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 3 of test episode 5: a German Shepherd dog."
+            },
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 4 of test episode 5: a German Shepherd dog."
+            },
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 5 of test episode 5: a German Shepherd dog."
+            }
+          ]
+        },
+        {
+          "id": "revision-history-ep-6",
+          "releaseDate": "2027-01-09T00:00:00Z",
+          "title": "Test episode 6",
+          "description": "Placeholder episode 6, where every page is the same test photo.",
+          "overview": "Overview of placeholder episode 6.",
+          "transcript": "Transcript of placeholder episode 6.",
+          "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+          "pages": [
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 1 of test episode 6: a German Shepherd dog."
+            },
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 2 of test episode 6: a German Shepherd dog."
+            },
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 3 of test episode 6: a German Shepherd dog."
+            },
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 4 of test episode 6: a German Shepherd dog."
+            },
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 5 of test episode 6: a German Shepherd dog."
+            }
+          ]
+        },
+        {
+          "id": "revision-history-ep-7",
+          "releaseDate": "2027-01-16T00:00:00Z",
+          "title": "Test episode 7",
+          "description": "Placeholder episode 7, where every page is the same test photo.",
+          "overview": "Overview of placeholder episode 7.",
+          "transcript": "Transcript of placeholder episode 7.",
+          "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+          "pages": [
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 1 of test episode 7: a German Shepherd dog."
+            },
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 2 of test episode 7: a German Shepherd dog."
+            },
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 3 of test episode 7: a German Shepherd dog."
+            },
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 4 of test episode 7: a German Shepherd dog."
+            },
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 5 of test episode 7: a German Shepherd dog."
+            }
+          ]
+        },
+        {
+          "id": "revision-history-ep-8",
+          "releaseDate": "2027-01-23T00:00:00Z",
+          "title": "Test episode 8",
+          "description": "Placeholder episode 8, where every page is the same test photo.",
+          "overview": "Overview of placeholder episode 8.",
+          "transcript": "Transcript of placeholder episode 8.",
+          "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+          "pages": [
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 1 of test episode 8: a German Shepherd dog."
+            },
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 2 of test episode 8: a German Shepherd dog."
+            },
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 3 of test episode 8: a German Shepherd dog."
+            },
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 4 of test episode 8: a German Shepherd dog."
+            },
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 5 of test episode 8: a German Shepherd dog."
+            }
+          ]
+        },
+        {
+          "id": "revision-history-ep-9",
+          "releaseDate": "2027-01-30T00:00:00Z",
+          "title": "Test episode 9",
+          "description": "Placeholder episode 9, where every page is the same test photo.",
+          "overview": "Overview of placeholder episode 9.",
+          "transcript": "Transcript of placeholder episode 9.",
+          "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+          "pages": [
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 1 of test episode 9: a German Shepherd dog."
+            },
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 2 of test episode 9: a German Shepherd dog."
+            },
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 3 of test episode 9: a German Shepherd dog."
+            },
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 4 of test episode 9: a German Shepherd dog."
+            },
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 5 of test episode 9: a German Shepherd dog."
+            }
+          ]
+        },
+        {
+          "id": "revision-history-ep-10",
+          "releaseDate": "2027-02-06T00:00:00Z",
+          "title": "Test episode 10",
+          "description": "Placeholder episode 10, where every page is the same test photo.",
+          "overview": "Overview of placeholder episode 10.",
+          "transcript": "Transcript of placeholder episode 10.",
+          "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+          "pages": [
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 1 of test episode 10: a German Shepherd dog."
+            },
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 2 of test episode 10: a German Shepherd dog."
+            },
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 3 of test episode 10: a German Shepherd dog."
+            },
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 4 of test episode 10: a German Shepherd dog."
+            },
+            {
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/German_shepherd_dog_colt.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+              "altText": "Placeholder page 5 of test episode 10: a German Shepherd dog."
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

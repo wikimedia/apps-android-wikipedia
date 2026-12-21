@@ -8,8 +8,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
@@ -28,8 +30,11 @@ private const val DOUBLE_TAP_ZOOM = 2.5f
 fun ZoomableAsyncImage(
     model: Any?,
     contentDescription: String?,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onError: ((Throwable) -> Unit)? = null,
+    onTapWhenNotZoomed: ((tapPosition: Offset) -> Unit)? = null
 ) {
+    val currentOnTapWhenNotZoomed by rememberUpdatedState(onTapWhenNotZoomed)
     var scale by remember { mutableFloatStateOf(1f) }
     var offset by remember { mutableStateOf(Offset.Zero) }
     var size by remember { mutableStateOf(IntSize.Zero) }
@@ -40,22 +45,36 @@ fun ZoomableAsyncImage(
         return Offset(value.x.coerceIn(-maxX, maxX), value.y.coerceIn(-maxY, maxY))
     }
 
-    val transformableState = rememberTransformableState { zoomChange, panChange, _ ->
-        scale = (scale * zoomChange).coerceIn(1f, MAX_ZOOM)
-        offset = clampOffset(offset + panChange, scale)
+    fun zoomTo(newScale: Float, centroid: Offset, panChange: Offset = Offset.Zero) {
+        val clampedScale = newScale.coerceIn(1f, MAX_ZOOM)
+        val zoomRatio = clampedScale / scale
+        val centroidFromCenter = centroid - Offset(size.width / 2f, size.height / 2f)
+        val anchoredOffset = centroidFromCenter * (1f - zoomRatio) + offset * zoomRatio
+        scale = clampedScale
+        offset = clampOffset(anchoredOffset + panChange, clampedScale)
+    }
+
+    val transformableState = rememberTransformableState { centroid, zoomChange, panChange, _ ->
+        zoomTo(scale * zoomChange, centroid, panChange)
     }
 
     FadeInAsyncImage(
         model = model,
         contentDescription = contentDescription,
         contentScale = ContentScale.Fit,
+        onError = onError,
         modifier = modifier
+            .clipToBounds()
             .onSizeChanged { size = it }
             .pointerInput(Unit) {
                 detectTapGestures(
-                    onDoubleTap = {
-                        scale = if (scale > 1f) 1f else DOUBLE_TAP_ZOOM
-                        offset = Offset.Zero
+                    onTap = { tapPosition ->
+                        if (scale == 1f) {
+                            currentOnTapWhenNotZoomed?.invoke(tapPosition)
+                        }
+                    },
+                    onDoubleTap = { tapPosition ->
+                        zoomTo(if (scale > 1f) 1f else DOUBLE_TAP_ZOOM, tapPosition)
                     }
                 )
             }

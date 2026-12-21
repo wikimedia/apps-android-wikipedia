@@ -462,12 +462,12 @@
   <string name="reading_list_create_new">دروستکردنی یەکێکی نوێ</string>
   <string name="reading_list_title_exists">پێڕستی خوێندنەوە \"%s\" پێشتر ھەبووە.</string>
   <string name="reading_list_article_added_to_named">%1$s بۆ %2$s زیادکرا.</string>
-  <string name="reading_list_article_added_to_default_list">%s پاشەکەوتکرا. دەتەوێت بیکەیتە پێڕستێکەوە؟</string>
+  <string name="reading_list_article_added_to_default_list" fuzzy="true">%s پاشەکەوتکرا. دەتەوێت بیکەیتە پێڕستێکەوە؟</string>
   <string name="reading_list_article_moved_to_named">%1$s بۆ %2$s گوێزرایەوە.</string>
   <string name="reading_list_article_already_exists_message">ھەموو شتێک باشە! %1$s %2$sی تێدایە.</string>
   <string name="reading_list_articles_already_exist_message">هەموو باشن! %s پێشتر هەموو بابەتەکانی تێدایە.</string>
   <string name="reading_list_added_view_button">پێڕست ببینە</string>
-  <string name="reading_list_add_to_list_button">زیادکردن بۆ سەر پێڕست</string>
+  <string name="reading_list_add_to_list_button" fuzzy="true">زیادکردن بۆ سەر پێڕست</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="one">١ وتار</item>
     <item quantity="other">%d وتار</item>
@@ -516,7 +516,7 @@
   <string name="reading_lists_item_deleted">%s سڕایەوە لە پێڕست</string>
   <string name="reading_list_item_delete_undo">پووچەڵکردنەوە</string>
   <string name="reading_list_deleted">%s سڕدرایەوە</string>
-  <string name="saved_list_empty_title" fuzzy="true">ھێشتا پەڕەکان پاشەکەوت نەکراون</string>
+  <string name="saved_list_empty_title">ھێشتا پەڕەکان پاشەکەوت نەکراون</string>
   <string name="reading_lists_empty_message">وتارەکان زیاد بکە بۆ پێڕستەکانی خوێندنەوە، کە دەتوانیت دواتر بیان بینیت، تەنانەت کاتێک دەرھێڵیش بیت.</string>
   <string name="reading_list_empty">ھیچ وتارێکت لەم پێڕستە دانەناوە.</string>
   <string name="reading_list_article_offline">بەبێ ئینتەرنێت بەردەستە</string>

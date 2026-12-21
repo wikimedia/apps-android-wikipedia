@@ -65,21 +65,21 @@ fun InitialOnboardingScreen(
     appLanguageCodes: List<String>,
     onAddLanguageClick: () -> Unit,
     onNextClick: () -> Unit,
-    onFinishClick: () -> Unit,
-    shouldShowWikiComicsPromo: () -> Boolean = { false },
-    onWikiComicsReadNowClick: () -> Unit = {}
+    shouldShowWikiComicsBottomSheet: () -> Boolean = { false },
+    onWikiComicsReadNowClick: () -> Unit = {},
+    onFinishClick: () -> Unit
 ) {
     val context = LocalContext.current
     var currentScreenIndex by rememberSaveable { mutableIntStateOf(0) }
-    var showWikiComicsPromo by rememberSaveable { mutableStateOf(false) }
-    if (showWikiComicsPromo) {
+    var showWikiComicsBottomSheet by rememberSaveable { mutableStateOf(false) }
+    if (showWikiComicsBottomSheet) {
         WikiComicsOnboardingSheet(
             series = WikiComics.series,
             onReadNowClick = {
-                showWikiComicsPromo = false
+                showWikiComicsBottomSheet = false
                 onWikiComicsReadNowClick()
             },
-            onDismissRequest = { showWikiComicsPromo = false }
+            onDismissRequest = { showWikiComicsBottomSheet = false }
         )
     }
     Scaffold(
@@ -105,8 +105,8 @@ fun InitialOnboardingScreen(
                 ) {
                     IconButton(onClick = {
                         context.instrument?.submitInteraction("click", elementId = "next_button", actionSubtype = onboardingScreens[currentScreenIndex].name)
-                        if (onboardingScreens[currentScreenIndex] == OnboardingScreen.DATA_PRIVACY && shouldShowWikiComicsPromo()) {
-                            showWikiComicsPromo = true
+                        if (onboardingScreens[currentScreenIndex] == OnboardingScreen.DATA_PRIVACY && shouldShowWikiComicsBottomSheet()) {
+                            showWikiComicsBottomSheet = true
                         }
                         if (currentScreenIndex == onboardingScreens.size - 1) {
                             onFinishClick()

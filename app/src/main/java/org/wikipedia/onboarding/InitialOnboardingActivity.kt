@@ -67,16 +67,16 @@ class InitialOnboardingActivity : BaseActivity() {
                         currentTheme = WikipediaApp.instance.currentTheme
                         currentNavigationBarColor = ResourceUtil.getThemedColor(this, R.attr.paper_color)
                     },
-                    onFinish = {
-                        Prefs.isInitialOnboardingEnabled = false
-                        Prefs.isExploreFeedUpdatePromptShown = true
-                        startActivity(PersonalizationActivity.newIntent(this))
-                        finish()
-                    },
                     onWikiComicsReadNowClick = {
                         Prefs.isInitialOnboardingEnabled = false
                         Prefs.isExploreFeedUpdatePromptShown = true
                         startActivity(WikiComicsActivity.newIntent(this))
+                        finish()
+                    },
+                    onFinish = {
+                        Prefs.isInitialOnboardingEnabled = false
+                        Prefs.isExploreFeedUpdatePromptShown = true
+                        startActivity(PersonalizationActivity.newIntent(this))
                         finish()
                     }
                 )
@@ -107,8 +107,8 @@ fun AppOnboardingScreen(
     isNewUser: Boolean,
     onAddLanguageClick: () -> Unit,
     onUpdateTheme: () -> Unit,
-    onFinish: () -> Unit,
-    onWikiComicsReadNowClick: () -> Unit = {}
+    onWikiComicsReadNowClick: () -> Unit = {},
+    onFinish: () -> Unit
 ) {
     var showIntroScreen by remember { mutableStateOf(isNewUser) }
     if (showIntroScreen) {
@@ -123,11 +123,11 @@ fun AppOnboardingScreen(
             onNextClick = {
                 onUpdateTheme()
             },
+            shouldShowWikiComicsBottomSheet = { WikiComics.isEnabled },
+            onWikiComicsReadNowClick = onWikiComicsReadNowClick,
             onFinishClick = {
                 showIntroScreen = false
-            },
-            shouldShowWikiComicsPromo = { WikiComics.isEnabled },
-            onWikiComicsReadNowClick = onWikiComicsReadNowClick
+            }
         )
     } else {
         // TODO: interest selection

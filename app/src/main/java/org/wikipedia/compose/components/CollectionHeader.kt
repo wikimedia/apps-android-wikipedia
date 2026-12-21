@@ -1,5 +1,6 @@
 package org.wikipedia.compose.components
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -21,6 +22,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -31,7 +33,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.wikipedia.R
 import org.wikipedia.compose.theme.BaseTheme
-import org.wikipedia.compose.theme.LocalWikipediaColor
+import org.wikipedia.compose.theme.WikipediaTheme
 import org.wikipedia.theme.Theme
 
 /**
@@ -48,7 +50,7 @@ fun CollectionHeader(
     imageFooter: @Composable ColumnScope.() -> Unit = {},
     actions: @Composable RowScope.() -> Unit = {}
 ) {
-    val colors = LocalWikipediaColor.current
+    val colors = WikipediaTheme.colors
     Column(modifier = modifier.fillMaxWidth()) {
         if (!imageUrl.isNullOrEmpty()) {
             FadeInAsyncImage(
@@ -103,11 +105,12 @@ fun CollectionItemRow(
     modifier: Modifier = Modifier,
     description: String = "",
     thumbnailUrl: String? = null,
+    @DrawableRes thumbnailPlaceholderIcon: Int? = null,
     showThumbnail: Boolean = true,
     enabled: Boolean = true,
     onClick: () -> Unit = {}
 ) {
-    val colors = LocalWikipediaColor.current
+    val colors = WikipediaTheme.colors
     Column(modifier = modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier
@@ -121,14 +124,14 @@ fun CollectionItemRow(
                 Text(
                     text = title,
                     style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp, fontWeight = FontWeight.Medium),
-                    color = colors.primaryColor
+                    color = if (enabled) colors.primaryColor else colors.inactiveColor
                 )
                 if (description.isNotEmpty()) {
                     Text(
                         modifier = Modifier.padding(top = 4.dp),
                         text = description,
                         style = MaterialTheme.typography.bodyLarge,
-                        color = colors.secondaryColor,
+                        color = if (enabled) colors.secondaryColor else colors.inactiveColor,
                         maxLines = 3,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -138,8 +141,10 @@ fun CollectionItemRow(
                 Box(
                     modifier = Modifier
                         .size(72.dp)
+                        .alpha(if (enabled) 1f else 0.4f)
                         .clip(RoundedCornerShape(12.dp))
-                        .background(colors.borderColor)
+                        .background(colors.borderColor),
+                    contentAlignment = Alignment.Center
                 ) {
                     if (!thumbnailUrl.isNullOrEmpty()) {
                         FadeInAsyncImage(
@@ -147,6 +152,12 @@ fun CollectionItemRow(
                             contentDescription = null,
                             contentScale = ContentScale.Crop,
                             modifier = Modifier.size(72.dp)
+                        )
+                    } else if (thumbnailPlaceholderIcon != null) {
+                        Icon(
+                            painter = painterResource(thumbnailPlaceholderIcon),
+                            tint = colors.secondaryColor,
+                            contentDescription = null
                         )
                     }
                 }
@@ -160,7 +171,7 @@ fun CollectionItemRow(
 @Composable
 private fun CollectionHeaderPreview() {
     BaseTheme(currentTheme = Theme.LIGHT) {
-        Column(modifier = Modifier.background(LocalWikipediaColor.current.paperColor)) {
+        Column(modifier = Modifier.background(WikipediaTheme.colors.paperColor)) {
             CollectionHeader(
                 title = "Revision History",
                 subtitle = "A love story • 5 episodes",
@@ -169,7 +180,7 @@ private fun CollectionHeaderPreview() {
                     IconButton(onClick = {}) {
                         Icon(
                             painter = painterResource(R.drawable.ic_share),
-                            tint = LocalWikipediaColor.current.primaryColor,
+                            tint = WikipediaTheme.colors.primaryColor,
                             contentDescription = null
                         )
                     }

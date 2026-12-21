@@ -2652,6 +2652,8 @@
     <item quantity="other">Number of episodes in the comic series, shown in its subtitle. %d is the number of episodes.</item>
   </plurals>
   <string name="wiki_comics_episode_title">Title of an episode of the comic series. %1$d is the episode number, and %2$s is the title of the episode.</string>
+  <string name="wiki_comics_upcoming_episode_release_date">Description of the next, not yet released episode in the list of episodes of the comic series. The episode cannot be opened yet. %s is the date on which the episode will be released (for example \"Jan 14, 2027\").</string>
+  <string name="wiki_comics_series_complete_subtitle">Part of the subtitle of the comic series, shown once all of its episodes have been released. %s is the number of episodes, as given by {{msg-wm|Wikipedia-android-strings-wiki comics episode count}}.</string>
   <string name="wiki_comics_share_content_description">Accessibility label of the button for sharing the comic series.\n{{Identical|Share}}</string>
   <string name="wiki_comics_info_content_description">Accessibility label of the button that opens more information about the comic series.</string>
   <string name="wiki_comics_close_content_description">Accessibility label of the button that closes the comic episode viewer.\n{{Identical|Close}}</string>
@@ -2659,4 +2661,17 @@
   <string name="wiki_comics_onboarding_title">Title of the bottom sheet shown during onboarding to users who installed the app from a link about the comic series. %s is the title of the comic series.</string>
   <string name="wiki_comics_onboarding_read_now_button">Button in the onboarding bottom sheet that opens the comic series.</string>
   <string name="wiki_comics_onboarding_preferences_later_label">Note at the bottom of the onboarding bottom sheet about the comic series, telling the user that they can set up the app preferences (such as languages) later.</string>
+  <string name="wiki_comics_about_project_button">Button in the bottom sheet describing the comic series, which opens the web page about the comic project.</string>
+  <string name="wiki_comics_tutorial_swipe_label">Tutorial hint shown over the first page of a comic episode the first time the user opens it, telling them to swipe sideways to go to the next page.</string>
+  <string name="wiki_comics_tutorial_double_tap_label">Tutorial hint shown over a page of a comic episode the first time the user opens it, telling them to tap twice quickly on the page to zoom in.</string>
+  <string name="wiki_comics_more_options_content_description">Content description of the overflow menu button in the top bar of the comic episode viewer, which opens a menu with more options.\n{{Identical|More options}}</string>
+  <string name="wiki_comics_episode_overview_label">Label of the item in the overflow menu of the comic episode viewer that opens a summary of the episode, also used as the title of the bottom sheet showing that summary.</string>
+  <string name="wiki_comics_read_as_text_label">Label of the item in the overflow menu of the comic episode viewer that opens the full text transcript of the episode.</string>
+  <string name="wiki_comics_read_as_text_description">Description shown below {{msg-wm|Wikipedia-android-strings-wiki comics read as text label}} in the overflow menu of the comic episode viewer, explaining that it shows the transcript of the whole episode.</string>
+  <string name="wiki_comics_give_feedback_label">Label of the item in the overflow menu of the comic episode viewer that opens a dialog for sending feedback about the comic.\n{{Identical|Give feedback}}</string>
+  <string name="wiki_comics_feedback_survey_title">Title of the feedback dialog that opens from the overflow menu of the comic episode viewer. %s is the title of the comic series (for example \"Revision History\").</string>
+  <string name="wiki_comics_feedback_survey_message">Question in the feedback dialog about the comic, answered with \"Yes\", \"No\" or {{msg-wm|Wikipedia-android-strings-wiki comics feedback survey option not sure}}. %s is the title of the comic series (for example \"Revision History\").</string>
+  <string name="wiki_comics_feedback_survey_option_not_sure">Option in the feedback dialog about the comic, for users who have not yet decided whether they enjoy the comic series.</string>
+  <string name="wiki_comics_feedback_survey_optional_hint">Hint in the optional text field of the feedback dialog about the comic, where the user can write additional feedback.</string>
+  <string name="wiki_comics_feedback_survey_thank_you_message">Message shown after the user submits the feedback dialog about the comic.</string>
 </resources>

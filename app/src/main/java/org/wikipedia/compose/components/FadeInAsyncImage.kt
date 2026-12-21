@@ -40,6 +40,7 @@ fun FadeInAsyncImage(
     error: Painter? = null,
     fadeDurationMillis: Int = 500,
     loadTimeThresholdMillis: Int = 250,
+    onError: ((Throwable) -> Unit)? = null
 ) {
     var alpha by remember { mutableFloatStateOf(0f) }
     var loadStartMillis by remember { mutableLongStateOf(System.currentTimeMillis()) }
@@ -76,6 +77,7 @@ fun FadeInAsyncImage(
         onSuccess = {
             imageLoaded = true
             shouldFadeIn = System.currentTimeMillis() - loadStartMillis > loadTimeThresholdMillis
-        }
+        },
+        onError = { onError?.invoke(it.result.throwable) }
     )
 }

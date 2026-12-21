@@ -18,10 +18,15 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -32,20 +37,24 @@ import org.wikipedia.R
 import org.wikipedia.compose.components.CollectionHeader
 import org.wikipedia.compose.components.CollectionItemRow
 import org.wikipedia.compose.theme.BaseTheme
-import org.wikipedia.compose.theme.LocalWikipediaColor
-import org.wikipedia.settings.RemoteConfig.RemoteConfigWikiComics
+import org.wikipedia.compose.theme.WikipediaTheme
 import org.wikipedia.settings.RemoteConfig.RemoteConfigWikiComicsEpisode
+import org.wikipedia.settings.RemoteConfig.RemoteConfigWikiComicsPage
+import org.wikipedia.settings.RemoteConfig.RemoteConfigWikiComicsSeries
 import org.wikipedia.theme.Theme
+import org.wikipedia.util.DateUtil
+import java.time.ZoneId
 
 @Composable
 fun WikiComicsScreen(
-    series: RemoteConfigWikiComics,
+    series: RemoteConfigWikiComicsSeries,
     onBackClick: () -> Unit,
     onShareClick: () -> Unit,
-    onInfoClick: () -> Unit,
+    onAboutProjectClick: () -> Unit,
     onEpisodeClick: (Int) -> Unit
 ) {
-    val colors = LocalWikipediaColor.current
+    val colors = WikipediaTheme.colors
+    var showAboutSheet by rememberSaveable { mutableStateOf(false) }
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -71,7 +80,7 @@ fun WikiComicsScreen(
                                 contentDescription = stringResource(R.string.wiki_comics_share_content_description)
                             )
                         }
-                        IconButton(onClick = onInfoClick) {
+                        IconButton(onClick = { showAboutSheet = true }) {
                             Icon(
                                 painter = painterResource(R.drawable.ic_info_outline_black_24dp),
                                 tint = colors.primaryColor,
@@ -81,7 +90,7 @@ fun WikiComicsScreen(
                     }
                 )
             }
-            itemsIndexed(series.sortedEpisodes) { index, episode ->
+            itemsIndexed(series.releasedEpisodes) { index, episode ->
                 CollectionItemRow(
                     title = stringResource(R.string.wiki_comics_episode_title, index + 1, episode.title),
                     description = episode.description,
@@ -89,6 +98,14 @@ fun WikiComicsScreen(
                     enabled = episode.isAvailable,
                     onClick = { onEpisodeClick(index) }
                 )
+            }
+            series.nextUnreleasedEpisode?.let { episode ->
+                item {
+                    WikiComicsUpcomingEpisodeRow(
+                        episodeNumber = series.releasedEpisodes.size + 1,
+                        episode = episode
+                    )
+                }
             }
         }
         IconButton(
@@ -104,6 +121,13 @@ fun WikiComicsScreen(
             )
         }
     }
+    if (showAboutSheet) {
+        WikiComicsAboutSheet(
+            about = series.about,
+            onAboutProjectClick = onAboutProjectClick,
+            onDismissRequest = { showAboutSheet = false }
+        )
+    }
 }
 
 @Composable
@@ -118,6 +142,7 @@ fun WikiComicsOriginalSeriesBadge(modifier: Modifier = Modifier) {
         Image(
             painter = painterResource(R.drawable.ic_wikipedia_w),
             contentDescription = null,
+            colorFilter = ColorFilter.tint(Color.Black),
             modifier = Modifier
                 .size(20.dp)
                 .clip(RoundedCornerShape(2.dp))
@@ -134,9 +159,25 @@ fun WikiComicsOriginalSeriesBadge(modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun wikiComicsSubtitle(series: RemoteConfigWikiComics): String {
-    val episodeCount = pluralStringResource(R.plurals.wiki_comics_episode_count, series.sortedEpisodes.size, series.sortedEpisodes.size)
-    return if (series.subtitle.isEmpty()) episodeCount else stringResource(R.string.wiki_comics_header_subtitle, series.subtitle, episodeCount)
+private fun WikiComicsUpcomingEpisodeRow(
+    episodeNumber: Int,
+    episode: RemoteConfigWikiComicsEpisode
+) {
+    val releaseDate = episode.releaseTime?.let { DateUtil.getShortDateString(it.atZone(ZoneId.systemDefault()).toLocalDate()) }
+    CollectionItemRow(
+        title = stringResource(R.string.wiki_comics_episode_title, episodeNumber, episode.title),
+        description = releaseDate?.let { stringResource(R.string.wiki_comics_upcoming_episode_release_date, it) }.orEmpty(),
+        thumbnailPlaceholderIcon = R.drawable.ic_outline_lock_24,
+        enabled = false
+    )
+}
+
+@Composable
+fun wikiComicsSubtitle(series: RemoteConfigWikiComicsSeries): String {
+    val releasedEpisodeCount = series.releasedEpisodes.size
+    val episodeCount = pluralStringResource(R.plurals.wiki_comics_episode_count, releasedEpisodeCount, releasedEpisodeCount)
+    val episodeSummary = if (series.isComplete) stringResource(R.string.wiki_comics_series_complete_subtitle, episodeCount) else episodeCount
+    return if (series.subtitle.isEmpty()) episodeSummary else stringResource(R.string.wiki_comics_header_subtitle, series.subtitle, episodeSummary)
 }
 
 @Preview
@@ -144,19 +185,43 @@ fun wikiComicsSubtitle(series: RemoteConfigWikiComics): String {
 private fun WikiComicsScreenPreview() {
     BaseTheme(currentTheme = Theme.LIGHT) {
         WikiComicsScreen(
-            series = RemoteConfigWikiComics(
-                enabled = true,
+            series = RemoteConfigWikiComicsSeries(
                 title = "Revision History",
                 subtitle = "A love story",
                 description = "New episodes every Wednesday",
-                episodes = mapOf(
-                    "2026-01-07" to listOf(RemoteConfigWikiComicsEpisode(title = "Fact", description = "We meet Nora Davis.", pages = listOf("page1"))),
-                    "2099-01-14" to listOf(RemoteConfigWikiComicsEpisode(title = "Subjectivity", description = "Jude's perspective.", pages = listOf("page1")))
+                episodes = listOf(
+                    RemoteConfigWikiComicsEpisode(releaseDate = "2026-01-07T00:00:00Z", title = "Fact", description = "We meet Nora Davis.", pages = listOf(RemoteConfigWikiComicsPage(imageUrl = "page1"))),
+                    RemoteConfigWikiComicsEpisode(releaseDate = "2099-01-14T00:00:00Z", title = "Subjectivity", description = "Jude's perspective.", pages = listOf(RemoteConfigWikiComicsPage(imageUrl = "page1")))
                 )
             ),
             onBackClick = {},
             onShareClick = {},
-            onInfoClick = {},
+            onAboutProjectClick = {},
+            onEpisodeClick = {}
+        )
+    }
+}
+
+@Preview
+@Composable
+private fun WikiComicsScreenCompletePreview() {
+    BaseTheme(currentTheme = Theme.LIGHT) {
+        WikiComicsScreen(
+            series = RemoteConfigWikiComicsSeries(
+                title = "Revision History",
+                subtitle = "A love story",
+                description = "A five-part comic series",
+                episodes = listOf("Fact", "Subjectivity", "Citation needed", "Edit war", "Consensus").mapIndexed { index, title ->
+                    RemoteConfigWikiComicsEpisode(
+                        releaseDate = "2026-01-0${index + 1}T00:00:00Z",
+                        title = title,
+                        pages = listOf(RemoteConfigWikiComicsPage(imageUrl = "page1"))
+                    )
+                }
+            ),
+            onBackClick = {},
+            onShareClick = {},
+            onAboutProjectClick = {},
             onEpisodeClick = {}
         )
     }

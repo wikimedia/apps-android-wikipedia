@@ -2923,6 +2923,8 @@
         <item quantity="other">%d episodes</item>
     </plurals>
     <string name="wiki_comics_episode_title">Episode %1$d • %2$s</string>
+    <string name="wiki_comics_upcoming_episode_release_date">Available on %s</string>
+    <string name="wiki_comics_series_complete_subtitle">%s • Series complete</string>
     <string name="wiki_comics_share_content_description">Share</string>
     <string name="wiki_comics_info_content_description">About this series</string>
     <string name="wiki_comics_close_content_description">Close</string>
@@ -2930,4 +2932,17 @@
     <string name="wiki_comics_onboarding_title">Here for %s?</string>
     <string name="wiki_comics_onboarding_read_now_button">Read now</string>
     <string name="wiki_comics_onboarding_preferences_later_label">You can set up your app preferences later on</string>
+    <string name="wiki_comics_about_project_button">About this project</string>
+    <string name="wiki_comics_tutorial_swipe_label">Swipe to turn the page</string>
+    <string name="wiki_comics_tutorial_double_tap_label">Double tap to zoom</string>
+    <string name="wiki_comics_more_options_content_description">More options</string>
+    <string name="wiki_comics_episode_overview_label">Episode overview</string>
+    <string name="wiki_comics_read_as_text_label">Read as text</string>
+    <string name="wiki_comics_read_as_text_description">Full episode transcript</string>
+    <string name="wiki_comics_give_feedback_label">Give feedback</string>
+    <string name="wiki_comics_feedback_survey_title">%s series feedback</string>
+    <string name="wiki_comics_feedback_survey_message">Are you enjoying %s?</string>
+    <string name="wiki_comics_feedback_survey_option_not_sure">I\'m not sure yet</string>
+    <string name="wiki_comics_feedback_survey_optional_hint">Anything else? (Optional)</string>
+    <string name="wiki_comics_feedback_survey_thank_you_message">Thank you for your feedback. Your answer helps us decide what to build next.</string>
 </resources>
