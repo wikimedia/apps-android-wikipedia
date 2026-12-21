@@ -82,7 +82,7 @@
                 android:padding="12dp"
                 android:layout_gravity="end|center_vertical"
                 android:clickable="true"
-                android:contentDescription="@string/menu_clear_all_history"
+                android:contentDescription="@string/button_clear_all_recent_searches"
                 android:focusable="true"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:longClickable="true"
