@@ -549,12 +549,12 @@
   <string name="reading_list_create_new">Opret ny</string>
   <string name="reading_list_title_exists">Læselisten \"%s\" findes allerede.</string>
   <string name="reading_list_article_added_to_named">Tilføjede %1$s til %2$s.</string>
-  <string name="reading_list_article_added_to_default_list" fuzzy="true">Gemte %s. Vil du tilføje den til en læseliste?</string>
+  <string name="reading_list_article_added_to_default_list">Gemte %s. Vil du flytte den til en læseliste?</string>
   <string name="reading_list_article_moved_to_named">Flyttede %1$s til %2$s</string>
   <string name="reading_list_article_already_exists_message">%1$s indeholder allerede %2$s.</string>
   <string name="reading_list_articles_already_exist_message">%s indeholder allerede alle artiklerne.</string>
   <string name="reading_list_added_view_button">Vis liste</string>
-  <string name="reading_list_add_to_list_button" fuzzy="true">Tilføj til liste</string>
+  <string name="reading_list_add_to_list_button">Flyt til liste</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="one">1 artikel</item>
     <item quantity="other">%d artikler</item>
@@ -617,7 +617,7 @@
   <string name="reading_lists_item_deleted">%s fjernet fra lister</string>
   <string name="reading_list_item_delete_undo">Fortryd</string>
   <string name="reading_list_deleted">%s slettet</string>
-  <string name="saved_list_empty_title" fuzzy="true">Ingen gemte artikler endnu</string>
+  <string name="saved_list_empty_title">Ingen gemte sider endnu</string>
   <string name="reading_lists_empty_message">Tilføj artikler til en liste, så du kan læse dem senere, selv når du er offline.</string>
   <string name="reading_lists_search_empty_articles_title">Ingen gemte artikler fundet</string>
   <string name="reading_lists_search_empty_articles_message">Vi kunne ikke finde \"%s\" i dine gemte artikler.</string>
@@ -2769,8 +2769,8 @@
     <item quantity="other">%d referencer</item>
   </plurals>
   <string name="semantic_search_results_last_updated_label">Sidst opdateret %s</string>
-  <string name="semantic_search_results_feedback_thumb_up_content_description" fuzzy="true">Tommelfingeren op</string>
-  <string name="semantic_search_results_feedback_thumb_down_content_description" fuzzy="true">Tommelfingeren nedad</string>
+  <string name="semantic_search_results_feedback_thumb_up_content_description">Ja</string>
+  <string name="semantic_search_results_feedback_thumb_down_content_description">Nej</string>
   <string name="semantic_search_results_feedback_submitted_message">Tak for din tilbagemelding</string>
   <string name="preference_heading_semantic_search">Søg</string>
   <string name="preference_title_semantic_search_within_articles">Søg i artikler</string>
