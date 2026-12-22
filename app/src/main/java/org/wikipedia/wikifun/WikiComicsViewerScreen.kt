@@ -68,7 +68,9 @@ fun WikiComicsViewerScreen(
     onCloseClick: () -> Unit,
     onShareClick: () -> Unit,
     onFeedbackClick: () -> Unit,
-    onTutorialComplete: () -> Unit
+    onTutorialComplete: () -> Unit,
+    // Not used yet; wired for upcoming viewer actions
+    onViewerAction: (WikiComicsViewerAction<*>) -> Unit = {}
 ) {
     val colors = WikipediaTheme.colors
     var failedPageIndices by remember(pages) { mutableStateOf(emptySet<Int>()) }
