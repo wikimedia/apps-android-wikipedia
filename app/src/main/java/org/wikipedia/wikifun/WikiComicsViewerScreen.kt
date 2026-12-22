@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -317,6 +318,40 @@ private fun turnPageOnEdgeTap(
     val destinationPage = pagerState.targetPage + if (isForwardTap) 1 else -1
     if (destinationPage in 0 until pagerState.pageCount) {
         coroutineScope.launch { pagerState.animateScrollToPage(destinationPage) }
+    }
+}
+
+@Composable
+fun WikiComicsViewerLoading() {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(WikipediaTheme.colors.paperColor)
+            .safeDrawingPadding(),
+        contentAlignment = Alignment.Center
+    ) {
+        CircularProgressIndicator(color = WikipediaTheme.colors.progressiveColor)
+    }
+}
+
+@Composable
+fun WikiComicsViewerError(
+    error: Throwable,
+    onRetry: () -> Unit
+) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(WikipediaTheme.colors.paperColor)
+            .safeDrawingPadding()
+            .padding(16.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        WikiErrorView(
+            caught = error,
+            errorClickEvents = WikiErrorClickEvents(retryClickListener = onRetry),
+            retryForGenericError = true
+        )
     }
 }
 

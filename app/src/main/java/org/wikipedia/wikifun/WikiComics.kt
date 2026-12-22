@@ -1,6 +1,7 @@
 package org.wikipedia.wikifun
 
 import org.wikipedia.WikipediaApp
+import org.wikipedia.dataclient.ServiceFactory
 import org.wikipedia.json.JsonUtil
 import org.wikipedia.settings.RemoteConfig
 import org.wikipedia.util.ReleaseUtil
@@ -28,4 +29,9 @@ object WikiComics {
     val series: RemoteConfig.RemoteConfigWikiComicsSeries get() = config.series.firstOrNull() ?: RemoteConfig.RemoteConfigWikiComicsSeries()
 
     val isEnabled get() = config.enabled && config.version == SUPPORTED_CONFIG_VERSION && series.sortedEpisodes.any { it.isAvailable }
+
+    suspend fun refreshConfig() {
+        val config = ServiceFactory.getRest(WikipediaApp.instance.wikiSite).getConfiguration()
+        RemoteConfig.updateConfig(config)
+    }
 }
