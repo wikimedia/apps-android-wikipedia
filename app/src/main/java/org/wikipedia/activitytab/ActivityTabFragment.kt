@@ -60,7 +60,6 @@ import org.wikipedia.events.LoggedInEvent
 import org.wikipedia.events.LoggedOutEvent
 import org.wikipedia.events.LoggedOutInBackgroundEvent
 import org.wikipedia.games.GamesHubActivity
-import org.wikipedia.games.WikiGames
 import org.wikipedia.games.onthisday.OnThisDayGameActivity
 import org.wikipedia.history.HistoryEntry
 import org.wikipedia.history.HistoryFragment
@@ -216,12 +215,11 @@ class ActivityTabFragment : Fragment() {
     @Composable
     private fun LoggedInScreen(readingHistoryState: UiState<ActivityTabViewModel.ReadingHistory>, yearInReviewEntryState: UiState<Boolean>?) {
         val userName = AccountUtil.userName
+        val modules = viewModel.visibleModules.collectAsState().value ?: return
         ActivityTabLoggedInScreen(
             userName = userName,
             languageCode = WikipediaApp.instance.wikiSite.languageCode,
-            modules = Prefs.activityTabModules,
-            haveAtLeastOneDonation = Prefs.donationResults.isNotEmpty(),
-            areGamesAvailable = WikiGames.WHICH_CAME_FIRST.isLangSupported(WikipediaApp.instance.wikiSite.languageCode),
+            modules = modules,
             refreshSilently = viewModel.shouldRefreshTimelineSilently,
             scrollToGames = viewModel.scrollToGames.collectAsState().value,
             readingHistoryState = readingHistoryState,
@@ -310,8 +308,7 @@ class ActivityTabFragment : Fragment() {
             }
             R.id.menu_clear_donation_history -> {
                 ActivityTabEvent.submit(activeInterface = "activity_tab_overflow_menu", action = "clear_donation_history_click")
-                Prefs.donationResults = emptyList()
-                Prefs.activityTabModules = Prefs.activityTabModules.setModuleEnabled(ModuleType.DONATIONS, false)
+                viewModel.clearDonationHistory()
                 viewModel.loadAll()
                 true
             }

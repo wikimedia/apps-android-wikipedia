@@ -17,40 +17,47 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import org.wikipedia.R
-import org.wikipedia.WikipediaApp
 import org.wikipedia.activity.BaseActivity
 import org.wikipedia.analytics.eventplatform.ActivityTabEvent
 import org.wikipedia.compose.components.WikiTopAppBar
 import org.wikipedia.compose.theme.BaseTheme
 import org.wikipedia.compose.theme.WikipediaTheme
-import org.wikipedia.games.WikiGames
-import org.wikipedia.settings.Prefs
+import org.wikipedia.settings.SettingsRepository
 import org.wikipedia.theme.Theme
 import org.wikipedia.util.DeviceUtil
 
 class ActivityTabCustomizationActivity : BaseActivity() {
+    private val availableModules = ActivityTabModuleType.availableEntries()
+    private val hiddenModules = SettingsRepository.hiddenActivityTabModules
+        .stateIn(lifecycleScope, SharingStarted.Eagerly, null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         DeviceUtil.setEdgeToEdge(this)
         setContent {
             BaseTheme {
+                val currentHiddenModules = hiddenModules.collectAsState().value ?: return@BaseTheme
                 CustomizationScreen(
                     onBackButtonClick = {
                         finish()
                     },
-                    modules = Prefs.activityTabModules,
-                    haveAtLeastOneDonation = Prefs.donationResults.isNotEmpty(),
-                    areGamesAvailable = WikiGames.WHICH_CAME_FIRST.isLangSupported(WikipediaApp.instance.wikiSite.languageCode)
+                    modules = availableModules,
+                    hiddenModules = currentHiddenModules,
+                    onModuleCheckedChange = { moduleType, isChecked ->
+                        lifecycleScope.launch {
+                            SettingsRepository.setActivityTabModuleHidden(moduleType.name, !isChecked)
+                        }
+                    }
                 )
             }
         }
@@ -62,25 +69,24 @@ class ActivityTabCustomizationActivity : BaseActivity() {
     }
 
     private fun submitCustomizationModulesEvent() {
-        with(Prefs.activityTabModules) {
-            ActivityTabEvent.submit(
-                activeInterface = "activity_tab_customize",
-                action = "customize_click",
-                timeSpent = isTimeSpentEnabled.toOnOffString(),
-                readingInsight = isReadingInsightsEnabled.toOnOffString(),
-                editingInsight = isEditingInsightsEnabled.toOnOffString(),
-                impact = isImpactEnabled.toOnOffString(),
-                games = isGamesEnabled.toOnOffString(),
-                donations = if (Prefs.donationResults.isNotEmpty()) isDonationsEnabled.toOnOffString() else null,
-                timeline = isTimelineEnabled.toOnOffString(),
-                all = when {
-                    noModulesVisible(haveAtLeastOneDonation = Prefs.donationResults.isNotEmpty(),
-                        areGamesAvailable = WikiGames.WHICH_CAME_FIRST.isLangSupported(WikipediaApp.instance.wikiSite.languageCode)) -> "off"
-                    areAllModulesEnabled() -> "on"
-                    else -> null
-                }
-            )
-        }
+        val currentHiddenModules = hiddenModules.value ?: return
+        fun onOff(moduleType: ActivityTabModuleType) = if (moduleType.name in currentHiddenModules) "off" else "on"
+        ActivityTabEvent.submit(
+            activeInterface = "activity_tab_customize",
+            action = "customize_click",
+            timeSpent = onOff(ActivityTabModuleType.TIME_SPENT),
+            readingInsight = onOff(ActivityTabModuleType.READING_INSIGHTS),
+            editingInsight = onOff(ActivityTabModuleType.EDITING_INSIGHTS),
+            impact = onOff(ActivityTabModuleType.IMPACT),
+            games = onOff(ActivityTabModuleType.GAMES),
+            donations = if (ActivityTabModuleType.DONATIONS in availableModules) onOff(ActivityTabModuleType.DONATIONS) else null,
+            timeline = onOff(ActivityTabModuleType.TIMELINE),
+            all = when {
+                availableModules.all { it.name in currentHiddenModules } -> "off"
+                currentHiddenModules.isEmpty() -> "on"
+                else -> null
+            }
+        )
     }
 
     companion object {
@@ -94,12 +100,10 @@ class ActivityTabCustomizationActivity : BaseActivity() {
 fun CustomizationScreen(
     modifier: Modifier = Modifier,
     onBackButtonClick: () -> Unit,
-    modules: ActivityTabModules,
-    haveAtLeastOneDonation: Boolean = false,
-    areGamesAvailable: Boolean = false
+    modules: List<ActivityTabModuleType>,
+    hiddenModules: Set<String>,
+    onModuleCheckedChange: (ActivityTabModuleType, Boolean) -> Unit
 ) {
-    var currentModules by remember { mutableStateOf(modules) }
-
     Scaffold(
         modifier = modifier
             .safeDrawingPadding(),
@@ -126,20 +130,15 @@ fun CustomizationScreen(
                         color = WikipediaTheme.colors.secondaryColor
                     )
                 }
-                itemsIndexed(ModuleType.entries) { index, moduleType ->
-                    if ((moduleType == ModuleType.DONATIONS && !haveAtLeastOneDonation) ||
-                        (moduleType == ModuleType.GAMES && !areGamesAvailable)) {
-                        return@itemsIndexed
-                    }
+                itemsIndexed(modules) { index, moduleType ->
                     CustomizationScreenSwitch(
-                        isChecked = currentModules.isModuleEnabled(moduleType),
-                        title = stringResource(moduleType.displayName),
+                        isChecked = moduleType.name !in hiddenModules,
+                        title = stringResource(moduleType.title),
                         onCheckedChange = { isChecked ->
-                            currentModules = currentModules.setModuleEnabled(moduleType, isChecked)
-                            Prefs.activityTabModules = currentModules
+                            onModuleCheckedChange(moduleType, isChecked)
                         }
                     )
-                    if (index < ModuleType.entries.size - 1) {
+                    if (index < modules.size - 1) {
                         HorizontalDivider(
                             color = WikipediaTheme.colors.borderColor
                         )
@@ -187,8 +186,6 @@ private fun CustomizationScreenSwitch(
     )
 }
 
-private fun Boolean.toOnOffString(): String = if (this) "on" else "off"
-
 @Preview
 @Composable
 private fun CustomizationScreenPreview() {
@@ -197,7 +194,9 @@ private fun CustomizationScreenPreview() {
     ) {
         CustomizationScreen(
             onBackButtonClick = {},
-            modules = ActivityTabModules()
+            modules = ActivityTabModuleType.entries,
+            hiddenModules = ActivityTabModuleType.hiddenByDefault,
+            onModuleCheckedChange = { _, _ -> }
         )
     }
 }
