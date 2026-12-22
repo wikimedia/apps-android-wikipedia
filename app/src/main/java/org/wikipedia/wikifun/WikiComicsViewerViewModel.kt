@@ -21,6 +21,15 @@ class WikiComicsViewerViewModel(savedStateHandle: SavedStateHandle) : ViewModel(
         viewerData = resolveEpisode()
     }
 
+    /**
+     * Single entry point for [WikiComicsViewerAction]s from the viewer. Add a branch for each new action.
+     */
+    fun onViewerAction(action: WikiComicsViewerAction<*>) {
+        when (action) {
+            WikiComicsViewerAction.RetryEpisode -> { /* TODO(US-1): refresh config and look up the episode again */ }
+        }
+    }
+
     private fun resolveEpisode(): WikiComicsViewerData? {
         val series = WikiComics.series
         val episode = series.releasedEpisodes.getOrNull(episodeIndex)?.takeIf { it.isAvailable } ?: return null
@@ -36,6 +45,7 @@ data class WikiComicsViewerData(
 
 /**
  * Events the viewer reports to [WikiComicsViewerViewModel] (for example, page changes or retry).
- * Empty for now.
  */
-sealed interface WikiComicsViewerAction<T>
+sealed interface WikiComicsViewerAction<T> {
+    data object RetryEpisode : WikiComicsViewerAction<Unit> // TODO(US-1)
+}
