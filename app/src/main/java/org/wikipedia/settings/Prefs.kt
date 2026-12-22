@@ -26,6 +26,7 @@ import org.wikipedia.donate.DonationResult
 import org.wikipedia.donate.donationreminder.DonationReminderConfig
 import org.wikipedia.edit.EDITOR_CHOICE_VE
 import org.wikipedia.feed.personalization.homepreference.HomePreferenceType
+import org.wikipedia.games.WebGame
 import org.wikipedia.games.onthisday.OnThisDayGameNotificationState
 import org.wikipedia.json.JsonUtil
 import org.wikipedia.notifications.experiment.NotificationsExperimentAbTest
@@ -196,6 +197,33 @@ object Prefs {
 
     val mediaWikiBaseUriSupportsLangCode
         get() = PrefsIoUtil.getBoolean(R.string.preference_key_mediawiki_base_uri_supports_lang_code, true)
+
+    val webGamesBaseUrl
+        get() = PrefsIoUtil.getString(R.string.preference_key_web_games_base_url, "").orEmpty().trim()
+
+    /**
+     * Developer override for the web games kill switch: "1" forces the games on, "0" forces them
+     * off, and anything else follows the remote flag.
+     */
+    var webGamesEnabledOverride: Boolean?
+        get() = when (PrefsIoUtil.getString(R.string.preference_key_web_games_enabled_override, "").orEmpty().trim()) {
+            "1" -> true
+            "0" -> false
+            else -> null
+        }
+        set(value) = PrefsIoUtil.setString(
+            R.string.preference_key_web_games_enabled_override,
+            when (value) {
+                true -> "1"
+                false -> "0"
+                null -> ""
+            }
+        )
+
+    var webGamesGameOverride: WebGame?
+        get() = PrefsIoUtil.getString(R.string.preference_key_web_games_game_override, null)
+            ?.let { WebGame.fromName(it) }
+        set(value) = PrefsIoUtil.setString(R.string.preference_key_web_games_game_override, value?.name.orEmpty())
 
     var eventPlatformIntakeUriOverride
         get() = PrefsIoUtil.getString(R.string.preference_key_event_platform_intake_base_uri, "")

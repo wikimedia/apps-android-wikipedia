@@ -62,6 +62,7 @@ class GamesHubFragment : Fragment() {
                     val activity = requireActivity()
                     val languageList = WikipediaApp.instance.languageState.appLanguageCodes
                     val transition = rememberInfiniteTransition()
+                    val webGame = viewModel.webGame.collectAsState().value
                     BaseTheme {
                         GamesHubScreen(
                             viewModel = viewModel,
@@ -78,6 +79,10 @@ class GamesHubFragment : Fragment() {
                                             DailyGameHistory.GAME_COMPLETED else DailyGameHistory.GAME_IN_PROGRESS
                                     )
                                 )
+                            },
+                            webGame = webGame,
+                            onPlayWebGame = { webGame ->
+                                startActivity(WebGameWebViewActivity.newIntent(activity, webGame))
                             },
                             onShowArchive = {
                                 onThisDayGameArchiveCalendarHelper.show()
