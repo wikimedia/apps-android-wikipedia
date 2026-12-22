@@ -2,6 +2,7 @@ package org.wikipedia.wikifun
 
 import org.wikipedia.WikipediaApp
 import org.wikipedia.json.JsonUtil
+import org.wikipedia.settings.Prefs
 import org.wikipedia.settings.RemoteConfig
 import org.wikipedia.util.ReleaseUtil
 
@@ -28,4 +29,13 @@ object WikiComics {
     val series: RemoteConfig.RemoteConfigWikiComicsSeries get() = config.series.firstOrNull() ?: RemoteConfig.RemoteConfigWikiComicsSeries()
 
     val isEnabled get() = config.enabled && config.version == SUPPORTED_CONFIG_VERSION && series.sortedEpisodes.any { it.isAvailable }
+
+    private val latestReleaseTime get() = series.releasedEpisodes.lastOrNull()?.releaseTime?.toEpochMilli() ?: 0L
+
+    // Dot on the "Comic" item in the More menu (US-5): shown until the reader taps "Comic", and again for each new release.
+    val showEntryPointDot get() = isEnabled && config.entryPointDotEnabled && latestReleaseTime > Prefs.wikiComicsDotSeenRelease
+
+    fun markEntryPointSeen() {
+        Prefs.wikiComicsDotSeenRelease = latestReleaseTime
+    }
 }
