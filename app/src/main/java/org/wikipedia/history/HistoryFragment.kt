@@ -37,6 +37,7 @@ import org.wikipedia.main.MainActivity
 import org.wikipedia.main.MainFragment
 import org.wikipedia.page.PageAvailableOfflineHandler
 import org.wikipedia.readinglist.database.ReadingList
+import org.wikipedia.readingstreak.DailyStreakRepository
 import org.wikipedia.settings.Prefs
 import org.wikipedia.util.DimenUtil
 import org.wikipedia.util.FeedbackUtil
@@ -467,6 +468,7 @@ class HistoryFragment : Fragment(), BackPressedHandler {
                         AppDatabase.instance.categoryDao().deleteAll()
                         AppDatabase.instance.pageTopicDao().deleteAll()
                         PrefsYearInReviewStore.onReadingHistoryCleared()
+                        DailyStreakRepository.clear()
                         action()
                     }
                 }

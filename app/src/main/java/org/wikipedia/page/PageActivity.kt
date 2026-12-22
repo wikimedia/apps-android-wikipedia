@@ -73,6 +73,8 @@ import org.wikipedia.page.linkpreview.LinkPreviewDialog
 import org.wikipedia.page.tabs.TabActivity
 import org.wikipedia.readinglist.ReadingListActivity
 import org.wikipedia.readinglist.ReadingListMode
+import org.wikipedia.readingstreak.DailyStreakAbTest
+import org.wikipedia.readingstreak.DailyStreakRepository
 import org.wikipedia.search.SearchActivity
 import org.wikipedia.settings.Prefs
 import org.wikipedia.settings.RemoteConfig
@@ -435,6 +437,9 @@ class PageActivity : BaseActivity(), PageFragment.Callback, LinkPreviewDialog.Lo
         updateSearchHint()
         lifecycleScope.launch {
             ReadingChallengeWidgetRepository(this@PageActivity).updateOnArticleRead(LocalDate.now())
+            if (DailyStreakAbTest().isStreakEnabled()) {
+                DailyStreakRepository.recordRead()
+            }
         }
     }
 
