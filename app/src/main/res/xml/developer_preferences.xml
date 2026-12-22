@@ -100,6 +100,11 @@
             android:key="@string/preference_key_event_platform_queue_size"
             android:title="@string/preferences_developer_event_platform_queue_size_title" />
 
+        <org.wikipedia.settings.SwitchPreferenceMultiLine
+            android:key="@string/preference_key_test_kitchen_immediate_mode"
+            android:title="@string/preference_key_test_kitchen_immediate_mode"
+            android:defaultValue="false" />
+
     </PreferenceCategory>
 
     <PreferenceCategory android:title="@string/preferences_developer_misc_heading">
