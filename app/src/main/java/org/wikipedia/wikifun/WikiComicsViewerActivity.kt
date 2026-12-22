@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.compose.setContent
+import androidx.activity.viewModels
 import androidx.compose.ui.res.stringResource
 import org.wikipedia.R
 import org.wikipedia.activity.BaseActivity
@@ -15,21 +16,23 @@ import org.wikipedia.views.SurveyDialog
 
 class WikiComicsViewerActivity : BaseActivity() {
 
+    private val viewModel: WikiComicsViewerViewModel by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         DeviceUtil.setEdgeToEdge(this)
-        val series = WikiComics.series
-        val episodeIndex = intent.getIntExtra(EXTRA_EPISODE_INDEX, 0)
-        val episode = series.releasedEpisodes.getOrNull(episodeIndex)
-        if (episode == null || !episode.isAvailable) {
+        // TODO(US-1): show a retry state instead of finishing.
+        val viewerData = viewModel.viewerData ?: run {
             finish()
             return
         }
+        val series = viewerData.series
+        val episode = viewerData.episode
         setContent {
             BaseTheme {
                 WikiComicsViewerScreen(
                     seriesTitle = series.title,
-                    episodeTitle = stringResource(R.string.wiki_comics_episode_title, episodeIndex + 1, episode.title),
+                    episodeTitle = stringResource(R.string.wiki_comics_episode_title, viewerData.episodeNumber, episode.title),
                     overview = episode.overview,
                     transcript = episode.transcript,
                     pages = episode.availablePages,
@@ -52,7 +55,7 @@ class WikiComicsViewerActivity : BaseActivity() {
     }
 
     companion object {
-        private const val EXTRA_EPISODE_INDEX = "episodeIndex"
+        const val EXTRA_EPISODE_INDEX = "episodeIndex"
 
         fun newIntent(context: Context, episodeIndex: Int): Intent {
             return Intent(context, WikiComicsViewerActivity::class.java)
