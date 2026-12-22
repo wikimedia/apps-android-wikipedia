@@ -103,6 +103,8 @@ object RemoteConfig {
     class RemoteConfigWikiComics(
         val enabled: Boolean = false,
         val version: Int = 0,
+        // TODO: confirm new param `entryPointDotEnabled` with the team (and iOS) before adding to the server config.
+        val entryPointDotEnabled: Boolean = true,
         val series: List<RemoteConfigWikiComicsSeries> = emptyList()
     )
 
