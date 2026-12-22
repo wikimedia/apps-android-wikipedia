@@ -48,7 +48,8 @@ class WikiComicsViewerActivity : BaseActivity() {
                             onSubmit = { _, _ -> }
                         )
                     },
-                    onTutorialComplete = { Prefs.isWikiComicsTutorialShown = true }
+                    onTutorialComplete = { Prefs.isWikiComicsTutorialShown = true },
+                    onViewerAction = viewModel::onViewerAction
                 )
             }
         }
