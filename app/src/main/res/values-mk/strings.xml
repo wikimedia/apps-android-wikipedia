@@ -536,12 +536,12 @@
   <string name="reading_list_create_new">Создај нов</string>
   <string name="reading_list_title_exists">Списокот за читање „%s“ веќе постои.</string>
   <string name="reading_list_article_added_to_named">Додаден %1$s во %2$s.</string>
-  <string name="reading_list_article_added_to_default_list" fuzzy="true">Зачувана %s. Дали сакате да ја додадете во список?</string>
+  <string name="reading_list_article_added_to_default_list">Зачувана %s. Дали сакате да ја преместите во список?</string>
   <string name="reading_list_article_moved_to_named">Преместена %1$s во %2$s.</string>
   <string name="reading_list_article_already_exists_message">Сè е во ред! %1$s веќе ја содржи %2$s.</string>
   <string name="reading_list_articles_already_exist_message">Сè е во ред! %s веќе ги содржи сите статии.</string>
   <string name="reading_list_added_view_button">Погл. списокот</string>
-  <string name="reading_list_add_to_list_button" fuzzy="true">Додај во список</string>
+  <string name="reading_list_add_to_list_button">Премести во список</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="one">1 статија</item>
     <item quantity="other">%d статии</item>
@@ -604,7 +604,7 @@
   <string name="reading_lists_item_deleted">%s е отстранета од списоци</string>
   <string name="reading_list_item_delete_undo">Откажи</string>
   <string name="reading_list_deleted">%s е избришана</string>
-  <string name="saved_list_empty_title" fuzzy="true">Засега нема зачувани статии</string>
+  <string name="saved_list_empty_title">Засега нема зачувани страници</string>
   <string name="reading_lists_empty_message">Додај статии во список подоцна, дури и кога немате линија.</string>
   <string name="reading_lists_search_empty_articles_title">Не најдов зачувани статии</string>
   <string name="reading_lists_search_empty_articles_message">Не го најдов „%s“ во вашите зачувани статии.</string>
