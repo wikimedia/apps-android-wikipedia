@@ -2,8 +2,16 @@ package org.wikipedia.wikifun
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.CoroutineExceptionHandler
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 import org.wikipedia.settings.RemoteConfig.RemoteConfigWikiComicsEpisode
 import org.wikipedia.settings.RemoteConfig.RemoteConfigWikiComicsSeries
+import org.wikipedia.util.UiState
 
 /**
  * ViewModel for [WikiComicsViewerActivity]. Foundation for viewer work across tickets
@@ -13,12 +21,19 @@ class WikiComicsViewerViewModel(savedStateHandle: SavedStateHandle) : ViewModel(
 
     private val episodeIndex: Int = savedStateHandle[WikiComicsViewerActivity.EXTRA_EPISODE_INDEX] ?: 0
 
-    // Null if the episode can't be found.
-    // TODO(US-1): load asynchronously with a retry, and expose this as UI state.
-    val viewerData: WikiComicsViewerData?
+    private val _uiState = MutableStateFlow<UiState<WikiComicsViewerData>>(UiState.Loading)
+    val uiState: StateFlow<UiState<WikiComicsViewerData>> = _uiState.asStateFlow()
+
+    private var loadJob: Job? = null
 
     init {
-        viewerData = resolveEpisode()
+        // Use the cached config if it has the episode. Otherwise, fetch the config.
+        val cached = resolveEpisode()
+        if (cached != null) {
+            _uiState.value = UiState.Success(cached)
+        } else {
+            loadEpisode()
+        }
     }
 
     /**
@@ -26,7 +41,19 @@ class WikiComicsViewerViewModel(savedStateHandle: SavedStateHandle) : ViewModel(
      */
     fun onViewerAction(action: WikiComicsViewerAction<*>) {
         when (action) {
-            WikiComicsViewerAction.RetryEpisode -> { /* TODO(US-1): refresh config and look up the episode again */ }
+            WikiComicsViewerAction.RetryEpisode -> loadEpisode()
+        }
+    }
+
+    // Refetches the remote config, then looks the episode up again.
+    private fun loadEpisode() {
+        if (loadJob?.isActive == true) return
+        loadJob = viewModelScope.launch(CoroutineExceptionHandler { _, throwable ->
+            _uiState.value = UiState.Error(throwable)
+        }) {
+            _uiState.value = UiState.Loading
+            WikiComics.refreshConfig()
+            _uiState.value = resolveEpisode()?.let { UiState.Success(it) } ?: UiState.Error(EpisodeNotFoundException())
         }
     }
 
@@ -47,5 +74,8 @@ data class WikiComicsViewerData(
  * Events the viewer reports to [WikiComicsViewerViewModel] (for example, page changes or retry).
  */
 sealed interface WikiComicsViewerAction<T> {
-    data object RetryEpisode : WikiComicsViewerAction<Unit> // TODO(US-1)
+    data object RetryEpisode : WikiComicsViewerAction<Unit>
 }
+
+// No message on purpose: WikiErrorView shows a non-null message to the reader.
+private class EpisodeNotFoundException : Exception()

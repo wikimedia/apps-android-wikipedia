@@ -369,7 +369,20 @@
             android:name=".games.GamesHubActivity"/>
 
         <activity
-            android:name=".wikifun.WikiComicsActivity"/>
+            android:name=".wikifun.WikiComicsActivity"
+            android:exported="true">
+            <!-- TODO: Confirm the deep link path. /comics (no episode, opens the episode list)
+                 is an assumption until the link format is decided for both Android and iOS. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="*.wikipedia.org" />
+                <data android:path="/comics" />
+                <data android:path="/comics/" />
+            </intent-filter>
+        </activity>
 
         <activity
             android:name=".wikifun.WikiComicsViewerActivity"/>
