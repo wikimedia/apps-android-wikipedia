@@ -70,32 +70,6 @@ class ReadingChallengeWidget : GlanceAppWidget() {
     }
 }
 
-/**
- * Should be used as the base wrapper for all content in the widget to ensure a consistent corner radius background
- * across all api level
- */
-@Composable
-fun BaseWidgetContent(
-    color: Color,
-    content: @Composable () -> Unit
-) {
-    Box(
-        modifier = GlanceModifier
-            .fillMaxSize()
-    ) {
-        // base background color for widget
-        Image(
-            provider = ImageProvider(R.drawable.widget_shape_background),
-            contentDescription = null,
-            modifier = GlanceModifier.fillMaxSize(),
-            colorFilter = ColorFilter.tint(
-                ColorProvider(day = color, night = color)
-            )
-        )
-        content()
-    }
-}
-
 @Composable
 fun WidgetButton(
     text: String,
