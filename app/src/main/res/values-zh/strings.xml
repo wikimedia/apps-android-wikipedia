@@ -35,6 +35,7 @@
 * LNDDYL
 * Lakejason0
 * Lantianjialiang
+* Libamidi
 * LittlePaw365
 * Liuxinyu970226
 * Looong
@@ -599,12 +600,12 @@
   <string name="reading_list_create_new">新建</string>
   <string name="reading_list_title_exists">已有名为“%s”的阅读列表。</string>
   <string name="reading_list_article_added_to_named">已添加%1$s至%2$s。</string>
-  <string name="reading_list_article_added_to_default_list" fuzzy="true">已保存 %s。是否将其添加至阅读列表？</string>
+  <string name="reading_list_article_added_to_default_list">已保存 %s。是否将其移动至阅读列表？</string>
   <string name="reading_list_article_moved_to_named">已移动%1$s至%2$s。</string>
   <string name="reading_list_article_already_exists_message">太好了！%1$s中已经有%2$s了。</string>
   <string name="reading_list_articles_already_exist_message">太好了！%s中已经有全部条目了。</string>
   <string name="reading_list_added_view_button">查看阅读列表</string>
-  <string name="reading_list_add_to_list_button" fuzzy="true">添加至阅读列表</string>
+  <string name="reading_list_add_to_list_button">移动至阅读列表</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="one">1篇条目</item>
     <item quantity="other">%d篇条目</item>
@@ -665,7 +666,7 @@
   <string name="reading_lists_item_deleted" fuzzy="true">已从收藏中移除%s</string>
   <string name="reading_list_item_delete_undo">撤销</string>
   <string name="reading_list_deleted">%s已删除</string>
-  <string name="saved_list_empty_title" fuzzy="true">暂无已保存的条目</string>
+  <string name="saved_list_empty_title">尚未保存页面</string>
   <string name="reading_lists_empty_message" fuzzy="true">添加条目到收藏中以便日后阅读，即使您处于离线状态也是如此。</string>
   <string name="reading_lists_search_empty_articles_title">未找到已保存的条目</string>
   <string name="reading_lists_search_empty_articles_message">我们在您保存的条目中找不到“%s”。</string>
