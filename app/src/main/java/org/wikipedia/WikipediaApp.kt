@@ -34,6 +34,7 @@ import org.wikipedia.notifications.NotificationCategory
 import org.wikipedia.notifications.NotificationPollBroadcastReceiver
 import org.wikipedia.page.tabs.Tab
 import org.wikipedia.push.WikipediaFirebaseMessagingService
+import org.wikipedia.readingstreak.DailyStreakAbTest
 import org.wikipedia.settings.Prefs
 import org.wikipedia.theme.Theme
 import org.wikipedia.util.DimenUtil
@@ -41,6 +42,7 @@ import org.wikipedia.util.ReleaseUtil
 import org.wikipedia.util.log.L
 import org.wikipedia.views.imageservice.CoilImageServiceLoader
 import org.wikipedia.views.imageservice.ImageService
+import org.wikipedia.widgets.dailystreak.DailyStreakWidgetReceiver
 import org.wikipedia.yearinreview.data.PrefsYearInReviewStore
 import java.util.UUID
 
@@ -178,6 +180,8 @@ class WikipediaApp : Application() {
         EventPlatformClient.setUpStreamConfigs()
 
         ImageService.setImplementation(CoilImageServiceLoader())
+
+        DailyStreakAbTest().updateWidgetAvailability(this, DailyStreakWidgetReceiver::class.java)
     }
 
     /**

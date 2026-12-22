@@ -24,6 +24,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.children
 import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
+import androidx.glance.appwidget.updateAll
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -75,6 +76,7 @@ import org.wikipedia.readinglist.ReadingListActivity
 import org.wikipedia.readinglist.ReadingListMode
 import org.wikipedia.readingstreak.DailyStreakAbTest
 import org.wikipedia.readingstreak.DailyStreakRepository
+import org.wikipedia.widgets.dailystreak.DailyStreakWidget
 import org.wikipedia.search.SearchActivity
 import org.wikipedia.settings.Prefs
 import org.wikipedia.settings.RemoteConfig
@@ -437,8 +439,8 @@ class PageActivity : BaseActivity(), PageFragment.Callback, LinkPreviewDialog.Lo
         updateSearchHint()
         lifecycleScope.launch {
             ReadingChallengeWidgetRepository(this@PageActivity).updateOnArticleRead(LocalDate.now())
-            if (DailyStreakAbTest().isStreakEnabled()) {
-                DailyStreakRepository.recordRead()
+            if (DailyStreakAbTest().isStreakEnabled() && DailyStreakRepository.recordRead()) {
+                DailyStreakWidget().updateAll(this@PageActivity)
             }
         }
     }

@@ -18,6 +18,7 @@ import androidx.core.view.updateLayoutParams
 import androidx.core.view.updateMarginsRelative
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.glance.appwidget.updateAll
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -48,6 +49,7 @@ import org.wikipedia.views.DefaultViewHolder
 import org.wikipedia.views.PageItemView
 import org.wikipedia.views.SwipeableItemTouchHelperCallback
 import org.wikipedia.views.WikiCardView
+import org.wikipedia.widgets.dailystreak.DailyStreakWidget
 import org.wikipedia.yearinreview.data.PrefsYearInReviewStore
 
 class HistoryFragment : Fragment(), BackPressedHandler {
@@ -469,6 +471,7 @@ class HistoryFragment : Fragment(), BackPressedHandler {
                         AppDatabase.instance.pageTopicDao().deleteAll()
                         PrefsYearInReviewStore.onReadingHistoryCleared()
                         DailyStreakRepository.clear()
+                        DailyStreakWidget().updateAll(context)
                         action()
                     }
                 }

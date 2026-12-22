@@ -22,14 +22,18 @@ object DailyStreakRepository {
         .map { it.toDailyStreak() }
         .distinctUntilChanged()
 
-    suspend fun recordRead(now: ZonedDateTime = ZonedDateTime.now()) {
+    // Returns true when the read changed the streak, i.e. it was the first read of the day.
+    suspend fun recordRead(now: ZonedDateTime = ZonedDateTime.now()): Boolean {
+        var changed = false
         dataStore.edit { preferences ->
             val streak = preferences.toDailyStreak()
             val updated = streak.recordRead(now)
             if (updated != streak) {
                 preferences.write(updated)
+                changed = true
             }
         }
+        return changed
     }
 
     suspend fun clear() {

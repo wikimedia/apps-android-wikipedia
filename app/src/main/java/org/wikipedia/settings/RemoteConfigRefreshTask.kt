@@ -5,8 +5,10 @@ import org.wikipedia.BuildConfig
 import org.wikipedia.WikipediaApp
 import org.wikipedia.auth.AccountUtil
 import org.wikipedia.dataclient.ServiceFactory
+import org.wikipedia.readingstreak.DailyStreakAbTest
 import org.wikipedia.recurring.RecurringTask
 import org.wikipedia.util.log.L
+import org.wikipedia.widgets.dailystreak.DailyStreakWidgetReceiver
 import java.util.Date
 import java.util.concurrent.TimeUnit
 
@@ -21,6 +23,7 @@ class RemoteConfigRefreshTask() : RecurringTask() {
     override suspend fun run(lastRun: Date) {
         val config = ServiceFactory.getRest(WikipediaApp.instance.wikiSite).getConfiguration()
         RemoteConfig.updateConfig(config)
+        DailyStreakAbTest().updateWidgetAvailability(WikipediaApp.instance, DailyStreakWidgetReceiver::class.java)
         Prefs.remoteConfigAppVersionCode = BuildConfig.VERSION_CODE
 
         if (AccountUtil.isLoggedIn) {
