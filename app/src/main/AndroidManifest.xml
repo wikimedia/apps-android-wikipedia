@@ -455,6 +455,21 @@
                 android:resource="@xml/reading_challenge_widget_info"/>
         </receiver>
 
+        <receiver
+            android:label="@string/daily_streak_widget_name"
+            android:name=".widgets.dailystreak.DailyStreakWidgetReceiver"
+            android:enabled="@bool/daily_streak_widget_enabled_by_default"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/daily_streak_widget_info"/>
+        </receiver>
+
         <receiver android:name=".notifications.NotificationPollBroadcastReceiver"
             android:exported="true">
             <intent-filter>

@@ -2644,4 +2644,9 @@
   <string name="notifications_experiment_weekly_most_read_channel_description">Channel description for the most read articles notification</string>
   <string name="notifications_experiment_weekly_most_read_notification_title">Title of notification that says which article is trending this week.</string>
   <string name="notifications_experiment_weekly_most_read_notification_description">Body of notification that says which article is trending this week. %s is the title of the article.</string>
+  <string name="daily_streak_widget_name">Display name for the Reading Streak home screen widget.</string>
+  <string name="daily_streak_widget_no_streak">Title on the Reading Streak home screen widget when the user has no ongoing daily reading streak.</string>
+  <string name="daily_streak_widget_no_streak_description">Text below the title on the large Reading Streak home screen widget when the user has no ongoing daily reading streak.</string>
+  <string name="daily_streak_widget_read_today_description">Text below the day count on the large Reading Streak home screen widget when the user has already read an article today.</string>
+  <string name="daily_streak_widget_not_read_yet_description">Text below the day count on the large Reading Streak home screen widget when the user has an ongoing streak but has not read an article yet today.</string>
 </resources>

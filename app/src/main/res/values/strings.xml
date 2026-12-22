@@ -2913,4 +2913,9 @@
     <string name="notifications_experiment_weekly_most_read_channel_description">Notifications for the weekly most read articles</string>
     <string name="notifications_experiment_weekly_most_read_notification_title">Trending this week 📈</string>
     <string name="notifications_experiment_weekly_most_read_notification_description">No. 1 %s. Find out what else everyone\'s reading about.</string>
+    <string name="daily_streak_widget_name">Reading streak</string>
+    <string name="daily_streak_widget_no_streak">Start a streak</string>
+    <string name="daily_streak_widget_no_streak_description">A fresh start.</string>
+    <string name="daily_streak_widget_read_today_description">You\'re on a roll.</string>
+    <string name="daily_streak_widget_not_read_yet_description">Quiet reading moment?</string>
 </resources>
