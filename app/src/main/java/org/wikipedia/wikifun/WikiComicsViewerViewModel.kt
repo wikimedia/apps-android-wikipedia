@@ -19,7 +19,7 @@ import org.wikipedia.util.UiState
  */
 class WikiComicsViewerViewModel(savedStateHandle: SavedStateHandle) : ViewModel() {
 
-    private val episodeIndex: Int = savedStateHandle[WikiComicsViewerActivity.EXTRA_EPISODE_INDEX] ?: 0
+    private val episodeId: String = savedStateHandle[WikiComicsViewerActivity.EXTRA_EPISODE_ID] ?: ""
 
     private val _uiState = MutableStateFlow<UiState<WikiComicsViewerData>>(UiState.Loading)
     val uiState: StateFlow<UiState<WikiComicsViewerData>> = _uiState.asStateFlow()
@@ -59,8 +59,10 @@ class WikiComicsViewerViewModel(savedStateHandle: SavedStateHandle) : ViewModel(
 
     private fun resolveEpisode(): WikiComicsViewerData? {
         val series = WikiComics.series
-        val episode = series.releasedEpisodes.getOrNull(episodeIndex)?.takeIf { it.isAvailable } ?: return null
-        return WikiComicsViewerData(series, episode, episodeNumber = episodeIndex + 1)
+        val released = series.releasedEpisodes
+        val index = released.indexOfFirst { it.id == episodeId }
+        val episode = released.getOrNull(index)?.takeIf { it.isAvailable } ?: return null
+        return WikiComicsViewerData(series, episode, episodeNumber = index + 1)
     }
 }
 
