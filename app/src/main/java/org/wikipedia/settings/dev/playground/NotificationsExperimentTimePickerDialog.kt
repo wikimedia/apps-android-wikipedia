@@ -18,8 +18,9 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TimeInput
-import androidx.compose.material3.TimePickerDefaults
+import androidx.compose.material3.TimeInputDefaults
 import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -89,14 +90,16 @@ fun DevSettingsTimePicker(
         ) {
             TimeInput(
                 state = timePickerState,
-                colors = TimePickerDefaults.colors(
-                    timeSelectorSelectedContainerColor = WikipediaTheme.colors.inactiveColor,
-                    timeSelectorUnselectedContainerColor = WikipediaTheme.colors.paperColor,
-                    timeSelectorSelectedContentColor = WikipediaTheme.colors.primaryColor,
-                    timeSelectorUnselectedContentColor = WikipediaTheme.colors.secondaryColor,
+                colors = TimeInputDefaults.colors(
                     periodSelectorBorderColor = WikipediaTheme.colors.borderColor,
                     periodSelectorSelectedContainerColor = WikipediaTheme.colors.inactiveColor,
                     periodSelectorSelectedContentColor = WikipediaTheme.colors.primaryColor,
+                    timeTextFieldColors = TextFieldDefaults.colors(
+                        focusedContainerColor = WikipediaTheme.colors.inactiveColor,
+                        unfocusedContainerColor = WikipediaTheme.colors.paperColor,
+                        focusedTextColor = WikipediaTheme.colors.primaryColor,
+                        unfocusedTextColor = WikipediaTheme.colors.secondaryColor,
+                    ),
                 ),
                 modifier = Modifier.wrapContentWidth()
             )
