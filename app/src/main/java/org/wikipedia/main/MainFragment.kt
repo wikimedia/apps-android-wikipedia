@@ -95,6 +95,7 @@ import org.wikipedia.views.TabCountsView
 import org.wikipedia.views.imageservice.ImageService
 import org.wikipedia.watchlist.WatchlistActivity
 import org.wikipedia.widgets.SearchWidgetInstallDialog
+import org.wikipedia.wikifun.WikiComics
 import org.wikipedia.yearinreview.presentation.YearInReviewViewModel
 import java.io.File
 import java.util.concurrent.TimeUnit
@@ -140,6 +141,8 @@ class MainFragment : Fragment(), BackPressedHandler, MenuProvider, HistoryFragme
 
     private val shouldShowYearInReviewDot get() =
         YearInReviewViewModel.canShowEntryPoint && Prefs.yearInReviewActivityTabDotSeenYear != YearInReviewViewModel.YIR_YEAR
+
+    private val shouldShowMoreTabDot get() = WikiComics.showEntryPointDot
 
     var navTabBackStack = mutableListOf<NavTab>()
     val navigationState = MainNavigationState()
@@ -216,6 +219,7 @@ class MainFragment : Fragment(), BackPressedHandler, MenuProvider, HistoryFragme
         // reset the last-page-viewed timer
         Prefs.pageLastShown = 0
         navigationState.setDot(NavTab.EDITS, !Prefs.isActivityTabOnboardingShown || shouldShowYearInReviewDot)
+        navigationState.setDot(NavTab.MORE, shouldShowMoreTabDot)
     }
 
     override fun onDestroyView() {

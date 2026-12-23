@@ -1092,4 +1092,8 @@ object Prefs {
     var isWikiComicsTutorialShown
         get() = PrefsIoUtil.getBoolean(R.string.preference_key_wiki_comics_tutorial_shown, false)
         set(value) = PrefsIoUtil.setBoolean(R.string.preference_key_wiki_comics_tutorial_shown, value)
+
+    var wikiComicsDotSeenRelease
+        get() = PrefsIoUtil.getLong(R.string.preference_key_wiki_comics_dot_seen_release, 0)
+        set(value) = PrefsIoUtil.setLong(R.string.preference_key_wiki_comics_dot_seen_release, value)
 }

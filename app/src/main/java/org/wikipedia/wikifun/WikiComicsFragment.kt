@@ -13,7 +13,6 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import org.wikipedia.R
 import org.wikipedia.compose.theme.BaseTheme
-import org.wikipedia.settings.Prefs
 import org.wikipedia.util.ShareUtil
 import org.wikipedia.util.UriUtil
 
@@ -22,7 +21,8 @@ class WikiComicsFragment : Fragment() {
     private val viewModel: WikiComicsViewModel by viewModels()
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
-        Prefs.isWikiComicsVisited = true
+        // Opening the comic by any route (More menu, onboarding, link) clears the entry point dot.
+        WikiComics.markEntryPointSeen()
         return ComposeView(requireContext()).apply {
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
             setContent {

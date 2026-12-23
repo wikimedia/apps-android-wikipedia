@@ -103,6 +103,8 @@ object RemoteConfig {
     class RemoteConfigWikiComics(
         val enabled: Boolean = false,
         val version: Int = 0,
+        // TODO: confirm new param `entryPointDotEnabled` with the team (and iOS) before adding to the server config.
+        val entryPointDotEnabled: Boolean = true,
         val series: List<RemoteConfigWikiComicsSeries> = emptyList()
     )
 
@@ -132,6 +134,8 @@ object RemoteConfig {
     @Serializable
     class RemoteConfigWikiComicsEpisode(
         val id: String = "",
+        // Full ISO 8601 timestamp with an offset, e.g. "2027-01-20T17:00:00Z". A date only or a missing offset
+        // fails to parse, and the episode is dropped.
         val releaseDate: String = "",
         val title: String = "",
         val description: String = "",

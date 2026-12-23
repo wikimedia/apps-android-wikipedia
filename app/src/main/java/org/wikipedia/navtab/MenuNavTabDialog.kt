@@ -21,7 +21,6 @@ import org.wikipedia.games.GamesHubActivity
 import org.wikipedia.games.WikiGames
 import org.wikipedia.page.ExtendedBottomSheetDialogFragment
 import org.wikipedia.places.PlacesActivity
-import org.wikipedia.settings.Prefs
 import org.wikipedia.suggestededits.SuggestedEditsTasksActivity
 import org.wikipedia.util.DimenUtil
 import org.wikipedia.util.ResourceUtil.getThemedColorStateList
@@ -162,7 +161,7 @@ class MenuNavTabDialog : ExtendedBottomSheetDialogFragment() {
             binding.mainDrawerEditContainer.isVisible = false
         }
         binding.mainDrawerWikiComicsContainer.isVisible = WikiComics.isEnabled
-        binding.mainDrawerWikiComicsDot.isVisible = !Prefs.isWikiComicsVisited
+        binding.mainDrawerWikiComicsDot.isVisible = WikiComics.showEntryPointDot
         binding.mainDrawerGamesHubContainer.isVisible = WikiGames.WHICH_CAME_FIRST.isLangSupported(*WikipediaApp.instance.languageState.appLanguageCodes.toTypedArray())
     }
 
