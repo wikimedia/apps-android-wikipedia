@@ -42,6 +42,12 @@ class WikiComicsViewerViewModel(savedStateHandle: SavedStateHandle) : ViewModel(
     fun onViewerAction(action: WikiComicsViewerAction<*>) {
         when (action) {
             WikiComicsViewerAction.RetryEpisode -> loadEpisode()
+            is WikiComicsViewerAction.PageChanged -> {
+                val state = _uiState.value
+                if (state is UiState.Success) {
+                    WikiComics.saveProgress(state.data.episode.id, action.slideIndex)
+                }
+            }
         }
     }
 
@@ -77,6 +83,9 @@ data class WikiComicsViewerData(
  */
 sealed interface WikiComicsViewerAction<T> {
     data object RetryEpisode : WikiComicsViewerAction<Unit>
+
+    // The reader settled on a slide. slideIndex is the slide's position in the episode's available pages.
+    data class PageChanged(val slideIndex: Int) : WikiComicsViewerAction<Int>
 }
 
 // No message on purpose: WikiErrorView shows a non-null message to the reader.
