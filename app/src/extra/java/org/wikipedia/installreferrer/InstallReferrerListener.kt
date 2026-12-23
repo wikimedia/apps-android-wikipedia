@@ -133,6 +133,9 @@ class InstallReferrerListener : InstallReferrerStateListener {
             Prefs.importReadingListsNewInstallDialogShown = false
             FlowEventBus.post(ImportReadingListsEvent())
         }
+
+        // TODO(EF-2): Detect Wiki Comics campaign installs (utm_* format TBD) for the onboarding sheet (US-2).
+        //  Fail open: hide the sheet only when the referrer confirms not campaign. Campaign links shouldn't set referrer_url.
     }
 
     private fun openPageFromUrl(context: Context, url: String?) {
