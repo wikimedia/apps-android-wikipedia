@@ -19,7 +19,7 @@ import org.wikipedia.util.UiState
  */
 class WikiComicsViewerViewModel(savedStateHandle: SavedStateHandle) : ViewModel() {
 
-    private val episodeIndex: Int = savedStateHandle[WikiComicsViewerActivity.EXTRA_EPISODE_INDEX] ?: 0
+    private val episodeId: String = savedStateHandle[WikiComicsViewerActivity.EXTRA_EPISODE_ID] ?: ""
 
     private val _uiState = MutableStateFlow<UiState<WikiComicsViewerData>>(UiState.Loading)
     val uiState: StateFlow<UiState<WikiComicsViewerData>> = _uiState.asStateFlow()
@@ -42,6 +42,18 @@ class WikiComicsViewerViewModel(savedStateHandle: SavedStateHandle) : ViewModel(
     fun onViewerAction(action: WikiComicsViewerAction<*>) {
         when (action) {
             WikiComicsViewerAction.RetryEpisode -> loadEpisode()
+            is WikiComicsViewerAction.PageChanged -> {
+                val state = _uiState.value
+                if (state is UiState.Success) {
+                    val episode = state.data.episode
+                    WikiComics.saveEpisodeProgress(episode.id, action.slideIndex)
+                    // Reaching the last slide in the config's slide list finishes the episode.
+                    if (action.slideIndex == episode.availablePages.lastIndex) {
+                        WikiComics.markEpisodeFinished(episode.id)
+                        // TODO(US-4): show the end screen here.
+                    }
+                }
+            }
         }
     }
 
@@ -59,15 +71,21 @@ class WikiComicsViewerViewModel(savedStateHandle: SavedStateHandle) : ViewModel(
 
     private fun resolveEpisode(): WikiComicsViewerData? {
         val series = WikiComics.series
-        val episode = series.releasedEpisodes.getOrNull(episodeIndex)?.takeIf { it.isAvailable } ?: return null
-        return WikiComicsViewerData(series, episode, episodeNumber = episodeIndex + 1)
+        val released = series.releasedEpisodes
+        val index = released.indexOfFirst { it.id == episodeId }
+        val episode = released.getOrNull(index)?.takeIf { it.isAvailable } ?: return null
+        // Resume an unfinished episode at the last slide seen. Finished episodes start over.
+        val progress = WikiComics.getEpisodeProgress(episode.id)
+        val initialSlide = if (progress.finished) 0 else progress.lastSlide.coerceIn(0, episode.availablePages.lastIndex)
+        return WikiComicsViewerData(series, episode, episodeNumber = index + 1, initialSlide = initialSlide)
     }
 }
 
 data class WikiComicsViewerData(
     val series: RemoteConfigWikiComicsSeries,
     val episode: RemoteConfigWikiComicsEpisode,
-    val episodeNumber: Int
+    val episodeNumber: Int,
+    val initialSlide: Int = 0
 )
 
 /**
@@ -75,6 +93,9 @@ data class WikiComicsViewerData(
  */
 sealed interface WikiComicsViewerAction<T> {
     data object RetryEpisode : WikiComicsViewerAction<Unit>
+
+    // The reader settled on a slide. slideIndex is the slide's position in the episode's available pages.
+    data class PageChanged(val slideIndex: Int) : WikiComicsViewerAction<Int>
 }
 
 // No message on purpose: WikiErrorView shows a non-null message to the reader.

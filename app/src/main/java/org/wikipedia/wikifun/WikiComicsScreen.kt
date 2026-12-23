@@ -51,7 +51,7 @@ fun WikiComicsScreen(
     onBackClick: () -> Unit,
     onShareClick: () -> Unit,
     onAboutProjectClick: () -> Unit,
-    onEpisodeClick: (Int) -> Unit
+    onEpisodeClick: (episodeId: String) -> Unit
 ) {
     val colors = WikipediaTheme.colors
     var showAboutSheet by rememberSaveable { mutableStateOf(false) }
@@ -96,7 +96,7 @@ fun WikiComicsScreen(
                     description = episode.description,
                     thumbnailUrl = episode.thumbnailUrl,
                     enabled = episode.isAvailable,
-                    onClick = { onEpisodeClick(index) }
+                    onClick = { onEpisodeClick(episode.id) }
                 )
             }
             series.nextUnreleasedEpisode?.let { episode ->

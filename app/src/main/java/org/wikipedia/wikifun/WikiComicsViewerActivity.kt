@@ -41,6 +41,7 @@ class WikiComicsViewerActivity : BaseActivity() {
                             overview = episode.overview,
                             transcript = episode.transcript,
                             pages = episode.availablePages,
+                            initialSlide = viewerData.initialSlide,
                             showTutorial = !Prefs.isWikiComicsTutorialShown,
                             onCloseClick = { finish() },
                             onShareClick = { ShareUtil.shareText(this, series.title, getString(R.string.wiki_comics_share_url)) },
@@ -63,11 +64,11 @@ class WikiComicsViewerActivity : BaseActivity() {
     }
 
     companion object {
-        const val EXTRA_EPISODE_INDEX = "episodeIndex"
+        const val EXTRA_EPISODE_ID = "episodeId"
 
-        fun newIntent(context: Context, episodeIndex: Int): Intent {
+        fun newIntent(context: Context, episodeId: String): Intent {
             return Intent(context, WikiComicsViewerActivity::class.java)
-                .putExtra(EXTRA_EPISODE_INDEX, episodeIndex)
+                .putExtra(EXTRA_EPISODE_ID, episodeId)
         }
     }
 }

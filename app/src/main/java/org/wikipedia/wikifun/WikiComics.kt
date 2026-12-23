@@ -1,8 +1,10 @@
 package org.wikipedia.wikifun
 
+import kotlinx.serialization.Serializable
 import org.wikipedia.WikipediaApp
 import org.wikipedia.dataclient.ServiceFactory
 import org.wikipedia.json.JsonUtil
+import org.wikipedia.settings.Prefs
 import org.wikipedia.settings.RemoteConfig
 import org.wikipedia.util.ReleaseUtil
 
@@ -34,4 +36,30 @@ object WikiComics {
         val config = ServiceFactory.getRest(WikipediaApp.instance.wikiSite).getConfiguration()
         RemoteConfig.updateConfig(config)
     }
+
+    fun getEpisodeProgress(episodeId: String): WikiComicsProgress = Prefs.wikiComicsProgress[episodeId] ?: WikiComicsProgress()
+
+    // Saves the last slide the reader settled on. Keeps the episode finished once it has been.
+    fun saveEpisodeProgress(episodeId: String, lastSlide: Int) {
+        val progress = Prefs.wikiComicsProgress
+        val current = progress[episodeId] ?: WikiComicsProgress()
+        Prefs.wikiComicsProgress = progress + (episodeId to current.copy(lastSlide = lastSlide))
+    }
+
+    fun markEpisodeFinished(episodeId: String) {
+        val progress = Prefs.wikiComicsProgress
+        val current = progress[episodeId] ?: WikiComicsProgress()
+        Prefs.wikiComicsProgress = progress + (episodeId to current.copy(finished = true))
+    }
 }
+
+/**
+ * Reading progress for one comic episode, stored per episode id in [Prefs.wikiComicsProgress].
+ */
+@Serializable
+data class WikiComicsProgress(
+    // Index of the last slide the reader settled on, in the episode's available pages.
+    val lastSlide: Int = 0,
+    // True once the reader has reached the last slide.
+    val finished: Boolean = false
+)

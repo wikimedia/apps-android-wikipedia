@@ -117,8 +117,9 @@ object RemoteConfig {
         val coverImageUrl: String = "",
         val episodes: List<RemoteConfigWikiComicsEpisode> = emptyList()
     ) {
+        // Episodes without an id or a parseable release time are skipped, so every episode shown has both.
         val sortedEpisodes by lazy {
-            episodes.filter { it.releaseTime != null }.sortedBy { it.releaseTime }
+            episodes.filter { it.id.isNotEmpty() && it.releaseTime != null }.sortedBy { it.releaseTime }
         }
 
         val releasedEpisodes get() = sortedEpisodes.filter { it.isReleased }
@@ -131,6 +132,7 @@ object RemoteConfig {
     @Suppress("unused")
     @Serializable
     class RemoteConfigWikiComicsEpisode(
+        // Required and unique per episode; keys reading progress. Episodes without one are skipped.
         val id: String = "",
         val releaseDate: String = "",
         val title: String = "",

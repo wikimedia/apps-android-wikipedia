@@ -26,13 +26,16 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -65,19 +68,28 @@ fun WikiComicsViewerScreen(
     overview: String,
     transcript: String,
     pages: List<RemoteConfigWikiComicsPage>,
+    initialSlide: Int = 0,
     showTutorial: Boolean,
     onCloseClick: () -> Unit,
     onShareClick: () -> Unit,
     onFeedbackClick: () -> Unit,
     onTutorialComplete: () -> Unit,
-    // Not used yet; wired for upcoming viewer actions
     onViewerAction: (WikiComicsViewerAction<*>) -> Unit = {}
 ) {
     val colors = WikipediaTheme.colors
     var failedPageIndices by remember(pages) { mutableStateOf(emptySet<Int>()) }
     var lastPageError by remember(pages) { mutableStateOf<Throwable?>(null) }
     val loadablePageIndices = remember(pages, failedPageIndices) { pages.indices.filterNot { it in failedPageIndices } }
-    val pagerState = rememberPagerState(pageCount = { loadablePageIndices.size })
+    // initialPage is only used when the pager is first created; after rotation the pager restores its own page.
+    val pagerState = rememberPagerState(initialPage = loadablePageIndices.indexOf(initialSlide).coerceAtLeast(0)) { loadablePageIndices.size }
+    val currentOnViewerAction by rememberUpdatedState(onViewerAction)
+    // Report each slide the reader settles on, as the real slide index (failed slides are removed from the pager).
+    // Restarts when a slide fails, so the pager position is mapped through the current slide list.
+    LaunchedEffect(pagerState, loadablePageIndices) {
+        snapshotFlow { pagerState.settledPage }.collect { page ->
+            loadablePageIndices.getOrNull(page)?.let { currentOnViewerAction(WikiComicsViewerAction.PageChanged(it)) }
+        }
+    }
     var isTutorialVisible by rememberSaveable { mutableStateOf(showTutorial) }
     var pagerWidth by remember { mutableIntStateOf(0) }
     val coroutineScope = rememberCoroutineScope()

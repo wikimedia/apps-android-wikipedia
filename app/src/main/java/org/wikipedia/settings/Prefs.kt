@@ -47,6 +47,7 @@ import org.wikipedia.util.ReleaseUtil.isDevRelease
 import org.wikipedia.util.StringUtil
 import org.wikipedia.watchlist.WatchlistFilterTypes
 import org.wikipedia.widgets.readingchallenge.ReadingChallengeWidgetRepository
+import org.wikipedia.wikifun.WikiComicsProgress
 import org.wikipedia.yearinreview.data.YearInReviewCachedStats
 import org.wikipedia.yearinreview.data.YearInReviewSurveyState
 import java.util.Date
@@ -1092,4 +1093,9 @@ object Prefs {
     var isWikiComicsTutorialShown
         get() = PrefsIoUtil.getBoolean(R.string.preference_key_wiki_comics_tutorial_shown, false)
         set(value) = PrefsIoUtil.setBoolean(R.string.preference_key_wiki_comics_tutorial_shown, value)
+
+    var wikiComicsProgress
+        get() = JsonUtil.decodeFromString<Map<String, WikiComicsProgress>>(PrefsIoUtil.getString(R.string.preference_key_wiki_comics_progress, null))
+            ?: emptyMap()
+        set(value) = PrefsIoUtil.setString(R.string.preference_key_wiki_comics_progress, JsonUtil.encodeToString(value))
 }
