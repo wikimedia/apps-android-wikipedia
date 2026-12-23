@@ -103,6 +103,9 @@ object RemoteConfig {
     class RemoteConfigWikiComics(
         val enabled: Boolean = false,
         val version: Int = 0,
+        // Shows the "Here for <series>?" modal sheet during onboarding. Turned off after the campaign; the comic stays available.
+        // TODO: confirm new param `onboardingPromptEnabled` with the team (and iOS) before adding to the server config.
+        val onboardingPromptEnabled: Boolean = true,
         val series: List<RemoteConfigWikiComicsSeries> = emptyList()
     )
 
