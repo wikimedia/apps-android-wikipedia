@@ -21,6 +21,8 @@ class WikiComicsFragment : Fragment() {
     private val viewModel: WikiComicsViewModel by viewModels()
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
+        // Opening the comic by any route (More menu, onboarding, link) clears the entry point dot.
+        WikiComics.markEntryPointSeen()
         return ComposeView(requireContext()).apply {
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
             setContent {

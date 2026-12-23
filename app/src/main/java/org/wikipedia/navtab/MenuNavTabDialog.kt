@@ -68,7 +68,6 @@ class MenuNavTabDialog : ExtendedBottomSheetDialogFragment() {
 
         binding.mainDrawerWikiComicsContainer.setOnClickListener {
             BreadCrumbLogEvent.logClick(requireActivity(), binding.mainDrawerWikiComicsContainer)
-            WikiComics.markEntryPointSeen()
             requireActivity().startActivity(WikiComicsActivity.newIntent(requireActivity()))
             dismiss()
         }
