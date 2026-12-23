@@ -33,8 +33,7 @@ class WikiComicsFragment : Fragment() {
                         onBackClick = { requireActivity().onBackPressedDispatcher.onBackPressed() },
                         onShareClick = { ShareUtil.shareText(requireContext(), series.title, getString(R.string.wiki_comics_share_url)) },
                         onAboutProjectClick = { UriUtil.visitInExternalBrowser(requireContext(), getString(R.string.wiki_comics_info_url).toUri()) },
-                        onEpisodeClick = { episodeIndex ->
-                            val episodeId = series.releasedEpisodes.getOrNull(episodeIndex)?.id.orEmpty()
+                        onEpisodeClick = { episodeId ->
                             startActivity(WikiComicsViewerActivity.newIntent(requireContext(), episodeId))
                         }
                     )
