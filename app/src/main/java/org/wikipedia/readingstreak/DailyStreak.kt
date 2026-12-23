@@ -58,6 +58,7 @@ data class DailyStreak(
                 isNotBeforeYesterday(lastRead.withZoneSameInstant(now.zone).toLocalDate(), now.toLocalDate())
     }
 
+    // if last read happen today or yesterday the streak is ongoing.
     private fun isNotBeforeYesterday(date: LocalDate, today: LocalDate): Boolean {
         return !date.isBefore(today.minusDays(1))
     }

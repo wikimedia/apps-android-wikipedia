@@ -76,7 +76,6 @@ import org.wikipedia.readinglist.ReadingListActivity
 import org.wikipedia.readinglist.ReadingListMode
 import org.wikipedia.readingstreak.DailyStreakAbTest
 import org.wikipedia.readingstreak.DailyStreakRepository
-import org.wikipedia.widgets.dailystreak.DailyStreakWidget
 import org.wikipedia.search.SearchActivity
 import org.wikipedia.settings.Prefs
 import org.wikipedia.settings.RemoteConfig
@@ -99,6 +98,7 @@ import org.wikipedia.views.FrameLayoutNavMenuTriggerer
 import org.wikipedia.views.ObservableWebView
 import org.wikipedia.views.ViewUtil
 import org.wikipedia.watchlist.WatchlistExpiry
+import org.wikipedia.widgets.dailystreak.DailyStreakWidget
 import org.wikipedia.widgets.readingchallenge.ReadingChallengeWidgetRepository
 import org.wikipedia.yearinreview.presentation.YearInReviewViewModel
 import java.time.LocalDate

@@ -44,9 +44,9 @@ import org.wikipedia.R
 import org.wikipedia.main.MainActivity
 import org.wikipedia.readingstreak.DailyStreakRepository
 import org.wikipedia.widgets.WidgetTypes
-import java.time.ZonedDateTime
 import org.wikipedia.widgets.components.BaseWidgetContent
 import org.wikipedia.widgets.readingchallenge.WidgetColors
+import java.time.ZonedDateTime
 
 class DailyStreakWidget : GlanceAppWidget() {
     override val sizeMode: SizeMode = SizeMode.Exact
@@ -72,6 +72,7 @@ fun DailyStreakWidgetContent(state: DailyStreakWidgetState) {
             .putExtra(Constants.INTENT_EXTRA_INVOKE_SOURCE, InvokeSource.WIDGET)
             .putExtra(Constants.INTENT_WIDGET_TYPE, WidgetTypes.DAILY_STREAK.value)
     )
+    // @TODO: rotate the background, copy and baby globe each day once design shares the combinations
     BaseWidgetContent(color = WidgetColors.phoneReadingBackground) {
         val modifier = GlanceModifier.fillMaxSize().clickable(openApp)
         if (LocalSize.current.width >= largeWidgetMinWidth) {
