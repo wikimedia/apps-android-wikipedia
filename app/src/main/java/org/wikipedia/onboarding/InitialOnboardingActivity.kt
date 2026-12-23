@@ -123,7 +123,7 @@ fun AppOnboardingScreen(
             onNextClick = {
                 onUpdateTheme()
             },
-            shouldShowWikiComicsBottomSheet = { WikiComics.isEnabled },
+            shouldShowWikiComicsBottomSheet = { WikiComics.showOnboardingPrompt },
             onWikiComicsReadNowClick = onWikiComicsReadNowClick,
             onFinishClick = {
                 showIntroScreen = false

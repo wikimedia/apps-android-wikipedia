@@ -28,4 +28,6 @@ object WikiComics {
     val series: RemoteConfig.RemoteConfigWikiComicsSeries get() = config.series.firstOrNull() ?: RemoteConfig.RemoteConfigWikiComicsSeries()
 
     val isEnabled get() = config.enabled && config.version == SUPPORTED_CONFIG_VERSION && series.sortedEpisodes.any { it.isAvailable }
+
+    val showOnboardingPrompt get() = isEnabled && config.onboardingPromptEnabled
 }

@@ -1,6 +1,7 @@
 {
   "enabled": true,
   "version": 1,
+  "onboardingPromptEnabled": true,
   "series": [
     {
       "id": "revision-history",
