@@ -47,6 +47,7 @@ import org.wikipedia.util.ReleaseUtil.isDevRelease
 import org.wikipedia.util.StringUtil
 import org.wikipedia.watchlist.WatchlistFilterTypes
 import org.wikipedia.widgets.readingchallenge.ReadingChallengeWidgetRepository
+import org.wikipedia.wikifun.WikiComicsProgress
 import org.wikipedia.yearinreview.data.YearInReviewCachedStats
 import org.wikipedia.yearinreview.data.YearInReviewSurveyState
 import java.util.Date
