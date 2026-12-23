@@ -41,6 +41,7 @@ class WikiComicsViewerActivity : BaseActivity() {
                             overview = episode.overview,
                             transcript = episode.transcript,
                             pages = episode.availablePages,
+                            initialSlide = viewerData.initialSlide,
                             showTutorial = !Prefs.isWikiComicsTutorialShown,
                             onCloseClick = { finish() },
                             onShareClick = { ShareUtil.shareText(this, series.title, getString(R.string.wiki_comics_share_url)) },
