@@ -1092,4 +1092,8 @@ object Prefs {
     var isWikiComicsTutorialShown
         get() = PrefsIoUtil.getBoolean(R.string.preference_key_wiki_comics_tutorial_shown, false)
         set(value) = PrefsIoUtil.setBoolean(R.string.preference_key_wiki_comics_tutorial_shown, value)
+
+    var isWikiComicsOnboardingSkipped
+        get() = PrefsIoUtil.getBoolean(R.string.preference_key_wiki_comics_skipped_onboarding, false)
+        set(value) = PrefsIoUtil.setBoolean(R.string.preference_key_wiki_comics_skipped_onboarding, value)
 }

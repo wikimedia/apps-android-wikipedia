@@ -70,6 +70,8 @@ class InitialOnboardingActivity : BaseActivity() {
                     onWikiComicsReadNowClick = {
                         Prefs.isInitialOnboardingEnabled = false
                         Prefs.isExploreFeedUpdatePromptShown = true
+                        // TODO(US-9): offer the skipped steps (languages, personalization) later.
+                        Prefs.isWikiComicsOnboardingSkipped = true
                         startActivity(WikiComicsActivity.newIntent(this))
                         finish()
                     },
