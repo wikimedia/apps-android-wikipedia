@@ -37,16 +37,16 @@ object WikiComics {
         RemoteConfig.updateConfig(config)
     }
 
-    fun getProgress(episodeId: String): WikiComicsProgress = Prefs.wikiComicsProgress[episodeId] ?: WikiComicsProgress()
+    fun getEpisodeProgress(episodeId: String): WikiComicsProgress = Prefs.wikiComicsProgress[episodeId] ?: WikiComicsProgress()
 
     // Saves the last slide the reader settled on. Keeps the episode finished once it has been.
-    fun saveProgress(episodeId: String, lastSlide: Int) {
+    fun saveEpisodeProgress(episodeId: String, lastSlide: Int) {
         val progress = Prefs.wikiComicsProgress
         val current = progress[episodeId] ?: WikiComicsProgress()
         Prefs.wikiComicsProgress = progress + (episodeId to current.copy(lastSlide = lastSlide))
     }
 
-    fun markFinished(episodeId: String) {
+    fun markEpisodeFinished(episodeId: String) {
         val progress = Prefs.wikiComicsProgress
         val current = progress[episodeId] ?: WikiComicsProgress()
         Prefs.wikiComicsProgress = progress + (episodeId to current.copy(finished = true))
