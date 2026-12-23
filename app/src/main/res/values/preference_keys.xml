@@ -250,4 +250,5 @@
     <string name="preference_key_interleave_search_show_source_label" translatable="false">interleaveSearchShowSourceLabel</string>
     <string name="preference_key_wiki_comics_visited" translatable="false">wikiComicsVisited</string>
     <string name="preference_key_wiki_comics_tutorial_shown" translatable="false">wikiComicsTutorialShown</string>
+    <string name="preference_key_wiki_comics_progress" translatable="false">wikiComicsProgress</string>
 </resources>

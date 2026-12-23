@@ -1092,4 +1092,9 @@ object Prefs {
     var isWikiComicsTutorialShown
         get() = PrefsIoUtil.getBoolean(R.string.preference_key_wiki_comics_tutorial_shown, false)
         set(value) = PrefsIoUtil.setBoolean(R.string.preference_key_wiki_comics_tutorial_shown, value)
+
+    var wikiComicsProgress
+        get() = JsonUtil.decodeFromString<Map<String, WikiComicsProgress>>(PrefsIoUtil.getString(R.string.preference_key_wiki_comics_progress, null))
+            ?: emptyMap()
+        set(value) = PrefsIoUtil.setString(R.string.preference_key_wiki_comics_progress, JsonUtil.encodeToString(value))
 }
