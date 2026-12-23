@@ -45,7 +45,13 @@ class WikiComicsViewerViewModel(savedStateHandle: SavedStateHandle) : ViewModel(
             is WikiComicsViewerAction.PageChanged -> {
                 val state = _uiState.value
                 if (state is UiState.Success) {
-                    WikiComics.saveProgress(state.data.episode.id, action.slideIndex)
+                    val episode = state.data.episode
+                    WikiComics.saveProgress(episode.id, action.slideIndex)
+                    // Reaching the last slide in the config's slide list finishes the episode.
+                    if (action.slideIndex == episode.availablePages.lastIndex) {
+                        WikiComics.markFinished(episode.id)
+                        // TODO(US-4): show the end screen here.
+                    }
                 }
             }
         }
