@@ -1904,6 +1904,11 @@
   <plurals name="yir_reading_streak_empty_supporting">
     <item quantity="other">%1$d일 연속으로 해야 연속 기록이 돼요. 지금 바로 시작해 보는 건 어때요?</item>
   </plurals>
+  <string name="yir_reading_time_headline">선호하는 탐험 시간:</string>
+  <plurals name="yir_reading_time_supporting">
+    <item quantity="other">탐험의 %1$d%%가 이 시간대에 이루어졌습니다. 우연일까요, 아니면…?</item>
+  </plurals>
+  <string name="yir_reading_time_empty_headline">거의 항상 읽네.</string>
   <string name="yir_contributor_thanks_headline">감사합니다!</string>
   <string name="yir_community_languages_title">위키백과에서 사용할 수 있는 언어는 다음과 같습니다:</string>
   <string name="yir_community_articles_headline">위키백과 문서 수:</string>
