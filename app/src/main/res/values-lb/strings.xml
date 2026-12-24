@@ -329,7 +329,7 @@
   <string name="article_opened_in_background_tab">Den Artikel gouf an engem Hannergrond-Tab opgemaach.</string>
   <string name="abusefilter_title_warn">Dëst gesäit no enger net-konstruktiver Ännerung aus. Sidd Dir sécher datt Dir se verëffentleche wëllt?</string>
   <string name="abusefilter_title_disallow">Dir kënnt dës Ännerung net verëffentlechen. Gitt wgl. zeréck an ännert se.</string>
-  <string name="abusefilter_text_warn">En automatesche Filter huet dës Ännerung als méiglecherweis net konstruktiv identifizéiert. Et ka sinn dat eent oder méi vun dësen Elementer dra virkommen:&lt;br /&gt;&lt;br /&gt;· Alles ass a grousse Buschtawe geschriwwen&lt;br /&gt; Artikelen eidelmaachen oder Spam drasetzen &lt;br /&gt; Irrelevant extern Linken oder Biller&lt;br /&gt; Zeeche widderhuelen</string>
+  <string name="abusefilter_text_warn">En automatesche Filter huet dës Ännerung als méiglecherweis net konstruktiv identifizéiert. Méiglecherweis kënnt eppes oder méi heivunner dra vir:&lt;br /&gt;&lt;br /&gt;· Alles ass a grousse Buschtawe geschriwwen&lt;br /&gt;· Artikelen eidel maachen oder Spam asetzen&lt;br /&gt;· Irrelevant extern Linken oder Biller&lt;br /&gt;· Zeeche widderhuelen</string>
   <string name="abusefilter_text_disallow">En automatesche Filter huet dës Ännerung als potenziell net konstruktiv oder als potenzielle Vandalismus identifizéiert.&lt;br /&gt;&lt;br /&gt;Wikipedia ass eng Enzyklopedie a just neutralen, relevanten Inhalt gehéiert heihin.</string>
   <string name="page_similar_titles">Änlech Säiten</string>
   <string name="search_did_you_mean">Mengt Dir \"%s\"?</string>
@@ -453,7 +453,7 @@
   <string name="theme_chooser_dialog_match_system_theme_switch_label">Faarfscheema vum System iwwerhuelen</string>
   <string name="page_footer_license_text">Den Inhalt ass ënner der $1 disponibel, wann et net anescht uginn ass</string>
   <string name="empty_tab_title">Neien Tab</string>
-  <string name="menu_save_all_tabs">All Onglete späicheren</string>
+  <string name="menu_save_all_tabs">All Tabs späicheren</string>
   <string name="error_blocked_title">Äre Benotzer Numm oder Är IP-Adress gouf gespaart.</string>
   <string name="error_blocked_by">D\'Spär gouf vum &lt;a href=\"%2$s\"&gt;%1$s&lt;/a&gt; gemaach.</string>
   <string name="error_blocked_reason">De Grond ass: %s</string>
@@ -1143,7 +1143,7 @@
   <string name="image_recommendation_onboarding_4">D\'Biller komme vu Wikimedia Commons, enger Sammlung vu fräi lizenzéierte Biller, déi vun der Wikipedia benotzt ginn.</string>
   <string name="image_recommendation_tooltip_1">Liest Iech den Artikel duerch fir d\'Theema ze verstoen</string>
   <string name="image_recommendation_tooltip_2">Inspizéiert d\'Bild an déi dozougehéiereg Informatiounen</string>
-  <string name="image_recommendation_tooltip_3">Entscheet, ob d\'Bild dem Lieser dobäi hëlleft d\'Theema besser ze verstoen</string>
+  <string name="image_recommendation_tooltip_3">Entscheet, ob d\'Bild dem Lieser derbäi hëlleft d\'Theema besser ze verstoen</string>
   <string name="image_recommendation_tooltip_next">Nächst</string>
   <string name="image_recommendation_tooltip_warning">Liest Iech wgl. den Artikel duerch, fir d\'Theema ze verstoen, a kuckt Iech d\'Bild un</string>
   <string name="image_recommendation_depleted">Et deet eis leed, leider gëtt et am Moment keng weider Billervirschléi. Dir kënnt aner &lt;a href=\"#\"&gt;Ännerungsvirschléi&lt;/a&gt; entdecken oder méi spéit zeréckkommen.</string>
@@ -1418,8 +1418,8 @@
   <string name="talk_search_hint">An de Message sichen</string>
   <string name="talk_search_topics_hint">Sujete sichen</string>
   <string name="talk_overflow_sort_by">Sortéieren no</string>
-  <string name="talk_overflow_sort_date_published">Datum vun der Publikatioun</string>
-  <string name="talk_overflow_sort_date_updated">Datum vun der Aktualiséierung</string>
+  <string name="talk_overflow_sort_date_published">Publikatiounsdatum</string>
+  <string name="talk_overflow_sort_date_updated">Aktualiséierungsdatum</string>
   <string name="talk_overflow_sort_topic_name">Numm vum Sujet</string>
   <string name="talk_new_topic_exit_dialog_title">Sidd Dir sécher, datt Dir erausgoe wëllt?</string>
   <string name="talk_new_topic_exit_dialog_message">De Sujet an den Inhaltstext ginn net gespäichert.</string>
@@ -2082,7 +2082,7 @@
   <string name="year_in_review_entry_card_subtitle">Erlieft Äert Joer op Wikipedia nach eng Kéier.</string>
   <string name="year_in_review_entry_card_subtitle_collective">Erlieft d\'Joer op Wikipedia nach eng Kéier.</string>
   <string name="year_in_review_entry_card_data_low_subtitle">Et gouf dës Kéier net genuch Aktivitéit, fir Äre perséinleche Joresréckbléck ze generéieren, mee Dir kënnt trotzdeem exploréieren, wat d\'Welt zesummen entdeckt huet.</string>
-  <string name="year_in_review_survey_title">Hëlleft eis dobäi fir de Joresréckbléck ze verbesseren</string>
+  <string name="year_in_review_survey_title">Hëlleft eis fir de Joresréckbléck ze verbesseren</string>
   <string name="year_in_review_survey_subtitle">Sidd Dir zefridde mat dëser Funktioun?</string>
   <string name="year_in_review_reading_list_survey_title">Hëlleft bei der Verbesserung vun der Liesëscht vum Joresréckbléck %d mat.</string>
   <string name="year_in_review_reading_list_survey_subtitle">Sidd Dir mat Ärer Lieslëscht zefridden?</string>

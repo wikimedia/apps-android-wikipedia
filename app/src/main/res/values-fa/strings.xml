@@ -1224,7 +1224,7 @@
   <string name="activity_tab_monthly_top_categories">رده‌های برتر خوانده‌شده در این ماه</string>
   <string name="activity_tab_explore_wikipedia">از طریق ویکی‌پدیا کشف کنید</string>
   <string name="activity_tab_discover_encourage">دنبال چیز جدیدی برای خواندن هستید؟</string>
-  <string name="activity_tab_donation_unknown">نامعلوم</string>
+  <string name="activity_tab_donation_unknown">ناشناخته</string>
   <string name="activity_tab_donation_last_donation">&lt;b&gt;آخرین کمک مالی&lt;/b&gt; در برنامه</string>
   <string name="activity_tab_total_edits_all_projects">ویرایش‌های کلی در سراسر پروژه‌ها</string>
   <string name="activity_tab_game_stats">آمار بازی</string>
