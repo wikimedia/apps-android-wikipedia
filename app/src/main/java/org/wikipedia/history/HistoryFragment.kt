@@ -92,7 +92,7 @@ class HistoryFragment : Fragment(), BackPressedHandler {
 
         viewModel.deleteHistoryItemsAction.observe(viewLifecycleOwner) {
             if (it is Resource.Success) {
-                onPagesDeleted()
+                onPagesDeleted(it.data)
             }
         }
     }
@@ -196,17 +196,17 @@ class HistoryFragment : Fragment(), BackPressedHandler {
         viewModel.deleteHistoryItems(selectedEntries.toList())
     }
 
-    private fun onPagesDeleted() {
-        showDeleteItemsUndoSnackbar(selectedEntries.toList())
+    private fun onPagesDeleted(deletedVisits: List<HistoryEntry>) {
+        showDeleteItemsUndoSnackbar(selectedEntries.toList(), deletedVisits)
         selectedEntries.clear()
         viewModel.reloadHistoryItems()
     }
 
-    private fun showDeleteItemsUndoSnackbar(entries: List<HistoryEntry>) {
+    private fun showDeleteItemsUndoSnackbar(entries: List<HistoryEntry>, deletedVisits: List<HistoryEntry>) {
         val message = if (entries.size == 1) getString(R.string.history_item_deleted, entries[0].title.displayText) else getString(R.string.history_items_deleted, entries.size)
         val snackbar = FeedbackUtil.makeSnackbar(requireActivity(), message)
         snackbar.setAction(R.string.history_item_delete_undo) {
-            viewModel.insertHistoryItem(entries)
+            viewModel.insertHistoryItem(deletedVisits)
         }
         snackbar.show()
     }
