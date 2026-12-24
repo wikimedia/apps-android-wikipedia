@@ -1,0 +1,25 @@
+<journey name="T419213: Opening a push notification marks it as read">
+    <description>
+        Setup: test account signed in on the emulator, with notifications allowed.
+        Before starting, ask the user to post on the test account's talk page on test.wikipedia.org from a different account.
+        If no notification arrives within a few minutes, the attempt is blocked. Do not mark anything as read by hand.
+        The last Verify step is the ticket check: if it fails, the bug is reproduced. If an earlier step fails, the attempt is blocked.
+    </description>
+    <actions>
+        <action>
+            Press the device Home button, then open the notification shade
+        </action>
+        <action>
+            Verify that a Wikipedia notification about a new talk page message is shown
+        </action>
+        <action>
+            Tap the body of that notification. This opens the talk page in the app
+        </action>
+        <action>
+            Go back to the app's main screen and open the notifications screen from the bell icon. Do not tap or swipe any row
+        </action>
+        <action>
+            Verify that the row for this talk page message is shown as read, without an unread marker
+        </action>
+    </actions>
+</journey>

@@ -1,0 +1,18 @@
+<journey name="T173661: Old revision links open">
+    <description>
+        Setup: signed out, with a browser installed. Open https://en.wikipedia.org/wiki/Help:Magic_links
+        The example is a link to an old revision, with "oldid" and no "diff" in its address. If the page no longer has one, the attempt is blocked.
+        The last Verify step is the ticket check: if it fails, the bug is reproduced. If an earlier step fails, the attempt is blocked.
+    </description>
+    <actions>
+        <action>
+            Scroll to the link with the text "This March 2017 RfC", or similar wording
+        </action>
+        <action>
+            Tap that link
+        </action>
+        <action>
+            Verify that the old revision opens in the app or a browser, or that a browser chooser appears
+        </action>
+    </actions>
+</journey>

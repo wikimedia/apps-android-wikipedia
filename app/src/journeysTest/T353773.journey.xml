@@ -1,0 +1,23 @@
+<journey name="T353773: Find bar stays open for a background tab">
+    <description>
+        Setup: English, signed out. Open https://en.wikipedia.org/wiki/Cat
+        The last Verify step is the ticket check: if it fails, the bug is reproduced. If an earlier step fails, the attempt is blocked.
+    </description>
+    <actions>
+        <action>
+            Tap the three-dot menu in the top toolbar, then tap "Find in article"
+        </action>
+        <action>
+            Type "species" in the find bar and wait for the match count to appear
+        </action>
+        <action>
+            Without closing the find bar, tap a blue link in the visible article text. A preview of the linked article opens
+        </action>
+        <action>
+            Tap the three-dot menu in the preview, then tap "Open in new tab". The preview closes and the Cat article is still shown
+        </action>
+        <action>
+            Verify that the find bar is still open and still contains "species"
+        </action>
+    </actions>
+</journey>

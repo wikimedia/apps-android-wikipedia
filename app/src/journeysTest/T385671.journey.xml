@@ -1,0 +1,18 @@
+<journey name="T385671: Search shows results in the chosen language only">
+    <description>
+        Setup: signed out, with both English and German added as app languages in Settings.
+        Open https://de.wikipedia.org/wiki/Hamburg first, wait for it to load, then return to the main screen.
+        The last Verify step is the ticket check: if it fails, the bug is reproduced. If an earlier step fails, the attempt is blocked.
+    </description>
+    <actions>
+        <action>
+            Open Search and select the English language tab
+        </action>
+        <action>
+            Type "Hamburg" in the search field and wait for results
+        </action>
+        <action>
+            Verify that every result opens an English article: descriptions are in English and no result is the German Hamburg article opened earlier
+        </action>
+    </actions>
+</journey>

@@ -1,0 +1,18 @@
+<journey name="T410346: Article title keeps its lower-case first letter">
+    <description>
+        Setup: English, signed out. Open https://en.wikipedia.org/wiki/%CE%9CA741
+        The intended title starts with a lower-case Greek mu and looks like "μA741". The capital form looks like "MA741".
+        The last Verify step is the ticket check: if it fails, the bug is reproduced. If an earlier step fails, the attempt is blocked.
+    </description>
+    <actions>
+        <action>
+            Wait for the article to load and scroll to the top
+        </action>
+        <action>
+            Verify that the first bold words in the article text start with a lower-case mu
+        </action>
+        <action>
+            Verify that the large title at the top of the article also starts with a lower-case mu
+        </action>
+    </actions>
+</journey>

@@ -1,0 +1,18 @@
+<journey name="T380657: Planck units table is readable">
+    <description>
+        Setup: English, signed out, app theme Dark, font scale 1.3 and battery saver on, matching the report. Open https://en.wikipedia.org/wiki/Planck_units
+        The report shows white text on a white table background. Repeat in portrait and landscape.
+        The last Verify step is the ticket check: if it fails, the bug is reproduced. If an earlier step fails, the attempt is blocked.
+    </description>
+    <actions>
+        <action>
+            Scroll to "Table 1: Modern values for Planck's original choice of quantities". If it is collapsed, tap it to expand it
+        </action>
+        <action>
+            Verify that the table is expanded and shows more than one row
+        </action>
+        <action>
+            Verify that the Name and Expression columns show readable text and equations, with clear contrast against the table background
+        </action>
+    </actions>
+</journey>

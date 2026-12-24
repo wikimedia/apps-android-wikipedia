@@ -1,0 +1,18 @@
+<journey name="T405291: Both dates are readable after a correct answer">
+    <description>
+        Setup: English, signed out, device dark mode on, app theme Light.
+        Run one extra attempt with forced dark on (see SKILL.md), because the reporter's phone may recolour app text.
+        The last Verify step is the ticket check: if it fails, the bug is reproduced. If an earlier step fails, the attempt is blocked.
+    </description>
+    <actions>
+        <action>
+            Open the "Which came first?" game and start a game
+        </action>
+        <action>
+            Pick an answer. If it is wrong, continue to the next question until an answer is correct
+        </action>
+        <action>
+            Verify that both dates are readable, with clear contrast between the text and its background, on the screen that says the answer was correct
+        </action>
+    </actions>
+</journey>

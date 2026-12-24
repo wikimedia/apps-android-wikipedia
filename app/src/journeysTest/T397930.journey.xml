@@ -1,0 +1,27 @@
+<journey name="T397930: Both double-space matches are highlighted">
+    <description>
+        Setup: English, signed out. Open https://en.wikipedia.org/wiki/Liberal_(steamship)
+        If the article no longer has two double spaces, use another article whose wikitext does. Never tap Publish: this test only searches the text.
+        The last Verify step is the ticket check: if it fails, the bug is reproduced. If an earlier step fails, the attempt is blocked.
+    </description>
+    <actions>
+        <action>
+            Tap the pencil next to the article title, or the pencil in a section that contains double spaces, and choose to edit the article. The wikitext editor opens
+        </action>
+        <action>
+            Tap "Find in article" in the editor toolbar. If it is not shown, look in the three-dot menu
+        </action>
+        <action>
+            Type two spaces in the find bar
+        </action>
+        <action>
+            Verify that the match count shows two or more matches
+        </action>
+        <action>
+            Tap the next-match arrow so that the second match is selected
+        </action>
+        <action>
+            Verify that the second match is visible on screen and highlighted
+        </action>
+    </actions>
+</journey>

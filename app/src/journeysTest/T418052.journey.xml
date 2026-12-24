@@ -1,0 +1,20 @@
+<journey name="T418052: Contents panel shows item headings">
+    <description>
+        Setup: English, signed out. Open https://en.wikipedia.org/wiki/Wikipedia:In_the_news/Candidates
+        The last Verify step is the ticket check: if it fails, the bug is reproduced. If an earlier step fails, the attempt is blocked.
+    </description>
+    <actions>
+        <action>
+            Verify that the page shows a date heading with at least one smaller news item heading below it. Scroll down if needed
+        </action>
+        <action>
+            Tap "Contents" in the bottom toolbar. This opens a panel that lists headings
+        </action>
+        <action>
+            Verify that the panel lists date headings
+        </action>
+        <action>
+            Verify that the panel also lists the news item headings under those dates
+        </action>
+    </actions>
+</journey>

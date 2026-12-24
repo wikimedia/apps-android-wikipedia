@@ -1,0 +1,18 @@
+<journey name="T426910: Citation preview shows author names once">
+    <description>
+        Setup: signed out. Open https://pl.wikipedia.org/wiki/Historia_Irlandii
+        Before the fix, one author appeared as "Guy G. Mansell Guy G." instead of "Guy Mansell".
+        The last Verify step is the ticket check: if it fails, the bug is reproduced. If an earlier step fails, the attempt is blocked.
+    </description>
+    <actions>
+        <action>
+            Scroll to body text that has numbered reference links
+        </action>
+        <action>
+            Tap a reference link whose citation names at least one author. A reference preview opens. Try other references until one names an author
+        </action>
+        <action>
+            Verify that each author name appears once, with no repeated first names or initials after it
+        </action>
+    </actions>
+</journey>
