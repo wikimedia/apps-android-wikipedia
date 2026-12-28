@@ -57,6 +57,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.first
 import org.wikipedia.R
+import org.wikipedia.activitytab.ActivityTabModuleType.Section
 import org.wikipedia.activitytab.timeline.TimelineDateSeparator
 import org.wikipedia.activitytab.timeline.TimelineItem
 import org.wikipedia.activitytab.timeline.TimelineModule
@@ -82,9 +83,7 @@ import java.time.LocalDateTime
 fun ActivityTabLoggedInScreen(
     userName: String,
     languageCode: String,
-    modules: ActivityTabModules,
-    haveAtLeastOneDonation: Boolean,
-    areGamesAvailable: Boolean,
+    modules: Set<ActivityTabModuleType>,
     refreshSilently: Boolean,
     scrollToGames: Boolean = false,
     readingHistoryState: UiState<ActivityTabViewModel.ReadingHistory>,
@@ -118,12 +117,9 @@ fun ActivityTabLoggedInScreen(
     var gamesModuleOffsetInItem by remember { mutableIntStateOf(0) }
 
     LaunchedEffect(scrollToGames) {
-        if (scrollToGames && modules.isModuleVisible(ModuleType.GAMES, areGamesAvailable = areGamesAvailable)) {
+        if (scrollToGames && ActivityTabModuleType.GAMES in modules) {
             val yearInReviewItemCount = if (showYearInReviewEntry) 1 else 0
-            val readingHistoryItemCount = if (
-                modules.isModuleVisible(ModuleType.TIME_SPENT) ||
-                modules.isModuleVisible(ModuleType.READING_INSIGHTS)
-            ) 1 else 0
+            val readingHistoryItemCount = if (modules.hasSection(Section.READING)) 1 else 0
             val containerIndex = yearInReviewItemCount + readingHistoryItemCount
 
             gamesModuleOffsetInItem = 0
@@ -157,7 +153,7 @@ fun ActivityTabLoggedInScreen(
             isRefreshing = false
         }
 
-        if (modules.noModulesVisible(haveAtLeastOneDonation = haveAtLeastOneDonation, areGamesAvailable = areGamesAvailable)) {
+        if (modules.isEmpty()) {
             BoxWithConstraints(
                 modifier = Modifier
                     .fillMaxSize()
@@ -226,7 +222,7 @@ fun ActivityTabLoggedInScreen(
                         )
                     }
                 }
-                if (modules.isModuleVisible(ModuleType.TIME_SPENT) || modules.isModuleVisible(ModuleType.READING_INSIGHTS)) {
+                if (modules.hasSection(Section.READING)) {
                     item {
                         Column(
                             modifier = Modifier
@@ -244,8 +240,7 @@ fun ActivityTabLoggedInScreen(
                             ReadingHistoryModule(
                                 modifier = Modifier.align(Alignment.CenterHorizontally),
                                 userName = userName,
-                                showTimeSpent = modules.isModuleVisible(ModuleType.TIME_SPENT),
-                                showInsights = modules.isModuleVisible(ModuleType.READING_INSIGHTS),
+                                modules = modules,
                                 readingHistoryState = readingHistoryState,
                                 onArticlesReadClick = onArticlesReadClick,
                                 onArticlesSavedClick = onArticlesSavedClick,
@@ -272,7 +267,7 @@ fun ActivityTabLoggedInScreen(
                                 )
                             )
                     ) {
-                        if (modules.isModuleVisible(ModuleType.EDITING_INSIGHTS) || modules.isModuleVisible(ModuleType.IMPACT)) {
+                        if (modules.hasSection(Section.IMPACT)) {
                             Row(
                                 modifier = Modifier
                                     .padding(start = 16.dp, end = 16.dp, top = 24.dp)
@@ -297,7 +292,7 @@ fun ActivityTabLoggedInScreen(
                             }
                         }
 
-                        if (modules.isModuleVisible(ModuleType.EDITING_INSIGHTS)) {
+                        if (ActivityTabModuleType.EDITING_INSIGHTS in modules) {
                             EditingInsightsModule(
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -312,7 +307,7 @@ fun ActivityTabLoggedInScreen(
                             )
                         }
 
-                        if (modules.isModuleVisible(ModuleType.IMPACT)) {
+                        if (ActivityTabModuleType.IMPACT in modules) {
                             ImpactModule(
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -325,7 +320,7 @@ fun ActivityTabLoggedInScreen(
                             )
                         }
 
-                        if (modules.isModuleVisible(ModuleType.GAMES, areGamesAvailable = areGamesAvailable) || modules.isModuleVisible(ModuleType.DONATIONS)) {
+                        if (modules.hasSection(Section.HIGHLIGHTS)) {
                             Text(
                                 modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp),
                                 text = stringResource(R.string.activity_tab_highlights),
@@ -335,7 +330,7 @@ fun ActivityTabLoggedInScreen(
                             )
                         }
 
-                        if (modules.isModuleVisible(ModuleType.GAMES, areGamesAvailable = areGamesAvailable)) {
+                        if (ActivityTabModuleType.GAMES in modules) {
                             WikiGamesModule(
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -353,7 +348,7 @@ fun ActivityTabLoggedInScreen(
                             )
                         }
 
-                        if (modules.isModuleVisible(ModuleType.DONATIONS, haveAtLeastOneDonation = haveAtLeastOneDonation)) {
+                        if (ActivityTabModuleType.DONATIONS in modules) {
                             DonationModule(
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -363,17 +358,14 @@ fun ActivityTabLoggedInScreen(
                             )
                         }
 
-                        if (modules.isModuleVisible(ModuleType.DONATIONS, haveAtLeastOneDonation = haveAtLeastOneDonation) ||
-                            modules.isModuleVisible(ModuleType.GAMES, areGamesAvailable = areGamesAvailable) ||
-                            modules.isModuleVisible(ModuleType.EDITING_INSIGHTS) ||
-                            modules.isModuleEnabled(ModuleType.IMPACT)) {
+                        if (modules.hasSection(Section.IMPACT) || modules.hasSection(Section.HIGHLIGHTS)) {
                             // Add bottom padding only if at least one of the modules in this gradient box is enabled.
                             Spacer(modifier = Modifier.size(16.dp))
                         }
                     }
                 }
 
-                if (modules.isModuleVisible(ModuleType.TIMELINE)) {
+                if (ActivityTabModuleType.TIMELINE in modules) {
                     val isTimelineRefreshing = timelineItems.loadState.refresh is LoadState.Loading
                     val isEmpty = timelineItems.itemCount == 0
                     when {
@@ -498,9 +490,7 @@ private fun ActivityTabLoggedInScreenPreview() {
         ActivityTabLoggedInScreen(
             userName = "User",
             languageCode = "en",
-            modules = ActivityTabModules(isDonationsEnabled = true),
-            haveAtLeastOneDonation = true,
-            areGamesAvailable = true,
+            modules = ActivityTabModuleType.entries.toSet(),
             refreshSilently = false,
             readingHistoryState = UiState.Success(ActivityTabViewModel.ReadingHistory(
                 timeSpentThisWeek = 12345,
@@ -542,9 +532,7 @@ private fun ActivityTabLoggedInScreenEmptyPreview() {
         ActivityTabLoggedInScreen(
             userName = "User",
             languageCode = "ru",
-            modules = ActivityTabModules(isDonationsEnabled = true),
-            haveAtLeastOneDonation = false,
-            areGamesAvailable = false,
+            modules = ActivityTabModuleType.entries.toSet() - ActivityTabModuleType.GAMES - ActivityTabModuleType.DONATIONS,
             refreshSilently = false,
             readingHistoryState = UiState.Success(emptyReadingHistory),
             donationUiState = UiState.Success("Unknown"),
@@ -562,17 +550,7 @@ private fun ActivityTabLoggedInScreenNoModulesPreview() {
         ActivityTabLoggedInScreen(
             userName = "User",
             languageCode = "zh",
-            modules = ActivityTabModules(
-                isTimeSpentEnabled = false,
-                isReadingInsightsEnabled = false,
-                isEditingInsightsEnabled = false,
-                isImpactEnabled = false,
-                isGamesEnabled = false,
-                isDonationsEnabled = false,
-                isTimelineEnabled = false
-            ),
-            haveAtLeastOneDonation = true,
-            areGamesAvailable = true,
+            modules = emptySet(),
             refreshSilently = false,
             readingHistoryState = UiState.Success(emptyReadingHistory),
             donationUiState = UiState.Success("Unknown"),

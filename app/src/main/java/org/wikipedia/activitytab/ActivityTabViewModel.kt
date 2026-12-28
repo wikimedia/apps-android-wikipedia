@@ -20,6 +20,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import org.wikipedia.Constants
+import org.wikipedia.R
 import org.wikipedia.WikipediaApp
 import org.wikipedia.activitytab.timeline.HistoryEntryPagingSource
 import org.wikipedia.activitytab.timeline.ReadingListPagingSource
@@ -40,6 +41,7 @@ import org.wikipedia.json.JsonUtil
 import org.wikipedia.page.PageTitle
 import org.wikipedia.readinglist.database.ReadingListPage
 import org.wikipedia.settings.Prefs
+import org.wikipedia.settings.SettingsRepository
 import org.wikipedia.settings.dev.playground.YearInReviewPlayground
 import org.wikipedia.util.UiState
 import org.wikipedia.yearinreview.data.YearInReviewRepositoryImpl
@@ -53,6 +55,18 @@ import java.util.concurrent.TimeUnit
 import kotlin.math.abs
 
 class ActivityTabViewModel : ViewModel() {
+    private val availableModules = Prefs.observeKeys(
+        R.string.preference_key_donation_results,
+        R.string.preference_key_language_app
+    ).map { ActivityTabModuleType.availableEntries() }
+
+    val visibleModules: StateFlow<Set<ActivityTabModuleType>?> = combine(
+        availableModules,
+        SettingsRepository.hiddenActivityTabModules
+    ) { available, hidden ->
+        available.filterNot { it.name in hidden }.toSet()
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
     private var yearInReviewEntryJob: Job? = null
     private val _yearInReviewEntryState = MutableStateFlow<UiState<Boolean>>(UiState.Loading)
     val yearInReviewEntryState = _yearInReviewEntryState.asStateFlow()
@@ -198,6 +212,13 @@ class ActivityTabViewModel : ViewModel() {
                 articlesSaved = articlesSaved,
                 topCategories.take(3))
             )
+        }
+    }
+
+    fun clearDonationHistory() {
+        Prefs.donationResults = emptyList()
+        viewModelScope.launch {
+            SettingsRepository.setActivityTabModuleHidden(ActivityTabModuleType.DONATIONS.name, true)
         }
     }
 

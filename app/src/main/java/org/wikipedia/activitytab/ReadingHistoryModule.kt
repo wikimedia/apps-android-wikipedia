@@ -66,8 +66,7 @@ import java.time.format.DateTimeFormatter
 fun ReadingHistoryModule(
     modifier: Modifier,
     userName: String,
-    showTimeSpent: Boolean,
-    showInsights: Boolean,
+    modules: Set<ActivityTabModuleType>,
     readingHistoryState: UiState<ActivityTabViewModel.ReadingHistory>,
     onArticlesReadClick: () -> Unit = {},
     onArticlesSavedClick: () -> Unit = {},
@@ -110,104 +109,25 @@ fun ReadingHistoryModule(
         }
     } else if (readingHistoryState is UiState.Success) {
         val readingHistory = readingHistoryState.data
-        val todayDate = LocalDate.now()
 
-        if (showTimeSpent) {
-            Text(
-                text = stringResource(
-                    R.string.activity_tab_weekly_time_spent_hm,
-                    (readingHistory.timeSpentThisWeek / 3600),
-                    ((readingHistory.timeSpentThisWeek / 60) % 60)
-                ),
-                modifier = modifier.padding(top = 12.dp),
-                fontWeight = FontWeight.Medium,
-                textAlign = TextAlign.Center,
-                style = MaterialTheme.typography.headlineLarge.copy(
-                    brush = Brush.linearGradient(
-                        colors = listOf(
-                            ComposeColors.Red700,
-                            ComposeColors.Orange500,
-                            ComposeColors.Yellow500,
-                            ComposeColors.Blue300
-                        )
-                    )
-                ),
-                color = WikipediaTheme.colors.primaryColor
-            )
-            Text(
-                text = stringResource(R.string.activity_tab_weekly_time_spent),
-                modifier = modifier
-                    .padding(top = 8.dp),
-                style = MaterialTheme.typography.labelLarge,
-                textAlign = TextAlign.Center,
-                color = WikipediaTheme.colors.primaryColor
+        if (ActivityTabModuleType.TIME_SPENT in modules) {
+            TimeSpentModule(
+                modifier = modifier,
+                timeSpentThisWeek = readingHistory.timeSpentThisWeek
             )
         }
 
-        if (!showInsights) {
+        if (ActivityTabModuleType.READING_INSIGHTS in modules) {
+            ReadingInsightsModule(
+                modifier = modifier,
+                readingHistory = readingHistory,
+                onArticlesReadClick = onArticlesReadClick,
+                onArticlesSavedClick = onArticlesSavedClick,
+                onExploreClick = onExploreClick,
+                onCategoryItemClick = onCategoryItemClick
+            )
+        } else {
             Spacer(modifier = Modifier.height(16.dp))
-            return
-        }
-
-        ArticleReadThisMonthCard(
-            modifier = modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 16.dp),
-            readingHistory = readingHistory,
-            todayDate = todayDate,
-            onClick = {
-                onArticlesReadClick()
-            }
-        )
-
-        ArticleSavedThisMonthCard(
-            modifier = modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp)
-                .padding(bottom = 16.dp),
-            readingHistory = readingHistory,
-            todayDate = todayDate,
-            onClick = {
-                onArticlesSavedClick()
-            }
-        )
-
-        if (readingHistory.topCategories.isNotEmpty()) {
-            TopCategoriesCard(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
-                categories = readingHistory.topCategories,
-                onClick = {
-                    onCategoryItemClick(it)
-                }
-            )
-        }
-
-        if (readingHistory.articlesReadThisMonth == 0) {
-            Text(
-                text = stringResource(R.string.activity_tab_discover_encourage),
-                modifier = modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                fontWeight = FontWeight.Medium,
-                fontSize = 14.sp,
-                color = WikipediaTheme.colors.primaryColor
-            )
-            Button(
-                modifier = modifier.padding(top = 8.dp, bottom = 16.dp),
-                contentPadding = PaddingValues(horizontal = 18.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = WikipediaTheme.colors.progressiveColor,
-                    contentColor = Color.White,
-                ),
-                onClick = {
-                    onExploreClick()
-                },
-            ) {
-                Text(
-                    text = stringResource(R.string.activity_tab_explore_wikipedia),
-                    style = MaterialTheme.typography.labelLarge
-                )
-            }
         }
     } else if (readingHistoryState is UiState.Error) {
         Box(
@@ -222,6 +142,115 @@ fun ReadingHistoryModule(
                 caught = readingHistoryState.error,
                 errorClickEvents = wikiErrorClickEvents,
                 retryForGenericError = true
+            )
+        }
+    }
+}
+
+@Composable
+private fun TimeSpentModule(
+    modifier: Modifier,
+    timeSpentThisWeek: Long
+) {
+    Text(
+        text = stringResource(
+            R.string.activity_tab_weekly_time_spent_hm,
+            (timeSpentThisWeek / 3600),
+            ((timeSpentThisWeek / 60) % 60)
+        ),
+        modifier = modifier.padding(top = 12.dp),
+        fontWeight = FontWeight.Medium,
+        textAlign = TextAlign.Center,
+        style = MaterialTheme.typography.headlineLarge.copy(
+            brush = Brush.linearGradient(
+                colors = listOf(
+                    ComposeColors.Red700,
+                    ComposeColors.Orange500,
+                    ComposeColors.Yellow500,
+                    ComposeColors.Blue300
+                )
+            )
+        ),
+        color = WikipediaTheme.colors.primaryColor
+    )
+    Text(
+        text = stringResource(R.string.activity_tab_weekly_time_spent),
+        modifier = modifier
+            .padding(top = 8.dp),
+        style = MaterialTheme.typography.labelLarge,
+        textAlign = TextAlign.Center,
+        color = WikipediaTheme.colors.primaryColor
+    )
+}
+
+@Composable
+private fun ReadingInsightsModule(
+    modifier: Modifier,
+    readingHistory: ActivityTabViewModel.ReadingHistory,
+    onArticlesReadClick: () -> Unit = {},
+    onArticlesSavedClick: () -> Unit = {},
+    onExploreClick: () -> Unit = {},
+    onCategoryItemClick: (Category) -> Unit = {}
+) {
+    val todayDate = LocalDate.now()
+
+    ArticleReadThisMonthCard(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 16.dp),
+        readingHistory = readingHistory,
+        todayDate = todayDate,
+        onClick = {
+            onArticlesReadClick()
+        }
+    )
+
+    ArticleSavedThisMonthCard(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp)
+            .padding(bottom = 16.dp),
+        readingHistory = readingHistory,
+        todayDate = todayDate,
+        onClick = {
+            onArticlesSavedClick()
+        }
+    )
+
+    if (readingHistory.topCategories.isNotEmpty()) {
+        TopCategoriesCard(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
+            categories = readingHistory.topCategories,
+            onClick = {
+                onCategoryItemClick(it)
+            }
+        )
+    }
+
+    if (readingHistory.articlesReadThisMonth == 0) {
+        Text(
+            text = stringResource(R.string.activity_tab_discover_encourage),
+            modifier = modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+            fontWeight = FontWeight.Medium,
+            fontSize = 14.sp,
+            color = WikipediaTheme.colors.primaryColor
+        )
+        Button(
+            modifier = modifier.padding(top = 8.dp, bottom = 16.dp),
+            contentPadding = PaddingValues(horizontal = 18.dp),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = WikipediaTheme.colors.progressiveColor,
+                contentColor = Color.White,
+            ),
+            onClick = {
+                onExploreClick()
+            },
+        ) {
+            Text(
+                text = stringResource(R.string.activity_tab_explore_wikipedia),
+                style = MaterialTheme.typography.labelLarge
             )
         }
     }
@@ -531,5 +560,41 @@ private fun TopCategoriesViewPreview() {
             ),
             onClick = {}
         )
+    }
+}
+
+@Preview
+@Composable
+private fun TimeSpentModulePreview() {
+    BaseTheme(currentTheme = Theme.LIGHT) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            TimeSpentModule(
+                modifier = Modifier,
+                timeSpentThisWeek = 3661
+            )
+        }
+    }
+}
+
+@Preview
+@Composable
+private fun ReadingInsightsModulePreview() {
+    val wikiSite = WikiSite.preview()
+    BaseTheme(currentTheme = Theme.LIGHT) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            ReadingInsightsModule(
+                modifier = Modifier,
+                readingHistory = ActivityTabViewModel.ReadingHistory(
+                    articlesReadThisMonth = 42,
+                    articlesSavedThisMonth = 8,
+                    timeSpentThisWeek = 3661,
+                    lastArticleReadTime = LocalDate.now().atStartOfDay(),
+                    lastArticleSavedTime = LocalDate.now().atStartOfDay(),
+                    articlesReadByWeek = listOf(5, 10, 8, 12),
+                    articlesSaved = listOf(PageTitle("Title1", wikiSite)),
+                    topCategories = listOf(Category(2025, 1, "Category:Ancient history", "en", 1))
+                )
+            )
+        }
     }
 }
