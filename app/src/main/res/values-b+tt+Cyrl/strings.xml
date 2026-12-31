@@ -233,8 +233,8 @@
   <string name="preferences_heading_syncing">Синхронлаштыру</string>
   <string name="preferences_heading_data_usage">Мәгълүматларны куллану</string>
   <string name="preferences_heading_experimental">Эксперименталь</string>
-  <string name="preference_title_sync_reading_lists_from_account" fuzzy="true">Исемлекне синхронлаштыру</string>
-  <string name="preference_title_download_reading_list_articles" fuzzy="true">Исемлек мәкаләләрен йөкләп алу</string>
+  <string name="preference_title_sync_reading_lists_from_account">Уку исемлеген синхронлаштыру</string>
+  <string name="preference_title_download_reading_list_articles">Уку исемлеге мәкаләләрен йөкләп алу</string>
   <string name="preference_summary_sync_reading_lists" fuzzy="true">Википедиядә хисапъязмагыз исемлекләрен саклап, аларны төрле җайланмаларда синхронлаштырыгыз.</string>
   <string name="preference_summary_sync_reading_lists_from_account" fuzzy="true">Википедиядә «%s» хисапъязмагызның исемлекләрен саклап, аларны төрле җайланмаларда синхронлаштырыгыз.</string>
   <string name="preference_dialog_of_turning_off_reading_list_sync_title">\"%s\"дан укуның синхронлаштырылган исемлекләрен алырга</string>

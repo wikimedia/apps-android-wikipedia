@@ -2465,7 +2465,7 @@
   <string name="recommended_reading_list_settings_notifications_dialog_message">Ha kikapcsolod az értesítéseket, többé nem kapsz emlékeztetőt a Felfedezés frissítéseiről.</string>
   <string name="recommended_reading_list_settings_notifications_dialog_positive_button">Kapcsold ki őket</string>
   <string name="recommended_reading_list_settings_notifications_dialog_negative_button">Nem, maradjanak bekapcsolva</string>
-  <string name="recommended_reading_list_notification_title">Elkészült a %s Felfedezés olvasólistád.</string>
+  <string name="recommended_reading_list_notification_title">Elkészült a %s frissülő Felfedezés olvasólistád.</string>
   <string name="recommended_reading_list_notification_subtitle">Koppints ide a legújabb ajánlások megtekintéséhez.</string>
   <string name="recommended_reading_list_settings_notification_subtitle_enable">Amikor a Felfedezés frissül, a Wikipédia értesítést küld számodra.</string>
   <string name="recommended_reading_list_settings_toggle_enable_message">A Felfedezés be van kapcsolva. A Wikipédia ajánlani fog számodra olvasnivaló szócikkeket.</string>
