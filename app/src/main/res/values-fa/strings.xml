@@ -414,6 +414,7 @@
   <string name="read_more_section">بیشتر بخوانید</string>
   <string name="about_article_section">دربارهٔ این مقاله</string>
   <string name="menu_gallery_visit_image_page">رفتن به صفحه تصویر</string>
+  <string name="menu_fullscreen_media_visit_file_page">رفتن به صفحهٔ پرونده</string>
   <string name="gallery_error_draw_failed">ترسیم تصویر ممکن نیست.</string>
   <string name="license_title">مجوز برای %s</string>
   <string name="gallery_menu_share">اشتراک‌گذاری</string>
@@ -1224,7 +1225,7 @@
   <string name="activity_tab_monthly_top_categories">رده‌های برتر خوانده‌شده در این ماه</string>
   <string name="activity_tab_explore_wikipedia">از طریق ویکی‌پدیا کشف کنید</string>
   <string name="activity_tab_discover_encourage">دنبال چیز جدیدی برای خواندن هستید؟</string>
-  <string name="activity_tab_donation_unknown">نامعلوم</string>
+  <string name="activity_tab_donation_unknown">ناشناخته</string>
   <string name="activity_tab_donation_last_donation">&lt;b&gt;آخرین کمک مالی&lt;/b&gt; در برنامه</string>
   <string name="activity_tab_total_edits_all_projects">ویرایش‌های کلی در سراسر پروژه‌ها</string>
   <string name="activity_tab_game_stats">آمار بازی</string>

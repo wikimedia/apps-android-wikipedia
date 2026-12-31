@@ -1647,7 +1647,7 @@
   <string name="patroller_tasks_filters_contribution_quality_likely_problems">Хутчэй праблемныя</string>
   <string name="patroller_tasks_filters_contribution_quality_likely_problems_desc">З сярэдняй дакладнасцю знаходзіць прамежкавую частку праблемных рэдагаванняў.</string>
   <string name="patroller_tasks_filters_contribution_quality_bad">Найхутчэй праблемныя</string>
-  <string name="patroller_tasks_filters_contribution_quality_bad_desc">Найдакладны у пошуку найвідавочных некарэктных або шкадлівых рэдагаванняў.</string>
+  <string name="patroller_tasks_filters_contribution_quality_bad_desc">Максімальна дакладны ў пошуку відавочна памылковых або шкодных правак.</string>
   <string name="patroller_tasks_filters_user_intent_header">Прагноз намераў карыстальніка</string>
   <string name="patroller_tasks_filters_user_intent_good">Найхутчэй добрыя намеры</string>
   <string name="patroller_tasks_filters_user_intent_good_desc">Высокая дакладнасць пры пошуку амаль усіх добрасумленных правак.</string>

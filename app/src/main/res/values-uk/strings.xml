@@ -15,6 +15,7 @@
 * Ice bulldog
 * Ignatgg
 * Ihor.Zinchenko
+* IxI JOKER IxI
 * MatviiBohdanFediura
 * MonX94
 * Movses
@@ -577,12 +578,12 @@
   <string name="reading_list_create_new">Створити новий</string>
   <string name="reading_list_title_exists">Колекція «%s» вже існує.</string>
   <string name="reading_list_article_added_to_named">Додано %1$s до %2$s.</string>
-  <string name="reading_list_article_added_to_default_list" fuzzy="true">«%s» збережено. Бажаєте додати її до колекції?</string>
+  <string name="reading_list_article_added_to_default_list">Збережено %s. Хочете перемістити це до списку?</string>
   <string name="reading_list_article_moved_to_named">Перенесено %1$s до %2$s.</string>
   <string name="reading_list_article_already_exists_message">Усе добре! %1$s вже містить %2$s.</string>
   <string name="reading_list_articles_already_exist_message">Усе добре! %s уже містить всі статті.</string>
   <string name="reading_list_added_view_button">Перегляд колекції</string>
-  <string name="reading_list_add_to_list_button" fuzzy="true">Додати до колекції</string>
+  <string name="reading_list_add_to_list_button">Перемістити до списку</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="one">1 стаття</item>
     <item quantity="few">%d статті</item>
@@ -659,7 +660,7 @@
   <string name="reading_lists_item_deleted">%s вилучено з колекції</string>
   <string name="reading_list_item_delete_undo">Скасувати</string>
   <string name="reading_list_deleted">%s видалено</string>
-  <string name="saved_list_empty_title" fuzzy="true">Ще немає збережених статей</string>
+  <string name="saved_list_empty_title">Ще немає збережених сторінок</string>
   <string name="reading_lists_empty_message">Додавайте статті до колекції для пізнішого прочитання, навіть коли перебуваєте офлайн.</string>
   <string name="reading_lists_search_empty_articles_title">Збережені статті не знайдено</string>
   <string name="reading_lists_search_empty_articles_message">Нам не вдалося знайти «%s» у ваших збережених статтях.</string>
@@ -3039,8 +3040,8 @@
     <item quantity="other">%d приміток</item>
   </plurals>
   <string name="semantic_search_results_last_updated_label">Останнє оновлення %s</string>
-  <string name="semantic_search_results_feedback_thumb_up_content_description" fuzzy="true">Палець вгору</string>
-  <string name="semantic_search_results_feedback_thumb_down_content_description" fuzzy="true">Палець донизу</string>
+  <string name="semantic_search_results_feedback_thumb_up_content_description">Так</string>
+  <string name="semantic_search_results_feedback_thumb_down_content_description">Ні</string>
   <string name="semantic_search_results_feedback_submitted_message">Дякуємо за ваш відгук</string>
   <string name="preference_heading_semantic_search">Пошук</string>
   <string name="preference_title_semantic_search_within_articles">Пошук у статтях</string>

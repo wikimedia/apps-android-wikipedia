@@ -104,7 +104,7 @@
   <string name="reset_password_description">ၶဝ်ႈၵဝ်ႇၶဝ်ႈလွၵ်ႉဢိၼ်ႇဝႆႉတင်း ၶေႃႈလပ်ႉၸူဝ်ႈၵႅပ်ႉ။ တွၼ်ႈတႃႇႁႂ်ႈယဝ်ႉတူဝ်ႈ ၵၢၼ်လွၵ်ႉဢိၼ်ႇၼၼ်ႉ ၶႅၼ်းတေႃႈ မၵ်းသႂ်ႇပၼ် ၶေႃႈလပ်ႉဢၼ်မႂ်ႇ ၵႃႈတီႈၼႆႈလႄႈ။</string>
   <string name="reset_password_hint">ၶေႃႈလပ်ႉဢၼ်မႂ်ႇ</string>
   <string name="reset_password_button">သိမ်းသေ ၶဝ်ႈလွၵ်ႉဢိၼ်ႇ</string>
-  <string name="preference_title_logout">လွၵ်ႉဢွၵ်ႉ</string>
+  <string name="preference_title_logout">လွၵ်ႉဢွၵ်ႇ</string>
   <string name="toast_logout_complete">လွၵ်ႉဢွၵ်ႉယဝ်ႉယဝ်ႈ</string>
   <string name="logout_prompt">တေဢဝ်ၸဝ်ႈၵဝ်ႇ လွၵ်ႉဢွၵ်ႉ ၵႃႈတီႈၼိူဝ်ၶိူင်ႈ ဢၼ်ၸဝ်ႈၵဝ်ႇ ၶဝ်ႈလွၵ်ႉဢိၼ်ႇဝႆႉၼၼ်ႉ။ ၸဝ်ႈၵဝ်ႇတေၶႂ်ႈ သိုပ်ႇႁဵတ်းၵႂႃႇယဝ်ႉၼႄႇ?</string>
   <string name="logout_dialog_cancel_button_text">ယႃႉၶိုၼ်း</string>
@@ -223,14 +223,14 @@
   <string name="error_browser_not_found">ဢမ်ႇၸၢင်ႈပိုတ်ႇ ၼႃႈလိၵ်ႈဝႅပ်ႉ (ဢမ်ႇႁၼ်မီး ဢႅပ်ႉပိုတ်ႇႁႃ)</string>
   <string name="table_infobox">ၶေႃႈၶၢဝ်ႇ တူၺ်းဝႆး</string>
   <string name="table_other">လွၼ်ႉၶၢဝ်ႇ ၼမ်လိူဝ်</string>
-  <string name="table_close">ဢိုတ်း</string>
+  <string name="table_close">ႁပ်း</string>
   <string name="widget_name_featured_page">ၼႃႈလိၵ်ႈ ၽၢင်ႁၢင်ႈ ဝီႇၶီႇၽီးတီးယႃး</string>
   <string name="widget_title_featured_page">ၼႃႈလိၵ်ႈ ၽၢင်ႁၢင်ႈ တႃႇမိူဝ်ႈၼႆႉ:</string>
   <string name="widget_name_search">ၶူၼ်ႉႁႃ ဝီႇၶီႇၽီးတီးယႃး</string>
   <string name="wiktionary_no_definitions_found">ဢမ်ႇႁၼ်မီး ၶေႃႈပိုတ်ႇတီႈပွင်ႇ။</string>
   <string name="alpha_update_notification_title">ဢၢပ်ႉတဵတ်ႉတူဝ်ယႂ်ႇ ဢၼ်မႂ်ႇ ဢွၵ်ႇမႃးယဝ်ႉ</string>
   <string name="alpha_update_notification_text">ၼဵၵ်းတႃႇ လူတ်ႇလူင်း</string>
-  <string name="dialog_close_description">ဢိုတ်း</string>
+  <string name="dialog_close_description">ႁပ်း</string>
   <string name="preference_title_show_images">ၼႄ ၶႅပ်းႁၢင်ႈ</string>
   <string name="preference_summary_show_images">ပိုတ်ႇၸႂ်ႉ ဢမ်ႇၼၼ် ဢိုတ်းၸႂ်ႉ ၶႅပ်းႁၢင်ႈ တီႈၼႂ်းၼႃႈလိၵ်ႈ။ ပေႃးဝႃႈလွင်ႈၵွင်ႉသိုပ်ႇ သၢႆၼႅင်ႈၸဝ်ႈၵဝ်ႇ ထိူင်းဢမ်ႇၼၼ် ၸဝ်ႈၵဝ်ႇၸႂ်ႉဝႆႉ သၢႆၼႅင်ႈဢၼ်မီးၶပ်ႉမၢႆၸၢႆႇငိုၼ်း ၼႆ လူတ်းဝႆႉ ၵၢၼ်တင်ႈဢၼ်ၼႆႉလႄႈ။</string>
   <string name="preference_title_download_only_over_wifi">လူတ်ႇလူင်းတီႈၼိူဝ် ဝၢႆႇၽၢႆႇၵူၺ်း</string>
@@ -513,10 +513,10 @@
   <string name="feed_empty_message" fuzzy="true">တီႈပိုတ်ႇႁႃတႃႇလူၸဝ်ႈၵဝ်ႇၼၼ်ႉ ဢမ်ႇမီးသင်ဝႆႉ</string>
   <string name="feed_configure_onboarding_action">မႄးၵမ်ႉၸႂ်</string>
   <string name="customize_lang_selection_dialog_ok_button_text">ဢူဝ်ႇၶေႇ</string>
-  <string name="customize_lang_selection_dialog_cancel_button_text">ယႃႉၶိုၼ်း</string>
+  <string name="customize_lang_selection_dialog_cancel_button_text">ယိုတ်း</string>
   <string name="feed_configure_onboarding_text" fuzzy="true">&lt;strong&gt;မႄးၵမ်ႉၸႂ် တီႈပိုတ်ႇလူၸဝ်ႈၵဝ်ႇ&lt;/strong&gt;&lt;br /&gt;&lt;br /&gt;ယၢမ်းလဵဝ် ၸဝ်ႈၵဝ်ႇၸၢင်ႈလိူၵ်ႈပၼ်ဝႃႈ တေလႆႈၼႄပၼ်သင် တွၼ်ႈတႃႇလူ၊ လႄႈ ၸၢင်ႈပၼ်ပႃႇၸႃး လမ်းၼႂ်း မဵဝ်းဢၼ်ၸဝ်ႈၵဝ်ႇတိူဝ်းလႆႈၸႂ်။</string>
   <string name="feed_lang_selection_dialog_ok_button_text">ဢူဝ်ႇၶေႇ</string>
-  <string name="feed_lang_selection_dialog_cancel_button_text">ယႃႉၶိုၼ်း</string>
+  <string name="feed_lang_selection_dialog_cancel_button_text">ယိုတ်း</string>
   <string name="top_read_activity_title">လူလိူဝ်သုတ်း တီႈ %s</string>
   <string name="description_edit_text_hint">ၶေႃႈသပ်းလႅင်း ႁူဝ်ၶေႃႈ</string>
   <string name="description_edit_translate_caption_hint_per_language">ႁူဝ်ၶေႃႈ ၶႅပ်းႁၢင်ႈ (%s)</string>
@@ -528,7 +528,7 @@
   <string name="description_edit_add_image_caption">ထႅမ်သႂ်ႇ ႁူဝ်ၶေႃႈၶႅပ်းႁၢင်ႈ</string>
   <string name="description_edit_edit_image_caption">မႄးထတ်း ႁူဝ်ၶေႃႈၶႅပ်းႁၢင်ႈ</string>
   <string name="description_edit_translate_image_caption">ပိၼ်ႇၽႃႇသႃႇ ႁူဝ်ၶေႃႈၶႅပ်းႁၢင်ႈ</string>
-  <string name="description_edit_cancel_hint">ယႃႉၶိုၼ်း</string>
+  <string name="description_edit_cancel_hint">ယိုတ်း</string>
   <string name="description_edit_help_title">လွၼ်ႉၶၢဝ်ႇ: ၶေႃႈသပ်းလႅင်း ပွင်ႈၵႂၢမ်း</string>
   <string name="description_edit_help_about_wikidata">လွင်ႈ ဝီႇၶီႇတေႇတႃႇ</string>
   <string name="description_edit_help_wikidata_guide">ဝီႇၶီႇတေႇတႃႇ ၼႄပၼ် တွၼ်ႈတႃႇ လွင်ႈတႅမ်ႈၶေႃႈသပ်းလႅင်း</string>

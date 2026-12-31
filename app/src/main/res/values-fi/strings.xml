@@ -562,12 +562,12 @@
   <string name="reading_list_create_new">Luo uusi</string>
   <string name="reading_list_title_exists">Kokoelma %s on jo olemassa.</string>
   <string name="reading_list_article_added_to_named">Lisättiin %1$s kohteeseen %2$s.</string>
-  <string name="reading_list_article_added_to_default_list" fuzzy="true">Artikkeli %s on tallennettu. Haluatko lisätä sen lukulistalle?</string>
+  <string name="reading_list_article_added_to_default_list">Artikkeli %s on tallennettu. Haluatko siirtää sen listalle?</string>
   <string name="reading_list_article_moved_to_named">Siirrettiin %1$s kohteeseen %2$s.</string>
   <string name="reading_list_article_already_exists_message">Kaikki hyvin! %1$s sisältää jo artikkelin %2$s.</string>
   <string name="reading_list_articles_already_exist_message">Kaikki hyvin! %s sisältää jo kaikki artikkelit.</string>
   <string name="reading_list_added_view_button">Näytä lista</string>
-  <string name="reading_list_add_to_list_button" fuzzy="true">Lisää listalle</string>
+  <string name="reading_list_add_to_list_button">Siirrä listalle</string>
   <plurals name="format_reading_list_statistical_summary_without_size">
     <item quantity="one">1 artikkeli</item>
     <item quantity="other">%d artikkelia</item>
@@ -627,7 +627,7 @@
   <string name="reading_lists_item_deleted">Artikkeli %s poistettu listoilta</string>
   <string name="reading_list_item_delete_undo">Kumoa</string>
   <string name="reading_list_deleted">%s poistettu</string>
-  <string name="saved_list_empty_title" fuzzy="true">Ei vielä tallennettuja artikkeleita</string>
+  <string name="saved_list_empty_title">Ei vielä tallennettuja sivuja</string>
   <string name="reading_lists_empty_message">Lisää artikkeleita listalle, jotta voit lukea ne myöhemmin, myös ilman verkkoyhteyttä.</string>
   <string name="reading_lists_search_empty_articles_title">Tallennettuja artikeleita ei löytynyt</string>
   <string name="reading_lists_search_empty_articles_message">”%s” ei esiinny tallentamissasi artikkeleissa.</string>
@@ -2691,6 +2691,9 @@
   <string name="semantic_search_results_feedback_submitted_message">Kiitos palautteesta</string>
   <string name="preference_heading_semantic_search">Hae</string>
   <string name="preference_title_semantic_search_within_articles">Etsi artikkeleista</string>
+  <string name="semantic_search_trail_lead">Johdanto</string>
+  <string name="semantic_search_learn_more_button_text">Lisätietoja</string>
+  <string name="semantic_search_turn_feature_off_button_text">Poista ominaisuus käytöstä</string>
   <string name="notifications_experiment_discover_interests_title">Koska olet kiinnostunut aiheesta %s</string>
   <string name="notifications_experiment_discover_saved_or_history_title">Koska luit aiheesta %s</string>
   <string name="notifications_experiment_discover_message">Olemme luoneet sinulle uuden lukulistan tämän ja muiden kiinnostuksen kohteidesi perusteella.</string>
